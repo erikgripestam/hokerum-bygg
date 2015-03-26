@@ -62,29 +62,28 @@ $(function() {
 			window.location = url;
 		
 		});
-		
-		// Make it sortable
-		$('.apartment-list table').dataTable({
-			'bFilter': false,
-		    'bInfo': false,
-		    'bPaginate': false,
-		    'aoColumns': [
-		    	null,
-		    	null,
-		    	null,
-		    	null,
-		    	null,
-		    	{ 'sType': 'title-numeric' },
-		    	{ 'sType': 'title-numeric' },
-		    	null,
-		    	null
-		    ],
-		    'fnDrawCallback': function() {
-		    	HB.apartmentFilter.aptRows = $('.apartment-list tbody tr');
-		    	HB.apartmentFilter.oddEvenAfterFilter();
-		    }
-		});
-		
+
+        // Make it sortable
+        $('.apartment-list table').dataTable({
+            'bFilter': false,
+            'bInfo': false,
+            'bPaginate': false,
+            'aoColumns': [
+                { "aDataSort": [ 1, 0 ] },
+                null,
+                null,
+                null,
+                null,
+                { 'sType': 'title-numeric' },
+                { 'sType': 'title-numeric' },
+                null,
+                null
+            ],
+            'fnDrawCallback': function() {
+                HB.apartmentFilter.aptRows = $('.apartment-list tbody tr');
+                HB.apartmentFilter.oddEvenAfterFilter();
+            }
+        });
 	}
 	
 	// Responsive stuff
