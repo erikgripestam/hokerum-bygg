@@ -806,10 +806,27 @@ function hb_options_general() {
 function hb_options_stats() {
 
 	global $wpdb;
-	
+
+    // Add blog_id to wp_hidden_stats_site
+    if(isset($_GET['hide-blog-id'])) {
+
+        $blog_id =  $_GET['hide-blog-id'];
+
+        $exists = $wpdb->get_var($wpdb->prepare('SELECT COUNT(*) FROM wp_hidden_stats_site WHERE blog_id = %d', $blog_id));
+        if($exists == 0) {
+            $wpdb->insert(
+                'wp_hidden_stats_site',
+                array(
+                    'blog_id' => $blog_id
+                )
+            );
+        }
+    }
+
 	$sql = "SELECT blog_id
 			FROM wp_blogs
 			WHERE blog_id != 1
+			AND wp_blogs.blog_id NOT IN (SELECT blog_id FROM (wp_hidden_stats_site))
 			ORDER BY blog_id";
 	$results = $wpdb->get_results($sql);
 	
@@ -820,7 +837,7 @@ function hb_options_stats() {
 				FROM wp_{$r->blog_id}_posts p
 				JOIN wp_{$r->blog_id}_postmeta pm ON p.ID = pm.post_ID
 				JOIN wp_{$r->blog_id}_postmeta pm2 ON p.ID = pm2.post_ID
-				WHERE p.post_type = 'lagenhet' AND p.post_status = 'publish'
+				WHERE p.post_type = 'lagenhet' AND (p.post_status = 'publish' OR p.post_status = 'draft')
 					  AND pm.meta_key = 'apartment-status' AND pm2.meta_key = 'apartment-deposit'";
 		$apts = $wpdb->get_results($sql);
 		
@@ -834,13 +851,29 @@ function hb_options_stats() {
 	}
 	
 	foreach ($apartments as $key => $apt) {
-	
+        
 		$sold = 0;
 		$reserved = 0;
 		$free = 0;
 		$totalFee = 0;
 		$soldFee = 0;
-		
+
+        // Get blog details
+        $blog_details = (get_blog_details($key));
+        $domain = get_domain_mapped_url($blog_details->blog_id);
+
+        $sql = "SELECT p.post_name namn, pm.meta_value status, pm2.meta_value insats
+				FROM wp_{$r->blog_id}_posts p
+				JOIN wp_{$r->blog_id}_postmeta pm ON p.ID = pm.post_ID
+				JOIN wp_{$r->blog_id}_postmeta pm2 ON p.ID = pm2.post_ID
+				WHERE p.post_type = 'lagenhet' AND (p.post_status = 'publish' OR p.post_status = 'draft')
+					  AND pm.meta_key = 'apartment-status' AND pm2.meta_key = 'apartment-deposit'";
+        $apts = $wpdb->get_results($sql);
+
+        //echo get_original_url($blog_details->siteurl, $blog_details->blog_id);
+        //echo '<br/>';
+
+
 		foreach ($apt['apts'] as $a) {
 			
 			switch ($a->status) {
@@ -859,7 +892,11 @@ function hb_options_stats() {
 			$totalFee = $totalFee + $a->insats;
 			
 		}
-		
+
+        $apartments[$key]['site'] = array(
+            'id' =>  $blog_details->blog_id,
+            'url' => $domain
+        );
 		$apartments[$key]['info'] = array(
 			'sold' => $sold,
 			'reserved' => $reserved,
@@ -908,7 +945,7 @@ function hb_options_stats() {
 			<tbody>
 				<?php $counter=1; foreach ($apartments as $apt): ?>
 				<tr class="<?php if ($counter%2 == 0): ?>even<?php else: ?>odd<?php endif; ?>">
-					<td><?php echo $apt['name']; ?></td>
+					<td> <a href="<?php echo $apt['site']['url']; ?>/lagenheter" target="_blank"><?php echo $apt['name']; ?></a></td>
 					<td align="center"><?php echo sizeof($apt['apts']); ?></td>
 					<td align="center"><?php echo $apt['info']['sold']; ?></td>
 					<td align="right"><?php echo round(($apt['info']['sold'] / sizeof($apt['apts']))*100); ?>%</td>
@@ -917,6 +954,7 @@ function hb_options_stats() {
 					<td align="right"><?php echo number_format($apt['info']['totalFee'], 0, '', ' '); ?> kr</td>
 					<td align="right"><?php echo number_format($apt['info']['soldFee'], 0, '', ' '); ?> kr</td>
 					<td align="right"><?php echo round(($apt['info']['soldFee'] / $apt['info']['totalFee'])*100); ?>%</td>
+                    <td align="right"><a href="<?php echo admin_url('admin.php?page=hb-options-stats&hide-blog-id=' .  $apt['site']['id']);?>">Göm</a></td>
 				</tr>
 				<?php $counter++; endforeach; ?>
 			</tbody>
@@ -1508,6 +1546,53 @@ function do_stuff() {
 	}
 
 }
+
+
+function get_domain_mapped_url( $custom_blog_id ) {
+
+    // Enable WordPress DB connection
+    global $wpdb;
+
+    // To reduce the number of database queries, save the results the first time we encounter each blog ID.
+    static $return_url = array();
+
+    $wpdb->dmtable = $wpdb->base_prefix . 'domain_mapping';
+
+    if ( !isset( $return_url[ $custom_blog_id ] ) ) {
+        $s = $wpdb->suppress_errors();
+
+        if ( get_site_option( 'dm_no_primary_domain' ) == 1 ) {
+            $domain = $wpdb->get_var( "SELECT domain FROM {$wpdb->dmtable} WHERE blog_id = '{$custom_blog_id}' AND domain = '" . $wpdb->escape( $_SERVER[ 'HTTP_HOST' ] ) . "' LIMIT 1" );
+            if ( null == $domain ) {
+                $return_url[ $custom_blog_id ] = untrailingslashit( get_site_url( $custom_blog_id ) );
+                return $return_url[ $custom_blog_id ];
+            }
+        } else {
+            // get primary domain, if we don't have one then return original url.
+            $domain = $wpdb->get_var( "SELECT domain FROM {$wpdb->dmtable} WHERE blog_id = '{$custom_blog_id}' AND active = 1 LIMIT 1" );
+            if ( null == $domain ) {
+                $return_url[ $wpdb->blogid ] = untrailingslashit( get_site_url( $custom_blog_id ) );
+                return $return_url[ $custom_blog_id ];
+            }
+        }
+
+        $wpdb->suppress_errors( $s );
+        if ( false == isset( $_SERVER[ 'HTTPS' ] ) )
+            $_SERVER[ 'HTTPS' ] = 'Off';
+        $protocol = ( 'on' == strtolower( $_SERVER[ 'HTTPS' ] ) ) ? 'https://' : 'http://';
+        if ( $domain ) {
+            $return_url[ $custom_blog_id ] = untrailingslashit( $protocol . $domain  );
+            $setting = $return_url[ $custom_blog_id ];
+        } else {
+            $return_url[ $custom_blog_id ] = false;
+        }
+    } elseif ( $return_url[ $custom_blog_id ] !== FALSE) {
+        $setting = $return_url[ $custom_blog_id ];
+    }
+
+    return $setting;
+}
+
 
 add_action( 'init', 'build_taxonomies', 0 );
 add_action( 'init', 'register_my_menus' );
