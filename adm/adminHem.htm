@@ -1,0 +1,108 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html>
+<head>
+<title></title>
+<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1">
+<link href="../styles.css" rel="stylesheet" type="text/css">
+</head>
+
+<BODY>
+
+
+<script>
+function goToObj(id, no){
+	if(no == "nyhet"){
+		var form = document.nyhetsObjekt;
+	}else if(no == "bostad"){
+		var form = document.bostadsObjekt;
+	}
+	form.id.value = id;
+	form.submit();
+
+}
+</script>
+
+<div id="contentHeader">&nbsp;&nbsp;<span id="headerText">Administrera hokerumbygg.se</span>&nbsp;&nbsp;</div> 
+
+<table border="0">
+
+<tr height="45">
+<td width="20"></td>
+<td width="500"></td>
+</tr>
+
+
+<tr>
+<td></td>
+<td class="infoText">
+HEM<br>
+<a href="addNyheter.php" class="link">&nbsp;&nbsp;&nbsp; - Aktuellt >></a>
+<br>
+<a href="addFirstPage.php" class="link">&nbsp;&nbsp;&nbsp; - Aktuellt som ska visas på Första sidan >></a>
+<br><br>
+BYGGENTREPRENADER<br>
+<!-- <a href="addReferens.php" class="link">&nbsp;&nbsp;&nbsp; - Referenser >></a>
+<br> -->
+<a href="addProjekt.php" class="link">&nbsp;&nbsp;&nbsp; - Byggentreprenader >></a>
+<!-- <br>
+<a href="addProjektSelected.php" class="link">&nbsp;&nbsp;&nbsp; - Projekt som ska visas på byggentreprenadsidan >></a> -->
+<br><br>
+
+BOSTADSRÄTTER<br>
+<!-- <a href="addBostader.php" class="link">&nbsp;&nbsp;&nbsp; - Bostäder Under försäljning och planerade >></a>
+<br> -->
+<a href="addBostader2.php" class="link">&nbsp;&nbsp;&nbsp; - Bostäder Under försäljning och planerade >></a>
+<br>
+<a href="addBostaderSlutsalt.php" class="link">&nbsp;&nbsp;&nbsp; - Bostäder Slutsålt >></a>
+<br>
+<a href="addFAQ.php" class="link">&nbsp;&nbsp;&nbsp; - Frågor och Svar Bostadsrätter >></a>
+<br>
+<a href="visningar_moten.php" class="link">&nbsp;&nbsp;&nbsp; - Översikt utlagda visningar och möten Brf:er >></a>
+<br>
+<a href="addLagenheter.php" class="link">&nbsp;&nbsp;&nbsp; - Lägenhetsförteckning >></a>
+<br>
+<br>
+
+HYRESLÄGENHETER<br>
+<a href="addLedigt.php" class="link">&nbsp;&nbsp;&nbsp; - Ledigt >></a>
+<br>
+<a href="addInformation_hbi.php" class="link">&nbsp;&nbsp;&nbsp; - Information Hyreslägenheter >></a>
+<br>
+<br>
+
+OM&nbsp;OSS<br><br>
+
+KONTAKT<br>
+<a href="addPersonal.php" class="link">&nbsp;&nbsp;&nbsp; - Personal >></a>
+<br><br>
+
+MÄKLARE<br>
+<a href="addMaklare.php" class="link">&nbsp;&nbsp;&nbsp; - Administrera åtkomst för mäklare >></a>
+<br><br>
+
+
+ÖVRIGT<br>
+<a href="dbSize.php" class="link">&nbsp;&nbsp;&nbsp; - Storlek på databas >></a>
+<br><br>
+
+
+<!-- <a href="addAnnonser.php" class="link">&nbsp;&nbsp;&nbsp; - Annonser >></a> -->
+<!-- <a href="addSidaEtt.php" class="link">&nbsp;&nbsp;&nbsp; - Första sidan >></a> -->
+<!-- <a href="addInternInfo.php" class="link">&nbsp;&nbsp;&nbsp; - Intern Information >></a> -->
+<!-- <a href="addSidaEtt.php" class="link">&nbsp;&nbsp;&nbsp; - Första sidan >></a> -->
+ 
+</td>
+</tr>
+
+
+
+</table>
+
+
+
+</body>
+
+<script>
+	parent.setContentHeight(500);
+</script>
+</html>

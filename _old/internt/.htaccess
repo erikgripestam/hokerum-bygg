@@ -1,0 +1,13 @@
+## HTEDIT - DELETE THIS LINE IF YOU EDIT THIS FILE!
+## created with htEdit (http://cgi-central.net)
+## comment: Intern information Hökerum Bygg
+## path:    /usr/local/home/1312347/www/internt      
+AuthName "Intern information Hökerum Bygg"
+AuthType basic
+
+## HTEDIT FILES: *
+    AuthUserFile /usr/local/home/1312347/www/internt/.htpasswd
+    require valid-user
+## END OF HTEDIT FILES: *
+
+## END OF HTEDIT CODE

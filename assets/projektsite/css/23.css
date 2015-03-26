@@ -1,0 +1,217 @@
+
+@font-face {
+ font-family: Geogrotesque;
+ src: url("fonts/geogtq-lg.eot") /* EOT file for IE */
+}
+@font-face {
+ font-family: Geogrotesque;
+ src: url("fonts/geogtq-lg.ttf") /* TTF file for CSS3 browsers */
+}
+
+/* Sidhuvudmeny */
+nav.headermenu a { color: #000; }
+
+/* Huvudmeny Leva & bo, Lägenheterna, Om projektet, Bildgalleri, Tryggt byggt, Bostadsrättsskolan  */
+section.main nav.mainmenu a {
+	background: #88AC4C;
+	font-family: Geogrotesque;
+	font-size: 20px;
+}
+
+/* Huvudmeny mus över länk Leva & bo, Lägenheterna, Om projektet, Bildgalleri, Tryggt byggt, Bostadsrättsskolan  */
+section.main nav.mainmenu a:hover { background: #C7D895; }
+
+/* Huvudmeny aktiv Leva & bo, Lägenheterna, Om projektet, Bildgalleri, Tryggt byggt, Bostadsrättsskolan  */
+section.main nav.mainmenu .current-menu-item a { background: #C7D895; }
+
+/* List förstasidan */
+section.breaker { background: #fff; border: 1px solid #88AC4C}
+
+/* Inforutor förstasidan */
+section.highlights .highlight.fact-box {
+	background: #88AC4C;
+	color: #fff;
+}
+
+/* Snabba fakta-rubrik */
+section.highlights .highlight .fact-box h3 {
+	color: #fff;
+	font-family: Geogrotesque;
+	font-size: 20px;
+}
+
+/* Underrubriker Snabba fakta */
+section.highlights .highlight .fact-box strong {
+	color: #fff;
+}
+
+/* Länk snabba fakta */
+section.highlights .highlight.fact-box a {
+	color: #fff;
+}
+
+/* Sidfot */
+footer.main {
+	margin-bottom: 20px;
+	background: #DE9932;
+}
+
+/* Text sidfot */
+footer.main p {
+	color: #fff;
+}
+
+/* Sidhuvudsbalk */
+section.page-header {
+	background: #88AC4C;
+}
+
+/* Undermeny-länkar Dokument, Vanliga frågor */
+section.main nav.submenu li a {
+	color: #888888;
+}
+
+/* Undermeny-länk aktiv Dokument, Vanliga frågor */
+section.main nav.submenu li.current-menu-item a {
+	color: #888888;
+}
+
+/* Rubrik Leva & bo, Lägenheterna, Om projektet, Bildgalleri, Tryggt byggt, Bostadsrättsskolan */
+section.page-content h1 {
+	color: #88AC4C;
+	font-family: Geogrotesque;
+}
+
+/* Länkar innehåll */
+section.page-content a {
+	color: #444444;
+}	
+
+/* Lägenhetslista huvud */
+section.apartment-list th {
+	background: #88AC4C;
+	color: #000000;
+}
+
+/* Lägenhetslista jämna rader */
+section.apartment-list tr.even td {
+	background: #EEEEEE;
+}
+
+section.apartment-list tr.even:hover td {
+	background: #C7D895;
+	cursor: pointer;
+}
+
+section.apartment-list tr.odd:hover td {
+	background: #C7D895;
+	cursor: pointer;
+}
+
+/* Lägenhetsgrupp */
+section.apartment-group {
+	background: #EEEEEE;
+}
+
+/* Planlösning */
+section.apartment-plan {
+	background: #EEEEEE;
+}
+
+/* Planlösning listhuvud */
+section.apartment-plan th {
+	background: #88AC4C;
+	color: #000000;
+}
+
+/* Planlösning lista udda */
+section.apartment-plan tr.odd td {
+	background: #f2efe8;
+}
+
+section.apartment-plan tr.odd:hover td {
+	background: #C7D895;
+	cursor: pointer;
+}
+
+/* Planlösning lista jämn */
+section.apartment-plan tr.even td {
+	background: #fff;
+}
+
+section.apartment-plan tr.even:hover td {
+	background: #C7D895;
+	cursor: pointer;
+}
+
+/* Bildnavigering lägenhetssida Planlösning, Läget */
+section.images nav li {
+	background: #E8E8E8;
+	color: #444444;
+}
+
+/* Bildnavigering lägenhetssida Planlösning, Läget, aktiv */
+section.images nav li.active {
+	background: #C7D895;
+}
+
+/* Bildram bilder lägenhetssida */
+section.apartment .images .image {
+	border: 1px solid #E8E8E8;
+}
+
+/* Faktaruta lägenhetssida */
+section.apartment .fact-box {
+	border: 1px solid #E8E8E8;
+}
+
+/* Rubrik faktaruta lägenhetssida Lägenhet XXX */
+section.apartment .fact-box h3 {
+	color: #444444;
+}
+
+/* Fetstilt faktaruta lägenhetssida Hus, våning, rum, storlek, insats, månadsavgift, balkong, status */
+section.apartment .fact-box strong {
+	color: #444444;
+}
+
+/* Intresseanmälan, fält */
+section.apply-interest input.text, section.apply-interest textarea {
+	border: 1px solid #E8E8E8;
+}
+
+/* Intresseanmälan, aktivt fält */
+section.apply-interest input.text:focus, section.apply-interest textarea:focus {
+	background: #F5F5F5;
+}
+
+/* Projektstatus fält */
+section.project-status .phase .marker {
+	background: #DDDDDD;
+}
+
+/* Projektstatus text */
+section.project-status .phase h4 {
+	color: #AAAAAA;
+}
+
+/* Projektstatus aktiv */
+section.project-status .phase.active .marker {
+	background: #999999;
+}
+
+/* Projektstatus aktiv text */
+section.project-status .phase.active h4 {
+	color: #666666;
+}
+
+/* Rubriker projektsida */
+section.page-content h4 {
+	color: #88AC4C;
+	font-family: Geogrotesque;
+}
+
+/* Projektfakta fetstilt */
+section.all-facts strong {
+	color: #444444;
+}

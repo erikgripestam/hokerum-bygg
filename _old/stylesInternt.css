@@ -1,0 +1,276 @@
+.indexbody {
+	margin: 5px;
+	background-image: url(bilder/bg_tile.jpg); 
+	background-repeat: repeat-x;
+}
+
+#box_1 {
+	background-image: url(bilder/leftCorner.jpg); 
+	background-repeat: repeat-x;
+	position: absolute;
+	float: left;
+	background-color: #E7E7E7;
+	width: 159px;
+	height: 25px;
+}
+
+#box_logo {
+	position: absolute;
+	float: left;
+	width: 160px;
+	height: 87px;
+	top: 30px;
+	text-align: center;
+	border-top: 1px solid #E7E7E7;
+	border-bottom: 1px solid #E7E7E7;
+}
+
+#address {
+	position: absolute;
+	float: left;
+	width: 160px;
+	height: 87px;
+	top: 148px;
+	border-top: 1px solid #E7E7E7;
+	border-bottom: 1px solid #E7E7E7;
+	text-align: left;
+	font-family: Arial;
+	font-size: 11px;
+	}
+
+#headerText {
+	font-family: Arial;
+	font-size: 16px;
+	font-weight: bold;
+	color: #AF5050;
+	text-align: left;
+	}
+
+#navDiv_1 {
+	position: absolute;
+	float: left;
+	background-color: #C5C6C1;
+	width: 600px;
+	margin-left: 160px;
+	height: 25px;
+	text-align: left;
+	}
+
+#navDiv_2 {
+	position: absolute;
+	float: left;
+	top: 31px;
+	background-color: #E7E7E7;
+	margin-top: 0px;
+	width: 600px;
+	margin-left: 160px;
+	height: 25px;
+	text-align: left;
+	padding-top: 6px;
+	}
+
+#box_2 {
+	position: absolute;
+	float: left;
+	top: 57px;
+	background-color: #F4F4F4;
+	margin-top: 0px;
+	margin-left: 160px;
+	width: 300px;
+	height: 59px;
+	}
+
+#box_3{
+	position: absolute;
+	float: left;
+	top: 57px;
+	background-color: #708188;
+	margin-top: 0px;
+	margin-left: 461px;
+	width: 149px;
+	height: 59px;
+	text-align: right;
+	}
+
+#box_4{
+	position: absolute;
+	float: left;
+	top: 57px;
+	background-color: #708188;
+	margin-top: 0px;
+	margin-left: 611px;
+	width: 149px;
+	height: 59px;
+	text-align: right;
+	}
+
+#header{
+	background-image: url(bilder/header.jpg); 
+	background-repeat: repeat-y;
+	position: absolute;
+	float: left;
+	top: 117px;
+	background-color: #E8E8E8;
+	margin-left: 160px;
+	width: 600px;
+	height: 30px;
+	text-align: right;
+	vertical-align: bottom;
+	padding-top: 7px;
+	}
+
+.content {
+	position: absolute;
+	float: left;
+	width: 600px;
+	top: 148px;
+	text-align: center;
+	margin-left: 160px;
+	border-left: 1px solid #E7E7E7;
+	border-right: 1px solid #E7E7E7;
+	border-top: 1px solid #E7E7E7;
+	}
+
+
+.navCell_1 {
+	background-color: #C5C6C1;
+	border-bottom: 1px solid #ffffff;
+	}
+.navCell_1_Sel {
+	background-color: #E7E7E7;
+	border-left: 1px solid #6C6C6C;
+	border-right: 1px solid #ffffff;
+	border-top: 1px solid #6C6C6C;
+	border-bottom: 1px solid #E7E7E7;
+	}
+.navText_1 {
+	font-family: Arial;
+	font-size: 11px;
+	font-weight: none;
+	color: #000000;
+	text-decoration: none;
+	margin-left: 10px;
+	margin-right: 10px;
+	}
+
+a..navText_1:hover {
+	color: #DF1A36;
+	}
+
+.navCell_2 {
+	background-color: #E7E7E7;
+	}
+.navText_2 {
+	font-family: Arial;
+	font-size: 11px;
+	font-weight: none;
+	color: #000000;
+	text-decoration: none;
+	margin-left: 10px;
+	margin-right: 10px;
+	padding-top: 2px;
+	padding-bottom: 5px;
+	padding-left: 10px;
+	padding-right: 10px;
+	}
+.navText_2_act {
+	font-family: Arial;
+	font-size: 11px;
+	font-weight: none;
+	color: #000000;
+	text-decoration: none;
+	margin-left: 10px;
+	margin-right: 10px;
+	background-color: #ffffff;
+	padding-top: 2px;
+	padding-bottom: 5px;
+	padding-left: 10px;
+	padding-right: 10px;
+	border-left: 1px solid #999999;
+	border-right: 1px solid #ffffff;
+	border-top: 1px solid #999999;
+	border-bottom: 1px solid #E7E7E7;
+	}
+
+
+
+
+
+
+
+
+
+
+
+
+.infoText{
+	font-family: arial;
+	font-size:11px;
+	font-weight:none ;
+	color: #666666;
+	vertical-align: top;
+}
+
+.infoTextEmp{
+	font-family: arial  ;
+	font-size:11px;
+	font-weight:bold ;
+	color: #666666;
+	vertical-align: top;
+}
+
+.pageHeader{
+	font-family: arial  ;
+	font-size:13px;
+	font-weight:bold ;
+	color: #666666;
+	vertical-align: top;
+}
+
+a.mailLink{
+	font-family: arial  ;
+	font-size:11px;
+	font-weight:italic ;
+	color: #CC0066;
+	text-align: middle;
+	vertical-align: bottom;
+	text-decoration:none;
+}
+
+
+
+
+
+
+
+.tdHeader{
+	font-family: arial;
+	font-size:11px;
+	font-weight: bold;
+	color: #666666;
+	border-left: 1px solid #E7E7E7;
+	border-bottom: 1px solid #E7E7E7;
+}
+
+
+
+
+
+a.button{
+	font-family: arial  ;
+	font-size:11px;
+	font-weight:bold ;
+	color: #666666;
+	text-align: middle;
+	vertical-align: bottom;
+	text-decoration:none;
+}
+
+a.link{
+	font-family: arial  ;
+	font-size:11px;
+	color: #666666;
+	text-align: middle;
+	vertical-align: bottom;
+	text-decoration:none;
+}

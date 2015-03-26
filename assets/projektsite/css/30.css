@@ -1,0 +1,215 @@
+
+
+@font-face {
+ font-family: CA Geheimagent;
+ src: url("fonts/Cape-Arcona - CAGeheimagent-Regular.eot") /* EOT file for IE */
+}
+@font-face {
+ font-family: CA Geheimagent;
+ src: url("fonts/Alternative files/Cape-Arcona - CAGeheimagent-Regular.ttf") /* TTF file for CSS3 browsers */
+}
+
+/* Sidhuvudmeny */
+nav.headermenu a { color: #000000; }
+
+/* Huvudmeny Leva & bo, Lägenheterna, Om projektet, Bildgalleri, Tryggt byggt, Bostadsrättsskolan  */
+section.main nav.mainmenu a {
+	background: #004884;
+	font-family: CA Geheimagent;
+	font-size: 28px;
+	text-transform: uppercase;
+}
+
+/* Huvudmeny mus över länk Leva & bo, Lägenheterna, Om projektet, Bildgalleri, Tryggt byggt, Bostadsrättsskolan  */
+section.main nav.mainmenu a:hover { background: #022A4A; }
+
+/* Huvudmeny aktiv Leva & bo, Lägenheterna, Om projektet, Bildgalleri, Tryggt byggt, Bostadsrättsskolan  */
+section.main nav.mainmenu .current-menu-item a { background: #022A4A; }
+
+/* List förstasidan */
+section.breaker { background: #004884; }
+
+/* Inforutor förstasidan */
+section.highlights .highlight.fact-box {
+	border: 1px solid #296426;
+}
+
+/* Snabba fakta-rubrik */
+section.highlights .highlight .fact-box h3 {
+	color: #000000;
+	font-family: CA Geheimagent;
+	font-size: 24px;
+	text-transform: uppercase;
+}
+
+/* Underrubriker Snabba fakta */
+section.highlights .highlight .fact-box strong {
+	color: #000000;
+}
+
+/* Länk snabba fakta */
+section.highlights .highlight.fact-box a {
+	color: #000000;
+}
+
+/* Sidfot */
+footer.main {
+	margin-bottom: 20px;
+}
+
+/* Text sidfot */
+footer.main p {
+	color: #ffffff;
+}
+
+/* Sidhuvudsbalk */
+section.page-header {
+	background: #004884;
+}
+
+/* Undermeny-länkar Dokument, Vanliga frågor */
+section.main nav.submenu li a {
+	color: #000000;
+}
+
+/* Undermeny-länk aktiv Dokument, Vanliga frågor */
+section.main nav.submenu li.current-menu-item a {
+	color: #000000;
+}
+
+/* Rubrik Leva & bo, Lägenheterna, Om projektet, Bildgalleri, Tryggt byggt, Bostadsrättsskolan */
+section.page-content h1 {
+	color: #000000;
+	font-family: CA Geheimagent;
+	text-transform: uppercase;
+}
+
+/* Länkar innehåll */
+section.page-content a {
+	color: #000000;
+}	
+
+/* Lägenhetslista huvud */
+section.apartment-list th {
+	background: #C5C5C5;
+	color: #000000;
+}
+
+/* Lägenhetslista jämna rader */
+section.apartment-list tr.even td {
+	background: #EEEEEE;
+}
+
+section.apartment-list tr.even:hover td {
+	background: #ccc;
+	cursor: pointer;
+}
+
+/* Lägenhetsgrupp */
+section.apartment-group {
+	background: #EEEEEE;
+}
+
+/* Planlösning */
+section.apartment-plan {
+	background: #EEEEEE;
+}
+
+/* Planlösning listhuvud */
+section.apartment-plan th {
+	background: #C5C5C5;
+	color: #000000;
+}
+
+/* Planlösning lista udda */
+section.apartment-plan tr.odd td {
+	background: #f2efe8;
+}
+
+section.apartment-plan tr.odd:hover td {
+	background: #ccc;
+	cursor: pointer;
+}
+
+/* Planlösning lista jämn */
+section.apartment-plan tr.even td {
+	background: #fff;
+}
+
+section.apartment-plan tr.even:hover td {
+	background: #ccc;
+	cursor: pointer;
+}
+
+/* Bildnavigering lägenhetssida Planlösning, Läget */
+section.images nav li {
+	background: #E8E8E8;
+	color: #000000;
+}
+
+/* Bildnavigering lägenhetssida Planlösning, Läget, aktiv */
+section.images nav li.active {
+	background: #DDDDDD;
+}
+
+/* Bildram bilder lägenhetssida */
+section.apartment .images .image {
+	border: 1px solid #E8E8E8;
+}
+
+/* Faktaruta lägenhetssida */
+section.apartment .fact-box {
+	border: 1px solid #E8E8E8;
+}
+
+/* Rubrik faktaruta lägenhetssida Lägenhet XXX */
+section.apartment .fact-box h3 {
+	color: #000000;
+}
+
+/* Fetstilt faktaruta lägenhetssida Hus, våning, rum, storlek, insats, månadsavgift, balkong, status */
+section.apartment .fact-box strong {
+	color: #000000;
+}
+
+/* Intresseanmälan, fält */
+section.apply-interest input.text, section.apply-interest textarea {
+	border: 1px solid #E8E8E8;
+}
+
+/* Intresseanmälan, aktivt fält */
+section.apply-interest input.text:focus, section.apply-interest textarea:focus {
+	background: #F5F5F5;
+}
+
+/* Projektstatus fält */
+section.project-status .phase .marker {
+	background: #DDDDDD;
+}
+
+/* Projektstatus text */
+section.project-status .phase h4 {
+	color: #AAAAAA;
+}
+
+/* Projektstatus aktiv */
+section.project-status .phase.active .marker {
+	background: #004884;
+}
+
+/* Projektstatus aktiv text */
+section.project-status .phase.active h4 {
+	color: #000000;
+}
+
+/* Rubriker projektsida */
+section.page-content h4 {
+	color: #000000;
+	font-family: CA Geheimagent;
+	text-transform: uppercase;
+}
+
+/* Projektfakta fetstilt */
+section.all-facts strong {
+	color: #000000;
+}

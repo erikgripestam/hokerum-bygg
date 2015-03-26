@@ -1,0 +1,78 @@
+@media screen and (min-width: 1024px) {
+
+}
+
+/* iPad and down */
+@media screen and (max-width: 1023px) {
+
+	/* List förstasidan */
+	section.breaker { background: #587465; }
+
+	/* Färg på menyalternativen */
+	section.main nav.mainmenu li,
+	section.main nav.mainmenu li:hover,
+	section.main nav.mainmenu a,
+	section.main nav.mainmenu a:hover {
+		background: #587465;
+	}
+	
+	/* Färg på aktivt menyval */
+	section.main nav.mainmenu li.current-menu-item,
+	section.main nav.mainmenu li.current-menu-item:hover,
+	section.main nav.mainmenu li.current-menu-item a,
+	section.main nav.mainmenu li.current-menu-item a:hover {
+		background: #A3B0A8;
+	}
+	
+	/* Skiljelinjen mellan menyalternativ */
+	section.main nav.mainmenu li {
+		border-left: 1px solid #fff;
+	}
+	
+	/* Färg på länkarna i sekundärmenyn */
+	nav.headermenu a {
+		color: #587465;
+	}
+	
+	/* Storlek på rubrik i faktaruta */
+	section.highlights .highlight .fact-box h3 { font-size: 1em; }
+	
+	/* Färg på texten i sidfot */
+	footer.main p { 
+		color: #587465;
+	}
+
+}
+
+/* Phones */
+@media screen and (max-width: 600px) {
+
+	/* Färg på mobilmenyn huvudval */
+	.mobile-menu a {
+	    border-bottom: 1px solid #fff;
+	    background: #587465;
+	    color: #fff;
+	}
+	
+	/* Färg på aktivt val */
+	.mobile-menu .current-menu-item a {
+	    background: #A3B0A8;
+	    border-bottom: 1px solid #fff;
+	    border-top: 1px solid #fff; /* valfri */
+	    color: #fff;
+	}
+	
+	/* Färg på mobilmenyn sekundärval */
+	.mobile-menu .secondary a {
+		background: #eee;
+	    border-bottom: 1px solid #bbb;
+	    color: #777;
+	}
+	
+	/* Färg på aktivt sekundärval */
+	.mobile-menu .secondary .current-menu-item  a {
+		background: #ddd;
+		border-top: none;
+	}
+
+}

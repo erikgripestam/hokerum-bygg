@@ -1,0 +1,424 @@
+
+
+
+#topDiv {
+	position: absolute;
+	float: left;
+	background-color: #C0DDED;
+	width: 815px;
+	margin-left: 8px;
+	height: 27px;
+	text-align: left;
+	top: 25px;
+	}
+
+#navDiv_1_inner {
+	position: absolute;
+	float: left;
+	background-color: #C0DDED;
+	width: 440px;
+	margin-left: 368px;
+	height: 23px;
+	text-align: left;
+	top: 26px;
+	}
+
+.navCell_1 {
+	background-color: #FFFFFF;
+	}
+
+
+#footer {
+	height: 30px;
+	display: block;
+	width: 815px;
+	padding: 2px 0 0 20px;
+	margin: 0;
+	position: absolute;
+	bottom: 0;
+	font-size: 12px;
+	background-color: #C0DDED;
+}
+
+
+.infoText{
+	font-family: Arial;
+	font-size:12px;
+	font-weight:none ;
+	color: #505050;
+	vertical-align: top;
+}
+
+.infoTextMaklare{
+	font-family: Arial;
+	text-decoration:none;
+	font-size:12px;
+	color: #AF5050;
+	text-align: middle;
+	vertical-align: top;
+}
+
+.maklar_link{
+	font-family: Arial;
+	text-decoration:none;
+	font-size:12px;
+	color: #AF5050;
+	text-align: middle;
+	vertical-align: top;
+}
+
+
+.infoTextSmall{
+	font-family: Arial;
+	font-size:10px;
+	font-weight:none ;
+	color: #505050;
+	vertical-align: top;
+}
+
+.infoTextEmp{
+	font-family: Arial;
+	font-size:12px;
+	font-weight:bold ;
+	color: #505050;
+	vertical-align: top;
+}
+
+.infoTextBoxHeader{
+	font-family: Arial;
+	font-size:12px;
+	font-weight:bold ;
+	color: #505050;
+	vertical-align: top;
+}
+
+.infoTextHeader{
+	font-family: Arial;
+	font-size:14px;
+	font-weight:bold ;
+	color: #656F3A;
+	vertical-align: top;
+}
+
+
+
+.firstPageCell{
+	border-left: 1px solid #D2D2D2; 
+	border-top: 1px solid #D2D2D2; 
+	vertical-align: top;
+}
+
+
+.navCell_1_Sel {
+	background-color: #FFFFFF;
+	}
+
+.navText_1 {
+	font-family: Arial;
+	font-size: 11px;
+	font-weight: bold;
+	color: #B4B4B4;
+	text-decoration: none;
+	margin-left: 10px;
+	margin-right: 10px;
+	}
+
+a..navText_1:active {
+	color: #505050;
+	}
+
+.navText_1_Sel {
+	font-family: Arial;
+	font-size: 11px;
+	font-weight: bold;
+	color: #505050;
+	text-decoration: none;
+	margin-left: 10px;
+	margin-right: 10px;
+	}
+
+.content {
+	position: absolute;
+	float: left;
+	width: 860px;
+	top: 52px;
+	text-align: center;
+	margin-left: 0px;
+	}
+
+
+
+
+#bottomContent {
+	position: absolute;
+	float: left;
+	margin-top: 0px;
+	margin-left: 0px;
+	text-align: left;
+	border-left: 1px solid #656F3A;
+	background-color: red;
+	vertical-align: top;
+	}
+
+.infoTextHeaderBig{
+	font-family: Arial;
+	font-size:26px;
+	font-weight:none ;
+	color: #505050;
+	vertical-align: top;
+}
+
+#headerText {
+	font-family: Arial;
+	font-size: 22px;
+	color: #505050;
+	text-align: left;
+	}
+
+
+
+
+
+
+
+
+
+#contentHeader {
+	position: absolute;
+	float: left;
+	top: 10px;
+	margin-top: 0px;
+	margin-left: 0px;
+	width: 820px;
+	height: 30px;
+	text-align: left;
+	border-bottom: 1px solid #656F3A;
+	}
+
+#contentHeaderBrfLogo {
+	position: absolute;
+	float: left;
+	top: 0px;
+	margin-top: 0px;
+	margin-left: 20px;
+	height: 70px;
+	}
+
+
+
+
+
+
+.navText_2 {
+	font-family: Arial;
+	font-size: 12px;
+	font-weight: none;
+	color: #000000;
+	text-decoration: none;
+	margin-left: 10px;
+	margin-right: 10px;
+	padding-top: 2px;
+	padding-bottom: 5px;
+	padding-left: 10px;
+	padding-right: 10px;
+	}
+.navText_2_act {
+	font-family: Arial;
+	font-size: 12px;
+	font-weight: none;
+	color: #656F3A;
+	text-decoration: none;
+	margin-left: 10px;
+	margin-right: 10px;
+	background-color: #ffffff;
+	padding-top: 2px;
+	padding-bottom: 5px;
+	padding-left: 10px;
+	padding-right: 10px;
+	}
+
+.pageHeader{
+	font-family: Arial;
+	font-size:22px;
+	font-weight:bold;
+	color: #656F3A;
+	vertical-align: top;
+}
+
+#box_main_page_1 {
+	position: absolute;
+	float: left;
+	width: 190px;
+	height: 300px;
+	top: 55px;
+	margin-left: 0px;
+}
+
+#box_main_page_2 {
+	position: absolute;
+	float: left;
+	width: 190px;
+	height: 300px;
+	top: 55px;
+	margin-left: 200px;
+}
+
+#box_main_page_3 {
+	position: absolute;
+	float: left;
+	width: 190px;
+	height: 300px;
+	top: 55px;
+	margin-left: 400px;
+}
+
+#box_main_page_4 {
+	position: absolute;
+	float: left;
+	width: 190px;
+	height: 300px;
+	top: 55px;
+	margin-left: 600px;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+#box_aaa {
+	position: absolute;
+	margin-left: 320px;
+	margin-right: 10px;
+}
+
+
+
+
+
+
+
+
+
+
+#tb-blankare {
+	position: absolute;
+	float: left;
+	width: 160px;
+	height: 271px;
+	top: 158px;
+	}
+	
+#tb-blankare img {
+	border: 0;
+}
+
+
+#infoHBI{
+	position:absolute;
+	float:left;
+	width:250px;
+	height:400px;
+	top:70px;
+	margin-left:600px;
+}
+
+
+
+
+.navCell_2 {
+	background-color: #E7E7E7;
+	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.infoTextItalic{
+	font-family: arial  ;
+	font-size:11px;
+	font-style:italic ;
+	font-weight:bold ;
+	color: #666666;
+	vertical-align: top;
+}
+
+
+
+
+a.mailLink{
+	font-family: Arial;
+	font-size:12px;
+	font-weight:italic ;
+	color: #AF5050;
+	text-align: middle;
+	vertical-align: top;
+	text-decoration:none;
+}
+
+
+
+
+
+
+
+.tdHeader{
+	font-family: arial;
+	font-size:11px;
+	font-weight: bold;
+	color: #666666;
+	border-left: 1px solid #E7E7E7;
+	border-bottom: 1px solid #E7E7E7;
+}
+
+
+
+a.button{
+	font-family: arial  ;
+	font-size:11px;
+	font-weight:bold ;
+	color: #666666;
+	text-align: middle;
+	vertical-align: bottom;
+	text-decoration:none;
+}
+
+a.link{
+	font-family: Arial;
+	font-size:12px;
+	color: #AF5050;
+	text-align: middle;
+	vertical-align: top;
+	text-decoration:none;
+}
+
+
+
+
+
+
+
+

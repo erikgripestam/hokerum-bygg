@@ -1,0 +1,1840 @@
+<?php
+global $wpdb;
+
+function register_post_types() {
+
+	$labels = array(
+		'name' => 'Frontbilder',
+		'singular_name' => 'Frontbild',
+		'add_new' => 'Ny frontbild',
+		'add_new_item' => 'Lägg till frontbild',
+		'edit_item' => 'Redigera',
+		'new_item' => 'Ny frontbild',
+		'all_items' => 'Alla frontbilder',
+		'view_item' => 'Visa frontbild',
+		'search_items' => 'Sök frontbild',
+		'not_found' =>  'Hittade inga frontbilder',
+		'not_found_in_trash' => 'Inga frontbilder i papperskorgen', 
+		'parent_item_colon' => '',
+		'menu_name' => 'Frontbilder'
+	);
+	$args = array(
+		'labels' => $labels,
+		'public' => true,
+		'publicly_queryable' => true,
+		'show_ui' => true, 
+		'show_in_menu' => true, 
+		'query_var' => true,
+		'rewrite' => true,
+		'capability_type' => 'page',
+		'has_archive' => false,
+		'exclude_from_search' => true, 
+		'hierarchical' => false,
+		'menu_position' => 5,
+		'supports' => array('title','editor', 'page-attributes')
+	); 
+	register_post_type('frontbild',$args);
+
+	$labels = array(
+		'name' => 'Lägenheter',
+		'singular_name' => 'Lägenhet',
+		'add_new' => 'Ny lägenhet',
+		'add_new_item' => 'Lägg till lägenhet',
+		'edit_item' => 'Redigera',
+		'new_item' => 'Ny lägenhet',
+		'all_items' => 'Alla lägenheter',
+		'view_item' => 'Visa lägenhet',
+		'search_items' => 'Sök lägenhet',
+		'not_found' =>  'Hittade inga lägenheter',
+		'not_found_in_trash' => 'Inga lägenheter i papperskorgen', 
+		'parent_item_colon' => '',
+		'menu_name' => 'Lägenheter'
+	);
+	$args = array(
+		'labels' => $labels,
+		'public' => true,
+		'publicly_queryable' => true,
+		'show_ui' => true, 
+		'show_in_menu' => true, 
+		'query_var' => true,
+		'rewrite' => true,
+		'capability_type' => 'apartment',
+		'has_archive' => false,
+		'exclude_from_search' => true, 
+		'hierarchical' => false,
+		'register_meta_box_cb' => 'add_apartment_meta_box',
+		'menu_position' => 5,
+		'supports' => array('title','editor','page-attributes')
+	); 
+	register_post_type('lagenhet',$args);
+	
+}
+
+function apartment_box_html() {
+
+	global $post;
+
+	$meta = array();
+	$meta[] = get_post_meta($post->ID, 'apartment-status', true);
+	$meta[] = get_post_meta($post->ID, 'apartment-floor', true);
+	$meta[] = get_post_meta($post->ID, 'apartment-rooms', true);
+	$meta[] = get_post_meta($post->ID, 'apartment-size', true);
+	$meta[] = get_post_meta($post->ID, 'apartment-deposit', true);
+	$meta[] = get_post_meta($post->ID, 'apartment-fee', true);
+	$meta[] = get_post_meta($post->ID, 'apartment-balcony', true);
+	$meta[] = get_post_meta($post->ID, 'apartment-other', true);
+	$meta[] = get_post_meta($post->ID, 'apartment-house', true);
+	$meta[] = get_post_meta($post->ID, 'apartment-stage', true);
+	$meta[] = get_post_meta($post->ID, 'apartment-livingfee', true);
+	
+	wp_nonce_field( 'apartment-info', 'apartment_wpnonce', false, true );
+
+	?>
+	
+	<style type="text/css">
+	.form-wrap div.form-field {
+		margin-bottom: 0;
+		padding: 5px;
+	}
+	<?php if (!current_user_can('manage_options')): ?>
+	#postdivrich, #pageparentdiv, #planlosningdiv {
+		display: none !important;
+	}
+	<?php endif; ?>
+	</style>
+	
+	<div class="form-wrap">
+
+		<div class="form-field">  
+		    <label for="apartment-status">Status</label>  
+		    <select name="apartment-status" id="apartment-status">
+		    	<option value="Ledig"<?php if ($meta[0] == 'Ledig'): ?> selected="selected"<?php endif; ?>>Ledig</option>
+		    	<option value="Bokad"<?php if ($meta[0] == 'Bokad'): ?> selected="selected"<?php endif; ?>>Bokad</option>
+		    	<option value="Såld"<?php if ($meta[0] == 'Såld'): ?> selected="selected"<?php endif; ?>>Såld</option>
+		    </select>
+		</div>
+		
+		<?php if (current_user_can('manage_options')): ?>
+
+		<!-- <div class="form-field">  
+		    <label for="apartment-house">Hus</label>  
+		    <select name="apartment-house" id="apartment-house">
+		    	<?php for ($i=1; $i<11; $i++): ?>
+		    	<option value="<?php echo $i; ?>"<?php if ($meta[8] == $i): ?> selected="selected"<?php endif; ?>><?php echo $i; ?></option>
+		    	<?php endfor; ?>
+		    </select>
+		</div> -->
+
+		<!-- <div class="form-field">  
+		    <label for="apartment-floor">Våning</label>  
+		    <select name="apartment-floor" id="apartment-floor">
+		    	<?php for ($i=1; $i<101; $i++): ?>
+		    	<option value="<?php echo $i; ?>"<?php if ($meta[1] == $i): ?> selected="selected"<?php endif; ?>><?php echo $i; ?></option>
+		    	<?php endfor; ?>
+		    </select>
+		</div> -->
+		
+		<!-- <div class="form-field">  
+		    <label for="apartment-rooms">Rum</label>  
+		    <input type="text" name="apartment-rooms" id="apartment-rooms" value="<?php echo $meta[2]; ?>" />
+		</div>
+		
+		<div class="form-field">  
+		    <label for="apartment-size">Storlek</label>  
+		    <input type="text" name="apartment-size" id="apartment-size" value="<?php echo $meta[3]; ?>" />
+		</div> -->
+		
+		<!-- <div class="form-field">  
+		    <label for="apartment-deposit">Insats</label>  
+		    <input type="text" name="apartment-deposit" id="apartment-deposit" value="<?php echo $meta[4]; ?>" />
+		</div> -->
+		
+		<div class="form-field">  
+		    <label for="apartment-fee">Hyra</label>  
+		    <input type="text" name="apartment-fee" id="apartment-fee" value="<?php echo $meta[5]; ?>" />
+		</div>
+		
+<!-- 		<div class="form-field">  
+		    <label for="apartment-livingfee">Bokostnad</label>  
+		    <input type="text" name="apartment-livingfee" id="apartment-livingfee" value="<?php echo $meta[10]; ?>" />
+		</div>
+ -->		
+		<!-- <div class="form-field">  
+		    <label for="apartment-balcony">Balkong</label>  
+		    <input type="text" name="apartment-balcony" id="apartment-balcony" value="<?php echo $meta[6]; ?>" />
+		</div> -->
+		
+		<div class="form-field">  
+		    <label for="apartment-stage">Telefonnummer</label>  
+		    <input type="text" name="apartment-stage" id="apartment-stage" value="<?php echo $meta[9]; ?>" />
+		</div>
+		
+		<div class="form-field">  
+		    <label for="apartment-other">Mailadress</label>  
+		    <textarea name="apartment-other" id="apartment-other" cols="30" rows="10"><?php echo $meta[7]; ?></textarea>
+		</div>
+		
+		<?php endif; ?>
+	
+	</div>
+	
+	<?php
+
+}
+
+function save_meta_box($post_id) {
+
+    global $post;
+    
+    if (isset($_POST['apartment_wpnonce'])) {
+    
+    	if ( !wp_verify_nonce( $_POST['apartment_wpnonce'], 'apartment-info' ) )  
+ 			return $post_id;  
+   
+    	if ( !current_user_can( 'edit_apartment', $post_id ) )  
+    		return $post_id;
+    		
+    	foreach ($_POST as $key => $value) {
+    	
+    		if (strpos($key, 'apartment-') === 0) {
+    		
+    			update_post_meta( $post_id, $key, $value );
+    		
+    		}
+    				
+    	}
+    
+    }
+    
+}
+
+function add_apartment_meta_box() {
+	add_meta_box('apartment-box', 'Information', 'apartment_box_html', 'lagenhet', 'side', 'low');
+}
+
+function project_options_general() {
+
+	$statuses = array(
+		'- Inte satt -', 
+		'Projektering',
+		'Säljstart',
+		'Byggstart',
+		'Inredningsval',
+		'Inflytt'
+	);
+	
+	$status = get_option('general-project-status');
+
+	?>
+	<div class="wrap">
+	
+		<div id="icon-options-general" class="icon32"></div>
+	
+		<h2>Allmänt</h2>
+		
+		<?php if (isset($_GET['settings-updated'])): ?>
+		<div id="message" class="updated"><p><strong>Uppgifterna sparades!</strong></p></div>  
+		<?php endif; ?>
+		
+		<form method="post" action="options.php">
+		
+			<?php settings_fields( 'project-general' ); ?>
+			
+			<p>
+				<strong>Kontaktuppgifter i sidfot</strong><br />
+				<textarea name="general-footer-text" cols="75" rows="5"><?php echo get_option('general-footer-text'); ?></textarea>
+			</p>
+			
+			<p>
+				<strong>Google-karta</strong><br />
+				<textarea name="general-google-map" cols="75" rows="10"><?php echo get_option('general-google-map'); ?></textarea>
+			</p>
+			
+			<p>
+				<strong>E-post till intresseanmälan</strong><br />
+				<input type="text" name="general-interest-email" id="general-interest-email" value="<?php echo get_option('general-interest-email'); ?>" />
+			</p>
+			
+			<p>
+				<strong>Google Analytics-kod</strong><br />
+				<input type="text" name="general-google-analytics" id="general-google-analytics" value="<?php echo get_option('general-google-analytics'); ?>" />
+			</p>
+			
+			<p>
+				<strong>Bakgrundsfärg (HEX-kod, #RRGGBB)</strong><br />
+				<input type="text" name="general-background-color" id="general-background-color" value="<?php echo get_option('general-background-color'); ?>" placeholder="#FFFFFF" />
+			</p>
+			
+			<p>
+				<strong>Projektstatus</strong><br />
+				<select name="general-project-status" id="general-project-status">
+					<?php foreach ($statuses as $key => $value): ?>
+					<option value="<?php echo $key; ?>"<?php if ($status == $key): ?> selected="selected"<?php endif; ?>><?php echo $value; ?></option>
+					<?php endforeach; ?>
+				</select>
+			</p>
+			
+			<p>
+				<input type="submit" value="Spara" class="button-primary" />
+			</p>
+		
+		</form>
+		
+	</div>	
+	<?php
+
+}
+
+function project_options_factbox() {
+
+	?>
+	<div class="wrap">
+	
+		<div id="icon-options-general" class="icon32"></div>
+	
+		<h2>Faktarutan</h2>
+		
+		<?php if (isset($_GET['settings-updated'])): ?>
+		<div id="message" class="updated"><p><strong>Uppgifterna sparades!</strong></p></div>  
+		<?php endif; ?>
+		
+		<form method="post" action="options.php">
+		
+			<?php settings_fields( 'project-factbox' ); ?>
+			
+			<p>
+				<strong>Ort</strong><br />
+				<input type="text" name="factbox-city" value="<?php echo get_option('factbox-city'); ?>" style="width: 300px" />
+			</p>
+			
+			<p>
+				<strong>Adress</strong><br />
+				<input type="text" name="factbox-address" value="<?php echo get_option('factbox-address'); ?>" style="width: 300px" />
+			</p>
+			
+			<p>
+				<strong>Antal hus</strong><br />
+				<input type="text" name="factbox-houses" value="<?php echo get_option('factbox-houses'); ?>" style="width: 300px" />
+			</p>
+			
+			<p>
+				<strong>Antal lägenheter</strong><br />
+				<input type="text" name="factbox-apartments" value="<?php echo get_option('factbox-apartments'); ?>" style="width: 300px" />
+			</p>
+			
+			<p>
+				<strong>Antal rum</strong><br />
+				<input type="text" name="factbox-roomcount" value="<?php echo get_option('factbox-roomcount'); ?>" style="width: 300px" />
+			</p>
+			
+			<p>
+				<strong>Spann insats</strong><br />
+				<input type="text" name="factbox-deposit" value="<?php echo get_option('factbox-deposit'); ?>" style="width: 300px" />
+			</p>
+			
+			<p>
+				<strong>Spann månadsavgift</strong><br />
+				<input type="text" name="factbox-fee" value="<?php echo get_option('factbox-fee'); ?>" style="width: 300px" />
+			</p>
+			
+			<p>
+				<strong>Storlek lägenheter</strong><br />
+				<textarea name="factbox-sizeapt" cols="40" rows="3"><?php echo get_option('factbox-sizeapt'); ?></textarea>
+			</p>
+			
+			<p>
+				<strong>Balkonger</strong><br />
+				<textarea name="factbox-balconies" cols="40" rows="3"><?php echo get_option('factbox-balconies'); ?></textarea>
+			</p>
+			
+			<p>
+				<strong>Status</strong><br />
+				<textarea name="factbox-status" cols="40" rows="3"><?php echo get_option('factbox-status'); ?></textarea>
+			</p>
+			
+			<p>
+				<strong>Inflyttning</strong><br />
+				<textarea name="factbox-movein" cols="40" rows="3"><?php echo get_option('factbox-movein'); ?></textarea>
+			</p>
+			
+			<p>
+				<input type="submit" value="Spara" class="button-primary" />
+			</p>
+		
+		</form>
+		
+	</div>	
+	<?php
+
+}
+
+function project_options_images() {
+
+	global $wpdb;
+	
+	$path = dirname(dirname(dirname(__FILE__))) . '/blogs.dir/' . $wpdb->blogid . '/user/';
+	$existingImages = array();
+
+	// Scan contents
+	if (is_dir($path)) {
+
+		$dir = array_slice(scandir($path), 2);
+		foreach ($dir as $file) {
+		
+			$filename = pathinfo($file, PATHINFO_FILENAME);
+			
+			$existingImages[$filename] = $file;
+		
+		}
+	
+	} else {
+	
+		$existingImages = array();
+	
+	}
+	
+	// Get all pages
+	$sql = "SELECT ID, post_title
+			FROM wp_{$wpdb->blogid}_posts
+			WHERE post_type = 'page'
+			ORDER BY post_title";
+	$pages = $wpdb->get_results($sql);
+	
+	// Get infopuff link
+	$infopuffLink = get_option('images-infopuff-link');
+
+	?>
+	
+	<style type="text/css">
+	.form-wrap {
+		background: #eee;
+		border: 1px solid #888;
+		padding: 15px;
+		border-radius: 5px;
+		width: 750px;
+	}
+	
+	.form-wrap h2 {
+		margin: 0 0 10px 0;
+		padding: 0;
+	}
+	
+	.form-wrap input[type=file] {
+		background: none;
+	}
+	</style>
+	
+	<div class="wrap">
+	
+		<div id="icon-options-general" class="icon32"></div>
+	
+		<h2>Bilder till privatsite</h2>
+		
+		<p>
+			Här laddar du upp de bilder som används på statiska ställen på privatsiten, som logotyp och sidhuvud.
+		</p>
+		
+		<br />
+		
+		<div class="form-wrap">
+		
+			<h2>Logotyp</h2>
+			
+			<p>Bilden bör inte vara större än <strong>215x100</strong> men den anpassas automatiskt i fall den överskrider denna storlek.</p>
+			
+			<form action="<?php echo $_SERVER['REQUEST_URI']; ?>" method="post" enctype="multipart/form-data">
+			
+				<p>
+					<strong>Bild</strong><br />
+					<input type="file" name="logotype" style="border: none;" />
+				</p>
+				
+				<p>
+					<input type="submit" name="upload-logotype" value="Ladda upp" class="button-primary" />
+				</p>
+			
+			</form>
+			
+			<?php if (array_key_exists('logo', $existingImages)): ?>
+			<br />
+			<p>
+				<strong>Befintlig bild</strong><br />
+				<img style="margin-top: 5px;" src="/assets/privatsite/images/thumb.php?src=/wp-content/blogs.dir/<?php echo $wpdb->blogid; ?>/user/<?php echo $existingImages['logo']; ?>&h=125&w=215&zc=3&<?php echo uniqid(); ?>" alt="" />
+			</p>
+			<form action="<?php echo $_SERVER['REQUEST_URI']; ?>" method="post">
+				<p>
+					<input type="submit" value="Ta bort" class="button-primary" name="delete-logotype" />
+					<input type="hidden" name="filename" value="<?php echo $existingImages['logo']; ?>" />
+				</p>
+			</form>
+			<?php endif; ?>
+		
+		</div>
+		
+		<br />
+		
+		<div class="form-wrap">
+		
+			<h2>Sidhuvud</h2>
+			
+			<p>Bilden bör inte vara större än <strong>700x100</strong> men den anpassas automatiskt i fall den överskrider denna storlek.</p>
+			
+			<form action="<?php echo $_SERVER['REQUEST_URI']; ?>" method="post" enctype="multipart/form-data">
+			
+				<p>
+					<strong>Bild</strong><br />
+					<input type="file" name="header" style="border: none;" />
+				</p>
+				
+				<p>
+					<input type="submit" name="upload-header" value="Ladda upp" class="button-primary" />
+				</p>
+			
+			</form>
+			
+			<?php if (array_key_exists('header', $existingImages)): ?>
+			<br />
+			<p>
+				<strong>Befintlig bild</strong><br />
+				<img style="margin-top: 5px;" src="/assets/privatsite/images/thumb.php?src=/wp-content/blogs.dir/<?php echo $wpdb->blogid; ?>/user/<?php echo $existingImages['header']; ?>&h=125&w=700&zc=3&<?php echo uniqid(); ?>" alt="" />
+			</p>
+			<form action="<?php echo $_SERVER['REQUEST_URI']; ?>" method="post">
+				<p>
+					<input type="submit" value="Ta bort" class="button-primary" name="delete-header" />
+					<input type="hidden" name="filename" value="<?php echo $existingImages['header']; ?>" />
+				</p>
+			</form>
+			<?php endif; ?>
+		
+		</div>
+		
+		<br />
+<!-- nytt start -->
+		<div class="form-wrap">
+		
+			<h2>Vänsterbild <small>(puff förstasidan)</small></h2>
+			
+			<p>Bilden bör ha storleken <strong>227x175</strong> men den anpassas automatiskt i fall den överskrider denna storlek.</p>
+			
+			<form action="<?php echo $_SERVER['REQUEST_URI']; ?>" method="post" enctype="multipart/form-data">
+			
+				<p>
+					<strong>Bild</strong><br />
+					<input type="file" name="leftpuff" style="border: none;" />
+				</p>
+				
+				<p>
+					<input type="submit" name="upload-leftpuff" value="Ladda upp" class="button-primary" />
+				</p>
+			
+			</form>
+			
+			<?php if (array_key_exists('leftpuff', $existingImages)): ?>
+			<br />
+			<p>
+				<strong>Befintlig bild</strong><br />
+				<img style="margin-top: 5px;" src="/assets/privatsite/images/thumb.php?src=/wp-content/blogs.dir/<?php echo $wpdb->blogid; ?>/user/<?php echo $existingImages['leftpuff']; ?>&h=175&w=227&zc=1&<?php echo uniqid(); ?>" alt="" />
+			</p>
+			<form action="<?php echo $_SERVER['REQUEST_URI']; ?>" method="post">
+				<p>
+					<input type="submit" value="Ta bort" class="button-primary" name="delete-leftpuff" />
+					<input type="hidden" name="filename" value="<?php echo $existingImages['leftpuff']; ?>" />
+				</p>
+			</form>
+			<?php endif; ?>
+		
+		</div>
+
+<!-- nytt slut -->
+		
+		<div class="form-wrap">
+		
+			<h2>Lägenhetsbild <small>(puff förstasidan)</small></h2>
+			
+			<p>Bilden bör ha storleken <strong>227x175</strong> men den anpassas automatiskt i fall den överskrider denna storlek.</p>
+			
+			<form action="<?php echo $_SERVER['REQUEST_URI']; ?>" method="post" enctype="multipart/form-data">
+			
+				<p>
+					<strong>Bild</strong><br />
+					<input type="file" name="aptpuff" style="border: none;" />
+				</p>
+				
+				<p>
+					<input type="submit" name="upload-aptpuff" value="Ladda upp" class="button-primary" />
+				</p>
+			
+			</form>
+			
+			<?php if (array_key_exists('aptpuff', $existingImages)): ?>
+			<br />
+			<p>
+				<strong>Befintlig bild</strong><br />
+				<img style="margin-top: 5px;" src="/assets/privatsite/images/thumb.php?src=/wp-content/blogs.dir/<?php echo $wpdb->blogid; ?>/user/<?php echo $existingImages['aptpuff']; ?>&h=175&w=227&zc=1&<?php echo uniqid(); ?>" alt="" />
+			</p>
+			<form action="<?php echo $_SERVER['REQUEST_URI']; ?>" method="post">
+				<p>
+					<input type="submit" value="Ta bort" class="button-primary" name="delete-aptpuff" />
+					<input type="hidden" name="filename" value="<?php echo $existingImages['aptpuff']; ?>" />
+				</p>
+			</form>
+			<?php endif; ?>
+		
+		</div>
+		
+		<br />
+		
+		<div class="form-wrap">
+		
+			<h2>Broschyrbild <small>(puff förstasidan)</small></h2>
+			
+			<p>Bilden bör ha storleken <strong>227x175</strong> men den anpassas automatiskt i fall den överskrider denna storlek.</p>
+			
+			<form action="<?php echo $_SERVER['REQUEST_URI']; ?>" method="post" enctype="multipart/form-data">
+			
+				<p>
+					<strong>Bild</strong><br />
+					<input type="file" name="docpuff" style="border: none;" />
+				</p>
+				
+				<p>
+					<input type="submit" name="upload-docpuff" value="Ladda upp" class="button-primary" />
+				</p>
+			
+			</form>
+			
+			<?php if (array_key_exists('docpuff', $existingImages)): ?>
+			<br />
+			<p>
+				<strong>Befintlig bild</strong><br />
+				<img style="margin-top: 5px;" src="/assets/privatsite/images/thumb.php?src=/wp-content/blogs.dir/<?php echo $wpdb->blogid; ?>/user/<?php echo $existingImages['docpuff']; ?>&h=175&w=227&zc=1&<?php echo uniqid(); ?>" alt="" />
+			</p>
+			<form action="<?php echo $_SERVER['REQUEST_URI']; ?>" method="post">
+				<p>
+					<input type="submit" value="Ta bort" class="button-primary" name="delete-docpuff" />
+					<input type="hidden" name="filename" value="<?php echo $existingImages['docpuff']; ?>" />
+				</p>
+			</form>
+			<?php endif; ?>
+		
+		</div>
+		
+		<br />
+		
+		<div class="form-wrap">
+		
+			<h2>Infobild / Erbjudandebild <small>(puff förstasidan)</small></h2>
+			
+			<p>Bilden bör ha storleken <strong>227x175</strong> men den anpassas automatiskt i fall den överskrider denna storlek.</p>
+			
+			<form action="<?php echo $_SERVER['REQUEST_URI']; ?>" method="post" enctype="multipart/form-data">
+			
+				<p>
+					<strong>Bild</strong><br />
+					<input type="file" name="infopuff" style="border: none;" />
+				</p>
+				
+				<p>
+					<input type="submit" name="upload-infopuff" value="Ladda upp" class="button-primary" />
+				</p>
+			
+			</form>
+			
+			<?php if (array_key_exists('infopuff', $existingImages)): ?>
+			<br />
+			<p>
+				<strong>Befintlig bild</strong><br />
+				<img style="margin-top: 5px;" src="/assets/privatsite/images/thumb.php?src=/wp-content/blogs.dir/<?php echo $wpdb->blogid; ?>/user/<?php echo $existingImages['infopuff']; ?>&h=175&w=227&zc=1&<?php echo uniqid(); ?>" alt="" />
+			</p>
+			<form action="<?php echo $_SERVER['REQUEST_URI']; ?>" method="post">
+				<p>
+					<input type="submit" value="Ta bort" class="button-primary" name="delete-infopuff" />
+					<input type="hidden" name="filename" value="<?php echo $existingImages['infopuff']; ?>" />
+				</p>
+			</form>
+			
+			<br />
+			
+			<form action="options.php" method="post">
+			
+			<?php settings_fields( 'project-images' ); ?>
+			
+			<p>
+				<strong>Länka till sida</strong>
+			</p>
+			
+			<p>
+				<select name="images-infopuff-link" id="images-infopuff-link">
+					<option value="0"<?php if ($infopuffLink == 0): ?> selected="selected"<?php endif; ?>>- Ingen länk -</option>
+					<?php foreach ($pages as $p): ?>
+					<option value="<?php echo $p->ID; ?>"<?php if ($infopuffLink == $p->ID): ?> selected="selected"<?php endif; ?>><?php echo $p->post_title; ?></option>
+					<?php endforeach; ?>
+				</select>
+			</p>
+			
+			<p>
+				<input type="submit" value="Spara" class="button-primary" />
+			</p>
+			
+			</form>
+			
+			<?php endif; ?>
+		
+		</div>
+		
+		<br />
+		
+		<div class="form-wrap">
+		
+			<h2>Bakgrundsbild</h2>
+			
+			<p>Ladda upp valfri bild som du vill ha som bakgrundsbild. Bör vara 1920x1200 eller större för att passa de flesta skärmar.</p>
+			
+			<form action="<?php echo $_SERVER['REQUEST_URI']; ?>" method="post" enctype="multipart/form-data">
+			
+				<p>
+					<strong>Bild</strong><br />
+					<input type="file" name="bgimage" style="border: none;" />
+				</p>
+				
+				<p>
+					<input type="submit" name="upload-bgimage" value="Ladda upp" class="button-primary" />
+				</p>
+			
+			</form>
+			
+			<?php if (array_key_exists('bgimage', $existingImages)): ?>
+			<br />
+			<p>
+				<strong>Befintlig bild</strong><br />
+				<img style="margin-top: 5px;" src="/assets/privatsite/images/thumb.php?src=/wp-content/blogs.dir/<?php echo $wpdb->blogid; ?>/user/<?php echo $existingImages['bgimage']; ?>&w=400&<?php echo uniqid(); ?>" alt="" />
+			</p>
+			<form action="<?php echo $_SERVER['REQUEST_URI']; ?>" method="post">
+				<p>
+					<input type="submit" value="Ta bort" class="button-primary" name="delete-bgimage" />
+					<input type="hidden" name="filename" value="<?php echo $existingImages['bgimage']; ?>" />
+				</p>
+			</form>
+			<?php endif; ?>
+		
+		</div>
+	
+	</div>
+	
+	<?php
+}
+
+function project_options_interest() {
+
+	global $wpdb;
+	
+	// Archive apt interest
+	if (isset($_POST['action']) && $_POST['action'] == 'archive-interest') {
+	
+		$id = intval($_POST['interest-id']);
+		$sql = "UPDATE hb_interest
+				SET archived = 1
+				WHERE id = {$id}";
+		$result = $wpdb->query($sql);
+		
+		if ($result)
+			$archivedInterest = true;
+	
+	}
+
+	$sql = "SELECT i.*, p.post_title
+			FROM hb_interest i
+			LEFT OUTER JOIN wp_{$wpdb->blogid}_posts p ON p.ID = i.apartment_id
+			WHERE project_id = {$wpdb->blogid} AND archived = 0
+			ORDER BY created";
+	$results = $wpdb->get_results($sql);
+
+	?>
+	<div class="wrap">
+	
+		<?php if ($archivedInterest): ?>
+		<div id="message" class="updated"><p><strong>Intresseanmälan arkiverades!</strong></p></div>  
+		<?php endif; ?>
+	
+		<div id="icon-options-general" class="icon32"></div>
+	
+		<h2>Intresseanmälningar</h2>
+		
+		<p>Här ser du vilka som anmält intresse för projektet.</p>
+		
+		<style type="text/css">
+		table.interested th {
+			padding-right: 20px;
+			text-align: left;
+		}
+		
+		table.interested tr.odd {
+			background: #eee;
+		}
+		
+		table.interested td {
+			padding: 4px;
+			padding-right: 20px;
+		}
+		</style>
+		
+		<?php if (sizeof($results) > 0): ?>
+		
+			<table class="interested" cellspacing="0">
+			
+				<thead>
+					<tr>
+						<th>Namn</th>
+						<th>Telefon</th>
+						<th>E-post</th>
+						<th>Lägenhet</th>
+						<th>Övrigt</th>
+						<th>Mer info</th>
+						<th>Inkom</th>
+						<th></th>
+					</tr>
+				</thead>
+				
+				<tbody>
+				
+					<?php $odd=true; foreach ($results as $row): ?>
+					<tr class="<?php if ($odd) echo 'odd'; else echo 'even'; ?>">
+						<td><?php echo $row->name; ?></td>
+						<td><?php echo $row->phone; ?></td>
+						<td><?php echo $row->mail; ?></td>
+						<td><?php echo $row->post_title; ?></td>
+						<td><?php echo $row->other; ?></td>
+						<td><?php if ($row->interested) echo 'Ja'; else echo 'Nej'; ?></td>
+						<td><?php echo $row->created; ?></td>
+						<td>
+							<form action="<?php echo $_SERVER['REQUEST_URI']; ?>" method="post">
+								<input type="submit" class="button-primary" value="Arkivera" />
+								<input type="hidden" name="action" value="archive-interest" />
+								<input type="hidden" name="interest-id" value="<?php echo $row->id; ?>" />
+							</form>
+						</td>
+					</tr>
+					<?php $odd=!$odd; endforeach; ?>
+				
+				</tbody>
+			
+			</table>
+		
+		<?php else: ?>
+		
+			<p>Inga intresseanmälningar inkomna ännu</p>
+		
+		<?php endif; ?>
+	
+	</div>
+	
+	<?php
+
+}
+
+function project_options_import() {
+
+	?>
+	<div class="wrap">
+	
+		<div id="icon-options-general" class="icon32"></div>
+	
+		<h2>Importera lägenheter</h2>
+		
+		<p>Här kan du importera lägenheter från en CSV-fil. Den ska vara sparad med UTF-8 som teckenkodning, kommatecken som fältseparator och citationstecken som textangivare. Välj eventuell etapp vid behov. Filen ska innehålla följande fält i ordning:</p>
+		
+		<ol>
+			<li>Lägenhet/våning</li>
+			<li>Rum och kök</li>
+			<li>Boyta</li>
+			<li>Balkongyta</li>
+			<li>Insats</li>
+			<li>Månadsavgift</li>
+			<li>Bokostnad</li>
+		</ol>
+		
+		<p>
+			Exempelfil hittar du här: <a href="http://www.hokerumbygg.se/prislista.csv">prislista.csv</a>
+		</p>
+		
+		<form action="<?php echo $_SERVER['REQUEST_URI']; ?>" method="post" enctype="multipart/form-data">
+
+			<p>
+				<strong>CSV-fil</strong><br />
+				<input type="file" name="csv" style="border: none" />
+			</p>
+			
+			<p>
+				<strong>Etapp</strong><br />
+				<select name="etapp" id="etapp">
+					<option value="">Inga etapper</option>
+					<?php for ($i=1; $i<=10; $i++): ?>
+					<option value="<?php echo $i; ?>"><?php echo $i; ?></option>
+					<?php endfor; ?>
+				</select>
+			</p>
+			
+			<p>
+				<input type="submit" name="import-apartments" class="button-primary" value="Ladda upp" />
+			</p>
+		
+		</form>
+	
+	</div>
+	
+	<?php
+
+}
+
+function project_options_init() {
+
+	global $wpdb;
+	
+	// Check whether or not this blog has been installed
+	$sql = "SELECT COUNT(*) installed
+			FROM hb_installed
+			WHERE blog_id = {$wpdb->blogid}";
+	$installed = intval($wpdb->get_var($sql));
+
+	?>
+	<div class="wrap">
+	
+		<?php if (isset($_GET['success'])): ?>
+		<div id="message" class="updated"><p><strong>Initering av privatsite utförd! Gå vidare och <a href="<?php echo pathinfo($_SERVER['REQUEST_URI'], PATHINFO_DIRNAME); ?>/admin.php?page=hb-project-general">fyll i basinformation</a>.</strong></p></div>  
+		<?php endif; ?>
+	
+		<div id="icon-options-general" class="icon32"></div>
+	
+		<h2>Initiera projektet</h2>
+		
+		<p>Du måste gå igenom denna process innan du börjar använda privatsiten. Den installerar nödvändiga sidor, menyer och så vidare.</p>
+		
+		<?php if (!$installed): ?>
+		<form action="<?php echo $_SERVER['REQUEST_URI']; ?>" method="post">
+			
+			<p>
+				<input type="hidden" name="redir-url" value="<?php echo pathinfo($_SERVER['REQUEST_URI'], PATHINFO_DIRNAME); ?>/admin.php?page=hb-project-init" />
+				<input type="submit" name="hb-init-site" class="button-primary" value="Initiera siten" />
+			</p>
+		
+		</form>
+		<?php else: ?>
+		<p><strong>Du har redan initierat den här siten. Gå vidare och <a href="<?php echo pathinfo($_SERVER['REQUEST_URI'], PATHINFO_DIRNAME); ?>/admin.php?page=hb-project-general">fyll i basinformation</a>.</strong></p>
+		<?php endif; ?>
+	
+	</div>
+	
+	<?php
+
+}
+
+function receive_form_posts() {
+
+	// Init site
+	if (isset($_POST['hb-init-site'])) {
+		global $wpdb;
+		
+		$blogID = $wpdb->blogid;
+		$redirectURL = $_POST['redir-url'];
+	
+		// Remove all comments
+		$sql = "DELETE FROM wp_{$blogID}_commentmeta";
+		$result = $wpdb->query($sql);
+		$sql = "DELETE FROM wp_{$blogID}_comments";
+		$result = $wpdb->query($sql);
+		
+		// Remove all links
+		$sql = "DELETE FROM wp_{$blogID}_links";
+		$result = $wpdb->query($sql);
+		
+		// Remove all posts
+		$sql = "DELETE FROM wp_{$blogID}_postmeta";
+		$result = $wpdb->query($sql);
+		$sql = "DELETE FROM wp_{$blogID}_posts";
+		$result = $wpdb->query($sql);
+		$sql = "DELETE FROM wp_{$blogID}_term_relationships";
+		$result = $wpdb->query($sql);
+		$sql = "UPDATE wp_{$blogID}_term_taxonomy
+				SET count = 0";
+		$result = $wpdb->query($sql);
+		
+		// Change default category
+		$sql = "UPDATE wp_{$blogID}_terms
+				SET name = 'Nyheter', slug = 'nyheter'
+				WHERE slug = 'okategoriserade'";
+		$result = $wpdb->query($sql);
+		
+		// Change permalink structure
+		$sql = "UPDATE wp_{$blogID}_options
+				SET option_value = '/%category%/%postname%/'
+				WHERE option_name = 'permalink_structure'";
+		$result = $wpdb->query($sql);
+		
+		// Change media sizes
+		$sql = "UPDATE wp_{$blogID}_options
+				SET option_value = '300'
+				WHERE option_name = 'medium_size_w'";
+		$result = $wpdb->query($sql);
+		$sql = "UPDATE wp_{$blogID}_options
+				SET option_value = '500'
+				WHERE option_name = 'medium_size_h'";
+		$result = $wpdb->query($sql);
+		$sql = "UPDATE wp_{$blogID}_options
+				SET option_value = '690'
+				WHERE option_name = 'large_size_w'";
+		$result = $wpdb->query($sql);
+		$sql = "UPDATE wp_{$blogID}_options
+				SET option_value = '1000'
+				WHERE option_name = 'large_size_h'";
+		$result = $wpdb->query($sql);
+		
+		// Update roles
+		$sql = "UPDATE wp_{$blogID}_options
+				SET option_value = 'a:6:{s:13:\"administrator\";a:2:{s:4:\"name\";s:13:\"Administrator\";s:12:\"capabilities\";a:62:{s:13:\"switch_themes\";b:1;s:11:\"edit_themes\";b:1;s:16:\"activate_plugins\";b:1;s:12:\"edit_plugins\";b:1;s:10:\"edit_users\";b:1;s:10:\"edit_files\";b:1;s:14:\"manage_options\";b:1;s:17:\"moderate_comments\";b:1;s:17:\"manage_categories\";b:1;s:12:\"manage_links\";b:1;s:12:\"upload_files\";b:1;s:6:\"import\";b:1;s:15:\"unfiltered_html\";b:1;s:10:\"edit_posts\";b:1;s:17:\"edit_others_posts\";b:1;s:20:\"edit_published_posts\";b:1;s:13:\"publish_posts\";b:1;s:10:\"edit_pages\";b:1;s:4:\"read\";b:1;s:8:\"level_10\";b:1;s:7:\"level_9\";b:1;s:7:\"level_8\";b:1;s:7:\"level_7\";b:1;s:7:\"level_6\";b:1;s:7:\"level_5\";b:1;s:7:\"level_4\";b:1;s:7:\"level_3\";b:1;s:7:\"level_2\";b:1;s:7:\"level_1\";b:1;s:7:\"level_0\";b:1;s:17:\"edit_others_pages\";b:1;s:20:\"edit_published_pages\";b:1;s:13:\"publish_pages\";b:1;s:12:\"delete_pages\";b:1;s:19:\"delete_others_pages\";b:1;s:22:\"delete_published_pages\";b:1;s:12:\"delete_posts\";b:1;s:19:\"delete_others_posts\";b:1;s:22:\"delete_published_posts\";b:1;s:20:\"delete_private_posts\";b:1;s:18:\"edit_private_posts\";b:1;s:18:\"read_private_posts\";b:1;s:20:\"delete_private_pages\";b:1;s:18:\"edit_private_pages\";b:1;s:18:\"read_private_pages\";b:1;s:12:\"delete_users\";b:1;s:12:\"create_users\";b:1;s:17:\"unfiltered_upload\";b:1;s:14:\"edit_dashboard\";b:1;s:14:\"update_plugins\";b:1;s:14:\"delete_plugins\";b:1;s:15:\"install_plugins\";b:1;s:13:\"update_themes\";b:1;s:14:\"install_themes\";b:1;s:11:\"update_core\";b:1;s:10:\"list_users\";b:1;s:12:\"remove_users\";b:1;s:9:\"add_users\";b:1;s:13:\"promote_users\";b:1;s:18:\"edit_theme_options\";b:1;s:13:\"delete_themes\";b:1;s:6:\"export\";b:1;}}s:6:\"editor\";a:2:{s:4:\"name\";s:6:\"Editor\";s:12:\"capabilities\";a:34:{s:17:\"moderate_comments\";b:1;s:17:\"manage_categories\";b:1;s:12:\"manage_links\";b:1;s:12:\"upload_files\";b:1;s:15:\"unfiltered_html\";b:1;s:10:\"edit_posts\";b:1;s:17:\"edit_others_posts\";b:1;s:20:\"edit_published_posts\";b:1;s:13:\"publish_posts\";b:1;s:10:\"edit_pages\";b:1;s:4:\"read\";b:1;s:7:\"level_7\";b:1;s:7:\"level_6\";b:1;s:7:\"level_5\";b:1;s:7:\"level_4\";b:1;s:7:\"level_3\";b:1;s:7:\"level_2\";b:1;s:7:\"level_1\";b:1;s:7:\"level_0\";b:1;s:17:\"edit_others_pages\";b:1;s:20:\"edit_published_pages\";b:1;s:13:\"publish_pages\";b:1;s:12:\"delete_pages\";b:1;s:19:\"delete_others_pages\";b:1;s:22:\"delete_published_pages\";b:1;s:12:\"delete_posts\";b:1;s:19:\"delete_others_posts\";b:1;s:22:\"delete_published_posts\";b:1;s:20:\"delete_private_posts\";b:1;s:18:\"edit_private_posts\";b:1;s:18:\"read_private_posts\";b:1;s:20:\"delete_private_pages\";b:1;s:18:\"edit_private_pages\";b:1;s:18:\"read_private_pages\";b:1;}}s:6:\"author\";a:2:{s:4:\"name\";s:6:\"Author\";s:12:\"capabilities\";a:10:{s:12:\"upload_files\";b:1;s:10:\"edit_posts\";b:1;s:20:\"edit_published_posts\";b:1;s:13:\"publish_posts\";b:1;s:4:\"read\";b:1;s:7:\"level_2\";b:1;s:7:\"level_1\";b:1;s:7:\"level_0\";b:1;s:12:\"delete_posts\";b:1;s:22:\"delete_published_posts\";b:1;}}s:11:\"contributor\";a:2:{s:4:\"name\";s:11:\"Contributor\";s:12:\"capabilities\";a:5:{s:10:\"edit_posts\";b:1;s:4:\"read\";b:1;s:7:\"level_1\";b:1;s:7:\"level_0\";b:1;s:12:\"delete_posts\";b:1;}}s:10:\"subscriber\";a:2:{s:4:\"name\";s:10:\"Subscriber\";s:12:\"capabilities\";a:2:{s:4:\"read\";b:1;s:7:\"level_0\";b:1;}}s:6:\"broker\";a:2:{s:4:\"name\";s:8:\"Mäklare\";s:12:\"capabilities\";a:9:{s:4:\"read\";b:1;s:16:\"manage_interests\";b:1;s:14:\"edit_apartment\";b:1;s:14:\"read_apartment\";b:1;s:15:\"edit_apartments\";b:1;s:22:\"edit_others_apartments\";b:1;s:23:\"read_private_apartments\";b:1;s:7:\"level_0\";b:1;s:21:\"edit_apartment_status\";b:1;}}}'
+				WHERE option_name = 'wp_{$blogID}_user_roles'";
+		$result = $wpdb->query($sql);
+		
+		// Add menus
+		$sql = "INSERT INTO `wp_{$blogID}_terms` (`term_id`, `name`, `slug`, `term_group`)
+				VALUES
+					(3, 'Huvudmeny', 'huvudmeny', 0),
+					(4, 'Sidhuvud', 'sidhuvud', 0),
+					(5, 'Undersidesmeny', 'undersidesmeny', 0);";
+		$result = $wpdb->query($sql);
+		$sql = "INSERT INTO `wp_{$blogID}_term_taxonomy` (`term_taxonomy_id`, `term_id`, `taxonomy`, `description`, `parent`, `count`)
+				VALUES
+					(3, 3, 'nav_menu', '', 0, 6),
+					(4, 4, 'nav_menu', '', 0, 4),
+					(5, 5, 'nav_menu', '', 0, 2);";
+		$result = $wpdb->query($sql);
+		$sql = "UPDATE wp_{$blogID}_options
+				SET option_value = 'a:2:{i:0;b:0;s:18:\"nav_menu_locations\";a:3:{s:6:\"header\";i:4;s:9:\"main-menu\";i:3;s:7:\"submenu\";i:5;}}'
+				WHERE option_name = 'theme_mods_privatsite'";
+		$result = $wpdb->query($sql);
+		
+		// Add posts and meta
+		$sql = "INSERT INTO `wp_{$blogID}_posts` (`ID`, `post_author`, `post_date`, `post_date_gmt`, `post_content`, `post_title`, `post_excerpt`, `post_status`, `comment_status`, `ping_status`, `post_password`, `post_name`, `to_ping`, `pinged`, `post_modified`, `post_modified_gmt`, `post_content_filtered`, `post_parent`, `guid`, `menu_order`, `post_type`, `post_mime_type`, `comment_count`)
+				VALUES
+					(7, 1, '2012-07-03 11:52:44', '2012-07-03 09:52:44', '', 'Leva och bo', '', 'inherit', 'open', 'open', '', '6-revision', '', '', '2012-07-03 11:52:44', '2012-07-03 09:52:44', '', 6, 'http://www.hokerumbygg.se/testsite/nyheter/6-revision/', 0, 'revision', '', 0),
+					(8, 1, '2012-07-03 11:53:51', '2012-07-03 09:53:51', '<h1>Lägenheterna</h1>\r\nHitta en lägenhet och prisklass som passar dig. I Ankarparken finns allt från mysiga ettor – till rymliga fyror. Välj storlek och planlösning. Ser något intressant ut, klicka på den för mer information!\r\n\r\n<em>* I månadsavgiften ingår fastighetsskötsel, ränta, vatten, värme och sophämtning. Månadsavgifterna är preliminära, smärre förändringar kan ske. Avgift för hushållsel, telefoni och bredband tillkommer. Lägenheterna har individuell mätning av varmvatten.</em>', 'Lägenheterna', '', 'publish', 'open', 'closed', '', 'lagenheter', '', '', '2012-07-03 12:08:46', '2012-07-03 10:08:46', '', 0, 'http://www.hokerumbygg.se/testsite/?page_id=8', 2, 'page', '', 0),
+					(6, 1, '2012-07-03 11:52:46', '2012-07-03 09:52:46', '<h1>Leva och bo</h1>\r\nDuis autem vel eum iriure dolor in hendrerit in vulputate velit esse molestie consequat, vel illum dolore eu feugiat nulla facilisis.\r\n\r\nUt wisi enim ad minim veniam, quis nostrud exerci tation ullamcorper suscipit lobortis nisl ut aliquip ex ea commodo consequat. Duis autem vel eum iriure dolor in hendrerit in vulputate velit esse molestie consequat, vel illum dolore eu feugiat nulla facilisis at vero eros et accumsan et iusto odio dignissim qui blandit praesent luptatum zzril delenit augue duis dolore te feugait nulla facilisi.', 'Leva och bo', '', 'publish', 'open', 'open', '', 'leva-och-bo', '', '', '2012-07-03 12:10:48', '2012-07-03 10:10:48', '', 0, 'http://www.hokerumbygg.se/testsite/?page_id=6', 1, 'page', '', 0),
+					(3, 1, '2012-07-03 11:44:32', '0000-00-00 00:00:00', '', 'Automatiskt utkast', '', 'auto-draft', 'open', 'open', '', '', '', '', '2012-07-03 11:44:32', '0000-00-00 00:00:00', '', 0, 'http://www.hokerumbygg.se/testsite/?p=3', 0, 'post', '', 0),
+					(9, 1, '2012-07-03 11:53:31', '2012-07-03 09:53:31', '', 'Lägenheterna', '', 'inherit', 'open', 'open', '', '8-revision', '', '', '2012-07-03 11:53:31', '2012-07-03 09:53:31', '', 8, 'http://www.hokerumbygg.se/testsite/nyheter/8-revision/', 0, 'revision', '', 0),
+					(10, 1, '2012-07-03 11:54:01', '2012-07-03 09:54:01', '', 'Parter', '', 'publish', 'open', 'open', '', 'parter', '', '', '2012-07-03 11:54:01', '2012-07-03 09:54:01', '', 14, 'http://www.hokerumbygg.se/testsite/?page_id=10', 1, 'page', '', 0),
+					(11, 1, '2012-07-03 11:53:58', '2012-07-03 09:53:58', '', 'Parter', '', 'inherit', 'open', 'open', '', '10-revision', '', '', '2012-07-03 11:53:58', '2012-07-03 09:53:58', '', 10, 'http://www.hokerumbygg.se/testsite/nyheter/10-revision/', 0, 'revision', '', 0),
+					(12, 1, '2012-07-03 11:54:20', '2012-07-03 09:54:20', '<h1>Bildgalleri</h1>\r\nDuis autem vel eum iriure dolor in hendrerit in vulputate velit esse molestie consequat, vel illum dolore eu feugiat nulla facilisis.\r\n\r\nUt wisi enim ad minim veniam, quis nostrud exerci tation ullamcorper suscipit lobortis nisl ut aliquip ex ea commodo consequat. Duis autem vel eum iriure dolor in hendrerit in vulputate velit esse molestie consequat, vel illum dolore eu feugiat nulla facilisis at vero eros et accumsan et iusto odio dignissim qui blandit praesent luptatum zzril delenit augue duis dolore te feugait nulla facilisi.', 'Bildgalleri', '', 'publish', 'open', 'closed', '', 'bildgalleri', '', '', '2012-07-03 12:10:59', '2012-07-03 10:10:59', '', 0, 'http://www.hokerumbygg.se/testsite/?page_id=12', 4, 'page', '', 0),
+					(13, 1, '2012-07-03 11:54:17', '2012-07-03 09:54:17', '', 'Bildgalleri', '', 'inherit', 'open', 'open', '', '12-revision', '', '', '2012-07-03 11:54:17', '2012-07-03 09:54:17', '', 12, 'http://www.hokerumbygg.se/testsite/nyheter/12-revision/', 0, 'revision', '', 0),
+					(14, 1, '2012-07-03 11:55:14', '2012-07-03 09:55:14', '', 'Om projektet', '', 'publish', 'open', 'open', '', 'om-projektet', '', '', '2012-07-03 11:55:14', '2012-07-03 09:55:14', '', 0, 'http://www.hokerumbygg.se/testsite/?page_id=14', 3, 'page', '', 0),
+					(15, 1, '2012-07-03 11:54:48', '2012-07-03 09:54:48', '', 'Tryggt Byggt', '', 'inherit', 'open', 'open', '', '14-revision', '', '', '2012-07-03 11:54:48', '2012-07-03 09:54:48', '', 14, 'http://www.hokerumbygg.se/testsite/nyheter/14-revision/', 0, 'revision', '', 0),
+					(16, 1, '2012-07-03 11:54:20', '2012-07-03 09:54:20', '', 'Bildgalleri', '', 'inherit', 'open', 'open', '', '12-revision-2', '', '', '2012-07-03 11:54:20', '2012-07-03 09:54:20', '', 12, 'http://www.hokerumbygg.se/testsite/nyheter/12-revision-2/', 0, 'revision', '', 0),
+					(17, 1, '2012-07-03 11:55:38', '2012-07-03 09:55:38', '<h1>Tryggt Byggt</h1>\r\nDuis autem vel eum iriure dolor in hendrerit in vulputate velit esse molestie consequat, vel illum dolore eu feugiat nulla facilisis.\r\n\r\nUt wisi enim ad minim veniam, quis nostrud exerci tation ullamcorper suscipit lobortis nisl ut aliquip ex ea commodo consequat. Duis autem vel eum iriure dolor in hendrerit in vulputate velit esse molestie consequat, vel illum dolore eu feugiat nulla facilisis at vero eros et accumsan et iusto odio dignissim qui blandit praesent luptatum zzril delenit augue duis dolore te feugait nulla facilisi.', 'Tryggt Byggt', '', 'publish', 'open', 'open', '', 'tryggt-byggt', '', '', '2012-07-03 12:11:08', '2012-07-03 10:11:08', '', 0, 'http://www.hokerumbygg.se/testsite/?page_id=17', 5, 'page', '', 0),
+					(18, 1, '2012-07-03 11:55:35', '2012-07-03 09:55:35', '', 'Tryggt Byggt', '', 'inherit', 'open', 'open', '', '17-revision', '', '', '2012-07-03 11:55:35', '2012-07-03 09:55:35', '', 17, 'http://www.hokerumbygg.se/testsite/nyheter/17-revision/', 0, 'revision', '', 0),
+					(19, 1, '2012-07-03 11:55:53', '2012-07-03 09:55:53', '<h1>Så här går det till att\r\nköpa bostadsrätt</h1>\r\n<h2>Att köpa bostadsrätt</h2>\r\nVälkommen till köpskolan; \"Att köpa bostadsrätt\". En bostadsrätt är rätten att nyttja en bostad i obegränsad tid genom andel och medlemskap i en bostadsrättsförening som äger fastigheten. En bostadsrätt är oftast en lägenhet men kan även vara en villa eller ett radhus.\r\n<h2>1. Presentation av projekt</h2>\r\nDu får vid ett möte en information om ett kommande projekt (bostadsrättshus/förening) som ska byggas i framtiden. Du lämnar en intresseanmälan.\r\n<h2>2. Säljstart</h2>\r\nDen mäklare som håller i försäljningen av projektet har mer information om hur vi går till väga med just det projektet DU är intresserad av säljs. Det kan skilja något mellan olika projekt beroende på var i processen vi befinner oss när försäljningen börjar.\r\n<h2>3. Förhandsavtal (Upprättas i de fall då den Ekonomiska planen inte är fastställd i det skedet du bestämmer dig för en lägenhet)</h2>\r\nNär du bestämt dig för att köpa en bostad tecknar vi ett förhandsavtal. Du betalar en förskottsavgift på ca 25 000 kronor och bostaden reserveras för dig. Avtalet är bindande för båda parter under vissa förutsättningar. Skulle förutsättningarna ändras har du i vissa fall rätt att säga upp avtalet och få tillbaka förskottsavgiften inklusive en bestämd ränta. Detta regleras i avtalet mellan parterna. När byggnation påbörjas betalas en handpenning som normalt är 10% av insatsen. Från den summan dras de 25 000 kr som redan har betalats in.\r\n<h2>4. Tillval</h2>\r\nTillvalet ger dig möjlighet att påverka utformningen av din bostad. Du kan bland annat välja på olika ytskikt såsom färger, tapeter, golv, skåpluckor, vitvaror etc. Tillvalen presenteras i kataloger och på en utställningsplats. Vår inredningssäljare hjälper dig att välja och talar om vad dina tillval och ändringar kommer att kosta. I de fall köpet sker under senare delen av byggnationen kan tillvalsmöjligheter vara begränsade.\r\n<h2>5. Byggarbetsplatsbesök</h2>\r\nSe din bostad växa fram! Under byggtiden ordnas normalt tre besök på byggarbetsplatsen för dig som köpare. Vi guidar dig runt överallt där det är möjligt. Av säkerhetsskäl har vi inte möjlighet att ta emot spontana besök på byggarbetsplatsen. Du är dock alltid välkommen att ta kontakt med respektive säljansvarig om du har frågor eller önskemål.\r\n<h2>6. Upplåtelseavtal</h2>\r\nI samband med inflyttning ersätts förhandsavtalet med ett upplåtelseavtal. När detta görs finns en ekonomisk plan som grund för avtalet, vilket garanterar köparen att insatsen inte förändras samt att lägenheten utformas på angivet sätt.\r\n<h2>7. Besiktning</h2>\r\nI god tid före inflyttning blir du inbjuden att delta i slutbesiktningen av din bostad. Då kontrolleras att de tillval du beställt är riktiga och att lägenheten är fri från fel och brister. Besiktningen sker tillsammans med representanter från Hökerum Bygg AB samt en opartisk besiktningsman. De eventuella fel eller brister som konstateras åtgärdas före inflyttning.\r\n<h2>8. Inflyttning</h2>\r\nDagen D! Inför inflyttningen kontaktar vi dig för att planera flytten. Detta för att undvika kaos när alla flyttar in på samma gång. Efter uppvisat kvitto på betald slutlikvid får du nycklarna till bostaden. Du bör nu ha ordnat med hemförsäkring för den nya bostaden.\r\nI bostaden finns en lägenhetspärm där du bland annat hittar skötselinstruktioner för utrustning. På inflyttningsdagen avläses elmätare och ibland även mätare för värme och vatten. Nu är det bara att flytta in och börja bo.\r\n<h2>9. Överlämnande av bostadsrättsförening</h2>\r\nCa ett halvår efter inflyttningen hålls en föreningsstämma där medlemmarna väljer en ny styrelse.\r\nFrån och med nu är föreningen fri att välja t ex förvaltning, el, värme.\r\n<h2>10. Garantibesiktning</h2>\r\nEfter två år sker en sk. garantibesiktning av byggnationen. Här tas alla saker upp som skett med din bostad under garantitiden.\r\nNär besiktningsmannen godkänt garantibesiktningen, dvs. när alla fel och brister är åtgärdade enligt besiktningsprotokollet, övertar bostadsrättsföreningen i stort sett ansvaret för fastigheten och du för lägenheten.\r\n<h2>11. Ansvarstid (år 3-10)</h2>\r\nUnder ansvarstiden ansvarar Hökerum Bygg AB för dolda fel som orsakats genom vårdslöshet under byggnationen. Det gäller således inte fel som beror på slitage eller misskötsel. Vårdslöshet i byggande brukar uttryckas som att utförandet avviker från vad som anses vara fackmässigt utförande.', 'Bostadsrättsskolan', '', 'publish', 'open', 'open', '', 'bostadsrattsskolan', '', '', '2012-07-03 12:11:22', '2012-07-03 10:11:22', '', 0, 'http://www.hokerumbygg.se/testsite/?page_id=19', 6, 'page', '', 0),
+					(20, 1, '2012-07-03 11:55:45', '2012-07-03 09:55:45', '', 'Automatiskt utkast', '', 'inherit', 'open', 'open', '', '19-revision', '', '', '2012-07-03 11:55:45', '2012-07-03 09:55:45', '', 19, 'http://www.hokerumbygg.se/testsite/nyheter/19-revision/', 0, 'revision', '', 0),
+					(21, 1, '2012-07-03 11:53:51', '2012-07-03 09:53:51', '', 'Lägenheterna', '', 'inherit', 'open', 'open', '', '8-revision-2', '', '', '2012-07-03 11:53:51', '2012-07-03 09:53:51', '', 8, 'http://www.hokerumbygg.se/testsite/nyheter/8-revision-2/', 0, 'revision', '', 0),
+					(22, 1, '2012-07-03 11:56:28', '2012-07-03 09:56:28', '<h1>Några vanliga frågor!</h1>\r\n<strong>När vi har sålt tidigare bostadsrättsprojekt i göteborg, Borås, ulricehamn, kinna med flera platser har några frågor varit återkommande. Har ni andra frågor än dessa är ni självklart välkomna med dem till mäklarna på Bjurfors eller till oss på Hökerum Bygg AB direkt.</strong>\r\n<h2>När bestämmer Hökerum Bygg om huset ska byggas?</h2>\r\nNär vi känner att intresset är tillräckligt stort och tillräckligt många lägenheter är sålda. Skulle för få lägenheter säljas och byggnationen inte blir av betalas inbetalda insatser och förskott tillbaka till dem som köpt en lägenhet. De som köper en lägenhet i Brf Ankarparken 1 i Västra Hamnen kommer att få löpande information om projektet.\r\n<h2>Vad händer om någon lägenhet i föreningen förblir osåld?</h2>\r\nHökerum Bygg kommer då att köpa denna/dessa lägenheter av föreningen och äga dem tills vidare. Företaget har då möjlighet att hyra ut lägenheten/lägenheterna under en period.\r\n<h2>Vad händer om den som har köpt en lägenhet avlider innan tillträdet?</h2>\r\nLägenheten ägs då av dödsboet. De har rätt att sälja om lägenheten. Den nya köparen måste sedan godkännas av Bostadsrättsföreningens styrelse.\r\n<h2>Om jag inte väljer att glasa in min altan innan jag köper bostadsrätten, kan jag göra det senare?</h2>\r\nJa, om styrelsen medger det. Föreningen kan genom styrelsen ha synpunkter på vilken typ av inglasning som ska gälla.\r\n<h2>Kan jag flytta väggar och göra om i min lägenhet?</h2>\r\nMycket går att ordna i samband med att inredningsvalen görs. Oftast är sovrumsväggar möjliga att flytta eller ta bort. Det finns ett stort antal andra förändringar som är möjliga. Vi har en prissatt katalog där det finns stora möjligheter att välja exempelvis kakel, klinker, innerdörrar, andra köksmaskiner än de som är standard etc. Det är dock inte möjligt att göra förändringar som har med vatten, avlopp och ventilation att göra. Dessa ledningar går genom schakt som löper genom hela huset. Mer exakt vad som är möjligt att göra i varje lägenhet kan diskuteras med tillvalsansvarig person från Hökerum Bygg AB.\r\n<h2>Vad kostar det att flytta en vägg?</h2>\r\nDetta beror på omfattningen av arbetet. Normal brukar kostnaden hamna på runt 5 000 kronor inklusive flytt av el, omritningar av lägenheten mm. Ett exakt pris ges i samband med mötet med en inredningsansvarig på Hökerum Bygg.\r\n<h2>Garanterar ni insatsen och månadskostnaden?</h2>\r\nÄr du kund i projektet i ett tidigt skede finns finns en kostnadskalkyl som ligger till grund för förhandsavtalet. Denna är granskad och godkänd av intygsgivare utsedda av Boverket. Insatsen och månadskostnaden är senare reglerad genom den ekonomiska planen för (etc).\r\n<h2>Hur fungerar inflyttningen?</h2>\r\nInflyttningen sker under ca. en vecka per hus. Målet är alltid att inte mer än en lägenhet per våningsplan ska ha inflyttning samma dag. Detta för att undvika allt för mycket trängsel i trapphuset. Under denna dag bokas också en träff in med en inflyttningsvärd från Hökerum Bygg. Den här personen visar Er runt i huset och visar på vissa tekniska lösningar i lägenheten.\r\n<h2>När betalas första hyran och insatsen?</h2>\r\nBåde insatsen, eventuella tillval och den första månadsavgiften betalas i samband med tillträdet. Ungefär en månad innan tillträdet kommer fakturorna ut. Observera att insatsen och månadsavgiften betalas direkt till föreningen. Hökerum Bygg fakturerar eventuella tillval.\r\n<h2>Hur väljs styrelsen till föreningen?</h2>\r\nEtt par månader efter inflyttning i husen kallas alla bostadsrättsägare till en föreningsstämma. Detta mötes största uppgift är att utse en valberedning. Efter ytterliggare 6 - 8 veckor kallas man till en ny stämma då den nya styrelsen för föreningen utses. Den som är intresserad av styrelsearbete bör därför påtala det för de personer som sitter i valberedningen.', 'Vanliga frågor och svar', '', 'publish', 'open', 'open', '', 'vanliga-fragor-och-svar', '', '', '2012-07-03 12:09:56', '2012-07-03 10:09:56', '', 0, 'http://www.hokerumbygg.se/testsite/?page_id=22', 7, 'page', '', 0),
+					(23, 1, '2012-07-03 11:56:26', '2012-07-03 09:56:26', '', 'Vanliga frågor och svar', '', 'inherit', 'open', 'open', '', '22-revision', '', '', '2012-07-03 11:56:26', '2012-07-03 09:56:26', '', 22, 'http://www.hokerumbygg.se/testsite/nyheter/22-revision/', 0, 'revision', '', 0),
+					(24, 1, '2012-07-03 11:56:51', '2012-07-03 09:56:51', '<h1>Intresseanmälan</h1>\r\nLåter det intressant? Fyll i dina uppgifter så kontaktar vi dig!', 'Intresseanmälan', '', 'publish', 'open', 'open', '', 'intresseanmalan', '', '', '2012-07-03 12:09:38', '2012-07-03 10:09:38', '', 0, 'http://www.hokerumbygg.se/testsite/?page_id=24', 8, 'page', '', 0),
+					(25, 1, '2012-07-03 11:56:43', '2012-07-03 09:56:43', '', 'Intresseanmälan', '', 'inherit', 'open', 'open', '', '24-revision', '', '', '2012-07-03 11:56:43', '2012-07-03 09:56:43', '', 24, 'http://www.hokerumbygg.se/testsite/nyheter/24-revision/', 0, 'revision', '', 0),
+					(26, 1, '2012-07-03 11:57:20', '2012-07-03 09:57:20', '<h1>Dokument</h1>\r\nUt wisi enim ad minim veniam, quis nostrud exerci tation ullamcorper suscipit lobortis nisl ut aliquip ex ea commodo consequat. Duis autem vel eum iriure dolor in hendrerit in vulputate velit esse molestie consequat, vel illum dolore eu feugiat nulla facilisis at vero eros et accumsan et iusto odio dignissim qui blandit praesent luptatum zzril delenit augue duis dolore te feugait nulla facilisi.\r\n\r\nDuis autem vel eum iriure dolor in hendrerit in vulputate velit esse molestie consequat, vel illum dolore eu feugiat nulla facilisis.', 'Dokument', '', 'publish', 'open', 'open', '', 'dokument', '', '', '2012-07-03 12:11:39', '2012-07-03 10:11:39', '', 0, 'http://www.hokerumbygg.se/testsite/?page_id=26', 10, 'page', '', 0),
+					(27, 1, '2012-07-03 11:57:14', '2012-07-03 09:57:14', '', 'Dokument', '', 'inherit', 'open', 'open', '', '26-revision', '', '', '2012-07-03 11:57:14', '2012-07-03 09:57:14', '', 26, 'http://www.hokerumbygg.se/testsite/nyheter/26-revision/', 0, 'revision', '', 0),
+					(28, 1, '2012-07-03 11:57:30', '2012-07-03 09:57:30', '<h1>Kontakt</h1>\r\nUt wisi enim ad minim veniam, quis nostrud exerci tation ullamcorper suscipit lobortis nisl ut aliquip ex ea commodo consequat. Duis autem vel eum iriure dolor in hendrerit in vulputate velit esse molestie consequat, vel illum dolore eu feugiat nulla facilisis at vero eros et accumsan et iusto odio dignissim qui blandit praesent luptatum zzril delenit augue duis dolore te feugait nulla facilisi.\r\n\r\nDuis autem vel eum iriure dolor in hendrerit in vulputate velit esse molestie consequat, vel illum dolore eu feugiat nulla facilisis.', 'Kontakt', '', 'publish', 'open', 'open', '', 'kontakt', '', '', '2012-07-03 12:11:48', '2012-07-03 10:11:48', '', 0, 'http://www.hokerumbygg.se/testsite/?page_id=28', 11, 'page', '', 0),
+					(29, 1, '2012-07-03 11:57:25', '2012-07-03 09:57:25', '', 'Automatiskt utkast', '', 'inherit', 'open', 'open', '', '28-revision', '', '', '2012-07-03 11:57:25', '2012-07-03 09:57:25', '', 28, 'http://www.hokerumbygg.se/testsite/nyheter/28-revision/', 0, 'revision', '', 0),
+					(30, 1, '2012-07-03 11:58:19', '2012-07-03 09:58:19', '', 'Leva & bo', '', 'publish', 'open', 'open', '', 'leva-bo', '', '', '2012-07-03 11:58:19', '2012-07-03 09:58:19', '', 0, 'http://www.hokerumbygg.se/testsite/?p=30', 1, 'nav_menu_item', '', 0),
+					(31, 1, '2012-07-03 11:58:19', '2012-07-03 09:58:19', ' ', '', '', 'publish', 'open', 'open', '', '31', '', '', '2012-07-03 11:58:19', '2012-07-03 09:58:19', '', 0, 'http://www.hokerumbygg.se/testsite/?p=31', 2, 'nav_menu_item', '', 0);";
+		$result = $wpdb->query($sql);
+		$sql = "INSERT INTO `wp_{$blogID}_posts` (`ID`, `post_author`, `post_date`, `post_date_gmt`, `post_content`, `post_title`, `post_excerpt`, `post_status`, `comment_status`, `ping_status`, `post_password`, `post_name`, `to_ping`, `pinged`, `post_modified`, `post_modified_gmt`, `post_content_filtered`, `post_parent`, `guid`, `menu_order`, `post_type`, `post_mime_type`, `comment_count`)
+				VALUES
+					(32, 1, '2012-07-03 11:58:19', '2012-07-03 09:58:19', ' ', '', '', 'publish', 'open', 'open', '', '32', '', '', '2012-07-03 11:58:19', '2012-07-03 09:58:19', '', 0, 'http://www.hokerumbygg.se/testsite/?p=32', 3, 'nav_menu_item', '', 0),
+					(33, 1, '2012-07-03 11:58:19', '2012-07-03 09:58:19', ' ', '', '', 'publish', 'open', 'open', '', '33', '', '', '2012-07-03 11:58:19', '2012-07-03 09:58:19', '', 0, 'http://www.hokerumbygg.se/testsite/?p=33', 4, 'nav_menu_item', '', 0),
+					(34, 1, '2012-07-03 11:58:19', '2012-07-03 09:58:19', ' ', '', '', 'publish', 'open', 'open', '', '34', '', '', '2012-07-03 11:58:19', '2012-07-03 09:58:19', '', 0, 'http://www.hokerumbygg.se/testsite/?p=34', 5, 'nav_menu_item', '', 0),
+					(35, 1, '2012-07-03 11:58:19', '2012-07-03 09:58:19', ' ', '', '', 'publish', 'open', 'open', '', '35', '', '', '2012-07-03 11:58:19', '2012-07-03 09:58:19', '', 0, 'http://www.hokerumbygg.se/testsite/?p=35', 6, 'nav_menu_item', '', 0),
+					(36, 1, '2012-07-03 11:59:09', '2012-07-03 09:59:09', '', 'Hem', '', 'publish', 'open', 'open', '', 'hem', '', '', '2012-07-03 11:59:09', '2012-07-03 09:59:09', '', 0, 'http://www.hokerumbygg.se/testsite/?p=36', 1, 'nav_menu_item', '', 0),
+					(37, 1, '2012-07-03 11:59:09', '2012-07-03 09:59:09', ' ', '', '', 'publish', 'open', 'open', '', '37', '', '', '2012-07-03 11:59:09', '2012-07-03 09:59:09', '', 0, 'http://www.hokerumbygg.se/testsite/?p=37', 3, 'nav_menu_item', '', 0),
+					(38, 1, '2012-07-03 11:59:09', '2012-07-03 09:59:09', ' ', '', '', 'publish', 'open', 'open', '', '38', '', '', '2012-07-03 11:59:09', '2012-07-03 09:59:09', '', 0, 'http://www.hokerumbygg.se/testsite/?p=38', 4, 'nav_menu_item', '', 0),
+					(39, 1, '2012-07-03 11:59:09', '2012-07-03 09:59:09', '', 'Hökerum Bygg', '', 'publish', 'open', 'open', '', 'hokerum-bygg', '', '', '2012-07-03 11:59:09', '2012-07-03 09:59:09', '', 0, 'http://www.hokerumbygg.se/testsite/?p=39', 2, 'nav_menu_item', '', 0),
+					(40, 1, '2012-07-03 11:59:39', '2012-07-03 09:59:39', ' ', '', '', 'publish', 'open', 'open', '', '40', '', '', '2012-07-03 11:59:39', '2012-07-03 09:59:39', '', 0, 'http://www.hokerumbygg.se/testsite/?p=40', 2, 'nav_menu_item', '', 0),
+					(41, 1, '2012-07-03 11:59:39', '2012-07-03 09:59:39', ' ', '', '', 'publish', 'open', 'open', '', '41', '', '', '2012-07-03 11:59:39', '2012-07-03 09:59:39', '', 0, 'http://www.hokerumbygg.se/testsite/?p=41', 1, 'nav_menu_item', '', 0),
+					(42, 1, '2012-07-03 11:56:05', '2012-07-03 09:56:05', '', 'Lägenheterna', '', 'inherit', 'open', 'open', '', '8-revision-3', '', '', '2012-07-03 11:56:05', '2012-07-03 09:56:05', '', 8, 'http://www.hokerumbygg.se/testsite/nyheter/8-revision-3/', 0, 'revision', '', 0),
+					(43, 1, '2012-07-03 11:56:51', '2012-07-03 09:56:51', '', 'Intresseanmälan', '', 'inherit', 'open', 'open', '', '24-revision-2', '', '', '2012-07-03 11:56:51', '2012-07-03 09:56:51', '', 24, 'http://www.hokerumbygg.se/testsite/nyheter/24-revision-2/', 0, 'revision', '', 0),
+					(44, 1, '2012-07-03 11:56:28', '2012-07-03 09:56:28', '', 'Vanliga frågor och svar', '', 'inherit', 'open', 'open', '', '22-revision-2', '', '', '2012-07-03 11:56:28', '2012-07-03 09:56:28', '', 22, 'http://www.hokerumbygg.se/testsite/nyheter/22-revision-2/', 0, 'revision', '', 0),
+					(45, 1, '2012-07-03 11:52:46', '2012-07-03 09:52:46', '', 'Leva och bo', '', 'inherit', 'open', 'open', '', '6-revision-2', '', '', '2012-07-03 11:52:46', '2012-07-03 09:52:46', '', 6, 'http://www.hokerumbygg.se/testsite/nyheter/6-revision-2/', 0, 'revision', '', 0),
+					(46, 1, '2012-07-03 11:55:21', '2012-07-03 09:55:21', '', 'Bildgalleri', '', 'inherit', 'open', 'open', '', '12-revision-3', '', '', '2012-07-03 11:55:21', '2012-07-03 09:55:21', '', 12, 'http://www.hokerumbygg.se/testsite/nyheter/12-revision-3/', 0, 'revision', '', 0),
+					(47, 1, '2012-07-03 11:55:38', '2012-07-03 09:55:38', '', 'Tryggt Byggt', '', 'inherit', 'open', 'open', '', '17-revision-2', '', '', '2012-07-03 11:55:38', '2012-07-03 09:55:38', '', 17, 'http://www.hokerumbygg.se/testsite/nyheter/17-revision-2/', 0, 'revision', '', 0),
+					(48, 1, '2012-07-03 11:55:53', '2012-07-03 09:55:53', '', 'Bostadsrättsskolan', '', 'inherit', 'open', 'open', '', '19-revision-2', '', '', '2012-07-03 11:55:53', '2012-07-03 09:55:53', '', 19, 'http://www.hokerumbygg.se/testsite/nyheter/19-revision-2/', 0, 'revision', '', 0),
+					(49, 1, '2012-07-03 11:57:20', '2012-07-03 09:57:20', '', 'Dokument', '', 'inherit', 'open', 'open', '', '26-revision-2', '', '', '2012-07-03 11:57:20', '2012-07-03 09:57:20', '', 26, 'http://www.hokerumbygg.se/testsite/nyheter/26-revision-2/', 0, 'revision', '', 0),
+					(50, 1, '2012-07-03 11:57:30', '2012-07-03 09:57:30', '', 'Kontakt', '', 'inherit', 'open', 'open', '', '28-revision-2', '', '', '2012-07-03 11:57:30', '2012-07-03 09:57:30', '', 28, 'http://www.hokerumbygg.se/testsite/nyheter/28-revision-2/', 0, 'revision', '', 0);";
+		$result = $wpdb->query($sql);
+		$sql = "INSERT INTO `wp_{$blogID}_postmeta` (`meta_id`, `post_id`, `meta_key`, `meta_value`)
+				VALUES
+					(7, 6, '_edit_last', '1'),
+					(8, 6, '_edit_lock', '1341310136:1'),
+					(9, 6, '_wp_page_template', 'default'),
+					(10, 8, '_edit_last', '1'),
+					(11, 8, '_edit_lock', '1341310030:1'),
+					(12, 10, '_edit_last', '1'),
+					(13, 10, '_edit_lock', '1341309129:1'),
+					(14, 12, '_edit_last', '1'),
+					(15, 12, '_edit_lock', '1341310146:1'),
+					(16, 14, '_edit_last', '1'),
+					(17, 14, '_edit_lock', '1341309201:1'),
+					(18, 12, '_wp_page_template', 'default'),
+					(19, 17, '_edit_last', '1'),
+					(20, 17, '_edit_lock', '1341310155:1'),
+					(21, 19, '_edit_last', '1'),
+					(22, 19, '_edit_lock', '1341310174:1'),
+					(23, 8, '_wp_page_template', 'default'),
+					(24, 22, '_edit_last', '1'),
+					(25, 22, '_edit_lock', '1341310123:1'),
+					(26, 24, '_edit_last', '1'),
+					(27, 24, '_edit_lock', '1341310076:1'),
+					(28, 26, '_edit_last', '1'),
+					(29, 26, '_edit_lock', '1341310187:1'),
+					(30, 28, '_edit_last', '1'),
+					(31, 28, '_edit_lock', '1341310195:1'),
+					(32, 30, '_menu_item_type', 'post_type'),
+					(33, 30, '_menu_item_menu_item_parent', '0'),
+					(34, 30, '_menu_item_object_id', '6'),
+					(35, 30, '_menu_item_object', 'page'),
+					(36, 30, '_menu_item_target', ''),
+					(37, 30, '_menu_item_classes', 'a:1:{i:0;s:0:\"\";}'),
+					(38, 30, '_menu_item_xfn', ''),
+					(39, 30, '_menu_item_url', ''),
+					(91, 36, '_menu_item_classes', 'a:1:{i:0;s:0:\"\";}'),
+					(41, 31, '_menu_item_type', 'post_type'),
+					(42, 31, '_menu_item_menu_item_parent', '0'),
+					(43, 31, '_menu_item_object_id', '8'),
+					(44, 31, '_menu_item_object', 'page'),
+					(45, 31, '_menu_item_target', ''),
+					(46, 31, '_menu_item_classes', 'a:1:{i:0;s:0:\"\";}'),
+					(47, 31, '_menu_item_xfn', ''),
+					(48, 31, '_menu_item_url', ''),
+					(90, 36, '_menu_item_target', ''),
+					(50, 32, '_menu_item_type', 'post_type'),
+					(51, 32, '_menu_item_menu_item_parent', '0'),
+					(52, 32, '_menu_item_object_id', '14'),
+					(53, 32, '_menu_item_object', 'page'),
+					(54, 32, '_menu_item_target', ''),
+					(55, 32, '_menu_item_classes', 'a:1:{i:0;s:0:\"\";}'),
+					(56, 32, '_menu_item_xfn', ''),
+					(57, 32, '_menu_item_url', ''),
+					(89, 36, '_menu_item_object', 'custom'),
+					(59, 33, '_menu_item_type', 'post_type'),
+					(60, 33, '_menu_item_menu_item_parent', '0'),
+					(61, 33, '_menu_item_object_id', '12'),
+					(62, 33, '_menu_item_object', 'page'),
+					(63, 33, '_menu_item_target', ''),
+					(64, 33, '_menu_item_classes', 'a:1:{i:0;s:0:\"\";}'),
+					(65, 33, '_menu_item_xfn', ''),
+					(66, 33, '_menu_item_url', ''),
+					(88, 36, '_menu_item_object_id', '36'),
+					(68, 34, '_menu_item_type', 'post_type'),
+					(69, 34, '_menu_item_menu_item_parent', '0'),
+					(70, 34, '_menu_item_object_id', '17'),
+					(71, 34, '_menu_item_object', 'page'),
+					(72, 34, '_menu_item_target', ''),
+					(73, 34, '_menu_item_classes', 'a:1:{i:0;s:0:\"\";}'),
+					(74, 34, '_menu_item_xfn', ''),
+					(75, 34, '_menu_item_url', ''),
+					(87, 36, '_menu_item_menu_item_parent', '0'),
+					(77, 35, '_menu_item_type', 'post_type'),
+					(78, 35, '_menu_item_menu_item_parent', '0'),
+					(79, 35, '_menu_item_object_id', '19'),
+					(80, 35, '_menu_item_object', 'page'),
+					(81, 35, '_menu_item_target', ''),
+					(82, 35, '_menu_item_classes', 'a:1:{i:0;s:0:\"\";}'),
+					(83, 35, '_menu_item_xfn', ''),
+					(84, 35, '_menu_item_url', ''),
+					(86, 36, '_menu_item_type', 'custom'),
+					(92, 36, '_menu_item_xfn', ''),
+					(93, 36, '_menu_item_url', 'http://www.hokerumbygg.se/testsite/'),
+					(125, 40, '_menu_item_object', 'page'),
+					(95, 37, '_menu_item_type', 'post_type'),
+					(96, 37, '_menu_item_menu_item_parent', '0'),
+					(97, 37, '_menu_item_object_id', '24'),
+					(98, 37, '_menu_item_object', 'page'),
+					(99, 37, '_menu_item_target', ''),
+					(100, 37, '_menu_item_classes', 'a:1:{i:0;s:0:\"\";}'),
+					(101, 37, '_menu_item_xfn', ''),
+					(102, 37, '_menu_item_url', ''),
+					(123, 40, '_menu_item_menu_item_parent', '0'),
+					(104, 38, '_menu_item_type', 'post_type'),
+					(105, 38, '_menu_item_menu_item_parent', '0'),
+					(106, 38, '_menu_item_object_id', '28'),
+					(107, 38, '_menu_item_object', 'page'),
+					(108, 38, '_menu_item_target', ''),
+					(109, 38, '_menu_item_classes', 'a:1:{i:0;s:0:\"\";}'),
+					(110, 38, '_menu_item_xfn', ''),
+					(111, 38, '_menu_item_url', ''),
+					(122, 40, '_menu_item_type', 'post_type'),
+					(113, 39, '_menu_item_type', 'custom'),
+					(114, 39, '_menu_item_menu_item_parent', '0'),
+					(115, 39, '_menu_item_object_id', '39'),
+					(116, 39, '_menu_item_object', 'custom'),
+					(117, 39, '_menu_item_target', ''),
+					(118, 39, '_menu_item_classes', 'a:1:{i:0;s:0:\"\";}'),
+					(119, 39, '_menu_item_xfn', ''),
+					(120, 39, '_menu_item_url', 'http://www.hokerumbygg.se'),
+					(124, 40, '_menu_item_object_id', '22'),
+					(126, 40, '_menu_item_target', ''),
+					(127, 40, '_menu_item_classes', 'a:1:{i:0;s:0:\"\";}'),
+					(128, 40, '_menu_item_xfn', ''),
+					(129, 40, '_menu_item_url', '');";
+		$result = $wpdb->query($sql);
+		$sql = "INSERT INTO `wp_{$blogID}_postmeta` (`meta_id`, `post_id`, `meta_key`, `meta_value`)
+				VALUES
+					(131, 41, '_menu_item_type', 'post_type'),
+					(132, 41, '_menu_item_menu_item_parent', '0'),
+					(133, 41, '_menu_item_object_id', '26'),
+					(134, 41, '_menu_item_object', 'page'),
+					(135, 41, '_menu_item_target', ''),
+					(136, 41, '_menu_item_classes', 'a:1:{i:0;s:0:\"\";}'),
+					(137, 41, '_menu_item_xfn', ''),
+					(138, 41, '_menu_item_url', '');";
+		$result = $wpdb->query($sql);
+		
+		// Add taxonomy stuff
+		$sql = "INSERT INTO `wp_{$blogID}_term_relationships` (`object_id`, `term_taxonomy_id`, `term_order`)
+				VALUES
+					(36, 4, 0),
+					(31, 3, 0),
+					(34, 3, 0),
+					(32, 3, 0),
+					(33, 3, 0),
+					(35, 3, 0),
+					(30, 3, 0),
+					(39, 4, 0),
+					(37, 4, 0),
+					(38, 4, 0),
+					(41, 5, 0),
+					(40, 5, 0);";
+		$result = $wpdb->query($sql);
+		
+		// Add that installation has been done
+		$sql = "INSERT INTO hb_installed (`blog_id`, `created`)
+				VALUES ($blogID, NOW())";
+		$result = $wpdb->query($sql);
+		
+		// Redirect to 
+		header("Location: {$redirectURL}&success=true");
+		exit;
+	
+	}
+
+	// Logotype upload
+	if (isset($_POST['upload-logotype'])) {
+	
+		global $wpdb;
+	
+		$path = dirname(dirname(dirname(__FILE__))) . '/blogs.dir/' . $wpdb->blogid . '/user/';
+		$file = $_FILES['logotype'];
+		$ext = pathinfo($file['name'], PATHINFO_EXTENSION);
+		$allowedTypes = array('jpg', 'jpeg', 'gif', 'png');
+	
+		// If any errors during upload
+		if ($file['error'] != UPLOAD_ERR_OK) {
+			header("Location: admin.php?page=hb-project-images");
+			exit;
+		}
+		
+		// If incorrect file extension
+		if (!in_array($ext, $allowedTypes)) {
+			header("Location: admin.php?page=hb-project-images");
+			exit;
+		}
+		
+		// If user folder doesn't exist
+		if (!is_dir($path)) {
+			mkdir($path, 0777, true);
+		}
+		
+		// Move file into place
+		move_uploaded_file($file['tmp_name'], $path . 'logo.' . $ext);
+		
+		header("Location: admin.php?page=hb-project-images");
+		exit;
+	
+	}
+
+	// Header upload
+	if (isset($_POST['upload-header'])) {
+	
+		global $wpdb;
+	
+		$path = dirname(dirname(dirname(__FILE__))) . '/blogs.dir/' . $wpdb->blogid . '/user/';
+		$file = $_FILES['header'];
+		$ext = pathinfo($file['name'], PATHINFO_EXTENSION);
+		$allowedTypes = array('jpg', 'jpeg', 'gif', 'png');
+	
+		// If any errors during upload
+		if ($file['error'] != UPLOAD_ERR_OK) {
+			header("Location: admin.php?page=hb-project-images");
+			exit;
+		}
+		
+		// If incorrect file extension
+		if (!in_array($ext, $allowedTypes)) {
+			header("Location: admin.php?page=hb-project-images");
+			exit;
+		}
+		
+		// If user folder doesn't exist
+		if (!is_dir($path)) {
+			mkdir($path, 0777, true);
+		}
+		
+		// Move file into place
+		move_uploaded_file($file['tmp_name'], $path . 'header.' . $ext);
+		
+		header("Location: admin.php?page=hb-project-images");
+		exit;
+	
+	}
+
+	// Left highlight upload
+	if (isset($_POST['upload-leftpuff'])) {
+	
+		global $wpdb;
+	
+		$path = dirname(dirname(dirname(__FILE__))) . '/blogs.dir/' . $wpdb->blogid . '/user/';
+		$file = $_FILES['leftpuff'];
+		$ext = pathinfo($file['name'], PATHINFO_EXTENSION);
+		$allowedTypes = array('jpg', 'jpeg', 'gif', 'png');
+	
+		// If any errors during upload
+		if ($file['error'] != UPLOAD_ERR_OK) {
+			header("Location: admin.php?page=hb-project-images");
+			exit;
+		}
+		
+		// If incorrect file extension
+		if (!in_array($ext, $allowedTypes)) {
+			header("Location: admin.php?page=hb-project-images");
+			exit;
+		}
+		
+		// If user folder doesn't exist
+		if (!is_dir($path)) {
+			mkdir($path, 0777, true);
+		}
+		
+		// Move file into place
+		move_uploaded_file($file['tmp_name'], $path . 'leftpuff.' . $ext);
+		
+		header("Location: admin.php?page=hb-project-images");
+		exit;
+	
+	}
+
+	// Apartment highlight upload
+	if (isset($_POST['upload-aptpuff'])) {
+	
+		global $wpdb;
+	
+		$path = dirname(dirname(dirname(__FILE__))) . '/blogs.dir/' . $wpdb->blogid . '/user/';
+		$file = $_FILES['aptpuff'];
+		$ext = pathinfo($file['name'], PATHINFO_EXTENSION);
+		$allowedTypes = array('jpg', 'jpeg', 'gif', 'png');
+	
+		// If any errors during upload
+		if ($file['error'] != UPLOAD_ERR_OK) {
+			header("Location: admin.php?page=hb-project-images");
+			exit;
+		}
+		
+		// If incorrect file extension
+		if (!in_array($ext, $allowedTypes)) {
+			header("Location: admin.php?page=hb-project-images");
+			exit;
+		}
+		
+		// If user folder doesn't exist
+		if (!is_dir($path)) {
+			mkdir($path, 0777, true);
+		}
+		
+		// Move file into place
+		move_uploaded_file($file['tmp_name'], $path . 'aptpuff.' . $ext);
+		
+		header("Location: admin.php?page=hb-project-images");
+		exit;
+	
+	}
+
+	// Document highlight upload
+	if (isset($_POST['upload-docpuff'])) {
+	
+		global $wpdb;
+	
+		$path = dirname(dirname(dirname(__FILE__))) . '/blogs.dir/' . $wpdb->blogid . '/user/';
+		$file = $_FILES['docpuff'];
+		$ext = pathinfo($file['name'], PATHINFO_EXTENSION);
+		$allowedTypes = array('jpg', 'jpeg', 'gif', 'png');
+	
+		// If any errors during upload
+		if ($file['error'] != UPLOAD_ERR_OK) {
+			header("Location: admin.php?page=hb-project-images");
+			exit;
+		}
+		
+		// If incorrect file extension
+		if (!in_array($ext, $allowedTypes)) {
+			header("Location: admin.php?page=hb-project-images");
+			exit;
+		}
+		
+		// If user folder doesn't exist
+		if (!is_dir($path)) {
+			mkdir($path, 0777, true);
+		}
+		
+		// Move file into place
+		move_uploaded_file($file['tmp_name'], $path . 'docpuff.' . $ext);
+		
+		header("Location: admin.php?page=hb-project-images");
+		exit;
+	
+	}
+
+	// Background image upload
+	if (isset($_POST['upload-bgimage'])) {
+	
+		global $wpdb;
+	
+		$path = dirname(dirname(dirname(__FILE__))) . '/blogs.dir/' . $wpdb->blogid . '/user/';
+		$file = $_FILES['bgimage'];
+		$ext = pathinfo($file['name'], PATHINFO_EXTENSION);
+		$allowedTypes = array('jpg', 'jpeg', 'gif', 'png');
+	
+		// If any errors during upload
+		if ($file['error'] != UPLOAD_ERR_OK) {
+			header("Location: admin.php?page=hb-project-images");
+			exit;
+		}
+		
+		// If incorrect file extension
+		if (!in_array($ext, $allowedTypes)) {
+			header("Location: admin.php?page=hb-project-images");
+			exit;
+		}
+		
+		// If user folder doesn't exist
+		if (!is_dir($path)) {
+			mkdir($path, 0777, true);
+		}
+		
+		// Move file into place
+		move_uploaded_file($file['tmp_name'], $path . 'bgimage.' . $ext);
+		
+		header("Location: admin.php?page=hb-project-images");
+		exit;
+	
+	}
+
+	// Info highlight upload
+	if (isset($_POST['upload-infopuff'])) {
+	
+		global $wpdb;
+	
+		$path = dirname(dirname(dirname(__FILE__))) . '/blogs.dir/' . $wpdb->blogid . '/user/';
+		$file = $_FILES['infopuff'];
+		$ext = pathinfo($file['name'], PATHINFO_EXTENSION);
+		$allowedTypes = array('jpg', 'jpeg', 'gif', 'png');
+	
+		// If any errors during upload
+		if ($file['error'] != UPLOAD_ERR_OK) {
+			header("Location: admin.php?page=hb-project-images");
+			exit;
+		}
+		
+		// If incorrect file extension
+		if (!in_array($ext, $allowedTypes)) {
+			header("Location: admin.php?page=hb-project-images");
+			exit;
+		}
+		
+		// If user folder doesn't exist
+		if (!is_dir($path)) {
+			mkdir($path, 0777, true);
+		}
+		
+		// Move file into place
+		move_uploaded_file($file['tmp_name'], $path . 'infopuff.' . $ext);
+		
+		header("Location: admin.php?page=hb-project-images");
+		exit;
+	
+	}
+	
+	// Remove logotype
+	if (isset($_POST['delete-logotype'])) {
+	
+		global $wpdb;
+		
+		$filepath = dirname(dirname(dirname(__FILE__))) . '/blogs.dir/' . $wpdb->blogid . '/user/' . $_POST['filename'];
+		
+		unlink($filepath);
+		
+		header("Location: admin.php?page=hb-project-images");
+		exit;
+	
+	}
+	
+	// Remove header
+	if (isset($_POST['delete-header'])) {
+	
+		global $wpdb;
+		
+		$filepath = dirname(dirname(dirname(__FILE__))) . '/blogs.dir/' . $wpdb->blogid . '/user/' . $_POST['filename'];
+		
+		unlink($filepath);
+		
+		header("Location: admin.php?page=hb-project-images");
+		exit;
+	
+	}
+
+	// Remove left highlight
+	if (isset($_POST['delete-leftpuff'])) {
+	
+		global $wpdb;
+		
+		$filepath = dirname(dirname(dirname(__FILE__))) . '/blogs.dir/' . $wpdb->blogid . '/user/' . $_POST['filename'];
+		
+		unlink($filepath);
+		
+		header("Location: admin.php?page=hb-project-images");
+		exit;
+	
+	}
+	
+	// Remove apartment highlight
+	if (isset($_POST['delete-aptpuff'])) {
+	
+		global $wpdb;
+		
+		$filepath = dirname(dirname(dirname(__FILE__))) . '/blogs.dir/' . $wpdb->blogid . '/user/' . $_POST['filename'];
+		
+		unlink($filepath);
+		
+		header("Location: admin.php?page=hb-project-images");
+		exit;
+	
+	}
+	
+	// Remove brochure highlight
+	if (isset($_POST['delete-docpuff'])) {
+	
+		global $wpdb;
+		
+		$filepath = dirname(dirname(dirname(__FILE__))) . '/blogs.dir/' . $wpdb->blogid . '/user/' . $_POST['filename'];
+		
+		unlink($filepath);
+		
+		header("Location: admin.php?page=hb-project-images");
+		exit;
+	
+	}
+	
+	// Remove info highlight
+	if (isset($_POST['delete-infopuff'])) {
+	
+		global $wpdb;
+		
+		$filepath = dirname(dirname(dirname(__FILE__))) . '/blogs.dir/' . $wpdb->blogid . '/user/' . $_POST['filename'];
+		
+		unlink($filepath);
+		
+		header("Location: admin.php?page=hb-project-images");
+		exit;
+	
+	}
+	
+	// Remove brochure highlight
+	if (isset($_POST['delete-bgimage'])) {
+	
+		global $wpdb;
+		
+		$filepath = dirname(dirname(dirname(__FILE__))) . '/blogs.dir/' . $wpdb->blogid . '/user/' . $_POST['filename'];
+		
+		unlink($filepath);
+		
+		header("Location: admin.php?page=hb-project-images");
+		exit;
+	
+	}
+
+	// Import apartments
+	if (isset($_POST['import-apartments'])) {
+	
+		global $wpdb;
+	
+		$file = $_FILES['csv'];
+		$ext = pathinfo($file['name'], PATHINFO_EXTENSION);
+		$url = get_bloginfo('wpurl').'/';
+	
+		// If any errors during upload
+		if ($file['error'] != UPLOAD_ERR_OK) {
+			header("Location: admin.php?page=hb-project-import");
+			exit;
+		}
+		
+		// If incorrect file extension
+		if ($ext != 'csv') {
+			header("Location: admin.php?page=hb-project-import");
+			exit;
+		}
+		
+		// Read file
+		$apartments = array();
+		$fh = fopen($file['tmp_name'], 'r');
+		
+		$etapp = $_POST['etapp'];
+		
+		// Parse each apartment row
+		while ($row = fgetcsv($fh)) {
+		
+			$apt = array();
+			
+			list($apt['nr'], $apt['vaning']) = explode('/', $row[0]);
+			$apt['rok'] = trim($row[1]);
+			$apt['yta'] = trim($row[2]);
+			$apt['balkong'] = trim($row[3]);
+			$apt['insats'] = preg_replace('/[^\d]/', '', trim($row[4]));
+			$apt['manadsavgift'] = preg_replace('/[^\d]/', '', trim($row[5]));
+			$apt['bokostnad'] = preg_replace('/[^\d]/', '', trim($row[6]));
+			
+			$apartments[] = $apt;
+		
+		}
+		
+		fclose($fh);
+		
+		// Enter information in database
+		foreach ($apartments as $apt) {
+			
+			$sql = "INSERT INTO `wp_{$wpdb->blogid}_posts` (`post_author`, `post_date`, `post_date_gmt`, `post_content`, `post_title`, `post_excerpt`, `post_status`, `comment_status`, `ping_status`, `post_password`, `post_name`, `to_ping`, `pinged`, `post_modified`, `post_modified_gmt`, `post_content_filtered`, `post_parent`, `menu_order`, `post_type`, `post_mime_type`, `comment_count`)
+VALUES
+	(1, '2012-04-18 11:47:08', '2012-04-18 11:47:08', '', '{$apt['nr']}', '', 'publish', 'closed', 'closed', '', '{$apt['nr']}', '', '', '2012-04-18 12:56:54', '2012-04-18 12:56:54', '', 0, 0, 'lagenhet', '', 0)";
+			$wpdb->query($sql);
+			
+			$id = $wpdb->insert_id;
+	
+			$sql = "UPDATE wp_{$wpdb->blogid}_posts
+					SET guid = '{$url}?post_type=lagenhet&p={$id}'
+					WHERE ID = {$id}";
+			$wpdb->query($sql);
+			
+			$sql = "INSERT INTO wp_{$wpdb->blogid}_postmeta (post_id, meta_key, meta_value)
+								VALUES ({$id}, 'apartment-status', 'Ledig')";
+			$wpdb->query($sql);
+			
+			$sql = "INSERT INTO wp_{$wpdb->blogid}_postmeta (post_id, meta_key, meta_value)
+								VALUES ({$id}, 'apartment-floor', '{$apt['vaning']}')";
+			$wpdb->query($sql);
+			
+			$sql = "INSERT INTO wp_{$wpdb->blogid}_postmeta (post_id, meta_key, meta_value)
+								VALUES ({$id}, 'apartment-rooms', '{$apt['rok']}')";
+			$wpdb->query($sql);
+			
+			$sql = "INSERT INTO wp_{$wpdb->blogid}_postmeta (post_id, meta_key, meta_value)
+								VALUES ({$id}, 'apartment-size', '{$apt['yta']}')";
+			$wpdb->query($sql);
+			
+			$sql = "INSERT INTO wp_{$wpdb->blogid}_postmeta (post_id, meta_key, meta_value)
+								VALUES ({$id}, 'apartment-deposit', '{$apt['insats']}')";
+			$wpdb->query($sql);
+			
+			$sql = "INSERT INTO wp_{$wpdb->blogid}_postmeta (post_id, meta_key, meta_value)
+								VALUES ({$id}, 'apartment-fee', '{$apt['manadsavgift']}')";
+			$wpdb->query($sql);
+			
+			$sql = "INSERT INTO wp_{$wpdb->blogid}_postmeta (post_id, meta_key, meta_value)
+								VALUES ({$id}, 'apartment-balcony', '{$apt['balkong']}')";
+			$wpdb->query($sql);
+			
+			$sql = "INSERT INTO wp_{$wpdb->blogid}_postmeta (post_id, meta_key, meta_value)
+								VALUES ({$id}, 'apartment-stage', '{$etapp}')";
+			$wpdb->query($sql);
+			
+			$sql = "INSERT INTO wp_{$wpdb->blogid}_postmeta (post_id, meta_key, meta_value)
+								VALUES ({$id}, 'apartment-planning', '')";
+			$wpdb->query($sql);
+			
+			$sql = "INSERT INTO wp_{$wpdb->blogid}_postmeta (post_id, meta_key, meta_value)
+								VALUES ({$id}, 'apartment-other', '')";
+			$wpdb->query($sql);
+		
+		}
+		
+		header("Location: admin.php?page=hb-project-import&apts=".sizeof($apartments));
+		
+		exit;
+	
+	}
+
+}
+
+function options_page() {
+
+	$title = get_bloginfo('name');
+
+	if (current_user_can('manage_options')) {
+		add_menu_page( $title, $title, 'manage_options', 'hb-project-general', 'project_options_general' );
+		add_submenu_page( 'hb-project-general', 'Allmänt', 'Allmänt', 'manage_options', 'hb-project-general', 'project_options_general' );
+		add_submenu_page( 'hb-project-general', 'Faktarutan', 'Faktarutan', 'manage_options', 'hb-project-factbox', 'project_options_factbox' );
+		add_submenu_page( 'hb-project-general', 'Bilder', 'Bilder', 'manage_options', 'hb-project-images', 'project_options_images' );
+		add_submenu_page( 'hb-project-general', 'Intresseanmälningar', 'Intresseanmälningar', 'manage_options', 'hb-project-interest', 'project_options_interest' );
+		add_submenu_page( 'hb-project-general', 'Importera lägenheter', 'Importera lägenheter', 'manage_options', 'hb-project-import', 'project_options_import' );
+		add_submenu_page( 'hb-project-general', 'Initiering', 'Initiering', 'manage_options', 'hb-project-init', 'project_options_init' );
+	} else {
+		add_menu_page( 'Intresseanmälan', 'Intresseanmälan', 'manage_interests', 'hb-project-interest', 'project_options_interest' );
+	}
+	
+	add_action( 'admin_init', 'register_project_info' );
+
+}
+
+function register_project_info() {
+
+	register_setting( 'project-general', 'general-footer-text' );
+	register_setting( 'project-general', 'general-interest-email' );
+	register_setting( 'project-general', 'general-google-map' );
+	register_setting( 'project-general', 'general-project-status' );
+	register_setting( 'project-general', 'general-google-analytics' );
+	register_setting( 'project-general', 'general-background-color' );
+
+	register_setting( 'project-factbox', 'factbox-city' );
+	register_setting( 'project-factbox', 'factbox-address' );
+	register_setting( 'project-factbox', 'factbox-houses' );
+	register_setting( 'project-factbox', 'factbox-apartments' );
+	register_setting( 'project-factbox', 'factbox-sizeapt' );
+	register_setting( 'project-factbox', 'factbox-balconies' );
+	register_setting( 'project-factbox', 'factbox-status' );
+	register_setting( 'project-factbox', 'factbox-movein' );
+	register_setting( 'project-factbox', 'factbox-deposit' );
+	register_setting( 'project-factbox', 'factbox-fee' );
+	register_setting( 'project-factbox', 'factbox-roomcount' );
+	
+	register_setting( 'project-images', 'images-infopuff-link' );
+	
+}
+
+
+function register_my_menus() {
+	
+	register_nav_menu( 'header', __( 'Sidhuvud' ) );
+	register_nav_menu( 'main-menu', __( 'Huvudmeny' ) );
+	//register_nav_menu( 'submenu', __( 'Undersidesmeny' ) );
+
+}
+
+function findUserImages() {
+
+	global $wpdb;
+	
+	$path = dirname(dirname(dirname(__FILE__))) . '/blogs.dir/' . $wpdb->blogid . '/user/';
+	$existingImages = array();
+
+	if (!is_dir($path))
+		return array();
+
+	// Scan contents
+	$dir = array_slice(scandir($path), 2);
+	foreach ($dir as $file) {
+	
+		$filename = pathinfo($file, PATHINFO_FILENAME);
+		
+		$existingImages[$filename] = $file;
+	
+	}
+	
+	$existingImages['blogid'] = $wpdb->blogid;
+	
+	return $existingImages;
+
+}
+
+function build_taxonomies() {
+
+	register_taxonomy( 'planlosning', array('lagenhet'), array( 'hierarchical' => true, 'label' => 'Planlösning', 'query_var' => true, 'rewrite' => array('slug' => 'planlosning') ) );
+
+}
+
+function getPostImages($postID) {
+
+	$images = array();
+	$dbImages =& get_children("post_type=attachment&post_mime_type=image&post_parent={$postID}&orderby=menu_order&order=asc");
+	
+	foreach ($dbImages as $img) {
+	
+		$images[$img->post_title][] = array('id' => $img->ID, 'guid' => $img->guid, 'desc' => $img->post_excerpt);
+
+	}
+	
+	if (sizeof($images) === 0)
+		return false;
+	    
+	return $images;
+
+}
+
+function getRealImagePath($url) {
+
+	global $wpdb, $current_blog;
+	
+	$url = str_replace(array(get_bloginfo('wpurl'), 'http://www.hokerumbygg.se/'.str_replace('/', '', HB_SITEPATH)), '', $url);
+	$url = '/wp-content/blogs.dir/'.$wpdb->blogid.$url;
+
+	return $url;
+
+}
+
+function change_wp_title($title) {
+
+	if (is_singular('lagenhet'))
+		return $title . 'Lägenhet | ';
+		
+	return $title;
+
+}
+
+function change_order_post_types($posttypes) {
+
+	$posttypes = array_merge($posttypes, array('lagenhet', 'frontbild'));
+
+	return $posttypes;
+
+}
+
+function change_order_title() {
+
+	return 'Ordning';
+
+}
+
+function do_stuff() {
+
+	//$role = get_role('broker');
+
+}
+
+// Define path constant
+$sql = "SELECT path
+		FROM wp_blogs
+		WHERE blog_id = {$wpdb->blogid}";
+define('HB_SITEPATH', $wpdb->get_var($sql));
+
+
+add_action( 'init', 'build_taxonomies', 0 );
+add_action( 'init', 'receive_form_posts' );
+add_action( 'init', 'register_my_menus' );
+add_action( 'init', 'register_post_types' );
+add_action( 'admin_menu', 'options_page' );
+add_action( 'save_post', 'save_meta_box' );
+
+add_action( 'admin_init', 'do_stuff' );
+
+add_filter( 'wp_title', 'change_wp_title' );
+add_filter( 'cmspo_post_types', 'change_order_post_types' );
+add_filter( 'cmspo_page_label', 'change_order_title' );

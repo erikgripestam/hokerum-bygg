@@ -1,0 +1,32 @@
+footer.main {
+	bottom: 0;
+	left: 50%;
+	margin-left: -1280px;
+	position: fixed;
+	width: 2560px;
+	z-index: 3;
+}
+
+	footer.main p {
+		bottom: 0;
+		color: #fff;
+		font-size: .9em;
+		font-weight: normal;
+		left: 0;
+		margin: auto;
+		position: absolute;
+		right: 0;
+		text-align: center;
+		width: 900px;
+	}
+	
+.siluett-padding {
+	height: 325px;
+}
+
+.siluett {
+}
+
+	.siluett img {
+		width: 100%;
+	}

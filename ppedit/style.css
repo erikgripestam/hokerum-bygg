@@ -1,0 +1,42 @@
+<style>
+    body, th, td {
+        font-family: Verdana, sans-serif;
+        font-size: 0.8em;
+    }
+    input, textarea {
+        font-family: Verdana, sans-serif;
+        font-size: 1em;
+    }
+    .hdr {
+        color: blue;
+        font-size: 1em;
+        font-weight: bold;
+        text-align: center;
+    }
+    .hedit {
+        background-color: #F0F0F0;
+    }
+    .hedit td {
+        padding: 5px;
+        background-color: #E0E0E0;
+    }
+    .hedit th {
+        padding: 5px;
+        background-color: #C0B9C0;
+    }
+    .vedit {
+        background-color: #F0F0F0;
+    }
+    .vedit td {
+        padding: 10px;
+        padding-left:  15px;
+        background-color: #E0E0E0;
+    }
+    .vedit th {
+        padding: 10px;
+        padding-right: 15px;
+        text-align: right;
+        background-color: #C0B9C0;
+        font-weight: normal;
+    }
+</style>

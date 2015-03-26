@@ -1,0 +1,127 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
+<HTML>
+<HEAD>
+<TITLE> Hökerum Bygg AB </TITLE>
+<link REL=STYLESHEET TYPE="text/css" HREF="../styles.css">
+</HEAD>
+
+<script>
+function submitForm(){
+
+	var mailForm = document.mailForm;
+
+    if(mailForm.namn.value == ""){
+		alert("Namn måste fyllas i.");
+		return;
+	}else if(mailForm.adress.value == ""){
+		alert("Adress måste fyllas i.");
+		return;
+	}else if(mailForm.nummer.value == ""){
+		alert("Telefonnumer måste fyllas i.");
+		return;
+	}else if(mailForm.from.value == ""){
+		alert("Epostadress måste fyllas i.");
+		return;
+	}else if(mailForm.meddelande.value == ""){
+		alert("Meddelande måste fyllas i.");
+		return;
+	}
+	
+	if(checkEmail(mailForm.from.value)==false){
+		alert("Du har angivit en ogiltig epostadress. Kontrollera den angivna adressen!");
+		return;
+	}
+
+	mailForm.submit();
+
+}
+
+function checkEmail(val) {
+	if (/^\w+([\.-]?\w+)*@\w+([\.-]?\w+)*(\.\w{2,3})+$/.test(val)){
+	return (true);
+	}
+	return (false);
+}
+
+</script>
+
+<BODY>
+
+<div id="contentHeader">&nbsp;&nbsp;<span id="headerText">Felanmälan - hyresrätter</span>&nbsp;&nbsp;</div> 
+
+<table border="0" id="tbl">
+
+<tr height="45">
+<td width="330"></td>
+<td width="40"></td>
+<td width="430"></td>
+</tr>
+
+
+<tr valign="top"><td>
+	<table border="0" cellpadding="0" cellspacing="0" width="100%">
+		<tr>
+			<td valign="top" width="100%">
+				<table border="0" bgcolor="#ffffff" cellpadding="4" cellspacing="0" width="100%" rules="none">
+				  <tr VALIGN="TOP">
+						<td width="100%" class="infoText">
+						Maila gärna felanmälan till oss via formuläret här bredvid. 
+						<br><br>
+						Det går också bra att ringa under vår telefontid, vardagar mellan kl 07.00 och 09.00, <br> tel 0321-278 40.
+						<br><br>
+						Vid akuta problem i våra fastigheter (som ej kan vänta tills nästa dag eller tills helgen är över) finns möjligheten att ringa till Securitas Larmtjänst som i sin tur kontaktar berörda hantverkare. Tel 031-80 14 50.
+						</td>
+				   </tr>
+				</table>
+			</td>
+		</tr>
+	</table>
+	</td>
+	<td></td>
+	<td align="right">
+
+<!-- Du måste göra en ändring då du har laddat upp denna fil på våran utvecklingsmiljö.
+Det du måste göra just nu är att ändra form-tagen från:
+<FORM ACTION="/cgi-bin/formmailer" METHOD="POST">
+till: -->
+
+<FORM name="mailForm" ACTION="http://www.hokerumbygg.se/cgi-bin/formmailer" METHOD="POST" > 
+
+<!-- Om du sedan tänker koppla din domän till utvecklingsmiljön direkt får du ändra denna länk igen.
+Då skall den se ut på följande sätt:
+<FORM name="mailForm" ACTION="http://www.web.internet.telia.com/www.hokerumbygg.se/cgi-bin/formmailer" METHOD="POST">  -->
+
+
+<!-- <FORM ACTION="/cgi-bin/formmailer" METHOD="POST"> -->
+<!-- <input type="hidden" name="to" value="linda@hokerumbygg.se"> -->
+<input type="hidden" name="to" value="irene@hokerumbygg.se">
+<input type="hidden" name="successurl" value="http://www.hokerumbygg.se/tack.htm"> 
+<input type="hidden" name="failureurl" value="http://www.hokerumbygg.se/felifylld.htm">
+<!-- <input type="hidden" name="successurl" value="http://tiw-pro.web.internet.telia.com/~1312347/lgh/tack.htm"> 
+<input type="hidden" name="failureurl" value="http://tiw-pro.web.internet.telia.com/~1312347/lgh/felifylld.htm"> -->
+
+<input type="hidden" name="subject" value="Felanmälan lägenhet">
+
+
+<table>
+<tr><td align="right" class="infoText">Namn:</td><td align="left"><input type="text" name="namn" size="50"></td></tr>
+<tr><td align="right" class="infoText">Adress:</td><td align="left"><input type="text" name="adress" size="50"></td></tr>
+<tr><td align="right" class="infoText">Telefonnummer:</td><td align="left"><input type="text" name="nummer" size="50"></td></tr>
+<tr><td align="right" class="infoText">Epostadress:</td><td align="left"><input type="text" name="from" size="50"></td></tr>
+<tr><td align="right" class="infoText">Meddelande:</td><td align="left"><textarea name="meddelande" rows="7" cols="38"></textarea></td></tr>
+<tr><td colspan="2" align="right"><input type="button" value="Skicka" onclick="submitForm();"></td></tr>
+</table>
+
+
+</FORM>
+
+
+</td></tr></table>
+
+</BODY>
+
+<script>
+	parent.setContentHeight(document.getElementById("tbl").offsetHeight);
+</script>
+
+</HTML>
