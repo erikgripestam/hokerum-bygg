@@ -1,5 +1,5 @@
 .idea
-
+*.timthumb.txt
 *.log
 sitemap.xml
 sitemap.xml.gz
