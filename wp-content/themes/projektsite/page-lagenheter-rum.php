@@ -17,8 +17,40 @@ if ($count == 0) {
 	exit;
 }
 
+// Get apartment list setting, basically decide what status an apartment
+// can have and still be shown
+$apt_list_setting = get_option('general-apt-show-status') ? get_option('general-apt-show-status') : 'all';
+
 // Get apartments from database
-$apts = new WP_Query('post_type=lagenhet&orderby=title&order=asc&posts_per_page=-1&meta_key=apartment-rooms&meta_value='.$size);
+switch ($apt_list_setting) {
+
+	case 'all':
+		$apts = new WP_Query('post_type=lagenhet&orderby=title&order=asc&posts_per_page=-1&meta_key=apartment-rooms&meta_value='.$size);
+		break;
+		
+	case 'free-booked';
+		$args = array(
+			'post_type' => 'lagenhet',
+			'orderby' => 'title',
+			'order' => 'asc',
+			'posts_per_page' => -1,
+			'meta_query' => array(
+				array(
+					'key' => 'apartment-status',
+					'compare' => 'IN',
+					'value' => 'Ledig,Bokad'
+				),
+				array(
+					'key' => 'apartment-rooms',
+					'compare' => '=',
+					'value' => $size
+				)	
+			)
+		);
+		$apts = new WP_Query($args);
+		break;
+
+}
 
 // Group by planning
 $aptPlans = array();

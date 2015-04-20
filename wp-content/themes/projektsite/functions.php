@@ -224,7 +224,8 @@ function project_options_general() {
 	);
 	
 	$status = get_option('general-project-status');
-
+	$apt_list_setting = get_option('general-apt-show-status') ? get_option('general-apt-show-status') : 'all';
+	
 	?>
 	<div class="wrap">
 	
@@ -272,6 +273,12 @@ function project_options_general() {
 					<option value="<?php echo $key; ?>"<?php if ($status == $key): ?> selected="selected"<?php endif; ?>><?php echo $value; ?></option>
 					<?php endforeach; ?>
 				</select>
+			</p>
+			
+			<p>
+				<strong style="display: block; padding-bottom: .25em;">Lägenhetslista</strong>
+				<input type="radio" name="general-apt-show-status" value="all"<?php if ($apt_list_setting == 'all'): ?> checked="checked"<?php endif; ?> /> Visa alla &nbsp;
+				<input type="radio" name="general-apt-show-status" value="free-booked"<?php if ($apt_list_setting == 'free-booked'): ?> checked="checked"<?php endif; ?> /> Visa lediga och bokade
 			</p>
 			
 			<p>
@@ -1617,6 +1624,7 @@ function register_project_info() {
 	register_setting( 'project-general', 'general-project-status' );
 	register_setting( 'project-general', 'general-google-analytics' );
 	register_setting( 'project-general', 'general-background-color' );
+	register_setting( 'project-general', 'general-apt-show-status' );
 
 	register_setting( 'project-factbox', 'factbox-city' );
 	register_setting( 'project-factbox', 'factbox-address' );

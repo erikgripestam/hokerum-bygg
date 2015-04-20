@@ -7,9 +7,31 @@ if (isset($_GET['sid'])) {
 
 global $wpdb;
 
-// Get apartments from database
-$apts = new WP_Query('post_type=lagenhet&orderby=title&order=asc&posts_per_page=-1');
+// Get apartment list setting, basically decide what status an apartment
+// can have and still be shown
+$apt_list_setting = get_option('general-apt-show-status') ? get_option('general-apt-show-status') : 'all';
 
+// Get apartments from database
+switch ($apt_list_setting) {
+
+	case 'all':
+		$apts = new WP_Query('post_type=lagenhet&orderby=title&order=asc&posts_per_page=-1');
+		break;
+		
+	case 'free-booked';
+		$args = array(
+			'post_type' => 'lagenhet',
+			'orderby' => 'title',
+			'order' => 'asc',
+			'posts_per_page' => -1,
+			'meta_key' => 'apartment-status',
+			'meta_compare' => 'IN',
+			'meta_value' => 'Ledig,Bokad'
+		);
+		$apts = new WP_Query($args);
+		break;
+
+}
 
 
 // Get the unique apartment layouts (rooms)				
