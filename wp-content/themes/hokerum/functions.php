@@ -808,37 +808,54 @@ function hb_options_stats() {
 	global $wpdb;
 
     // Add blog_id to wp_hidden_stats_site
-    if(isset($_GET['hide-blog-id'])) {
+    if(isset($_GET['hide-blog-id']) && isset($_GET['stage-nr'])) {
 
         $blog_id =  $_GET['hide-blog-id'];
+        $stage_nr =  $_GET['stage-nr'];
 
-        $exists = $wpdb->get_var($wpdb->prepare('SELECT COUNT(*) FROM wp_hidden_stats_site WHERE blog_id = %d', $blog_id));
+        $exists = $wpdb->get_var($wpdb->prepare('SELECT COUNT(*) FROM wp_hidden_stats_site WHERE blog_id = %d AND stage_nr = %d', $blog_id, $stage_nr));
         if($exists == 0) {
             $wpdb->insert(
                 'wp_hidden_stats_site',
                 array(
-                    'blog_id' => $blog_id
+                    'blog_id' => $blog_id,
+                    'stage_nr' => $stage_nr
                 )
             );
         }
     }
+	
+	// Get project that we should hide stats for
+	$hide_stats = array();
+	$sql = "SELECT blog_id, stage_nr
+			FROM wp_hidden_stats_site
+			ORDER BY blog_id, stage_nr";
+	$results = $wpdb->get_results($sql);
+	foreach ($results as $r) {
+		$hide_stats[] = $r->blog_id . ':' . $r->stage_nr;
+	}
 
-	$sql = "SELECT blog_id
-			FROM wp_blogs
-			WHERE blog_id != 1
-			AND wp_blogs.blog_id NOT IN (SELECT blog_id FROM (wp_hidden_stats_site))
-			ORDER BY blog_id";
+	// Get apartment projects, exclude those that have been marked as hidden
+	$sql = "SELECT b.blog_id
+			FROM wp_blogs b
+			WHERE b.blog_id != 1
+			ORDER BY b.blog_id";
 	$results = $wpdb->get_results($sql);
 	
+	// Get apartments for above projects
 	$apartments = array();
+	$project_ids = array();
 	foreach ($results as $r) {
 	
-		$sql = "SELECT p.post_name namn, pm.meta_value status, pm2.meta_value insats
+		$project_ids[] = $r->blog_id;
+		
+		$sql = "SELECT p.post_name namn, pm.meta_value status, pm2.meta_value insats, pm3.meta_value stage
 				FROM wp_{$r->blog_id}_posts p
 				JOIN wp_{$r->blog_id}_postmeta pm ON p.ID = pm.post_ID
 				JOIN wp_{$r->blog_id}_postmeta pm2 ON p.ID = pm2.post_ID
+				JOIN wp_{$r->blog_id}_postmeta pm3 ON p.ID = pm3.post_ID
 				WHERE p.post_type = 'lagenhet' AND (p.post_status = 'publish' OR p.post_status = 'draft')
-					  AND pm.meta_key = 'apartment-status' AND pm2.meta_key = 'apartment-deposit'";
+					  AND pm.meta_key = 'apartment-status' AND pm2.meta_key = 'apartment-deposit' AND pm3.meta_key = 'apartment-stage'";
 		$apts = $wpdb->get_results($sql);
 		
 		$apartments[$r->blog_id]['apts'] = $apts;
@@ -850,46 +867,71 @@ function hb_options_stats() {
 		
 	}
 	
+	// Get amount of stages for project
+	$project_stages = array();
+	foreach ($project_ids as $pid) {
+	
+		$sql = "SELECT option_value
+				FROM wp_{$pid}_options
+				WHERE option_name = 'factbox-stages'";
+		$stages = $wpdb->get_var($sql);
+		
+		if (!$stages) {
+			$sql = "SELECT DISTINCT COALESCE(NULLIF(meta_value, ''),'1') as p
+					FROM wp_{$pid}_postmeta
+					WHERE meta_key = 'apartment-stage'";
+			$stages = $wpdb->get_results($sql);
+			
+			$project_stages[$pid] = sizeof($stages);
+		} else
+			$project_stages[$pid] = $stages;
+	
+	}
+	
+	// Create statistics
 	foreach ($apartments as $key => $apt) {
         
-		$sold = 0;
-		$reserved = 0;
-		$free = 0;
-		$totalFee = 0;
-		$soldFee = 0;
+        $aptcount = array();
+		$sold = array();
+		$reserved = array();
+		$free = array();
+		$totalFee = array();
+		$soldFee = array();
+
+        
+        for ($i=0; $i<$project_stages[$key]; $i++) {
+        	$aptcount[$i] = 0;
+			$sold[$i] = 0;
+			$reserved[$i] = 0;
+			$free[$i] = 0;
+			$totalFee[$i] = 0;
+			$soldFee[$i] = 0;
+		}
 
         // Get blog details
         $blog_details = (get_blog_details($key));
         $domain = get_domain_mapped_url($blog_details->blog_id);
 
-        $sql = "SELECT p.post_name namn, pm.meta_value status, pm2.meta_value insats
-				FROM wp_{$r->blog_id}_posts p
-				JOIN wp_{$r->blog_id}_postmeta pm ON p.ID = pm.post_ID
-				JOIN wp_{$r->blog_id}_postmeta pm2 ON p.ID = pm2.post_ID
-				WHERE p.post_type = 'lagenhet' AND (p.post_status = 'publish' OR p.post_status = 'draft')
-					  AND pm.meta_key = 'apartment-status' AND pm2.meta_key = 'apartment-deposit'";
-        $apts = $wpdb->get_results($sql);
-
-        //echo get_original_url($blog_details->siteurl, $blog_details->blog_id);
-        //echo '<br/>';
-
-
 		foreach ($apt['apts'] as $a) {
+		
+			$stage = (empty($a->stage) || !$a->stage) ? 1 : $a->stage;
 			
 			switch ($a->status) {
 				case 'Såld':
-					$sold++;
-					$soldFee = $soldFee + $a->insats;
+					$sold[$stage-1]++;
+					$soldFee[$stage-1] = $soldFee[$stage-1] + $a->insats;
 					break;
 				case 'Bokad':
-					$reserved++;
+					$reserved[$stage-1]++;
 					break;
 				case 'Ledig':
-					$free++;
+					$free[$stage-1]++;
 					break;
 			}
 			
-			$totalFee = $totalFee + $a->insats;
+			$totalFee[$stage-1] = $totalFee[$stage-1] + $a->insats;
+			
+			$aptcount[$stage-1]++;
 			
 		}
 
@@ -897,12 +939,14 @@ function hb_options_stats() {
             'id' =>  $blog_details->blog_id,
             'url' => $domain
         );
+        $apartments[$key]['stages'] = $project_stages[$key];
 		$apartments[$key]['info'] = array(
 			'sold' => $sold,
 			'reserved' => $reserved,
 			'free' => $free,
 			'totalFee' => $totalFee,
-			'soldFee' => $soldFee
+			'soldFee' => $soldFee,
+			'aptcount' => $aptcount
 		);
 	
 	}
@@ -943,25 +987,60 @@ function hb_options_stats() {
 			</thead>
 			
 			<tbody>
-				<?php $counter=1; foreach ($apartments as $apt): ?>
-				<tr class="<?php if ($counter%2 == 0): ?>even<?php else: ?>odd<?php endif; ?>">
-					<td> <a href="<?php echo $apt['site']['url']; ?>/lagenheter" target="_blank"><?php echo $apt['name']; ?></a></td>
-					<td align="center"><?php echo sizeof($apt['apts']); ?></td>
-					<td align="center"><?php echo $apt['info']['sold']; ?></td>
-					<td align="right"><?php echo round(($apt['info']['sold'] / sizeof($apt['apts']))*100); ?>%</td>
-					<td align="center"><?php echo $apt['info']['reserved']; ?></td>
-					<td align="center"><?php echo $apt['info']['free']; ?></td>
-					<td align="right"><?php echo number_format($apt['info']['totalFee'], 0, '', ' '); ?> kr</td>
-					<td align="right"><?php echo number_format($apt['info']['soldFee'], 0, '', ' '); ?> kr</td>
-					<td align="right"><?php echo round(($apt['info']['soldFee'] / $apt['info']['totalFee'])*100); ?>%</td>
-                    <td align="right"><a href="<?php echo admin_url('admin.php?page=hb-options-stats&hide-blog-id=' .  $apt['site']['id']);?>">Göm</a></td>
-				</tr>
-				<?php $counter++; endforeach; ?>
+				<?php $counter=1; foreach ($apartments as $project_id => $project): $found = false; ?>
+					<?php for ($i=0; $i<$project_stages[$project_id]; $i++): if (!in_array($project_id.':'.($i+1), $hide_stats)): ?>
+					<tr class="<?php if ($counter%2 == 0): ?>even<?php else: ?>odd<?php endif; ?>">
+						<td> <a href="<?php echo $project['site']['url']; ?>/lagenheter" target="_blank"><?php echo $project['name']; ?><?php if ($project_stages[$project_id] > 1): ?>, etapp <?php echo ($i+1); ?><?php endif; ?></a></td>
+						<td align="center"><?php echo $project['info']['aptcount'][$i]; ?></td>
+						<td align="center"><?php echo $project['info']['sold'][$i]; ?></td>
+						<td align="right"><?php echo round(($project['info']['sold'][$i] / $project['info']['aptcount'][$i])*100); ?>%</td>
+						<td align="center"><?php echo $project['info']['reserved'][$i]; ?></td>
+						<td align="center"><?php echo $project['info']['free'][$i]; ?></td>
+						<td align="right"><?php echo number_format($project['info']['totalFee'][$i], 0, '', ' '); ?> kr</td>
+						<td align="right"><?php echo number_format($project['info']['soldFee'][$i], 0, '', ' '); ?> kr</td>
+						<td align="right"><?php echo round(($project['info']['soldFee'][$i] / $project['info']['totalFee'][$i])*100); ?>%</td>
+	                    <td align="right"><a class="hide-stats" href="<?php echo admin_url('admin.php?page=hb-options-stats&hide-blog-id=' .  $project['site']['id'] . '&stage-nr=' . ($i+1));?>">Göm</a></td>
+					</tr>
+					<?php $found = true; endif; endfor; ?>
+				<?php if ($found) $counter++; endforeach; ?>
 			</tbody>
 		
 		</table>
 		
-	</div>	
+	</div>
+	<script type="text/javascript">
+	(function($) {
+
+		$.fn.hideStats = function() {
+		
+			var links = this;
+			
+			if (links.size() > 0)
+				init();
+				
+			function init() {
+			
+				links.click(hideProject);
+			
+			}
+			
+			function hideProject(e) {
+			
+				if (!confirm('Vill du verkligen gömma statistik för detta projekt?'))
+					e.preventDefault();
+				
+			}
+			
+		}
+		
+		$(function() {
+		
+			$('a.hide-stats').hideStats();
+		
+		});
+	
+	})(jQuery);
+	</script>
 	<?php
 
 }

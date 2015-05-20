@@ -80,8 +80,12 @@ $(function() {
                 null
             ],
             'fnDrawCallback': function() {
-                HB.apartmentFilter.aptRows = $('.apartment-list tbody tr');
-                HB.apartmentFilter.oddEvenAfterFilter();
+            	
+            	for (var i=0; i<HB.apartmentFilter.stages; i++) {	
+	                HB.apartmentFilter.aptRows[i] = $('.apartment-list').eq(i).find('tbody tr');
+	                HB.apartmentFilter.oddEvenAfterFilter(i);
+                }
+            
             }
         });
 	}
@@ -189,6 +193,7 @@ HB.aptGroupGallery.init = function() {
 	this.imageContainers.each(function() {
 		
 		var container = $(this);
+		var infoContainer = container.next();
 		var images = container.find('img').hide();
 		var imageCount = images.size();
 		
@@ -206,6 +211,7 @@ HB.aptGroupGallery.init = function() {
 		navContainer.html(navHtml);
 		
 		navContainer.find('li:first').addClass('active');
+		infoContainer.find('.plan').hide().eq(0).show();
 		
 	});
 	
@@ -232,6 +238,7 @@ HB.aptGroupGallery.init = function() {
 				onSlideChangeEnd: function(swiper) {
 				
 					lis.removeClass('active').eq(swiper.activeIndex).addClass('active');
+					obj.closest('.apartment-group').find('.plan').hide().eq(swiper.activeIndex).show();
 				
 				}
 			});
@@ -244,16 +251,18 @@ HB.aptGroupGallery.init = function() {
 		this.apartmentGroups.find('li').click(function() {
 		
 			var obj = $(this);
+			var index = obj.index()
 			
 			if (obj.hasClass('active'))
 				return false;
 		
-			var apts = obj.closest('.images').find('img').hide().eq(obj.index()).show().data('apts');
+			obj.closest('.images').find('img').hide().eq(index).show();
 			obj.siblings().removeClass('active');
 			obj.addClass('active');
-			obj.closest('.images').find('span').html(apts);
 			
-			obj.closest('.images').data('active', obj.index());
+			obj.closest('.images').data('active', index);
+			
+			obj.closest('.apartment-group').find('.plan').hide().eq(index).show();
 		
 		});
 	
@@ -377,124 +386,141 @@ HB.apartmentFilter = function() {
 
 HB.apartmentFilter.init = function() {
 
-	this.roomsCheckboxes = $('input.filter-rooms');
-	this.allCheckbox = $('input.filter-all');
-	this.statusCheckbox = $('input.filter-status');
-	this.aptRows = $('.apartment-list tbody tr');
+	this.stages = $('.apartment-list').size();
+	this.roomsCheckboxes = [];
+	this.allCheckbox = [];
+	this.statusCheckbox = [];
+	this.aptRows = [];
 
-	this.checked = 0;
-	this.checkCount = this.roomsCheckboxes.size();
-	this.status = false;
+	this.checked = [];
+	this.checkCount = [];
+	this.status = [];
 	this.rooms = [];
-	this.selector;
+	this.selector = [];
 
-	// Bind rooms selectors
-	this.roomsCheckboxes.click(function(e) { HB.apartmentFilter.filterRooms(e, this); });
-	this.allCheckbox.click(function(e) { HB.apartmentFilter.filterRooms(e, this); });
-	this.statusCheckbox.click(function(e) { HB.apartmentFilter.toggleStatus(); });
+	$('.apartment-list').each(function(index, obj) {
+	
+		// Init vars
+		HB.apartmentFilter.roomsCheckboxes[index] = $('input.filter-rooms', obj);
+		HB.apartmentFilter.allCheckbox[index] = $('input.filter-all', obj);
+		HB.apartmentFilter.statusCheckbox[index] = $('input.filter-status', obj);
+		HB.apartmentFilter.aptRows[index] = $('tbody tr', obj);
+	
+		HB.apartmentFilter.checked[index] = 0;
+		HB.apartmentFilter.checkCount[index] = HB.apartmentFilter.roomsCheckboxes[index].size();
+		HB.apartmentFilter.status[index] = false;
+		HB.apartmentFilter.rooms[index] = [];
+		HB.apartmentFilter[index] = '';
+
+		// Bind rooms selectors
+		HB.apartmentFilter.roomsCheckboxes[index].click(function(e) { HB.apartmentFilter.filterRooms(index, e, this); });
+		HB.apartmentFilter.allCheckbox[index].click(function(e) { HB.apartmentFilter.filterRooms(index, e, this); });
+		HB.apartmentFilter.statusCheckbox[index].click(function(e) { HB.apartmentFilter.toggleStatus(index); });
+		
+	});
 
 }
 
-HB.apartmentFilter.filterRooms = function(e, obj) {
+HB.apartmentFilter.filterRooms = function(stage, e, checkbox) {
 
-	var obj = $(obj);
+	var checkbox = $(checkbox);
 
 	// If pressing show all apartments
-	if (obj.hasClass('filter-all')) {
-		this.roomsCheckboxes.removeAttr('checked');
-		this.checked = 0;
-		this.rooms = [];
+	if (checkbox.hasClass('filter-all')) {
+		this.roomsCheckboxes[stage].removeAttr('checked');
+		this.checked[stage] = 0;
+		this.rooms[stage] = [];
 		
-		if (!this.allCheckbox[0].checked)
+		if (!this.allCheckbox[stage][0].checked)
 			e.preventDefault();
 		
-		this.aptRows.show();
+		this.aptRows[stage].show();
 	}
 	
 	// If selecting with room count
-	if (obj.hasClass('filter-rooms')) {
+	if (checkbox.hasClass('filter-rooms')) {
 	
 		// If checking or unchecking
-		if (obj[0].checked) {
-			this.checked++;
-			this.rooms.push(obj.data('rooms'));
+		if (checkbox[0].checked) {
+			this.checked[stage]++;
+			this.rooms[stage].push(checkbox.data('rooms'));
 		} else {
-			this.checked--;
+			this.checked[stage]--;
 			
-			if (this.checked == 0)
-				this.rooms = [];
+			if (this.checked[stage] == 0)
+				this.rooms[stage] = [];
 			else {
 			
 				var tempRooms = [];
-				var roomVal = obj.data('rooms');
+				var roomVal = checkbox.data('rooms');
 				
-				for (var i=0; i<this.rooms.length; i++) {
+				for (var i=0; i<this.rooms[stage].length; i++) {
 					if (this.rooms[i] != roomVal)
 						tempRooms.push(this.rooms[i]);
 				}
 				
-				this.rooms = tempRooms;
+				this.rooms[stage] = tempRooms;
 			
 			}
 		}
 			
 		// If none are checked or all, check show all
-		if (this.checked == this.checkCount || this.checked == 0) {
-			this.roomsCheckboxes.removeAttr('checked');
-			this.allCheckbox.attr('checked', 'checked');
+		if (this.checked[stage] == this.checkCount[stage] || this.checked[stage] == 0) {
+			this.roomsCheckboxes[stage].removeAttr('checked');
+			this.allCheckbox[stage].attr('checked', 'checked');
 			
-			this.checked = 0;
-			this.rooms = [];
+			this.checked[stage] = 0;
+			this.rooms[stage] = [];
 			
-			this.aptRows.show();
+			this.aptRows[stage].show();
 		}
 		
 		// If inbetween, remove show all checking and filter apartments
-		if (this.checked > 0 && this.checked < this.checkCount) {
-			this.allCheckbox.removeAttr('checked');
+		if (this.checked[stage] > 0 && this.checked[stage] < this.checkCount[stage]) {
+			this.allCheckbox[stage].removeAttr('checked');
 			
-			this.selector = [];
-			for (var i=0; i<this.rooms.length; i++)
-				this.selector.push('tr.rooms-'+this.rooms[i]);
-			this.selector = this.selector.join();
+			this.selector[stage] = [];
+			for (var i=0; i<this.rooms[stage].length; i++)
+				this.selector[stage].push('tr.rooms-'+this.rooms[stage][i]);
+			this.selector[stage] = this.selector[stage].join();
 			
-			this.aptRows.hide();
-			$(this.selector).show();
+			this.aptRows[stage].hide();
+			this.aptRows[stage].filter(this.selector[stage]).show();
 		}
 	
 	}
 		
-	if (this.status)
-	    this.aptRows.not('.status-ledig').hide();
+	if (this.status[stage])
+	    this.aptRows[stage].not('.status-ledig').hide();
 	
-	this.oddEvenAfterFilter();
+	this.oddEvenAfterFilter(stage);
 
 }
 
-HB.apartmentFilter.toggleStatus = function() {
+HB.apartmentFilter.toggleStatus = function(stage) {
 
-	this.status = !this.status;
+	this.status[stage] = !this.status[stage];
 	
-	if (this.status) {
-		this.aptRows.not('.status-ledig').hide();
+	if (this.status[stage]) {
+		this.aptRows[stage].not('.status-ledig').hide();
 	} else {
 		
-		this.aptRows.hide();
+		this.aptRows[stage].hide();
 		
-		if (this.checked > 0 && this.checked < this.checkCount)
-			$(this.selector).show();
+		if (this.checked[stage] > 0 && this.checked[stage] < this.checkCount[stage])
+			$(this.selector[stage]).show();
 		else
-			this.aptRows.show();
+			this.aptRows[stage].show();
 		
 	}
 	
-	this.oddEvenAfterFilter();
+	this.oddEvenAfterFilter(stage);
 
 }
 
-HB.apartmentFilter.oddEvenAfterFilter = function() {
+HB.apartmentFilter.oddEvenAfterFilter = function(stage) {
 	
-	this.aptRows.removeClass('odd even').not(':hidden').addClass(function(index, oldClass) {
+	this.aptRows[stage].removeClass('odd even').not(':hidden').addClass(function(index, oldClass) {
 		
 		if (((index+1) % 2) == 0)
 			return 'even';

@@ -10,7 +10,8 @@ $slogan = get_bloginfo('description');
 // Alternative stylesheets
 $path = dirname(dirname(dirname(dirname(__FILE__)))) . '/assets/projektsite/css/';
 $cssPath = $path . $wpdb->blogid . '.css';
-$fontsCssPath = $path . '/fonts/' . $wpdb->blogid . '.css';
+$mediaqueriesCssPath = $path . 'mediaqueries-' . $wpdb->blogid . '.css';
+$fontsCssPath = $path . 'fonts/' . $wpdb->blogid . '.css';
 
 // Search for background color
 $bgColor = get_option('general-background-color');
@@ -44,12 +45,12 @@ if (is_dir($path)) {
 	<title><?php wp_title('|', true, 'right'); ?><?php bloginfo('name'); ?></title>
 	<?php endif; ?>
 	<meta name="description" content="<?php echo $slogan; ?>">
-	<link rel="stylesheet" href="/assets/projektsite/css/style.css?v=2">
 	<link rel="stylesheet" href="/assets/main/css/font-awesome.min.css">
-	<?php if (file_exists($cssPath)): ?><link rel="stylesheet" type="text/css" href="/assets/projektsite/css/fonts/<?php echo $wpdb->blogid; ?>.css" media="all" /><?php endif; ?>
+	<link rel="stylesheet" href="/assets/projektsite/css/style.css?v=2">
+	<link rel="stylesheet" type="text/css" href="/assets/projektsite/css/mediaqueries.css" media="all" />
+	<?php if (file_exists($fontsCssPath)): ?><link rel="stylesheet" type="text/css" href="/assets/projektsite/css/fonts/<?php echo $wpdb->blogid; ?>.css" media="all" /><?php endif; ?>
 	<?php if (file_exists($cssPath)): ?><link rel="stylesheet" type="text/css" href="/assets/projektsite/css/<?php echo $wpdb->blogid; ?>.css" media="all" /><?php endif; ?>
-	<?php if (file_exists($cssPath)): ?><link rel="stylesheet" type="text/css" href="/assets/projektsite/css/mediaqueries.css" media="all" /><?php endif; ?>
-	<?php if (file_exists($cssPath)): ?><link rel="stylesheet" type="text/css" href="/assets/projektsite/css/mediaqueries-<?php echo $wpdb->blogid; ?>.css" media="all" /><?php endif; ?>
+	<?php if (file_exists($mediaqueriesCssPath)): ?><link rel="stylesheet" type="text/css" href="/assets/projektsite/css/mediaqueries-<?php echo $wpdb->blogid; ?>.css" media="all" /><?php endif; ?>
 	<?php if (!empty($bgColor) && !isset($existingImages['bgimage'])): ?>
 	<style type="text/css">
 	body {

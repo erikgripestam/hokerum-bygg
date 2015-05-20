@@ -2,6 +2,111 @@ window.log = function f(){ log.history = log.history || []; log.history.push(arg
 (function(a){function b(){}for(var c="assert,count,debug,dir,dirxml,error,exception,group,groupCollapsed,groupEnd,info,log,markTimeline,profile,profileEnd,time,timeEnd,trace,warn".split(","),d;!!(d=c.pop());){a[d]=a[d]||b;}})
 (function(){try{console.log();return window.console;}catch(a){return (window.console={});}}());
 
+(function($) {
+
+	$.fn.factsStageSelect = function() {
+	
+		var container = this;
+		
+		var factContainers,
+			factSelectors;
+		
+		if (container.size() > 0)
+			init();
+			
+		function init() {
+			
+			// Vars
+			factContainers = container.find('.quick-facts p');
+			factSelectors = container.find('.fact-stage-select a');
+			
+			// State
+			factSelectors.eq(0).addClass('active');
+			factContainers.hide().eq(0).show();
+			
+			// Events
+			factSelectors.click(selectFactStage);
+		
+		}
+		
+		function selectFactStage(e) {
+		
+			e.preventDefault();
+			
+			var index = $(this).index();
+			
+			factContainers.hide().eq(index).show();
+			factSelectors.removeClass('active').eq(index).addClass('active');
+		
+		}
+	
+	}
+	
+	$(function() {
+	
+		$('section.fact-box').factsStageSelect();
+	
+	});
+
+})(jQuery);
+
+(function($) {
+
+	$.fn.stageSelector = function() {
+	
+		var selectors = this;
+		
+		var stages,
+			apartments;
+		
+		if (selectors.size() > 0)
+			init();
+			
+		function init() {
+			
+			// Vars
+			apartments = $('tr.apartment');
+		
+		
+			// Methods
+			selectors.change(updateSelected);
+	
+		}
+		
+		function updateApartments() {
+		
+			apartments.show();
+			
+			apartments.not(stages.join(',')).hide();
+		
+		}
+		
+		function updateSelected() {
+			
+			var selected = selectors.filter(':checked');
+			
+			stages = [];
+			
+			selected.each(function() {
+			
+				stages.push('.' + $(this).data('stage'));
+			
+			});
+			
+			updateApartments();
+		
+		}
+	
+	}
+	
+	$(function() {
+	
+		$('.stage-selector').stageSelector();;
+		
+	});
+
+})(jQuery);
+
 /*
  * Swiper 2.6.1
  * Mobile touch slider and framework with hardware accelerated transitions

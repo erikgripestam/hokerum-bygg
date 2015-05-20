@@ -1,0 +1,21 @@
+.stage-data ul {
+	border-bottom: 1px solid #bbb;
+	overflow: auto;
+}
+
+	.stage-data ul li {
+		background: #eee;
+		cursor: pointer;
+		float: left;
+		margin: 0;
+		margin-right: .5em;
+		padding: .65em 2em;
+	}
+	
+	.stage-data ul li:hover {
+		background: #ddd;
+	}
+	
+	.stage-data ul li.active {
+		background: #ccc;
+	}

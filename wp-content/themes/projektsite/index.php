@@ -11,6 +11,19 @@ if ($infopuffLink > 0) {
 	$infolink = get_permalink();
 }
 
+// Information about stages
+$stages = get_option('factbox-stages');
+$stages = !$stages ? 1 : $stages;
+$fact_city = get_option('factbox-city');
+$fact_roomcount = get_option('factbox-roomcount');
+$fact_deposit = get_option('factbox-deposit');
+$fact_fee = get_option('factbox-fee');
+$fact_movein = get_option('factbox-movein');
+$fact_city = !is_array($fact_city) ? array($fact_city) : $fact_city;
+$fact_roomcount = !is_array($fact_roomcount) ? array($fact_roomcount) : $fact_roomcount;
+$fact_deposit = !is_array($fact_deposit) ? array($fact_deposit) : $fact_deposit;
+$fact_fee = !is_array($fact_fee) ? array($fact_fee) : $fact_fee;
+$fact_movein = !is_array($fact_movein) ? array($fact_movein) : $fact_movein;
 get_header(); ?>
 		
 			<section class="feature">
@@ -37,13 +50,23 @@ get_header(); ?>
 						
 						<h3>Snabba fakta</h3>
 						
-						<p>
-							<strong>Ort: </strong> <?php echo get_option('factbox-city'); ?><br />
-							<strong>Antal rum: </strong> <?php echo get_option('factbox-roomcount'); ?><br />
-							<strong>Insats: </strong> <?php echo get_option('factbox-deposit'); ?><br />
-							<strong>Månadsavgift: </strong> <?php echo get_option('factbox-fee'); ?><br />
-							<strong>Inflytt: </strong> <?php echo get_option('factbox-movein'); ?> 
+						<?php if ($stages > 1): ?>
+						<p class="fact-stage-select">
+							Etapp: <?php for ($i=0; $i<$stages; $i++): ?><a href="#"><?php echo ($i+1); ?></a> <?php endfor; ?>
 						</p>
+						<?php endif; ?>
+						
+						<div class="quick-facts">
+							<?php for ($i=0; $i<$stages; $i++): ?>
+							<p>
+								<strong>Ort: </strong> <?php echo $fact_city[$i]; ?><br />
+								<strong>Antal rum: </strong> <?php echo $fact_roomcount[$i]; ?><br />
+								<strong>Insats: </strong> <?php echo $fact_deposit[$i]; ?><br />
+								<strong>Månadsavgift: </strong> <?php echo $fact_fee[$i]; ?><br />
+								<strong>Inflytt: </strong> <?php echo $fact_movein[$i]; ?> 
+							</p>
+							<?php endfor; ?>
+						</div>
 						
 						<p>
 							<a href="<?php bloginfo('wpurl'); ?>/om-projektet/">Läs mer om projektet</a>

@@ -108,6 +108,7 @@ get_header(); the_post(); ?>
 				
 					<p>
 						<strong>Hus: </strong> <?php echo get_post_meta($post->ID, 'apartment-house', true); ?><br />
+						<strong>Etapp: </strong> <?php $stage = get_post_meta($post->ID, 'apartment-stage', true); $stage = !$stage ? 1 : $stage; echo $stage; ?><br />
 						<strong>Våning: </strong> <?php echo get_post_meta($post->ID, 'apartment-floor', true); ?><br />
 						<strong>Rum: </strong> <?php echo get_post_meta($post->ID, 'apartment-rooms', true); ?> RoK<br />
 						<strong>Storlek: </strong> <?php echo get_post_meta($post->ID, 'apartment-size', true); ?> m<sup>2</sup><br />

@@ -213,15 +213,6 @@ function add_apartment_meta_box() {
 }
 
 function project_options_general() {
-
-	$statuses = array(
-		'- Inte satt -', 
-		'Projektering',
-		'Säljstart',
-		'Byggstart',
-		'Inredningsval',
-		'Inflytt'
-	);
 	
 	$status = get_option('general-project-status');
 	$apt_list_setting = get_option('general-apt-show-status') ? get_option('general-apt-show-status') : 'all';
@@ -267,15 +258,6 @@ function project_options_general() {
 			</p>
 			
 			<p>
-				<strong>Projektstatus</strong><br />
-				<select name="general-project-status" id="general-project-status">
-					<?php foreach ($statuses as $key => $value): ?>
-					<option value="<?php echo $key; ?>"<?php if ($status == $key): ?> selected="selected"<?php endif; ?>><?php echo $value; ?></option>
-					<?php endforeach; ?>
-				</select>
-			</p>
-			
-			<p>
 				<strong style="display: block; padding-bottom: .25em;">Lägenhetslista</strong>
 				<input type="radio" name="general-apt-show-status" value="all"<?php if ($apt_list_setting == 'all'): ?> checked="checked"<?php endif; ?> /> Visa alla &nbsp;
 				<input type="radio" name="general-apt-show-status" value="free-booked"<?php if ($apt_list_setting == 'free-booked'): ?> checked="checked"<?php endif; ?> /> Visa lediga och bokade
@@ -294,7 +276,53 @@ function project_options_general() {
 
 function project_options_factbox() {
 
+	global $wpdb;
+
+	$statuses = array(
+		'- Inte satt -', 
+		'Projektering',
+		'Säljstart',
+		'Byggstart',
+		'Inredningsval',
+		'Inflytt'
+	);
+	
+	$stages = get_option('factbox-stages');
+	if (!$stages) {
+		$sql = "SELECT DISTINCT COALESCE(NULLIF(meta_value, ''),'1') as p
+				FROM wp_{$wpdb->blogid}_postmeta
+		    	WHERE meta_key = 'apartment-stage'";
+		$stages = $wpdb->get_results($sql);
+		
+		$stages = sizeof($stages);
+	}
+	
+	$fact_city = get_option('factbox-city');
+	$fact_address = get_option('factbox-address');
+	$fact_houses = get_option('factbox-houses');
+	$fact_apartments = get_option('factbox-apartments');
+	$fact_roomcount = get_option('factbox-roomcount');
+	$fact_deposit = get_option('factbox-deposit');
+	$fact_fee = get_option('factbox-fee');
+	$fact_sizeapt = get_option('factbox-sizeapt');
+	$fact_balconies = get_option('factbox-balconies');
+	$fact_movein = get_option('factbox-movein');
+	$fact_status = get_option('factbox-status');
+	
+	$fact_city = !is_array($fact_city) ? array($fact_city) : $fact_city;
+	$fact_address = !is_array($fact_address) ? array($fact_address) : $fact_address;
+	$fact_houses = !is_array($fact_houses) ? array($fact_houses) : $fact_houses;
+	$fact_apartments = !is_array($fact_apartments) ? array($fact_apartments) : $fact_apartments;
+	$fact_roomcount = !is_array($fact_roomcount) ? array($fact_roomcount) : $fact_roomcount;
+	$fact_deposit = !is_array($fact_deposit) ? array($fact_deposit) : $fact_deposit;
+	$fact_fee = !is_array($fact_fee) ? array($fact_fee) : $fact_fee;
+	$fact_sizeapt = !is_array($fact_sizeapt) ? array($fact_sizeapt) : $fact_sizeapt;
+	$fact_balconies = !is_array($fact_balconies) ? array($fact_balconies) : $fact_balconies;
+	$fact_movein = !is_array($fact_movein) ? array($fact_movein) : $fact_movein;
+	$fact_status = !is_array($fact_status) ? array($fact_status) : $fact_status;
+
 	?>
+	<link rel="stylesheet" type="text/css" href="<?php echo get_template_directory_uri(); ?>/styling.css" media="all" />
 	<div class="wrap">
 	
 		<div id="icon-options-general" class="icon32"></div>
@@ -310,59 +338,88 @@ function project_options_factbox() {
 			<?php settings_fields( 'project-factbox' ); ?>
 			
 			<p>
-				<strong>Ort</strong><br />
-				<input type="text" name="factbox-city" value="<?php echo get_option('factbox-city'); ?>" style="width: 300px" />
+				<strong>Antal etapper: </strong><br />
+				<select name="factbox-stages" id="factbox-stages">
+					<?php for ($i=1; $i<=10; $i++): ?>
+					<option value="<?php echo $i; ?>"<?php if ($i == $stages): ?> selected="selected"<?php endif; ?>><?php echo $i; ?> st</option>
+					<?php endfor; ?>
+				</select>
 			</p>
 			
-			<p>
-				<strong>Adress</strong><br />
-				<input type="text" name="factbox-address" value="<?php echo get_option('factbox-address'); ?>" style="width: 300px" />
-			</p>
+			<div class="stage-data">
 			
-			<p>
-				<strong>Antal hus</strong><br />
-				<input type="text" name="factbox-houses" value="<?php echo get_option('factbox-houses'); ?>" style="width: 300px" />
-			</p>
+				<ul>
+					<?php for ($i=1; $i<=$stages; $i++): ?>
+					<li>Etapp <?php echo $i; ?></li>
+					<?php endfor; ?>
+				</ul>
+
+				<?php for ($i=0; $i<$stages; $i++): ?>
+				<div class="stage">
 			
-			<p>
-				<strong>Antal lägenheter</strong><br />
-				<input type="text" name="factbox-apartments" value="<?php echo get_option('factbox-apartments'); ?>" style="width: 300px" />
-			</p>
+					<p>
+						<strong>Ort</strong><br />
+						<input type="text" name="factbox-city[]" value="<?php echo $fact_city[$i]; ?>" style="width: 300px" />
+					</p>
+					
+					<p>
+						<strong>Adress</strong><br />
+						<input type="text" name="factbox-address[]" value="<?php echo $fact_address[$i]; ?>" style="width: 300px" />
+					</p>
+					
+					<p>
+						<strong>Antal hus</strong><br />
+						<input type="text" name="factbox-houses[]" value="<?php echo $fact_houses[$i]; ?>" style="width: 300px" />
+					</p>
+					
+					<p>
+						<strong>Antal lägenheter</strong><br />
+						<input type="text" name="factbox-apartments[]" value="<?php echo $fact_apartments[$i]; ?>" style="width: 300px" />
+					</p>
+					
+					<p>
+						<strong>Antal rum</strong><br />
+						<input type="text" name="factbox-roomcount[]" value="<?php echo $fact_roomcount[$i]; ?>" style="width: 300px" />
+					</p>
+					
+					<p>
+						<strong>Spann insats</strong><br />
+						<input type="text" name="factbox-deposit[]" value="<?php echo $fact_deposit[$i]; ?>" style="width: 300px" />
+					</p>
+					
+					<p>
+						<strong>Spann månadsavgift</strong><br />
+						<input type="text" name="factbox-fee[]" value="<?php echo $fact_fee[$i]; ?>" style="width: 300px" />
+					</p>
+					
+					<p>
+						<strong>Storlek lägenheter</strong><br />
+						<textarea name="factbox-sizeapt[]" cols="40" rows="3"><?php echo $fact_sizeapt[$i]; ?></textarea>
+					</p>
+					
+					<p>
+						<strong>Balkonger</strong><br />
+						<textarea name="factbox-balconies[]" cols="40" rows="3"><?php echo $fact_balconies[$i]; ?></textarea>
+					</p>
+					
+					<p>
+						<strong>Inflyttning</strong><br />
+						<textarea name="factbox-movein[]" cols="40" rows="3"><?php echo $fact_movein[$i]; ?></textarea>
+					</p>
+					
+					<p>
+						<strong>Status</strong><br />
+						<select name="factbox-status[]" id="factbox-status">
+							<?php foreach ($statuses as $key => $value): ?>
+							<option value="<?php echo $key; ?>"<?php if ($fact_status[$i] == $key): ?> selected="selected"<?php endif; ?>><?php echo $value; ?></option>
+							<?php endforeach; ?>
+						</select>
+					</p>
 			
-			<p>
-				<strong>Antal rum</strong><br />
-				<input type="text" name="factbox-roomcount" value="<?php echo get_option('factbox-roomcount'); ?>" style="width: 300px" />
-			</p>
+				</div>
+				<?php endfor; ?>
 			
-			<p>
-				<strong>Spann insats</strong><br />
-				<input type="text" name="factbox-deposit" value="<?php echo get_option('factbox-deposit'); ?>" style="width: 300px" />
-			</p>
-			
-			<p>
-				<strong>Spann månadsavgift</strong><br />
-				<input type="text" name="factbox-fee" value="<?php echo get_option('factbox-fee'); ?>" style="width: 300px" />
-			</p>
-			
-			<p>
-				<strong>Storlek lägenheter</strong><br />
-				<textarea name="factbox-sizeapt" cols="40" rows="3"><?php echo get_option('factbox-sizeapt'); ?></textarea>
-			</p>
-			
-			<p>
-				<strong>Balkonger</strong><br />
-				<textarea name="factbox-balconies" cols="40" rows="3"><?php echo get_option('factbox-balconies'); ?></textarea>
-			</p>
-			
-			<p>
-				<strong>Status</strong><br />
-				<textarea name="factbox-status" cols="40" rows="3"><?php echo get_option('factbox-status'); ?></textarea>
-			</p>
-			
-			<p>
-				<strong>Inflyttning</strong><br />
-				<textarea name="factbox-movein" cols="40" rows="3"><?php echo get_option('factbox-movein'); ?></textarea>
-			</p>
+			</div>
 			
 			<p>
 				<input type="submit" value="Spara" class="button-primary" />
@@ -370,7 +427,8 @@ function project_options_factbox() {
 		
 		</form>
 		
-	</div>	
+	</div>
+	<script type="text/javascript" src="<?php echo get_template_directory_uri(); ?>/plugins.js"></script>
 	<?php
 
 }
@@ -1626,6 +1684,7 @@ function register_project_info() {
 	register_setting( 'project-general', 'general-background-color' );
 	register_setting( 'project-general', 'general-apt-show-status' );
 
+	register_setting( 'project-factbox', 'factbox-stages' );
 	register_setting( 'project-factbox', 'factbox-city' );
 	register_setting( 'project-factbox', 'factbox-address' );
 	register_setting( 'project-factbox', 'factbox-houses' );
