@@ -2,7 +2,14 @@
 	
 			<footer class="main clearfix">
 			
-				<p><?php echo get_option('hb-footer-text'); ?></p>
+				<p>
+					<?php
+					$content = get_option('hb-footer-text');
+					$content = preg_replace_callback('/([A-z0-9\.-_]+@[A-z0-9\.-_]+\.[A-z]{2,})/', 'replace_mail', $content);
+					
+					echo $content;
+					?>
+				</p>
 			
 			</footer>
 		

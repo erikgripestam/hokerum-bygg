@@ -1671,6 +1671,12 @@ function get_domain_mapped_url( $custom_blog_id ) {
 
     return $setting;
 }
+						
+function replace_mail($matches) {
+
+	return '<span class="decode-email" data-mail="'.base64_encode($matches[1]).'"></span>';
+	
+};
 
 
 add_action( 'init', 'build_taxonomies', 0 );
