@@ -48,7 +48,11 @@ get_header(); ?>
 					
 					<section class="fact-box">
 						
+						<?php if ($stages > 1): ?>
+						<?php for ($i=1; $i<=$stages; $i++): ?><h3>Snabba fakta, etapp <?php echo $i; ?></h3><?php endfor; ?>
+						<?php else: ?>
 						<h3>Snabba fakta</h3>
+						<?php endif; ?>
 						
 						<?php if ($stages > 1): ?>
 						<p class="fact-stage-select">

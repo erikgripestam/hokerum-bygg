@@ -1799,6 +1799,12 @@ function do_stuff() {
 	//$role = get_role('broker');
 
 }
+						
+function replace_mail($matches) {
+
+	return '<span class="decode-email" data-mail="'.base64_encode($matches[1]).'"></span>';
+	
+};
 
 // Define path constant
 $sql = "SELECT path
