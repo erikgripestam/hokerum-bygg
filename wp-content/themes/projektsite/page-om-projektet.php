@@ -8,6 +8,15 @@ $projectStatus = !is_array($projectStatus) ? array(get_option('general-project-s
 $stages = get_option('factbox-stages');
 $stages = !$stages ? 1 : $stages;
 
+$statuses = array(
+	'- Inte satt -', 
+    'Projektering',
+    'Säljstart',
+    'Byggstart',
+    'Inredningsval',
+    'Inflytt'
+);
+
 get_header(); the_post(); $content = get_the_content(); ?>
 
 	<section class="page-header"></section>
@@ -154,7 +163,7 @@ get_header(); the_post(); $content = get_the_content(); ?>
 				<strong>Insats: </strong> <span><?php echo $fact_deposit[$i]; ?></span><br />
 				<strong>Månadsavgift: </strong> <span><?php echo $fact_fee[$i]; ?></span><br />
 				<strong>Balkonger: </strong> <span><?php echo $fact_balconies[$i]; ?></span><br />
-				<strong>Status: </strong> <span><?php echo $fact_status[$i]; ?></span><br />
+				<strong>Status: </strong> <span><?php echo $statuses[$fact_status[$i]]; ?></span><br />
 				<strong>Inflytt: </strong> <span><?php echo $fact_movein[$i]; ?></span>
 			</p>
 			

@@ -44,7 +44,6 @@ switch ($apt_list_setting) {
 		$totalAptCount = array();
 		if ($stages < 2) {
 			$query = new WP_Query('post_type=lagenhet&orderby=title&order=asc&posts_per_page=-1');
-			print_r($query);
 		} else {
 			
 			// Prepopulate count array
