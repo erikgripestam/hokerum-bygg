@@ -29,22 +29,10 @@ switch ($apt_list_setting) {
 		break;
 		
 	case 'free-booked';
-		$args = array(
-			'post_type' => 'lagenhet',
-			'orderby' => 'title',
-			'order' => 'asc',
-			'posts_per_page' => -1,
-			'meta_key' => 'apartment-status',
-			'meta_compare' => 'IN',
-			'meta_value' => 'Ledig,Bokad'
-		);
-		$apts = new WP_Query($args);
+		$apts = new WP_Query('post_type=lagenhet&orderby=title&order=asc&posts_per_page=-1');
 		
-		// Find out how many apartments there are in total for every stage
-		$totalAptCount = array();
 		if ($stages < 2) {
-			$query = new WP_Query('post_type=lagenhet&orderby=title&order=asc&posts_per_page=-1');
-			$totalAptCount[0] = $query->found_posts;
+			$totalAptCount[0] = $apts->found_posts;
 		} else {
 			
 			// Prepopulate count array
@@ -52,10 +40,9 @@ switch ($apt_list_setting) {
 				$totalAptCount[$i] = 0;
 			
 			// Populate count array with real values	
-			$query = new WP_Query('post_type=lagenhet&orderby=title&order=asc&posts_per_page=-1');
-			while ($query->have_posts()) {
+			while ($apts->have_posts()) {
 			
-				$query->the_post();
+				$apts->the_post();
 				$stage = get_post_meta($post->ID, 'apartment-stage', true);
 				$stage = (!$stage || empty($stage)) ? 1 : $stage;
 				
@@ -68,14 +55,6 @@ switch ($apt_list_setting) {
 		break;
 
 }
-
-// Get the unique apartment layouts (rooms)				
-$sql = "SELECT meta_value
-    	FROM wp_{$wpdb->blogid}_postmeta
-    	WHERE meta_key = 'apartment-rooms'
-    	GROUP BY meta_value
-    	ORDER BY meta_value";
-$roomVariants = $wpdb->get_results($sql);
 
 // Figure out how many of them has planning images category
 // Also use this loop to figure out how many apartments are free for each stage
@@ -98,17 +77,24 @@ while ($apts->have_posts()) {
 	// Get room count
 	$roomCount = get_post_meta($post->ID, 'apartment-rooms', true);
 	
+	// Get apartment status
+	$status = get_post_meta($post->ID, 'apartment-status', true);
+	
 	// Get stage
 	$stage = get_post_meta($post->ID, 'apartment-stage', true);
 	$stage = (!$stage || empty($stage)) ? 1 : $stage;
 	
 	// Store room count for stage
-	if (!isset($roomVariants[$stage]) || !in_array($roomCount, $roomVariants[$stage]))
-		$roomVariants[$stage][] = $roomCount;
-	sort($roomVariants[$stage]);
+	if ($apt_list_setting == 'all') {
+		if (!isset($roomVariants[$stage]) || !in_array($roomCount, $roomVariants[$stage]))
+			$roomVariants[$stage][] = $roomCount;
+	} else {
+		if ((!isset($roomVariants[$stage]) || !in_array($roomCount, $roomVariants[$stage])) && $status != 'Såld')
+			$roomVariants[$stage][] = $roomCount;
+	}
 	
-	// Get apartment status
-	$status = get_post_meta($post->ID, 'apartment-status', true);
+	// Sort so that small apartments are first	
+	sort($roomVariants[$stage]);
 	
 	// Store status information
 	if ($status == 'Ledig')
@@ -294,12 +280,15 @@ get_header(); ?>
 					while ($apts->have_posts()): 
 					$apts->the_post();
 					
+					$aptStatus = get_post_meta($post->ID, 'apartment-status', true);
+					
+					if ($apt_list_setting == 'free-booked' && $aptStatus == 'Såld')
+						continue;
+					
 					$stage = intval(get_post_meta($post->ID, 'apartment-stage', true));
 					$stage = (!$stage || empty($stage)) ? 1 : $stage;
 					
 					if ($stage == $i): 
-					
-					$aptStatus = get_post_meta($post->ID, 'apartment-status', true);
 					$rooms = get_post_meta($post->ID, 'apartment-rooms', true);
 					$aptDeposit = number_format(intval(get_post_meta($post->ID, 'apartment-deposit', true)), 0, ',', ' ');
 					?>
