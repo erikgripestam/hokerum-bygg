@@ -19,41 +19,37 @@ if (!$stages) {
 
 // Get apartment list setting, basically decide what status an apartment
 // can have and still be shown
-$apt_list_setting = get_option('general-apt-show-status') ? get_option('general-apt-show-status') : 'all';
+$apt_list_setting = get_option('factbox-show-list');
+if (!$apt_list_setting) {
+	$apt_list_setting_global = get_option('general-apt-show-status') ? get_option('general-apt-show-status') : 'all';
+	for ($i=0; $i<$stages; $i++)
+		$apt_list_setting[$i] = $apt_list_setting_global;
+}
 
 // Get apartments from database
-switch ($apt_list_setting) {
+$apts = new WP_Query('post_type=lagenhet&orderby=title&order=asc&posts_per_page=-1');
 
-	case 'all':
-		$apts = new WP_Query('post_type=lagenhet&orderby=title&order=asc&posts_per_page=-1');
-		break;
-		
-	case 'free-booked';
-		$apts = new WP_Query('post_type=lagenhet&orderby=title&order=asc&posts_per_page=-1');
-		
-		if ($stages < 2) {
-			$totalAptCount[0] = $apts->found_posts;
-		} else {
-			
-			// Prepopulate count array
-			for ($i=0; $i<$stages; $i++)
-				$totalAptCount[$i] = 0;
-			
-			// Populate count array with real values	
-			while ($apts->have_posts()) {
-			
-				$apts->the_post();
-				$stage = get_post_meta($post->ID, 'apartment-stage', true);
-				$stage = (!$stage || empty($stage)) ? 1 : $stage;
-				
-				$totalAptCount[($stage-1)]++;
-			
-			}
-			
-		}
-		
-		break;
-
+// Calculate how many apartments per stage
+$totalAptCount = array();
+if ($stages < 2) {
+	$totalAptCount[0] = $apts->found_posts;
+} else {
+    
+    // Prepopulate count array
+    for ($i=0; $i<$stages; $i++)
+    	$totalAptCount[$i] = 0;
+    
+    // Populate count array with real values	
+    while ($apts->have_posts()) {
+    
+    	$apts->the_post();
+    	$stage = get_post_meta($post->ID, 'apartment-stage', true);
+    	$stage = (!$stage || empty($stage)) ? 1 : $stage;
+    	
+    	$totalAptCount[($stage-1)]++;
+    
+    }
+    
 }
 
 // Figure out how many of them has planning images category
@@ -85,7 +81,7 @@ while ($apts->have_posts()) {
 	$stage = (!$stage || empty($stage)) ? 1 : $stage;
 	
 	// Store room count for stage
-	if ($apt_list_setting == 'all') {
+	if ($apt_list_setting[$stage-1] == 'all') {
 		if (!isset($roomVariants[$stage]) || !in_array($roomCount, $roomVariants[$stage]))
 			$roomVariants[$stage][] = $roomCount;
 	} else {
@@ -209,17 +205,10 @@ get_header(); ?>
 		    <h3>Etapp <?php echo $i; ?></h3>
 		    <?php endif; ?>
 		    
-		    <?php if ($apt_list_setting == 'all'): ?>
-		    <p>
-		    	Antal lägenheter: <?php echo $stagesInfo[$i]['free'] + $stagesInfo[$i]['occupied']; ?><br />
-		    	Lediga lägenheter: <?php echo $stagesInfo[$i]['free']; ?>
-		    </p>
-		    <?php else: ?>
 		    <p>
 		    	Antal lägenheter: <?php echo $totalAptCount[($i-1)]; ?><br />
 		    	Lediga lägenheter: <?php echo $stagesInfo[$i]['free']; ?>
 		    </p>
-		    <?php endif; ?>
 		
 		<?php endfor; ?>
 		
@@ -228,10 +217,10 @@ get_header(); ?>
 		<section class="apartment-list">
 		
 			<?php if ($stages > 1): ?>
-				<?php if ($apt_list_setting == 'all'): ?>
+				<?php if ($apt_list_setting[$i-1] == 'all'): ?>
 				<h5>Lägenheter i etapp <?php echo $i; ?></h5>
 				<?php else: ?>
-				<h5>Lediga lägenheter i etapp <?php echo $i; ?></h5>
+				<h5>Lediga och bokade lägenheter i etapp <?php echo $i; ?></h5>
 				<?php endif; ?>
 			<?php endif; ?>
 			
@@ -249,7 +238,7 @@ get_header(); ?>
 			
 			</p>
 			
-			<?php if ($apt_list_setting == 'all'): ?>
+			<?php if ($apt_list_setting[$i-1] == 'all'): ?>
 			<p>
 				<input type="checkbox" class="filter-status" /> Visa endast lediga lägenheter
 			</p>
@@ -282,7 +271,7 @@ get_header(); ?>
 					
 					$aptStatus = get_post_meta($post->ID, 'apartment-status', true);
 					
-					if ($apt_list_setting == 'free-booked' && $aptStatus == 'Såld')
+					if ($apt_list_setting[$i-1] == 'free-booked' && $aptStatus == 'Såld')
 						continue;
 					
 					$stage = intval(get_post_meta($post->ID, 'apartment-stage', true));

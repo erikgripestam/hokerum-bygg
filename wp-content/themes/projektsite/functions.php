@@ -308,6 +308,7 @@ function project_options_factbox() {
 	$fact_balconies = get_option('factbox-balconies');
 	$fact_movein = get_option('factbox-movein');
 	$fact_status = get_option('factbox-status');
+	$fact_show_list = get_option('factbox-show-list');
 	
 	$fact_city = !is_array($fact_city) ? array($fact_city) : $fact_city;
 	$fact_address = !is_array($fact_address) ? array($fact_address) : $fact_address;
@@ -320,6 +321,15 @@ function project_options_factbox() {
 	$fact_balconies = !is_array($fact_balconies) ? array($fact_balconies) : $fact_balconies;
 	$fact_movein = !is_array($fact_movein) ? array($fact_movein) : $fact_movein;
 	$fact_status = !is_array($fact_status) ? array($fact_status) : $fact_status;
+	
+	if (!$fact_show_list) {
+		
+		$fact_show_list = array();
+		
+		for ($i=0; $i<$stages; $i++)
+			$fact_show_list[$i] = 'all';
+		
+	}
 
 	?>
 	<link rel="stylesheet" type="text/css" href="<?php echo get_template_directory_uri(); ?>/styling.css" media="all" />
@@ -413,6 +423,14 @@ function project_options_factbox() {
 							<?php foreach ($statuses as $key => $value): ?>
 							<option value="<?php echo $key; ?>"<?php if ($fact_status[$i] == $key): ?> selected="selected"<?php endif; ?>><?php echo $value; ?></option>
 							<?php endforeach; ?>
+						</select>
+					</p>
+			
+					<p>
+						<strong>Lägenhetslista</strong><br />
+						<select name="factbox-show-list[]" id="factbox-show-list">
+							<option value="all"<?php if ($fact_show_list[$i] == 'all'): ?> selected="selected"<?php endif; ?>>Visa alla</option>
+							<option value="free-booked"<?php if ($fact_show_list[$i] == 'free-booked'): ?> selected="selected"<?php endif; ?>>Visa lediga och bokade</option>
 						</select>
 					</p>
 			
@@ -1692,6 +1710,7 @@ function register_project_info() {
 	register_setting( 'project-factbox', 'factbox-sizeapt' );
 	register_setting( 'project-factbox', 'factbox-balconies' );
 	register_setting( 'project-factbox', 'factbox-status' );
+	register_setting( 'project-factbox', 'factbox-show-list' );
 	register_setting( 'project-factbox', 'factbox-movein' );
 	register_setting( 'project-factbox', 'factbox-deposit' );
 	register_setting( 'project-factbox', 'factbox-fee' );
