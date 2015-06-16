@@ -24,7 +24,6 @@ get_header(); ?>
 				<?php 
 			    $persons = new WP_Query('post_type=person&orderby=menu_order&order=asc&posts_per_page=-1');
 			    
-			    $counter = 0;
 			    while ($persons->have_posts()) : $persons->the_post();
 			    
 			    $img = get_field('photo');
@@ -47,8 +46,6 @@ get_header(); ?>
 			    	</p>
 			    
 			    </div>
-			    
-			    <?php if ($counter < 7) $persons->rewind_posts(); ?>
 			    
 			    <?php $counter++; endwhile; ?>
 			
