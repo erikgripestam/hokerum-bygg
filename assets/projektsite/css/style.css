@@ -247,6 +247,10 @@ section.main {
 			margin-right: 4px;
 			overflow: hidden;
 			width: 227px;
+			
+			-webkit-box-sizing: border-box;
+			   -moz-box-sizing: border-box;
+			        box-sizing: border-box;
 		}
 		
 		section.highlights .highlight.fact-box {

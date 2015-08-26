@@ -46,8 +46,8 @@ if (is_dir($path)) {
 	<?php endif; ?>
 	<meta name="description" content="<?php echo $slogan; ?>">
 	<link rel="stylesheet" href="/assets/main/css/font-awesome.min.css">
-	<link rel="stylesheet" href="/assets/projektsite/css/style.css?v=2">
-	<link rel="stylesheet" type="text/css" href="/assets/projektsite/css/mediaqueries.css" media="all" />
+	<link rel="stylesheet" href="/assets/projektsite/css/style.css?v=3">
+	<link rel="stylesheet" type="text/css" href="/assets/projektsite/css/mediaqueries.css?v=2" media="all" />
 	<?php if (file_exists($fontsCssPath)): ?><link rel="stylesheet" type="text/css" href="/assets/projektsite/css/fonts/<?php echo $wpdb->blogid; ?>.css" media="all" /><?php endif; ?>
 	<?php if (file_exists($cssPath)): ?><link rel="stylesheet" type="text/css" href="/assets/projektsite/css/<?php echo $wpdb->blogid; ?>.css" media="all" /><?php endif; ?>
 	<?php if (file_exists($mediaqueriesCssPath)): ?><link rel="stylesheet" type="text/css" href="/assets/projektsite/css/mediaqueries-<?php echo $wpdb->blogid; ?>.css" media="all" /><?php endif; ?>
@@ -94,7 +94,7 @@ if (is_dir($path)) {
 
 	<div id="container">
 	
-		<?php wp_nav_menu(array( 'theme_location' => 'header', 'container' => 'nav', 'container_class' => 'headermenu' )); ?>
+		<?php wp_nav_menu(array( 'theme_location' => 'header', 'container' => 'nav', 'container_class' => 'headermenu clearfix' )); ?>
 
 		<nav class="mobile-menu">
 		

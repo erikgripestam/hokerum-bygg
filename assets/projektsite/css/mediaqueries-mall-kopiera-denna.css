@@ -26,6 +26,11 @@
 		border-left: 1px solid #9b9800;
 	}
 	
+	/* Loggans position från botten */
+	header.main .logo a {
+		bottom: 0;
+	}
+	
 	/* Färg på länkarna i sekundärmenyn */
 	nav.headermenu a {
 		color: #444;

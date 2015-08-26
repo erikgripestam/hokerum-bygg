@@ -43,7 +43,7 @@ section.main nav.submenu li.menu-item-52 { display: none; }
 	}
 
 	header.main .logo a {
-		bottom: 15px;
+		bottom: 0;
 	}
 
 	header.main .logo {
@@ -55,13 +55,21 @@ section.main nav.submenu li.menu-item-52 { display: none; }
 	}
 	
 	header.main .logo img, 
-	header.main aside img { max-height: 100px; max-width: 100%; }
+	header.main aside img { 
+		max-height: 100px; 
+		max-width: 100%; 
+		width: 100%; 
+	}
 	
 	nav.headermenu {
+		position: relative;
 		right: 20px;
-		top: 20px;
-		z-index: 50;
+		top: 10px;
 	}
+		
+		nav.headermenu ul {
+			float: right;
+		}
 	
 		nav.headermenu a {
 			color: #444;
