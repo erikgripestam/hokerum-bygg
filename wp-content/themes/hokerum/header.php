@@ -20,8 +20,8 @@ $slogan = get_bloginfo('description');
 	<meta name="description" content="Hökerum Bygg AB är ett familjeföretag från Ulricehamn i Västergötland. Företaget grundades 1968 och bedriver verksamhet inom tre områden; Vi bygger bostadsrätter i egen regi, vi utför totalentreprenader och vi hyr ut bostäder i Ulricehamns och Borås kommun.">
 	<link rel="stylesheet" href="/assets/main/css/font-awesome.min.css">
 	<link rel="stylesheet" href="/assets/main/css/fonts/style.css">
-	<link rel="stylesheet" href="/assets/main/css/style.css?v=4">
-	<link rel="stylesheet" href="/assets/main/css/mediaqueries.css">
+	<link rel="stylesheet" href="/assets/main/css/style.css?v=6">
+	<link rel="stylesheet" href="/assets/main/css/mediaqueries.css?v=3">
 	<script src="/assets/main/js/libs/modernizr-2.5.3.min.js"></script>
 </head>
 <body <?php body_class(); ?>>
@@ -53,7 +53,7 @@ $slogan = get_bloginfo('description');
 			
 				<nav class="logo">
 					<a href="/">
-						<img src="/assets/main/images/logo-hires.png" alt="Hökerum Bygg AB" />
+						<img src="/assets/main/images/logo-2016.png" alt="Hökerum Bygg AB" />
 					</a>
 				</nav>
 				
