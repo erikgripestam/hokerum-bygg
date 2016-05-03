@@ -24,7 +24,7 @@ $slogan = get_bloginfo('description');
 	<link rel="stylesheet" href="/assets/fastigheter/css/font-awesome.min.css">
 	<link rel="stylesheet" href="/assets/fastigheter/css/fonts/style.css?v=1">
 	<link rel="stylesheet" href="/assets/fastigheter/css/style.css?v=1">
-	<link rel="stylesheet" href="/assets/fastigheter/css/mediaqueries.css?v=1">
+	<link rel="stylesheet" href="/assets/fastigheter/css/mediaqueries.css?v=2">
 	<script src="/assets/fastigheter/js/libs/modernizr-2.5.3.min.js"></script>
 </head>
 <body <?php body_class(); ?>>
