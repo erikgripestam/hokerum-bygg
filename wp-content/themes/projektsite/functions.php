@@ -1831,7 +1831,21 @@ $sql = "SELECT path
 		WHERE blog_id = {$wpdb->blogid}";
 define('HB_SITEPATH', $wpdb->get_var($sql));
 
+function front_page() {
+	
+	if (is_admin())
+		return false;
+	
+	if (get_option('show_on_front') == 'page') {
+	
+		require 'front.php';
+		exit;
+	
+	}
 
+}
+
+add_action( 'init', 'front_page' );
 add_action( 'init', 'build_taxonomies', 0 );
 add_action( 'init', 'receive_form_posts' );
 add_action( 'init', 'register_my_menus' );

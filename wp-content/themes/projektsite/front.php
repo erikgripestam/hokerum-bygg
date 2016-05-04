@@ -1,0 +1,62 @@
+<?php
+// Alternative stylesheets
+$path = dirname(dirname(dirname(dirname(__FILE__)))) . '/assets/projektsite/css/';
+$cssPath = $path . $wpdb->blogid . '.css';
+
+// Search for background color
+$bgColor = get_option('general-background-color');
+?><!doctype html>
+<!--[if lt IE 7]> <html class="no-js lt-ie10 lt-ie9 lt-ie8 lt-ie7" lang="en"> <![endif]-->
+<!--[if IE 7]>    <html class="no-js lt-ie10 lt-ie9 lt-ie8" lang="en"> <![endif]-->
+<!--[if IE 8]>    <html class="no-js lt-ie10 lt-ie9" lang="en"> <![endif]-->
+<!--[if IE 9]>    <html class="no-js lt-ie10" lang="en"> <![endif]-->
+<!--[if gt IE 9]><!--> <html class="no-js" lang="en"> <!--<![endif]-->
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+	<title><?php bloginfo('name'); ?><?php if (!empty($slogan)): ?> - <?php echo $slogan; ?><?php endif; ?></title>
+	<link rel="stylesheet" href="/assets/projektsite/css/style.css?v=3">
+	<?php if (file_exists($cssPath)): ?><link rel="stylesheet" type="text/css" href="/assets/projektsite/css/<?php echo $wpdb->blogid; ?>.css" media="all" /><?php endif; ?>
+	<?php if (!empty($bgColor) && !isset($existingImages['bgimage'])): ?>
+	<style type="text/css">
+	body {
+		background-color: <?php echo $bgColor; ?>;
+	}
+	</style>
+	<?php endif; ?>
+	<style type="text/css">
+	.firstpage-image {
+	
+	}
+	.firstpage-image img {
+		height: auto;
+		width: 100%;
+	}
+	</style>
+</head>
+<body>
+
+	<div id="container">
+	
+		<div class="firstpage-image">
+		<?php
+		query_posts('page='.get_option('page_on_front'));
+		the_post();
+		the_content();
+		?>
+		</div>
+	
+	</div>
+	
+	<!--[if lt IE 7]><p class=chromeframe>Your browser is <em>ancient!</em> <a href="http://browsehappy.com/">Upgrade to a different browser</a> or <a href="http://www.google.com/chromeframe/?redirect=true">install Google Chrome Frame</a> to experience this site.</p><![endif]-->
+	
+	<script>
+		var _gaq=[['_setAccount','<?php echo get_option('general-google-analytics'); ?>'],['_trackPageview']];
+		(function(d,t){var g=d.createElement(t),s=d.getElementsByTagName(t)[0];
+		g.src=('https:'==location.protocol?'//ssl':'//www')+'.google-analytics.com/ga.js';
+		s.parentNode.insertBefore(g,s)}(document,'script'));
+	</script>
+
+</body>
+</html>
