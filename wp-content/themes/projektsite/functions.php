@@ -1833,13 +1833,15 @@ define('HB_SITEPATH', $wpdb->get_var($sql));
 
 function front_page() {
 	
-	if (is_admin())
-		return false;
+	if (!is_admin() && strpos($_SERVER['REQUEST_URI'], '/wp-login.php') === false) {
 	
-	if (get_option('show_on_front') == 'page') {
-	
-		require 'front.php';
-		exit;
+		if (get_option('show_on_front') == 'page') {
+		
+			header("Content-Type:text/html; charset=UTF-8");
+			require 'front.php';
+			exit;
+		
+		}
 	
 	}
 
