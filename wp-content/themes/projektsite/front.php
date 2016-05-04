@@ -17,6 +17,7 @@ $bgColor = get_option('general-background-color');
 	<meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
 	<title><?php bloginfo('name'); ?><?php if (!empty($slogan)): ?> - <?php echo $slogan; ?><?php endif; ?></title>
 	<link rel="stylesheet" href="/assets/projektsite/css/style.css?v=3">
+	<link rel="stylesheet" type="text/css" href="/assets/projektsite/css/mediaqueries.css?v=2" media="all" />
 	<?php if (file_exists($cssPath)): ?><link rel="stylesheet" type="text/css" href="/assets/projektsite/css/<?php echo $wpdb->blogid; ?>.css" media="all" /><?php endif; ?>
 	<?php if (!empty($bgColor) && !isset($existingImages['bgimage'])): ?>
 	<style type="text/css">
