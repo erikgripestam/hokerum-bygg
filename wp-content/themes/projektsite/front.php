@@ -17,6 +17,7 @@ $bgColor = get_option('general-background-color');
 	<meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
 	<title><?php bloginfo('name'); ?><?php if (!empty($slogan)): ?> - <?php echo $slogan; ?><?php endif; ?></title>
 	<link rel="stylesheet" href="/assets/projektsite/css/style.css?v=3">
+	<link rel="stylesheet" href="/assets/projektsite/css/nivo.css">
 	<link rel="stylesheet" type="text/css" href="/assets/projektsite/css/mediaqueries.css?v=2" media="all" />
 	<?php if (file_exists($cssPath)): ?><link rel="stylesheet" type="text/css" href="/assets/projektsite/css/<?php echo $wpdb->blogid; ?>.css" media="all" /><?php endif; ?>
 	<?php if (!empty($bgColor) && !isset($existingImages['bgimage'])): ?>
@@ -52,11 +53,35 @@ $bgColor = get_option('general-background-color');
 	
 	<!--[if lt IE 7]><p class=chromeframe>Your browser is <em>ancient!</em> <a href="http://browsehappy.com/">Upgrade to a different browser</a> or <a href="http://www.google.com/chromeframe/?redirect=true">install Google Chrome Frame</a> to experience this site.</p><![endif]-->
 	
+	<script src="https://ajax.googleapis.com/ajax/libs/jquery/1.12.4/jquery.min.js"></script>
+	<script src="/assets/projektsite/js/jquery.nivo.slider.pack.js"></script>
 	<script>
 		var _gaq=[['_setAccount','<?php echo get_option('general-google-analytics'); ?>'],['_trackPageview']];
 		(function(d,t){var g=d.createElement(t),s=d.getElementsByTagName(t)[0];
 		g.src=('https:'==location.protocol?'//ssl':'//www')+'.google-analytics.com/ga.js';
 		s.parentNode.insertBefore(g,s)}(document,'script'));
+	</script>
+	<script>
+	(function($) {
+	
+		$(function() {
+		
+			var container = $('#slider');
+		
+			if (container.size()) {
+				
+				container.nivoSlider({
+					effect: 'fold',
+					pauseTime: 5000,
+					controlNav: false,
+					directionNav: false
+				});
+				
+			}
+		
+		});
+	
+	})(jQuery);
 	</script>
 
 </body>
