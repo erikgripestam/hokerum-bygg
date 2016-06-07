@@ -1,0 +1,27 @@
+.firstpage-image img {
+    height: auto;
+    width: 100%;
+}
+.nivo-directionNav {
+    display: none;
+}
+.slider-wrapper {
+    position: relative;
+}
+.slider-wrapper nav {
+	background: rgba(0, 0, 0, .75);
+	color: #fff;
+	font-size: 2em;
+	line-height: 1;
+	padding: .25em .4em;
+    position: absolute;
+    right: .65em;
+    top: .65em;
+    z-index: 9999;
+}
+.slider-wrapper nav i {
+	cursor: pointer;	
+}
+.slider-wrapper nav i:first-of-type {
+	margin-right: .5em;
+}

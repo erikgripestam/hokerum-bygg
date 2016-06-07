@@ -96,8 +96,8 @@ get_header(); ?>
 						
 							<p>
 								<?php if (!empty($premiseData['area'])): ?><strong>Yta: </strong> <?php echo $premiseData['area']; ?> m<sup>2</sup><br /><?php endif; ?>
-								<?php if (!empty($premiseData['rent'])): ?><strong>Hyra/mån: </strong> <?php echo $premiseData['rent']; ?> kr/mån<br /><?php endif; ?>
-								<?php if (!empty($premiseData['rent'])): ?><strong>Hyra/år: </strong> <?php echo $premiseData['rent']; ?> kr/mån<br /><?php endif; ?>
+								<?php if (!empty($premiseData['rent'])): ?><strong>Hyra/mån: </strong> <?php echo $premiseData['rent']; ?><br /><?php endif; ?>
+								<?php if (!empty($premiseData['rentyear'])): ?><strong>Hyra/år: </strong> <?php echo $premiseData['rentyear']; ?><br /><?php endif; ?>
 								<?php if (!empty($premiseData['access'])): ?><strong>Tillträde: </strong> <?php echo $premiseData['access']; ?><br /><?php endif; ?>
 								<?php if (!empty($premiseData['address'])): ?><br /><strong>Adress</strong><br /><?php echo nl2br($premiseData['address']); ?><br /><?php endif; ?>
 								<?php if (!empty($premiseData['contact'])): ?><br /><strong>Kontaktperson</strong><br /><?php echo nl2br($premiseData['contact']); ?><?php endif; ?>

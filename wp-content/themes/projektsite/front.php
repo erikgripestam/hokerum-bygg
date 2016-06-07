@@ -17,6 +17,7 @@ $bgColor = get_option('general-background-color');
 	<meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
 	<title><?php bloginfo('name'); ?><?php if (!empty($slogan)): ?> - <?php echo $slogan; ?><?php endif; ?></title>
 	<link rel="stylesheet" href="/assets/projektsite/css/style.css?v=3">
+	<link rel="stylesheet" href="/assets/projektsite/css/temp-front.css">
 	<link rel="stylesheet" href="/assets/projektsite/css/nivo.css">
 	<link rel="stylesheet" type="text/css" href="/assets/projektsite/css/mediaqueries.css?v=2" media="all" />
 	<?php if (file_exists($cssPath)): ?><link rel="stylesheet" type="text/css" href="/assets/projektsite/css/<?php echo $wpdb->blogid; ?>.css" media="all" /><?php endif; ?>
@@ -27,15 +28,7 @@ $bgColor = get_option('general-background-color');
 	}
 	</style>
 	<?php endif; ?>
-	<style type="text/css">
-	.firstpage-image {
-	
-	}
-	.firstpage-image img {
-		height: auto;
-		width: 100%;
-	}
-	</style>
+	<script src="https://use.fontawesome.com/09d552d857.js"></script>
 </head>
 <body>
 
@@ -67,16 +60,66 @@ $bgColor = get_option('general-background-color');
 		$(function() {
 		
 			var container = $('#slider');
+			
+			var interval,
+				navigationHtml,
+				autoPlaying,
+				wrapper,
+				timer;
 		
 			if (container.size()) {
 				
+				interval = 5000;
+				autoPlaying = true;
+				navigationHtml = '<nav><i class="fa fa-caret-left" aria-hidden="true"></i><i class="fa fa-caret-right" aria-hidden="true"></i></nav>';
+			
+				container.wrap('<div class="slider-wrapper"></div>').before(navigationHtml);
+				wrapper = $('.slider-wrapper');
+				
 				container.nivoSlider({
 					effect: 'fold',
-					pauseTime: 5000,
 					controlNav: false,
-					directionNav: false
+					directionNav: true,
+					pauseOnHover: false,
+					manualAdvance: true
 				});
 				
+				wrapper.on('click', 'i', switchSlide);
+				timer = setTimeout(nextSlide, interval);
+				
+			}
+			
+			function nextSlide() {
+			
+				$('.nivo-nextNav').trigger('click');
+				
+				timer = setTimeout(nextSlide, interval);
+				
+			}
+			
+			function switchSlide() {
+			
+				var arrow = $(this);
+				
+				if (autoPlaying) {
+					autoPlaying = false;
+					clearTimeout(timer);
+				}
+				
+				switch (arrow.index()) {
+				
+					case 0: 
+						$('.nivo-prevNav').trigger('click');
+					
+						break;
+						
+					case 1:
+						$('.nivo-nextNav').trigger('click');
+					
+						break;
+				
+				}
+			
 			}
 		
 		});
