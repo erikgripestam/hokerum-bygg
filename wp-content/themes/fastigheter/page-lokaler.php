@@ -32,7 +32,7 @@ get_header(); the_post(); ?>
 			
 				<header class="section-header lokaler clearfix">
 				
-					<h2>Inga lediga lokaler </h2>
+					<h2>Inga lediga lokaler</h2>
 					
 				</header>
 			
