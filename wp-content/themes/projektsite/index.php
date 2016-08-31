@@ -87,42 +87,90 @@ get_header(); ?>
 					</section>
 					
 				</article>
+
+				<?php if (!array_key_exists('aptpuff', $images)): ?>
 			
-				<article class="highlight wide highlight-right">
-					
-					<?php if ($infolink): ?>
-					<a href="<?php echo $infolink; ?>">
-					<?php endif; ?>
-					
-					<?php if (array_key_exists('infopuff', $images)): ?>
-					<img src="/assets/projektsite/images/thumb.php?src=/wp-content/blogs.dir/<?php echo $images['blogid']; ?>/user/<?php echo $images['infopuff']; ?>&h=350&w=1382&zc=1" alt="Information" />
-					<?php else: ?>
-					<img src="http://placehold.it/1382x350&text=Information" alt="" />
-					<?php endif; ?>
-					
-					<?php if ($infolink): ?>
-					</a>
-					<?php endif; ?>
-				
-				</article>
+					<article class="highlight wide highlight-right">
 
-				<article class="highlight highlight-full device-phone">
-
-					<?php if ($infolinkMobile): ?>
-					<a href="<?php echo $infolinkMobile; ?>">
+						<?php if ($infolink): ?>
+						<a href="<?php echo $infolink; ?>">
 						<?php endif; ?>
 
-						<?php if (array_key_exists('infopuff-mobile', $images)): ?>
-							<img src="/assets/projektsite/images/thumb.php?src=/wp-content/blogs.dir/<?php echo $images['blogid']; ?>/user/<?php echo $images['infopuff-mobile']; ?>&w=1080" alt="Information" />
+						<?php if (array_key_exists('infopuff', $images)): ?>
+						<img src="/assets/projektsite/images/thumb.php?src=/wp-content/blogs.dir/<?php echo $images['blogid']; ?>/user/<?php echo $images['infopuff']; ?>&h=350&w=1382&zc=1" alt="Information" />
 						<?php else: ?>
-							<img src="http://placehold.it/1080x500&text=Information" alt="" />
+						<img src="http://placehold.it/1382x350&text=Information" alt="" />
 						<?php endif; ?>
+
+						<?php if ($infolink): ?>
+						</a>
+						<?php endif; ?>
+
+					</article>
+
+					<article class="highlight highlight-full device-phone">
 
 						<?php if ($infolinkMobile): ?>
-					</a>
-				<?php endif; ?>
+						<a href="<?php echo $infolinkMobile; ?>">
+							<?php endif; ?>
 
-				</article>
+							<?php if (array_key_exists('infopuff-mobile', $images)): ?>
+								<img src="/assets/projektsite/images/thumb.php?src=/wp-content/blogs.dir/<?php echo $images['blogid']; ?>/user/<?php echo $images['infopuff-mobile']; ?>&w=1080" alt="Information" />
+							<?php else: ?>
+								<img src="http://placehold.it/1080x500&text=Information" alt="" />
+							<?php endif; ?>
+
+							<?php if ($infolinkMobile): ?>
+						</a>
+					<?php endif; ?>
+
+					</article>
+
+				<?php else: ?>
+
+					<article class="highlight">
+
+						<a href="<?php bloginfo('wpurl'); ?>/lagenheter/">
+							<?php if (array_key_exists('aptpuff', $images)): ?>
+								<img src="/assets/projektsite/images/thumb.php?src=/wp-content/blogs.dir/<?php echo $images['blogid']; ?>/user/<?php echo $images['aptpuff']; ?>&h=175&w=227&zc=1&q=85" alt="Lägenheter" />
+							<?php else: ?>
+								<img src="http://placehold.it/227x175&text=Lägenheter" alt="" />
+							<?php endif; ?>
+						</a>
+
+					</article>
+
+					<article class="highlight">
+
+						<a href="<?php bloginfo('wpurl'); ?>/dokument/">
+							<?php if (array_key_exists('docpuff', $images)): ?>
+								<img src="/assets/projektsite/images/thumb.php?src=/wp-content/blogs.dir/<?php echo $images['blogid']; ?>/user/<?php echo $images['docpuff']; ?>&h=175&w=227&zc=1" alt="Broschyr" />
+							<?php else: ?>
+								<img src="http://placehold.it/227x175&text=Broschyr" alt="" />
+							<?php endif; ?>
+						</a>
+
+					</article>
+
+					<article class="highlight highlight-right">
+
+						<?php if ($infolink): ?>
+						<a href="<?php echo $infolink; ?>">
+							<?php endif; ?>
+
+							<?php if (array_key_exists('infopuff', $images)): ?>
+								<img src="/assets/projektsite/images/thumb.php?src=/wp-content/blogs.dir/<?php echo $images['blogid']; ?>/user/<?php echo $images['infopuff']; ?>&h=175&w=227&zc=1" alt="Broschyr" />
+							<?php else: ?>
+								<img src="http://placehold.it/227x175&text=Erbjudande" alt="" />
+							<?php endif; ?>
+
+							<?php if ($infolink): ?>
+						</a>
+					<?php endif; ?>
+
+					</article>
+
+				<?php endif; ?>
 			
 			</section>
 		
