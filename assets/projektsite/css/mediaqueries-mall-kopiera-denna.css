@@ -77,4 +77,11 @@
 		border-top: none;
 	}
 
+	/* Ett projekt av Hökerum Bygg */
+	.hb-project {
+		color: #000;
+		font-size: .9em;
+		margin: -1em 0 1em 0;
+	}
+
 }

@@ -252,7 +252,20 @@ section.main {
 			   -moz-box-sizing: border-box;
 			        box-sizing: border-box;
 		}
-		
+
+		section.highlights .highlight.wide {
+			width: 691px;
+		}
+
+			section.highlights .highlight.wide img {
+				width: 100%;
+				height: auto;
+			}
+
+		section.highlights .highlight-right {
+			margin-right: 0;
+		}
+
 		section.highlights .highlight.fact-box {
 			border: 1px solid #999;
 			color: #444;
@@ -287,10 +300,6 @@ section.main {
 			section.highlights .highlight.fact-box .fact-stage-select a:focus {
 				outline: none;
 			}
-			
-		section.highlights .highlight-right {
-			margin-right: 0;
-		}
 		
 			section.highlights .highlight .fact-box {
 				padding: 10px 20px;

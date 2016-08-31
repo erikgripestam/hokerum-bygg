@@ -485,6 +485,7 @@ function project_options_images() {
 	
 	// Get infopuff link
 	$infopuffLink = get_option('images-infopuff-link');
+	$infopuffLinkMobile = get_option('images-infopuff-link-mobile');
 
 	?>
 	
@@ -595,83 +596,9 @@ function project_options_images() {
 		
 		<div class="form-wrap">
 		
-			<h2>Lägenhetsbild <small>(puff förstasidan)</small></h2>
+			<h2>Infobild <small>(puff förstasidan)</small></h2>
 			
-			<p>Bilden bör ha storleken <strong>227x175</strong> men den anpassas automatiskt i fall den överskrider denna storlek.</p>
-			
-			<form action="<?php echo $_SERVER['REQUEST_URI']; ?>" method="post" enctype="multipart/form-data">
-			
-				<p>
-					<strong>Bild</strong><br />
-					<input type="file" name="aptpuff" style="border: none;" />
-				</p>
-				
-				<p>
-					<input type="submit" name="upload-aptpuff" value="Ladda upp" class="button-primary" />
-				</p>
-			
-			</form>
-			
-			<?php if (array_key_exists('aptpuff', $existingImages)): ?>
-			<br />
-			<p>
-				<strong>Befintlig bild</strong><br />
-				<img style="margin-top: 5px;" src="/assets/projektsite/images/thumb.php?src=/wp-content/blogs.dir/<?php echo $wpdb->blogid; ?>/user/<?php echo $existingImages['aptpuff']; ?>&h=175&w=227&zc=1&<?php echo uniqid(); ?>" alt="" />
-			</p>
-			<form action="<?php echo $_SERVER['REQUEST_URI']; ?>" method="post">
-				<p>
-					<input type="submit" value="Ta bort" class="button-primary" name="delete-aptpuff" />
-					<input type="hidden" name="filename" value="<?php echo $existingImages['aptpuff']; ?>" />
-				</p>
-			</form>
-			<?php endif; ?>
-		
-		</div>
-		
-		<br />
-		
-		<div class="form-wrap">
-		
-			<h2>Broschyrbild <small>(puff förstasidan)</small></h2>
-			
-			<p>Bilden bör ha storleken <strong>227x175</strong> men den anpassas automatiskt i fall den överskrider denna storlek.</p>
-			
-			<form action="<?php echo $_SERVER['REQUEST_URI']; ?>" method="post" enctype="multipart/form-data">
-			
-				<p>
-					<strong>Bild</strong><br />
-					<input type="file" name="docpuff" style="border: none;" />
-				</p>
-				
-				<p>
-					<input type="submit" name="upload-docpuff" value="Ladda upp" class="button-primary" />
-				</p>
-			
-			</form>
-			
-			<?php if (array_key_exists('docpuff', $existingImages)): ?>
-			<br />
-			<p>
-				<strong>Befintlig bild</strong><br />
-				<img style="margin-top: 5px;" src="/assets/projektsite/images/thumb.php?src=/wp-content/blogs.dir/<?php echo $wpdb->blogid; ?>/user/<?php echo $existingImages['docpuff']; ?>&h=175&w=227&zc=1&<?php echo uniqid(); ?>" alt="" />
-			</p>
-			<form action="<?php echo $_SERVER['REQUEST_URI']; ?>" method="post">
-				<p>
-					<input type="submit" value="Ta bort" class="button-primary" name="delete-docpuff" />
-					<input type="hidden" name="filename" value="<?php echo $existingImages['docpuff']; ?>" />
-				</p>
-			</form>
-			<?php endif; ?>
-		
-		</div>
-		
-		<br />
-		
-		<div class="form-wrap">
-		
-			<h2>Infobild / Erbjudandebild <small>(puff förstasidan)</small></h2>
-			
-			<p>Bilden bör ha storleken <strong>227x175</strong> men den anpassas automatiskt i fall den överskrider denna storlek.</p>
+			<p>Bilden bör ha storleken <strong>1382x350</strong> men den anpassas automatiskt i fall den överskrider denna storlek.</p>
 			
 			<form action="<?php echo $_SERVER['REQUEST_URI']; ?>" method="post" enctype="multipart/form-data">
 			
@@ -728,6 +655,69 @@ function project_options_images() {
 		
 		</div>
 		
+		<br />
+
+		<div class="form-wrap">
+
+			<h2>Infobild mobil <small>(puff förstasidan)</small></h2>
+
+			<p>Bilden bör inte vara bredare än <strong>1080 pixlar</strong> men den anpassas automatiskt i fall den överskrider denna storlek.</p>
+
+			<form action="<?php echo $_SERVER['REQUEST_URI']; ?>" method="post" enctype="multipart/form-data">
+
+				<p>
+					<strong>Bild</strong><br />
+					<input type="file" name="infopuff-mobile" style="border: none;" />
+				</p>
+
+				<p>
+					<input type="submit" name="upload-infopuff-mobile" value="Ladda upp" class="button-primary" />
+				</p>
+
+			</form>
+
+			<?php if (array_key_exists('infopuff-mobile', $existingImages)): ?>
+				<br />
+				<p>
+					<strong>Befintlig bild</strong><br />
+					<img style="margin-top: 5px;" src="/assets/projektsite/images/thumb.php?src=/wp-content/blogs.dir/<?php echo $wpdb->blogid; ?>/user/<?php echo $existingImages['infopuff-mobile']; ?>&h=175&w=227&zc=1&<?php echo uniqid(); ?>" alt="" />
+				</p>
+				<form action="<?php echo $_SERVER['REQUEST_URI']; ?>" method="post">
+					<p>
+						<input type="submit" value="Ta bort" class="button-primary" name="delete-infopuff-mobile" />
+						<input type="hidden" name="filename" value="<?php echo $existingImages['infopuff-mobile']; ?>" />
+					</p>
+				</form>
+
+				<br />
+
+				<form action="options.php" method="post">
+
+					<?php settings_fields( 'project-images-mobile' ); ?>
+
+					<p>
+						<strong>Länka till sida</strong>
+					</p>
+
+					<p>
+						<select name="images-infopuff-link-mobile" id="images-infopuff-link-mobile">
+							<option value="0"<?php if ($infopuffLinkMobile == 0): ?> selected="selected"<?php endif; ?>>- Ingen länk -</option>
+							<?php foreach ($pages as $p): ?>
+								<option value="<?php echo $p->ID; ?>"<?php if ($infopuffLinkMobile == $p->ID): ?> selected="selected"<?php endif; ?>><?php echo $p->post_title; ?></option>
+							<?php endforeach; ?>
+						</select>
+					</p>
+
+					<p>
+						<input type="submit" value="Spara" class="button-primary" />
+					</p>
+
+				</form>
+
+			<?php endif; ?>
+
+		</div>
+
 		<br />
 		
 		<div class="form-wrap">
@@ -1057,7 +1047,7 @@ function receive_form_posts() {
 				SET option_value = 'a:2:{i:0;b:0;s:18:\"nav_menu_locations\";a:3:{s:6:\"header\";i:4;s:9:\"main-menu\";i:3;s:7:\"submenu\";i:5;}}'
 				WHERE option_name = 'theme_mods_projektsite'";
 		$result = $wpdb->query($sql);
-		
+
 		// Add posts and meta
 		$sql = "INSERT INTO `wp_{$blogID}_posts` (`ID`, `post_author`, `post_date`, `post_date_gmt`, `post_content`, `post_title`, `post_excerpt`, `post_status`, `comment_status`, `ping_status`, `post_password`, `post_name`, `to_ping`, `pinged`, `post_modified`, `post_modified_gmt`, `post_content_filtered`, `post_parent`, `guid`, `menu_order`, `post_type`, `post_mime_type`, `comment_count`)
 				VALUES
@@ -1070,11 +1060,8 @@ function receive_form_posts() {
 					(11, 1, '2012-07-03 11:53:58', '2012-07-03 09:53:58', '', 'Parter', '', 'inherit', 'open', 'open', '', '10-revision', '', '', '2012-07-03 11:53:58', '2012-07-03 09:53:58', '', 10, 'http://www.hokerumbygg.se/testsite/nyheter/10-revision/', 0, 'revision', '', 0),
 					(12, 1, '2012-07-03 11:54:20', '2012-07-03 09:54:20', '<h1>Bildgalleri</h1>\r\nDuis autem vel eum iriure dolor in hendrerit in vulputate velit esse molestie consequat, vel illum dolore eu feugiat nulla facilisis.\r\n\r\nUt wisi enim ad minim veniam, quis nostrud exerci tation ullamcorper suscipit lobortis nisl ut aliquip ex ea commodo consequat. Duis autem vel eum iriure dolor in hendrerit in vulputate velit esse molestie consequat, vel illum dolore eu feugiat nulla facilisis at vero eros et accumsan et iusto odio dignissim qui blandit praesent luptatum zzril delenit augue duis dolore te feugait nulla facilisi.', 'Bildgalleri', '', 'publish', 'open', 'closed', '', 'bildgalleri', '', '', '2012-07-03 12:10:59', '2012-07-03 10:10:59', '', 0, 'http://www.hokerumbygg.se/testsite/?page_id=12', 4, 'page', '', 0),
 					(13, 1, '2012-07-03 11:54:17', '2012-07-03 09:54:17', '', 'Bildgalleri', '', 'inherit', 'open', 'open', '', '12-revision', '', '', '2012-07-03 11:54:17', '2012-07-03 09:54:17', '', 12, 'http://www.hokerumbygg.se/testsite/nyheter/12-revision/', 0, 'revision', '', 0),
-					(14, 1, '2012-07-03 11:55:14', '2012-07-03 09:55:14', '', 'Om projektet', '', 'publish', 'open', 'open', '', 'om-projektet', '', '', '2012-07-03 11:55:14', '2012-07-03 09:55:14', '', 0, 'http://www.hokerumbygg.se/testsite/?page_id=14', 3, 'page', '', 0),
-					(15, 1, '2012-07-03 11:54:48', '2012-07-03 09:54:48', '', 'Tryggt Byggt', '', 'inherit', 'open', 'open', '', '14-revision', '', '', '2012-07-03 11:54:48', '2012-07-03 09:54:48', '', 14, 'http://www.hokerumbygg.se/testsite/nyheter/14-revision/', 0, 'revision', '', 0),
+					(14, 1, '2012-07-03 11:55:14', '2012-07-03 09:55:14', '<h1>Leva och bo</h1>\r\nDuis autem vel eum iriure dolor in hendrerit in vulputate velit esse molestie consequat, vel illum dolore eu feugiat nulla facilisis.\r\n\r\nUt wisi enim ad minim veniam, quis nostrud exerci tation ullamcorper suscipit lobortis nisl ut aliquip ex ea commodo consequat. Duis autem vel eum iriure dolor in hendrerit in vulputate velit esse molestie consequat, vel illum dolore eu feugiat nulla facilisis at vero eros et accumsan et iusto odio dignissim qui blandit praesent luptatum zzril delenit augue duis dolore te feugait nulla facilisi.', 'Om projektet', '', 'publish', 'open', 'open', '', 'om-projektet', '', '', '2012-07-03 11:55:14', '2012-07-03 09:55:14', '', 0, 'http://www.hokerumbygg.se/testsite/?page_id=14', 3, 'page', '', 0),
 					(16, 1, '2012-07-03 11:54:20', '2012-07-03 09:54:20', '', 'Bildgalleri', '', 'inherit', 'open', 'open', '', '12-revision-2', '', '', '2012-07-03 11:54:20', '2012-07-03 09:54:20', '', 12, 'http://www.hokerumbygg.se/testsite/nyheter/12-revision-2/', 0, 'revision', '', 0),
-					(17, 1, '2012-07-03 11:55:38', '2012-07-03 09:55:38', '<h1>Tryggt Byggt</h1>\r\nDuis autem vel eum iriure dolor in hendrerit in vulputate velit esse molestie consequat, vel illum dolore eu feugiat nulla facilisis.\r\n\r\nUt wisi enim ad minim veniam, quis nostrud exerci tation ullamcorper suscipit lobortis nisl ut aliquip ex ea commodo consequat. Duis autem vel eum iriure dolor in hendrerit in vulputate velit esse molestie consequat, vel illum dolore eu feugiat nulla facilisis at vero eros et accumsan et iusto odio dignissim qui blandit praesent luptatum zzril delenit augue duis dolore te feugait nulla facilisi.', 'Tryggt Byggt', '', 'publish', 'open', 'open', '', 'tryggt-byggt', '', '', '2012-07-03 12:11:08', '2012-07-03 10:11:08', '', 0, 'http://www.hokerumbygg.se/testsite/?page_id=17', 5, 'page', '', 0),
-					(18, 1, '2012-07-03 11:55:35', '2012-07-03 09:55:35', '', 'Tryggt Byggt', '', 'inherit', 'open', 'open', '', '17-revision', '', '', '2012-07-03 11:55:35', '2012-07-03 09:55:35', '', 17, 'http://www.hokerumbygg.se/testsite/nyheter/17-revision/', 0, 'revision', '', 0),
 					(19, 1, '2012-07-03 11:55:53', '2012-07-03 09:55:53', '<h1>Att köpa bostadsrätt</h1>\r\nBostadsrätt - en stor och viktig affär. Men den ska även vara kul och kännas bra i magen. Just därför tycker vi det är viktigt att känna till i vilka steg saker och ting sker. Här har vi samlat de viktigaste punkterna så att du vet vad som gäller.\r\n<h2>Vad är en bostadsrätt?</h2>\r\nEn bostadsrätt är rätten att nyttja en bostad i obegränsad tid genom andel och medlemskap i en bostadsrättsförening som äger fastigheten. En bostadsrätt är oftast en lägenhet men kan även vara en villa eller radhus.\r\n<h2>1. Intresseanmälan</h2>\r\nInför och under ett projekt håller vi informationsmöten. Känns projektet intressant lämnar du en intresseanmälan.\r\n<h2>2. Säljstart</h2>\r\nDen mäklare som håller i försäljningen av projektet har mer information om hur vi går till väga med just det projektet du är intresserad av säljs. Det kan skilja något mellan olika projekt beroende på var i processen vi befinner oss när försäljningen börjar.\r\n<h2>3. Förhandsavtal</h2>\r\nOm den ekonomiska planen inte är fastställd när du bestämmer dig för en lägenhet, tecknar vi ett förhandsavtal. Du betalar ett förskott på 25 000 kronor. Avtalet är bindande för båda parter under vissa förutsättningar. Skulle förutsättningarna ändras har du i vissa fall rätt att säga upp avtalet och få tillbaka förskottet inklusive en bestämd ränta. Detta regleras i avtalet mellan parterna. När byggnationen påbörjas betalas en handpenning som normalt sett är 10 % av insatsen. Från den summan dras de 25 000 kronor som redan har betalats in.\r\n<h2>4. Inredningsval</h2>\r\nEn stor fördel med att köpa en bostadsrätt redan i byggskedet av huset är att du kan vara med och bestämma hur din lägenhet ska inredas. Trots att det är god kvalité och bra grundstandard i våra bostadsrättsprojekt är det alltid roligt att få vara med och välja.\r\nDen som köper en bostadsrätt av oss får alltid en inredningsvalskatalog att bläddra i. Där beskrivs grundstandarden i lägenheterna, såsom vilka vitvaror som ingår, vad som är standard när det gäller golv, väggar och kulörer. Men kanske är det så att du alltid drömt om mörka trägolv i vardagsrummet och spegeldörrar på skjutdörrsgarderoberna i sovrummet? Hos oss har du stora möjligheter att göra personliga val i din lägenhet.\r\nNär du köper en bostadsrätt av Hökerum Bygg bjuds du in till ett möte med någon av våra inredningsansvariga, Calle och Peter. De hjälper dig att reda ut vad som är möjligt att göra och vad som är bra att tänka på. Med utgångspunkt från inredningsvalskatalogen gör du dina beställningar. Både tillval och de val som inte kostar något extra fastställs på mötet.\r\nVi har en visningslokal i Ulricehamn. Bor du någorlunda nära är du välkommen dit för att göra dina val. Där finns materialprover på det mesta. Det gör att besluten blir lättare att ta. Bod u långt från Ulricehamn kommer Calle eller Peter till orten där huset ska byggas för att hjälpa till med valen. Då kommer dessa troligen att ske i vår visningsbod som placeras i närheten av tomten där vi bygger. Dina inredningsval görs ungefär samtidigt som det är dags att uppföra stommen till huset. Vårt mål är att du ska känna dig trygg med dina val och att lägenheten ska bli precis så bra som du har tänkt dig.\r\nI de fall köpet sker under senare delen av byggnationen kan inredningsvalsmöjligheterna vara begränsade.\r\n<h2>5. Byggarbetsplatsbesök</h2>\r\nSe din bostad växa fram! Under byggtiden ordnas normalt sett tre besök på byggarbetsplatsen för dig som köpare. Av säkerhetsskäl har vi inte möjlighet att ta emot spontana besök på byggarbetsplatsen. Men du är naturligtvis alltid välkommen att ta kontakt med respektive säljansvarig om du har frågor eller önskemål.\r\n<h2>6. Besiktning</h2>\r\nI god tid före inflyttning blir du inbjuden att delta i slutbesiktningen av din bostad. Då kontrolleras att lägenheten är fri från fel och brister. Besiktningen sker tillsammans med representanter från Hökerum Bygg samt en opartisk besiktningsman. De eventuella fel och brister som konstateras åtgärdas före inflyttning.\r\n<h2>7. Upplåtelseavtal</h2>\r\nI samband med inflyttning ersätts förhandsavtalet med ett upplåtelseavtal. När detta görs finns en ekonomisk plan som grund för avtalet, vilket garanterar köparen att insatsen inte förändras samt att lägenheten utformas på angivet sätt.\r\n<h2>8. Inflyttning</h2>\r\nDagen D! Inför inflyttningen kontaktar vi dig för att planera flytten. Målet är alltid att inte mer än en lägenhet per våningsplan ska ha inflyttning samma dag. Detta för att undvika allt för mycket trängsel i trapphuset. Under denna dag bokas också en träff in med en inflyttningsvärd från Hökerum Bygg. Inflyttningsvärden visar er runt i huset och visar på vissa tekniska lösningar i lägenheten.\r\nEfter uppvisat kvitto på betald slutlikvid får du nycklarna till bostaden. Du bör nu ha ordnat med hemförsäkring för den nya bostaden.\r\nI bostaden finns en lägenhetspärm där du bland annat hittar skötselinstruktioner för utrustning. På inflyttningsdagen avläses elmätare och ibland även mätare för värme och vatten. Nu är det bara att flytta in och börja bo. Hem ljuva hem!\r\n<h2>9. Överlämnande av bostadsrättsförening</h2>\r\nEtt par månader efter inflyttning hålls en föreningsstämma. Detta mötes största uppgift är att utse en valberedning. Efter ytterligare 6-8 veckor hålls en ny stämma då den nya styrelsen för föreningen utses. Den som är intresserad av styrelsearbete bör därför påtala det för de personer som sitter i valberedningen.\r\n<h2>10. Garantibesiktning</h2>\r\nUnder garantitiden, som är på fem år, sker en så kallad garantibesiktning av byggnationen. Här tas alla saker upp som skett med din bostad under garantitiden. När besiktningsmannen godkänt garantibesiktningen, det vill säga när alla fel och brister är åtgärdade enligt besiktningsprotokollet, övertar bostadsrättsföreningen i stort sett ansvaret för fastigheten och du för lägenheten.\r\n<h2>11. Ansvarstid (år 6-10)</h2>\r\nUnder ansvarstiden ansvarar Hökerum Bygg för dolda fel som orsakats genom vårdslöshet under byggnationen. Det gäller således inte fel som beror på slitage eller misskötsel. Vårdslöshet i byggande brukar uttryckas som att utförandet avviker från vad som anses vara fackmässigt utförande.', 'Bostadsrättsskolan', '', 'publish', 'open', 'open', '', 'bostadsrattsskolan', '', '', '2012-07-03 12:11:22', '2012-07-03 10:11:22', '', 0, 'http://www.hokerumbygg.se/testsite/?page_id=19', 6, 'page', '', 0),
 					(20, 1, '2012-07-03 11:55:45', '2012-07-03 09:55:45', '', 'Automatiskt utkast', '', 'inherit', 'open', 'open', '', '19-revision', '', '', '2012-07-03 11:55:45', '2012-07-03 09:55:45', '', 19, 'http://www.hokerumbygg.se/testsite/nyheter/19-revision/', 0, 'revision', '', 0),
 					(21, 1, '2012-07-03 11:53:51', '2012-07-03 09:53:51', '', 'Lägenheterna', '', 'inherit', 'open', 'open', '', '8-revision-2', '', '', '2012-07-03 11:53:51', '2012-07-03 09:53:51', '', 8, 'http://www.hokerumbygg.se/testsite/nyheter/8-revision-2/', 0, 'revision', '', 0),
@@ -1086,30 +1073,30 @@ function receive_form_posts() {
 					(27, 1, '2012-07-03 11:57:14', '2012-07-03 09:57:14', '', 'Dokument', '', 'inherit', 'open', 'open', '', '26-revision', '', '', '2012-07-03 11:57:14', '2012-07-03 09:57:14', '', 26, 'http://www.hokerumbygg.se/testsite/nyheter/26-revision/', 0, 'revision', '', 0),
 					(28, 1, '2012-07-03 11:57:30', '2012-07-03 09:57:30', '<h1>Kontakt</h1>\r\nUt wisi enim ad minim veniam, quis nostrud exerci tation ullamcorper suscipit lobortis nisl ut aliquip ex ea commodo consequat. Duis autem vel eum iriure dolor in hendrerit in vulputate velit esse molestie consequat, vel illum dolore eu feugiat nulla facilisis at vero eros et accumsan et iusto odio dignissim qui blandit praesent luptatum zzril delenit augue duis dolore te feugait nulla facilisi.\r\n\r\nDuis autem vel eum iriure dolor in hendrerit in vulputate velit esse molestie consequat, vel illum dolore eu feugiat nulla facilisis.', 'Kontakt', '', 'publish', 'open', 'open', '', 'kontakt', '', '', '2012-07-03 12:11:48', '2012-07-03 10:11:48', '', 0, 'http://www.hokerumbygg.se/testsite/?page_id=28', 11, 'page', '', 0),
 					(29, 1, '2012-07-03 11:57:25', '2012-07-03 09:57:25', '', 'Automatiskt utkast', '', 'inherit', 'open', 'open', '', '28-revision', '', '', '2012-07-03 11:57:25', '2012-07-03 09:57:25', '', 28, 'http://www.hokerumbygg.se/testsite/nyheter/28-revision/', 0, 'revision', '', 0),
-					(30, 1, '2012-07-03 11:58:19', '2012-07-03 09:58:19', '', 'Leva & bo', '', 'publish', 'open', 'open', '', 'leva-bo', '', '', '2012-07-03 11:58:19', '2012-07-03 09:58:19', '', 0, 'http://www.hokerumbygg.se/testsite/?p=30', 1, 'nav_menu_item', '', 0),
-					(31, 1, '2012-07-03 11:58:19', '2012-07-03 09:58:19', ' ', '', '', 'publish', 'open', 'open', '', '31', '', '', '2012-07-03 11:58:19', '2012-07-03 09:58:19', '', 0, 'http://www.hokerumbygg.se/testsite/?p=31', 2, 'nav_menu_item', '', 0);";
-		$result = $wpdb->query($sql);
-		$sql = "INSERT INTO `wp_{$blogID}_posts` (`ID`, `post_author`, `post_date`, `post_date_gmt`, `post_content`, `post_title`, `post_excerpt`, `post_status`, `comment_status`, `ping_status`, `post_password`, `post_name`, `to_ping`, `pinged`, `post_modified`, `post_modified_gmt`, `post_content_filtered`, `post_parent`, `guid`, `menu_order`, `post_type`, `post_mime_type`, `comment_count`)
-				VALUES
-					(32, 1, '2012-07-03 11:58:19', '2012-07-03 09:58:19', ' ', '', '', 'publish', 'open', 'open', '', '32', '', '', '2012-07-03 11:58:19', '2012-07-03 09:58:19', '', 0, 'http://www.hokerumbygg.se/testsite/?p=32', 3, 'nav_menu_item', '', 0),
-					(33, 1, '2012-07-03 11:58:19', '2012-07-03 09:58:19', ' ', '', '', 'publish', 'open', 'open', '', '33', '', '', '2012-07-03 11:58:19', '2012-07-03 09:58:19', '', 0, 'http://www.hokerumbygg.se/testsite/?p=33', 4, 'nav_menu_item', '', 0),
-					(34, 1, '2012-07-03 11:58:19', '2012-07-03 09:58:19', ' ', '', '', 'publish', 'open', 'open', '', '34', '', '', '2012-07-03 11:58:19', '2012-07-03 09:58:19', '', 0, 'http://www.hokerumbygg.se/testsite/?p=34', 5, 'nav_menu_item', '', 0),
-					(35, 1, '2012-07-03 11:58:19', '2012-07-03 09:58:19', ' ', '', '', 'publish', 'open', 'open', '', '35', '', '', '2012-07-03 11:58:19', '2012-07-03 09:58:19', '', 0, 'http://www.hokerumbygg.se/testsite/?p=35', 6, 'nav_menu_item', '', 0),
+					(31, 1, '2012-07-03 11:58:19', '2012-07-03 09:58:19', ' ', '', '', 'publish', 'open', 'closed', '', '31', '', '', '2016-08-24 10:31:21', '2016-08-24 08:31:21', '', 0, 'http://www.hokerumbygg.se/testsite/?p=31', 2, 'nav_menu_item', '', 0),
+					(32, 1, '2012-07-03 11:58:19', '2012-07-03 09:58:19', ' ', '', '', 'publish', 'open', 'closed', '', '32', '', '', '2016-08-24 10:31:21', '2016-08-24 08:31:21', '', 0, 'http://www.hokerumbygg.se/testsite/?p=32', 1, 'nav_menu_item', '', 0),
+					(33, 1, '2012-07-03 11:58:19', '2012-07-03 09:58:19', ' ', '', '', 'publish', 'open', 'closed', '', '33', '', '', '2016-08-24 10:31:21', '2016-08-24 08:31:21', '', 0, 'http://www.hokerumbygg.se/testsite/?p=33', 3, 'nav_menu_item', '', 0),
 					(36, 1, '2012-07-03 11:59:09', '2012-07-03 09:59:09', '', 'Hem', '', 'publish', 'open', 'open', '', 'hem', '', '', '2012-07-03 11:59:09', '2012-07-03 09:59:09', '', 0, 'http://www.hokerumbygg.se/testsite/?p=36', 1, 'nav_menu_item', '', 0),
 					(37, 1, '2012-07-03 11:59:09', '2012-07-03 09:59:09', ' ', '', '', 'publish', 'open', 'open', '', '37', '', '', '2012-07-03 11:59:09', '2012-07-03 09:59:09', '', 0, 'http://www.hokerumbygg.se/testsite/?p=37', 3, 'nav_menu_item', '', 0),
 					(38, 1, '2012-07-03 11:59:09', '2012-07-03 09:59:09', ' ', '', '', 'publish', 'open', 'open', '', '38', '', '', '2012-07-03 11:59:09', '2012-07-03 09:59:09', '', 0, 'http://www.hokerumbygg.se/testsite/?p=38', 4, 'nav_menu_item', '', 0),
 					(39, 1, '2012-07-03 11:59:09', '2012-07-03 09:59:09', '', 'Hökerum Bygg', '', 'publish', 'open', 'open', '', 'hokerum-bygg', '', '', '2012-07-03 11:59:09', '2012-07-03 09:59:09', '', 0, 'http://www.hokerumbygg.se/testsite/?p=39', 2, 'nav_menu_item', '', 0),
-					(40, 1, '2012-07-03 11:59:39', '2012-07-03 09:59:39', ' ', '', '', 'publish', 'open', 'open', '', '40', '', '', '2012-07-03 11:59:39', '2012-07-03 09:59:39', '', 0, 'http://www.hokerumbygg.se/testsite/?p=40', 2, 'nav_menu_item', '', 0),
-					(41, 1, '2012-07-03 11:59:39', '2012-07-03 09:59:39', ' ', '', '', 'publish', 'open', 'open', '', '41', '', '', '2012-07-03 11:59:39', '2012-07-03 09:59:39', '', 0, 'http://www.hokerumbygg.se/testsite/?p=41', 1, 'nav_menu_item', '', 0),
+					(40, 1, '2012-07-03 11:59:39', '2012-07-03 09:59:39', ' ', '', '', 'publish', 'open', 'closed', '', '40', '', '', '2016-08-29 16:36:25', '2016-08-29 14:36:25', '', 0, 'http://www.hokerumbygg.se/testsite/?p=40', 2, 'nav_menu_item', '', 0),
+					(41, 1, '2012-07-03 11:59:39', '2012-07-03 09:59:39', ' ', '', '', 'publish', 'open', 'closed', '', '41', '', '', '2016-08-29 16:36:25', '2016-08-29 14:36:25', '', 0, 'http://www.hokerumbygg.se/testsite/?p=41', 1, 'nav_menu_item', '', 0);";
+		$result = $wpdb->query($sql);
+		$sql = "INSERT INTO `wp_{$blogID}_posts` (`ID`, `post_author`, `post_date`, `post_date_gmt`, `post_content`, `post_title`, `post_excerpt`, `post_status`, `comment_status`, `ping_status`, `post_password`, `post_name`, `to_ping`, `pinged`, `post_modified`, `post_modified_gmt`, `post_content_filtered`, `post_parent`, `guid`, `menu_order`, `post_type`, `post_mime_type`, `comment_count`)
+				VALUES
 					(42, 1, '2012-07-03 11:56:05', '2012-07-03 09:56:05', '', 'Lägenheterna', '', 'inherit', 'open', 'open', '', '8-revision-3', '', '', '2012-07-03 11:56:05', '2012-07-03 09:56:05', '', 8, 'http://www.hokerumbygg.se/testsite/nyheter/8-revision-3/', 0, 'revision', '', 0),
 					(43, 1, '2012-07-03 11:56:51', '2012-07-03 09:56:51', '', 'Intresseanmälan', '', 'inherit', 'open', 'open', '', '24-revision-2', '', '', '2012-07-03 11:56:51', '2012-07-03 09:56:51', '', 24, 'http://www.hokerumbygg.se/testsite/nyheter/24-revision-2/', 0, 'revision', '', 0),
 					(44, 1, '2012-07-03 11:56:28', '2012-07-03 09:56:28', '', 'Vanliga frågor och svar', '', 'inherit', 'open', 'open', '', '22-revision-2', '', '', '2012-07-03 11:56:28', '2012-07-03 09:56:28', '', 22, 'http://www.hokerumbygg.se/testsite/nyheter/22-revision-2/', 0, 'revision', '', 0),
 					(45, 1, '2012-07-03 11:52:46', '2012-07-03 09:52:46', '', 'Leva och bo', '', 'inherit', 'open', 'open', '', '6-revision-2', '', '', '2012-07-03 11:52:46', '2012-07-03 09:52:46', '', 6, 'http://www.hokerumbygg.se/testsite/nyheter/6-revision-2/', 0, 'revision', '', 0),
 					(46, 1, '2012-07-03 11:55:21', '2012-07-03 09:55:21', '', 'Bildgalleri', '', 'inherit', 'open', 'open', '', '12-revision-3', '', '', '2012-07-03 11:55:21', '2012-07-03 09:55:21', '', 12, 'http://www.hokerumbygg.se/testsite/nyheter/12-revision-3/', 0, 'revision', '', 0),
-					(47, 1, '2012-07-03 11:55:38', '2012-07-03 09:55:38', '', 'Tryggt Byggt', '', 'inherit', 'open', 'open', '', '17-revision-2', '', '', '2012-07-03 11:55:38', '2012-07-03 09:55:38', '', 17, 'http://www.hokerumbygg.se/testsite/nyheter/17-revision-2/', 0, 'revision', '', 0),
 					(48, 1, '2012-07-03 11:55:53', '2012-07-03 09:55:53', '', 'Bostadsrättsskolan', '', 'inherit', 'open', 'open', '', '19-revision-2', '', '', '2012-07-03 11:55:53', '2012-07-03 09:55:53', '', 19, 'http://www.hokerumbygg.se/testsite/nyheter/19-revision-2/', 0, 'revision', '', 0),
 					(49, 1, '2012-07-03 11:57:20', '2012-07-03 09:57:20', '', 'Dokument', '', 'inherit', 'open', 'open', '', '26-revision-2', '', '', '2012-07-03 11:57:20', '2012-07-03 09:57:20', '', 26, 'http://www.hokerumbygg.se/testsite/nyheter/26-revision-2/', 0, 'revision', '', 0),
-					(50, 1, '2012-07-03 11:57:30', '2012-07-03 09:57:30', '', 'Kontakt', '', 'inherit', 'open', 'open', '', '28-revision-2', '', '', '2012-07-03 11:57:30', '2012-07-03 09:57:30', '', 28, 'http://www.hokerumbygg.se/testsite/nyheter/28-revision-2/', 0, 'revision', '', 0);";
+					(50, 1, '2012-07-03 11:57:30', '2012-07-03 09:57:30', '', 'Kontakt', '', 'inherit', 'open', 'open', '', '28-revision-2', '', '', '2012-07-03 11:57:30', '2012-07-03 09:57:30', '', 28, 'http://www.hokerumbygg.se/testsite/nyheter/28-revision-2/', 0, 'revision', '', 0),
+					(55, 1, '2016-08-24 10:31:21', '2016-08-24 08:31:21', ' ', '', '', 'publish', 'closed', 'closed', '', '55', '', '', '2016-08-24 10:31:21', '2016-08-24 08:31:21', '', 0, 'http://www.hokerumbygg.se/testsite/?p=55', 5, 'nav_menu_item', '', 0),
+					(56, 1, '2016-08-24 10:31:21', '2016-08-24 08:31:21', '', 'Ladda ner', '', 'publish', 'closed', 'closed', '', 'ladda-ner', '', '', '2016-08-24 10:31:21', '2016-08-24 08:31:21', '', 0, 'http://www.hokerumbygg.se/testsite/?p=56', 4, 'nav_menu_item', '', 0),
+					(57, 1, '2016-08-24 10:31:21', '2016-08-24 08:31:21', '', 'Hökerum Bygg', '', 'publish', 'closed', 'closed', '', 'hokerum-bygg-2', '', '', '2016-08-24 10:31:21', '2016-08-24 08:31:21', '', 0, 'http://www.hokerumbygg.se/testsite/?p=57', 6, 'nav_menu_item', '', 0),
+					(58, 1, '2016-08-29 16:36:25', '2016-08-29 14:36:25', ' ', '', '', 'publish', 'closed', 'closed', '', '58', '', '', '2016-08-29 16:36:25', '2016-08-29 14:36:25', '', 0, 'http://www.hokerumbygg.se/testsite/?p=58', 3, 'nav_menu_item', '', 0);";
 		$result = $wpdb->query($sql);
 		$sql = "INSERT INTO `wp_{$blogID}_postmeta` (`meta_id`, `post_id`, `meta_key`, `meta_value`)
 				VALUES
@@ -1137,16 +1124,10 @@ function receive_form_posts() {
 					(28, 26, '_edit_last', '1'),
 					(29, 26, '_edit_lock', '1341310187:1'),
 					(30, 28, '_edit_last', '1'),
-					(31, 28, '_edit_lock', '1341310195:1'),
-					(32, 30, '_menu_item_type', 'post_type'),
-					(33, 30, '_menu_item_menu_item_parent', '0'),
-					(34, 30, '_menu_item_object_id', '6'),
-					(35, 30, '_menu_item_object', 'page'),
-					(36, 30, '_menu_item_target', ''),
-					(37, 30, '_menu_item_classes', 'a:1:{i:0;s:0:\"\";}'),
-					(38, 30, '_menu_item_xfn', ''),
-					(39, 30, '_menu_item_url', ''),
-					(91, 36, '_menu_item_classes', 'a:1:{i:0;s:0:\"\";}'),
+					(31, 28, '_edit_lock', '1341310195:1');";
+		$result = $wpdb->query($sql);
+		$sql = "INSERT INTO `wp_{$blogID}_postmeta` (`meta_id`, `post_id`, `meta_key`, `meta_value`)
+				VALUES
 					(41, 31, '_menu_item_type', 'post_type'),
 					(42, 31, '_menu_item_menu_item_parent', '0'),
 					(43, 31, '_menu_item_object_id', '8'),
@@ -1155,7 +1136,6 @@ function receive_form_posts() {
 					(46, 31, '_menu_item_classes', 'a:1:{i:0;s:0:\"\";}'),
 					(47, 31, '_menu_item_xfn', ''),
 					(48, 31, '_menu_item_url', ''),
-					(90, 36, '_menu_item_target', ''),
 					(50, 32, '_menu_item_type', 'post_type'),
 					(51, 32, '_menu_item_menu_item_parent', '0'),
 					(52, 32, '_menu_item_object_id', '14'),
@@ -1164,7 +1144,6 @@ function receive_form_posts() {
 					(55, 32, '_menu_item_classes', 'a:1:{i:0;s:0:\"\";}'),
 					(56, 32, '_menu_item_xfn', ''),
 					(57, 32, '_menu_item_url', ''),
-					(89, 36, '_menu_item_object', 'custom'),
 					(59, 33, '_menu_item_type', 'post_type'),
 					(60, 33, '_menu_item_menu_item_parent', '0'),
 					(61, 33, '_menu_item_object_id', '12'),
@@ -1173,28 +1152,14 @@ function receive_form_posts() {
 					(64, 33, '_menu_item_classes', 'a:1:{i:0;s:0:\"\";}'),
 					(65, 33, '_menu_item_xfn', ''),
 					(66, 33, '_menu_item_url', ''),
-					(88, 36, '_menu_item_object_id', '36'),
-					(68, 34, '_menu_item_type', 'post_type'),
-					(69, 34, '_menu_item_menu_item_parent', '0'),
-					(70, 34, '_menu_item_object_id', '17'),
-					(71, 34, '_menu_item_object', 'page'),
-					(72, 34, '_menu_item_target', ''),
-					(73, 34, '_menu_item_classes', 'a:1:{i:0;s:0:\"\";}'),
-					(74, 34, '_menu_item_xfn', ''),
-					(75, 34, '_menu_item_url', ''),
-					(87, 36, '_menu_item_menu_item_parent', '0'),
-					(77, 35, '_menu_item_type', 'post_type'),
-					(78, 35, '_menu_item_menu_item_parent', '0'),
-					(79, 35, '_menu_item_object_id', '19'),
-					(80, 35, '_menu_item_object', 'page'),
-					(81, 35, '_menu_item_target', ''),
-					(82, 35, '_menu_item_classes', 'a:1:{i:0;s:0:\"\";}'),
-					(83, 35, '_menu_item_xfn', ''),
-					(84, 35, '_menu_item_url', ''),
 					(86, 36, '_menu_item_type', 'custom'),
+					(87, 36, '_menu_item_menu_item_parent', '0'),
+					(88, 36, '_menu_item_object_id', '36'),
+					(89, 36, '_menu_item_object', 'custom'),
+					(90, 36, '_menu_item_target', ''),
+					(91, 36, '_menu_item_classes', 'a:1:{i:0;s:0:\"\";}'),
 					(92, 36, '_menu_item_xfn', ''),
 					(93, 36, '_menu_item_url', 'http://www.hokerumbygg.se/testsite/'),
-					(125, 40, '_menu_item_object', 'page'),
 					(95, 37, '_menu_item_type', 'post_type'),
 					(96, 37, '_menu_item_menu_item_parent', '0'),
 					(97, 37, '_menu_item_object_id', '24'),
@@ -1203,7 +1168,6 @@ function receive_form_posts() {
 					(100, 37, '_menu_item_classes', 'a:1:{i:0;s:0:\"\";}'),
 					(101, 37, '_menu_item_xfn', ''),
 					(102, 37, '_menu_item_url', ''),
-					(123, 40, '_menu_item_menu_item_parent', '0'),
 					(104, 38, '_menu_item_type', 'post_type'),
 					(105, 38, '_menu_item_menu_item_parent', '0'),
 					(106, 38, '_menu_item_object_id', '28'),
@@ -1212,7 +1176,6 @@ function receive_form_posts() {
 					(109, 38, '_menu_item_classes', 'a:1:{i:0;s:0:\"\";}'),
 					(110, 38, '_menu_item_xfn', ''),
 					(111, 38, '_menu_item_url', ''),
-					(122, 40, '_menu_item_type', 'post_type'),
 					(113, 39, '_menu_item_type', 'custom'),
 					(114, 39, '_menu_item_menu_item_parent', '0'),
 					(115, 39, '_menu_item_object_id', '39'),
@@ -1221,14 +1184,14 @@ function receive_form_posts() {
 					(118, 39, '_menu_item_classes', 'a:1:{i:0;s:0:\"\";}'),
 					(119, 39, '_menu_item_xfn', ''),
 					(120, 39, '_menu_item_url', 'http://www.hokerumbygg.se'),
+					(122, 40, '_menu_item_type', 'post_type'),
+					(123, 40, '_menu_item_menu_item_parent', '0'),
 					(124, 40, '_menu_item_object_id', '22'),
+					(125, 40, '_menu_item_object', 'page'),
 					(126, 40, '_menu_item_target', ''),
 					(127, 40, '_menu_item_classes', 'a:1:{i:0;s:0:\"\";}'),
 					(128, 40, '_menu_item_xfn', ''),
-					(129, 40, '_menu_item_url', '');";
-		$result = $wpdb->query($sql);
-		$sql = "INSERT INTO `wp_{$blogID}_postmeta` (`meta_id`, `post_id`, `meta_key`, `meta_value`)
-				VALUES
+					(129, 40, '_menu_item_url', ''),
 					(131, 41, '_menu_item_type', 'post_type'),
 					(132, 41, '_menu_item_menu_item_parent', '0'),
 					(133, 41, '_menu_item_object_id', '26'),
@@ -1236,24 +1199,57 @@ function receive_form_posts() {
 					(135, 41, '_menu_item_target', ''),
 					(136, 41, '_menu_item_classes', 'a:1:{i:0;s:0:\"\";}'),
 					(137, 41, '_menu_item_xfn', ''),
-					(138, 41, '_menu_item_url', '');";
+					(138, 41, '_menu_item_url', ''),
+					(145, 55, '_menu_item_type', 'post_type'),
+					(146, 55, '_menu_item_menu_item_parent', '0'),
+					(147, 55, '_menu_item_object_id', '24'),
+					(148, 55, '_menu_item_object', 'page'),
+					(149, 55, '_menu_item_target', ''),
+					(150, 55, '_menu_item_classes', 'a:1:{i:0;s:0:\"\";}'),
+					(151, 55, '_menu_item_xfn', ''),
+					(152, 55, '_menu_item_url', ''),
+					(154, 56, '_menu_item_type', 'post_type'),
+					(155, 56, '_menu_item_menu_item_parent', '0'),
+					(156, 56, '_menu_item_object_id', '26'),
+					(157, 56, '_menu_item_object', 'page'),
+					(158, 56, '_menu_item_target', ''),
+					(159, 56, '_menu_item_classes', 'a:1:{i:0;s:0:\"\";}'),
+					(160, 56, '_menu_item_xfn', ''),
+					(161, 56, '_menu_item_url', ''),
+					(163, 57, '_menu_item_type', 'custom'),
+					(164, 57, '_menu_item_menu_item_parent', '0'),
+					(165, 57, '_menu_item_object_id', '57'),
+					(166, 57, '_menu_item_object', 'custom'),
+					(167, 57, '_menu_item_target', ''),
+					(168, 57, '_menu_item_classes', 'a:1:{i:0;s:0:\"\";}'),
+					(169, 57, '_menu_item_xfn', ''),
+					(170, 57, '_menu_item_url', 'http://www.hokerumbygg.se'),
+					(171, 58, '_menu_item_type', 'post_type'),
+					(172, 58, '_menu_item_menu_item_parent', '0'),
+					(173, 58, '_menu_item_object_id', '19'),
+					(174, 58, '_menu_item_object', 'page'),
+					(175, 58, '_menu_item_target', ''),
+					(176, 58, '_menu_item_classes', 'a:1:{i:0;s:0:\"\";}'),
+					(177, 58, '_menu_item_xfn', ''),
+					(178, 58, '_menu_item_url', '');";
 		$result = $wpdb->query($sql);
 		
 		// Add taxonomy stuff
 		$sql = "INSERT INTO `wp_{$blogID}_term_relationships` (`object_id`, `term_taxonomy_id`, `term_order`)
 				VALUES
-					(36, 4, 0),
 					(31, 3, 0),
-					(34, 3, 0),
 					(32, 3, 0),
 					(33, 3, 0),
-					(35, 3, 0),
-					(30, 3, 0),
-					(39, 4, 0),
+					(36, 4, 0),
 					(37, 4, 0),
 					(38, 4, 0),
+					(39, 4, 0),
+					(40, 5, 0),
 					(41, 5, 0),
-					(40, 5, 0);";
+					(55, 3, 0),
+					(56, 3, 0),
+					(57, 3, 0),
+					(58, 5, 0);";
 		$result = $wpdb->query($sql);
 		
 		// Add that installation has been done
@@ -1337,76 +1333,6 @@ function receive_form_posts() {
 	
 	}
 
-	// Apartment highlight upload
-	if (isset($_POST['upload-aptpuff'])) {
-	
-		global $wpdb;
-	
-		$path = dirname(dirname(dirname(__FILE__))) . '/blogs.dir/' . $wpdb->blogid . '/user/';
-		$file = $_FILES['aptpuff'];
-		$ext = pathinfo($file['name'], PATHINFO_EXTENSION);
-		$allowedTypes = array('jpg', 'jpeg', 'gif', 'png');
-	
-		// If any errors during upload
-		if ($file['error'] != UPLOAD_ERR_OK) {
-			header("Location: admin.php?page=hb-project-images");
-			exit;
-		}
-		
-		// If incorrect file extension
-		if (!in_array($ext, $allowedTypes)) {
-			header("Location: admin.php?page=hb-project-images");
-			exit;
-		}
-		
-		// If user folder doesn't exist
-		if (!is_dir($path)) {
-			mkdir($path, 0777, true);
-		}
-		
-		// Move file into place
-		move_uploaded_file($file['tmp_name'], $path . 'aptpuff.' . $ext);
-		
-		header("Location: admin.php?page=hb-project-images");
-		exit;
-	
-	}
-
-	// Document highlight upload
-	if (isset($_POST['upload-docpuff'])) {
-	
-		global $wpdb;
-	
-		$path = dirname(dirname(dirname(__FILE__))) . '/blogs.dir/' . $wpdb->blogid . '/user/';
-		$file = $_FILES['docpuff'];
-		$ext = pathinfo($file['name'], PATHINFO_EXTENSION);
-		$allowedTypes = array('jpg', 'jpeg', 'gif', 'png');
-	
-		// If any errors during upload
-		if ($file['error'] != UPLOAD_ERR_OK) {
-			header("Location: admin.php?page=hb-project-images");
-			exit;
-		}
-		
-		// If incorrect file extension
-		if (!in_array($ext, $allowedTypes)) {
-			header("Location: admin.php?page=hb-project-images");
-			exit;
-		}
-		
-		// If user folder doesn't exist
-		if (!is_dir($path)) {
-			mkdir($path, 0777, true);
-		}
-		
-		// Move file into place
-		move_uploaded_file($file['tmp_name'], $path . 'docpuff.' . $ext);
-		
-		header("Location: admin.php?page=hb-project-images");
-		exit;
-	
-	}
-
 	// Background image upload
 	if (isset($_POST['upload-bgimage'])) {
 	
@@ -1444,37 +1370,72 @@ function receive_form_posts() {
 
 	// Info highlight upload
 	if (isset($_POST['upload-infopuff'])) {
-	
+
 		global $wpdb;
-	
+
 		$path = dirname(dirname(dirname(__FILE__))) . '/blogs.dir/' . $wpdb->blogid . '/user/';
 		$file = $_FILES['infopuff'];
 		$ext = pathinfo($file['name'], PATHINFO_EXTENSION);
 		$allowedTypes = array('jpg', 'jpeg', 'gif', 'png');
-	
+
 		// If any errors during upload
 		if ($file['error'] != UPLOAD_ERR_OK) {
 			header("Location: admin.php?page=hb-project-images");
 			exit;
 		}
-		
+
 		// If incorrect file extension
 		if (!in_array($ext, $allowedTypes)) {
 			header("Location: admin.php?page=hb-project-images");
 			exit;
 		}
-		
+
 		// If user folder doesn't exist
 		if (!is_dir($path)) {
 			mkdir($path, 0777, true);
 		}
-		
+
 		// Move file into place
 		move_uploaded_file($file['tmp_name'], $path . 'infopuff.' . $ext);
-		
+
 		header("Location: admin.php?page=hb-project-images");
 		exit;
-	
+
+	}
+
+	// Info highlight mobile upload
+	if (isset($_POST['upload-infopuff-mobile'])) {
+
+		global $wpdb;
+
+		$path = dirname(dirname(dirname(__FILE__))) . '/blogs.dir/' . $wpdb->blogid . '/user/';
+		$file = $_FILES['infopuff-mobile'];
+		$ext = pathinfo($file['name'], PATHINFO_EXTENSION);
+		$allowedTypes = array('jpg', 'jpeg', 'gif', 'png');
+
+		// If any errors during upload
+		if ($file['error'] != UPLOAD_ERR_OK) {
+			header("Location: admin.php?page=hb-project-images");
+			exit;
+		}
+
+		// If incorrect file extension
+		if (!in_array($ext, $allowedTypes)) {
+			header("Location: admin.php?page=hb-project-images");
+			exit;
+		}
+
+		// If user folder doesn't exist
+		if (!is_dir($path)) {
+			mkdir($path, 0777, true);
+		}
+
+		// Move file into place
+		move_uploaded_file($file['tmp_name'], $path . 'infopuff-mobile.' . $ext);
+
+		header("Location: admin.php?page=hb-project-images");
+		exit;
+
 	}
 	
 	// Remove logotype
@@ -1504,50 +1465,36 @@ function receive_form_posts() {
 		exit;
 	
 	}
-	
-	// Remove apartment highlight
-	if (isset($_POST['delete-aptpuff'])) {
-	
-		global $wpdb;
-		
-		$filepath = dirname(dirname(dirname(__FILE__))) . '/blogs.dir/' . $wpdb->blogid . '/user/' . $_POST['filename'];
-		
-		unlink($filepath);
-		
-		header("Location: admin.php?page=hb-project-images");
-		exit;
-	
-	}
-	
-	// Remove brochure highlight
-	if (isset($_POST['delete-docpuff'])) {
-	
-		global $wpdb;
-		
-		$filepath = dirname(dirname(dirname(__FILE__))) . '/blogs.dir/' . $wpdb->blogid . '/user/' . $_POST['filename'];
-		
-		unlink($filepath);
-		
-		header("Location: admin.php?page=hb-project-images");
-		exit;
-	
-	}
-	
+
 	// Remove info highlight
 	if (isset($_POST['delete-infopuff'])) {
-	
+
 		global $wpdb;
-		
+
 		$filepath = dirname(dirname(dirname(__FILE__))) . '/blogs.dir/' . $wpdb->blogid . '/user/' . $_POST['filename'];
-		
+
 		unlink($filepath);
-		
+
 		header("Location: admin.php?page=hb-project-images");
 		exit;
-	
+
+	}
+
+	// Remove info highlight mobile
+	if (isset($_POST['delete-infopuff-mobile'])) {
+
+		global $wpdb;
+
+		$filepath = dirname(dirname(dirname(__FILE__))) . '/blogs.dir/' . $wpdb->blogid . '/user/' . $_POST['filename'];
+
+		unlink($filepath);
+
+		header("Location: admin.php?page=hb-project-images");
+		exit;
+
 	}
 	
-	// Remove brochure highlight
+	// Remove background image
 	if (isset($_POST['delete-bgimage'])) {
 	
 		global $wpdb;
@@ -1715,8 +1662,9 @@ function register_project_info() {
 	register_setting( 'project-factbox', 'factbox-deposit' );
 	register_setting( 'project-factbox', 'factbox-fee' );
 	register_setting( 'project-factbox', 'factbox-roomcount' );
-	
+
 	register_setting( 'project-images', 'images-infopuff-link' );
+	register_setting( 'project-images-mobile', 'images-infopuff-link-mobile' );
 	
 }
 

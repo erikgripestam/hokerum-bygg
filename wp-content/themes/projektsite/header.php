@@ -141,6 +141,10 @@ if (is_dir($path)) {
 				<div class="mobile-menu-trigger">
 					<i class="fa fa-bars"></i>
 				</div>
+
+				<p class="hb-project device-phone">
+					- ett projekt av Hökerum Bygg
+				</p>
 			
 			</header>
 			
