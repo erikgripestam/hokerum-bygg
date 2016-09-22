@@ -12,6 +12,7 @@ foreach ($aptInfo as $info)
 	$tmpInfo[$info[0]] = $info[1];
 	
 $aptInfo = $tmpInfo;
+$aptStatus = get_post_meta($post->ID, 'apartment-status', true);
 
 $images = getPostImages($post->ID);
 
@@ -112,7 +113,7 @@ get_header(); the_post(); ?>
 						<strong>Våning: </strong> <?php echo get_post_meta($post->ID, 'apartment-floor', true); ?><br />
 						<strong>Rum: </strong> <?php echo get_post_meta($post->ID, 'apartment-rooms', true); ?> RoK<br />
 						<strong>Storlek: </strong> <?php echo get_post_meta($post->ID, 'apartment-size', true); ?> m<sup>2</sup><br />
-						<strong>Insats: </strong> <?php echo number_format(intval(get_post_meta($post->ID, 'apartment-deposit', true)), 0, ',', ' '); ?> kr<br />
+						<?php if ($aptStatus != 'Såld'): ?><strong>Insats: </strong> <?php echo number_format(intval(get_post_meta($post->ID, 'apartment-deposit', true)), 0, ',', ' '); ?> kr<br /><?php endif; ?>
 						<strong>Månadsavgift: </strong> <?php echo number_format(intval(get_post_meta($post->ID, 'apartment-fee', true)), 0, ',', ' '); ?> kr<br />
 						<?php if ($livingfee = get_post_meta($post->ID, 'apartment-livingfee', true)): ?>
 						<strong>Bokostnad*: </strong> <?php echo number_format(intval($livingfee)); ?> kr<br />
@@ -122,7 +123,7 @@ get_header(); the_post(); ?>
 						<?php else: ?>
 						<strong>Balkong: </strong> Nej<br />
 						<?php endif; ?>
-						<strong>Status: </strong> <?php echo get_post_meta($post->ID, 'apartment-status', true); ?>
+						<strong>Status: </strong> <?php echo $aptStatus; ?>
 						<?php if ($livingfee): ?>
 						<br /><br />
 						<small>* = 4% ränta, amorteringsfritt, 15% kontantinsats</small>

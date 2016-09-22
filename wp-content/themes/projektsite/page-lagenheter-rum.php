@@ -50,6 +50,9 @@ while ($apts->have_posts()) {
 	foreach ($planInfo as $info)
 		$tmpInfo[$info[0]] = $info[1];
 		
+	if (!isset($tmpInfo['Planlösning']))
+	    $tmpInfo['Planlösning'] = $tmpInfo['Planlösning alt 1'];
+		
 	$planInfo = $tmpInfo;
 	
 	$aptPlans[$terms->term_id]['planinfo'] = $planInfo;
@@ -122,7 +125,7 @@ get_header(); ?>
 							<td class="left"><a href="<?php echo $apt['link']; ?>"><?php echo $apt['name']; ?></a></td>
 							<td><?php echo $apt['house']; ?></td>
 							<td><?php echo $apt['floor']; ?></td>
-							<td class="right"><div class="device-desktop device-tablet"><?php echo $deposit; ?> kr</div><div class="device-phone"><?php echo substr($deposit, 0, -4); ?> tkr</div></td>
+							<td class="right"><?php if ($apt['status'] == 'Såld'): ?>-<?php else: ?><div class="device-desktop device-tablet"><?php echo $deposit; ?> kr</div><div class="device-phone"><?php echo substr($deposit, 0, -4); ?> tkr</div><?php endif; ?></td>
 							<td class="right"><?php echo number_format(intval($apt['fee']), 0, ',', ' '); ?> kr</td>
 							<td class="status-<?php echo mb_strtolower($apt['status']); ?>"><?php echo $apt['status']; ?></td>
 						</tr>

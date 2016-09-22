@@ -131,6 +131,9 @@ foreach ($planningCats as &$roomCountCat) {
 		foreach ($aptInfo as $info)
 		    $tmpInfo[$info[0]] = $info[1];
 		    
+		if (!isset($tmpInfo['Planlösning']))
+			$tmpInfo['Planlösning'] = $tmpInfo['Planlösning alt 1'];
+		    
 		$aptInfo = $tmpInfo;
 		
 		$cat['desc'] = $aptInfo;
@@ -224,7 +227,7 @@ get_header(); ?>
 				<?php endif; ?>
 			<?php endif; ?>
 			
-			<?php if ($stagesInfo[$i]['free'] === 0): ?>
+			<?php if ($stagesInfo[$i]['free'] < 0): ?>
 			
 			<p>Det finns inga lediga lägenheter i den här etappen.</p>
 			
@@ -287,7 +290,7 @@ get_header(); ?>
 						<td align="center"><?php echo get_post_meta($post->ID, 'apartment-floor', true); ?></td>
 						<td align="center"><?php echo $rooms; ?></td>
 						<td align="center"><?php echo get_post_meta($post->ID, 'apartment-size', true); ?></td>
-						<td align="right"><span title="<?php echo get_post_meta($post->ID, 'apartment-deposit', true); ?>"></span><div class="device-tablet device-desktop"><?php echo $aptDeposit; ?> kr</div><div class="device-phone"><?php echo substr($aptDeposit, 0, -4); ?> tkr</div></td>
+						<td align="right"><?php if ($aptStatus == 'Såld'): ?>-<?php else: ?><span title="<?php echo get_post_meta($post->ID, 'apartment-deposit', true); ?>"></span><div class="device-tablet device-desktop"><?php echo $aptDeposit; ?> kr</div><div class="device-phone"><?php echo substr($aptDeposit, 0, -4); ?> tkr</div><?php endif; ?></td>
 						<td align="right"><span title="<?php echo get_post_meta($post->ID, 'apartment-fee', true); ?>"></span><?php echo number_format(intval(get_post_meta($post->ID, 'apartment-fee', true)), 0, ',', ' '); ?> kr</td>
 						<td align="center"><?php echo get_post_meta($post->ID, 'apartment-balcony', true); ?></td>
 						<td align="center" class="status-<?php echo mb_strtolower($aptStatus); ?>"><?php echo $aptStatus; ?></td>
@@ -347,7 +350,6 @@ get_header(); ?>
 							<strong>Finns i följande hus: </strong><?php echo implode(', ', array_unique($aptInfo['maxMin'][$plan]['houseTotal'])); ?> <br />
 							<strong>Våning: </strong><?php echo implode(', ', array_unique($aptInfo['maxMin'][$plan]['floorTotal'])); ?> <br />
 							<strong>Storlek: </strong><?php if ($aptInfo['maxMin'][$plan]['sizeMin'] != $aptInfo['maxMin'][$plan]['sizeMax']): ?> <?php echo $aptInfo['maxMin'][$plan]['sizeMin']; ?> - <?php echo $aptInfo['maxMin'][$plan]['sizeMax']; ?> <?php else: ?> <?php echo $aptInfo['maxMin'][$plan]['sizeMin']; ?> <?php endif; ?> m<sup>2</sup> <br />
-							<strong>Insats: </strong><?php if ($aptInfo['maxMin'][$plan]['depositMin'] != $aptInfo['maxMin'][$plan]['depositMax']): ?> <?php echo number_format(intval($aptInfo['maxMin'][$plan]['depositMin']), 0, ',', ' '); ?> - <?php echo number_format(intval($aptInfo['maxMin'][$plan]['depositMax']), 0, ',', ' '); ?> <?php else: ?> <?php echo number_format(intval($aptInfo['maxMin'][$plan]['depositMin']), 0, ',', ' '); ?> <?php endif; ?> kr<br />
 							<strong>Mån.avgift: </strong><?php if ($aptInfo['maxMin'][$plan]['feeMin'] != $aptInfo['maxMin'][$plan]['feeMax']): ?> <?php echo number_format(intval($aptInfo['maxMin'][$plan]['feeMin']), 0, ',', ' '); ?> - <?php echo number_format(intval($aptInfo['maxMin'][$plan]['feeMax']), 0, ',', ' '); ?> <?php else: ?> <?php echo number_format(intval($aptInfo['maxMin'][$plan]['feeMin']), 0, ',', ' '); ?> <?php endif; ?> kr <br />
 							<strong>Lediga lägenheter: </strong><?php echo $aptInfo['maxMin'][$plan]['aptFreeCount']; ?> av <?php echo sizeof($aptInfo['aptInfo'][$plan]); ?>
 	 					</p>
