@@ -1751,7 +1751,7 @@ function getRealImagePath($url) {
 
 	global $wpdb, $current_blog;
 	
-	$url = str_replace(array(get_bloginfo('wpurl'), 'http://www.hokerumbygg.se/'.str_replace('/', '', HB_SITEPATH)), '', $url);
+	$url = str_replace(array(get_bloginfo('wpurl'), 'http://admin.hokerumbygg.se/'.str_replace('/', '', HB_SITEPATH)), '', $url);
 	$url = '/wp-content/blogs.dir/'.$wpdb->blogid.$url;
 
 	return $url;
