@@ -2,7 +2,7 @@
 # This file is distributed under the same license as the Twenty Twelve package.
 msgid ""
 msgstr ""
-"PO-Revision-Date: 2015-04-01 16:16:02+0000\n"
+"PO-Revision-Date: 2015-07-18 10:36:59+0000\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -10,91 +10,43 @@ msgstr ""
 "X-Generator: GlotPress/2.1.0-alpha\n"
 "Project-Id-Version: Twenty Twelve\n"
 
-#. translators: 1: date, 2: time
-#: functions.php:331
-msgid "%1$s at %2$s"
-msgstr "%1$s kl. %2$s"
+#. Description of the plugin/theme
+msgid "The 2012 theme for WordPress is a fully responsive theme that looks great on any device. Features include a front page template with its own widgets, an optional display font, styling for post formats on both index and single views, and an optional no-sidebar page template. Make it yours with a custom menu, header image, and background."
+msgstr "The 2012 theme for WordPress is a fully responsive theme that looks great on any device. Features include a front page template with its own widgets, an optional display font, styling for post formats on both index and single views, and an optional no-sidebar page template. Make it yours with a custom menu, header image, and background."
 
-#: content-aside.php:23 content-image.php:23 content-link.php:21
-#: content-quote.php:20 content-status.php:37 content.php:33
-msgid "Leave a reply"
-msgstr "Lämna ett svar"
+#. Theme Name of the plugin/theme
+msgid "Twenty Twelve"
+msgstr "Twenty Twelve"
 
-#: comments.php:42
-msgid "Comment navigation"
-msgstr "Kommentarsnavigering"
+#. Template Name of the plugin/theme
+msgid "Full-width Page Template, No Sidebar"
+msgstr "Fullbreddsmall, utan sidofält"
 
-#: functions.php:325
-msgid "Post author"
-msgstr "Inläggsförfattare"
+#. Template Name of the plugin/theme
+msgid "Front Page Template"
+msgstr "Mall för startsida"
 
-#: 404.php:21
-msgid "It seems we can&rsquo;t find what you&rsquo;re looking for. Perhaps searching can help."
-msgstr "Det verkar som det du letade efter inte kunde hittas. Kanske kan en sökning hjälpa."
+#: tag.php:21
+msgid "Tag Archives: %s"
+msgstr "Etikettarkiv: %s"
 
-#. Translators: 1 is category, 2 is tag, 3 is the date and 4 is the author's
-#. name.
-#: functions.php:387
-msgid "This entry was posted in %1$s and tagged %2$s on %3$s<span class=\"by-author\"> by %4$s</span>."
-msgstr "Detta inlägg postades i %1$s och märktes %2$s den %3$s<span class=\"by-author\"> av %4$s</span>."
+#: single.php:22
+msgctxt "Next post link"
+msgid "&rarr;"
+msgstr "&rarr;"
 
-#: content-link.php:12
-msgid "Link"
-msgstr "Länk"
+#: single.php:21
+msgctxt "Previous post link"
+msgid "&larr;"
+msgstr "&larr;"
 
-#: content-aside.php:23 content-image.php:23 content-link.php:21
-#: content-quote.php:20 content-status.php:37 content.php:33
-msgid "1 Reply"
-msgstr "1 svar"
+#: search.php:38
+msgid "Sorry, but nothing matched your search criteria. Please try again with some different keywords."
+msgstr "Ledsen, men inga matchande resultat kunde hittas baserat på dina kriterier. Var vänlig försök med andra sökord."
 
-#: content-aside.php:23 content-image.php:23 content-link.php:21
-#: content-quote.php:20 content-status.php:37 content.php:33
-msgid "% Replies"
-msgstr "% svar"
-
-#: content-aside.php:26 content-image.php:26 content-link.php:24
-#: content-page.php:24 content-quote.php:23 content-status.php:40
-#: content.php:51 functions.php:342 image.php:37
-msgid "Edit"
-msgstr "Redigera"
-
-#: category.php:21
-msgid "Category Archives: %s"
-msgstr "Kategoriarkiv: %s"
-
-#: archive.php:31
-msgctxt "monthly archives date format"
-msgid "F Y"
-msgstr "F Y"
-
-#: functions.php:391
-msgid "This entry was posted on %3$s<span class=\"by-author\"> by %4$s</span>."
-msgstr "Detta inlägg postades den %3$s<span class=\"by-author\"> av %4$s</span>."
-
-#: content.php:16
-msgid "Featured post"
-msgstr "Utvalt inlägg"
-
-#: functions.php:212
-msgid "Page %s"
-msgstr "Sida %s"
-
-#: functions.php:381
-msgid "View all posts by %s"
-msgstr "Visa alla inlägg av %s"
-
-#: 404.php:17
-msgid "This is somewhat embarrassing, isn&rsquo;t it?"
-msgstr "Det här var ju lite pinsamt, eller hur?"
-
-#: archive.php:33
-msgctxt "yearly archives date format"
-msgid "Y"
-msgstr "Y"
-
-#: functions.php:389
-msgid "This entry was posted in %1$s on %3$s<span class=\"by-author\"> by %4$s</span>."
-msgstr "Detta inlägg postades i %1$s den %3$s<span class=\"by-author\"> av %4$s</span>."
+#: search.php:18
+msgid "Search Results for: %s"
+msgstr "Sökresultat för: %s"
 
 #: index.php:42
 msgid "Ready to publish your first post? <a href=\"%s\">Get started here</a>."
@@ -104,13 +56,182 @@ msgstr "Är du redo att publicera ditt första inlägg? <a href=\"%s\">Kom igån
 msgid "No posts to display"
 msgstr "Inga inlägg att visa"
 
+#: image.php:42
+msgid "Next &rarr;"
+msgstr "Nästa &rarr;"
+
+#: image.php:41
+msgid "&larr; Previous"
+msgstr "&larr; Föregående"
+
+#: image.php:26
+msgid "<span class=\"meta-prep meta-prep-entry-date\">Published </span> <span class=\"entry-date\"><time class=\"entry-date\" datetime=\"%1$s\">%2$s</time></span> at <a href=\"%3$s\" title=\"Link to full-size image\">%4$s &times; %5$s</a> in <a href=\"%6$s\" title=\"Return to %7$s\" rel=\"gallery\">%8$s</a>."
+msgstr "<span class=\"meta-prep meta-prep-entry-date\">Publicerat </span> <span class=\"entry-date\"><time class=\"entry-date\" datetime=\"%1$s\">%2$s</time></span> i storleken <a href=\"%3$s\" title=\"Länk till bild i full storlek\">%4$s &times; %5$s</a> i <a href=\"%6$s\" title=\"Tillbaka till %7$s\" rel=\"gallery\">%8$s</a>."
+
+#: header.php:44
+msgid "Skip to content"
+msgstr "Gå till innehåll"
+
+#: header.php:43
+msgid "Menu"
+msgstr "Meny"
+
+#: functions.php:394
+msgid "This entry was posted on %3$s<span class=\"by-author\"> by %4$s</span>."
+msgstr "Detta inlägg postades den %3$s<span class=\"by-author\"> av %4$s</span>."
+
+#: functions.php:392
+msgid "This entry was posted in %1$s on %3$s<span class=\"by-author\"> by %4$s</span>."
+msgstr "Detta inlägg postades i %1$s den %3$s<span class=\"by-author\"> av %4$s</span>."
+
+#. Translators: 1 is category, 2 is tag, 3 is the date and 4 is the author's
+#. name.
+#: functions.php:390
+msgid "This entry was posted in %1$s and tagged %2$s on %3$s<span class=\"by-author\"> by %4$s</span>."
+msgstr "Detta inlägg postades i %1$s och märktes %2$s den %3$s<span class=\"by-author\"> av %4$s</span>."
+
+#: functions.php:384
+msgid "View all posts by %s"
+msgstr "Visa alla inlägg av %s"
+
+#. Translators: used between list items, there is a space after the comma.
+#: functions.php:370 functions.php:373
+msgid ", "
+msgstr ", "
+
+#: functions.php:349
+msgid "Reply"
+msgstr "Svara"
+
+#: functions.php:340
+msgid "Your comment is awaiting moderation."
+msgstr "Din kommentar inväntar granskning."
+
+#. translators: 1: date, 2: time
+#: functions.php:334
+msgid "%1$s at %2$s"
+msgstr "%1$s kl. %2$s"
+
+#: functions.php:328
+msgid "Post author"
+msgstr "Inläggsförfattare"
+
+#: functions.php:313
+msgid "(Edit)"
+msgstr "(Redigera)"
+
+#: functions.php:313
+msgid "Pingback:"
+msgstr "Pingback: "
+
+#: functions.php:288
+msgid "Newer posts <span class=\"meta-nav\">&rarr;</span>"
+msgstr "Nyare inlägg <span class=\"meta-nav\">&rarr;</span>"
+
+#: functions.php:287
+msgid "<span class=\"meta-nav\">&larr;</span> Older posts"
+msgstr "<span class=\"meta-nav\">&larr;</span> Äldre inlägg"
+
+#: functions.php:286 single.php:20
+msgid "Post navigation"
+msgstr "Inläggsnavigering"
+
+#: functions.php:264
+msgid "Second Front Page Widget Area"
+msgstr "Andra widgetfältet för startsidan"
+
+#: functions.php:256 functions.php:266
+msgid "Appears when using the optional Front Page template with a page set as Static Front Page"
+msgstr "Visas vid användning av den valfria mallen för startsidan när en statisk startsida är angiven"
+
+#: functions.php:254
+msgid "First Front Page Widget Area"
+msgstr "Första widgetfältet för startsidan"
+
+#: functions.php:246
+msgid "Appears on posts and pages except the optional Front Page template, which has its own widgets"
+msgstr "Visas tillsammans med inlägg och sidor förutom i den valfria mallen för startsidan som har sina egna widgetfält"
+
+#: functions.php:244
+msgid "Main Sidebar"
+msgstr "Primär sidopanel"
+
+#: functions.php:215
+msgid "Page %s"
+msgstr "Sida %s"
+
+#. translators: To add an additional Open Sans character subset specific to
+#. your language, translate this to 'greek', 'cyrillic' or 'vietnamese'. Do not
+#. translate into your own language.
+#: functions.php:110
+msgctxt "Open Sans font: add new subset (greek, cyrillic, vietnamese)"
+msgid "no-subset"
+msgstr "no-subset"
+
+#. translators: If there are characters in your language that are not supported
+#. by Open Sans, translate this to 'off'. Do not translate into your own
+#. language.
+#: functions.php:104
+msgctxt "Open Sans font: on or off"
+msgid "on"
+msgstr "on"
+
+#: functions.php:64
+msgid "Primary Menu"
+msgstr "Primär meny"
+
+#: footer.php:16
+msgid "Proudly powered by %s"
+msgstr "Drivs med %s"
+
+#: footer.php:16
+msgid "Semantic Personal Publishing Platform"
+msgstr "Semantisk personlig publiceringsplattform"
+
+#: content.php:66
+msgid "View all posts by %s <span class=\"meta-nav\">&rarr;</span>"
+msgstr "Visa alla inlägg av %s <span class=\"meta-nav\">&rarr;</span>"
+
+#: content.php:16
+msgid "Featured post"
+msgstr "Utvalt inlägg"
+
 #: content-page.php:21 content.php:45 image.php:102
 msgid "Pages:"
 msgstr "Sidor:"
 
-#: header.php:44
-msgid "Skip to content"
-msgstr "Hoppa till innehåll"
+#: content-none.php:17 index.php:53
+msgid "Apologies, but no results were found. Perhaps searching will help find a related post."
+msgstr "Beklagar, inga resultat funna. Kanske kan en sökning hjälpa dig att hitta relaterat innehåll."
+
+#: content-none.php:13 index.php:49 search.php:34
+msgid "Nothing Found"
+msgstr "Inget kunde hittas"
+
+#: content-link.php:12
+msgid "Link"
+msgstr "Länk"
+
+#: content-aside.php:26 content-image.php:26 content-link.php:24
+#: content-page.php:24 content-quote.php:23 content-status.php:40
+#: content.php:51 functions.php:345 image.php:37
+msgid "Edit"
+msgstr "Redigera"
+
+#: content-aside.php:23 content-image.php:23 content-link.php:21
+#: content-quote.php:20 content-status.php:37 content.php:33
+msgid "% Replies"
+msgstr "% svar"
+
+#: content-aside.php:23 content-image.php:23 content-link.php:21
+#: content-quote.php:20 content-status.php:37 content.php:33
+msgid "1 Reply"
+msgstr "1 svar"
+
+#: content-aside.php:23 content-image.php:23 content-link.php:21
+#: content-quote.php:20 content-status.php:37 content.php:33
+msgid "Leave a reply"
+msgstr "Kommentera"
 
 #: content-aside.php:20 content-link.php:18 content-quote.php:17
 #: content-status.php:15
@@ -126,152 +247,17 @@ msgstr "Läs mer <span class=\"meta-nav\">&rarr;</span>"
 msgid "Comments are closed."
 msgstr "Kommentarer inaktiverade."
 
-#: functions.php:261
-msgid "Second Front Page Widget Area"
-msgstr "Andra widgetfältet för startsidan"
-
-#: archive.php:35
-msgid "Archives"
-msgstr "Arkiv"
-
-#: content-none.php:13 index.php:49 search.php:34
-msgid "Nothing Found"
-msgstr "Inget kunde hittas"
+#: comments.php:44
+msgid "Newer Comments &rarr;"
+msgstr "Nyare kommentarer &rarr;"
 
 #: comments.php:43
 msgid "&larr; Older Comments"
 msgstr "&larr; Äldre kommentarer"
 
-#: functions.php:251
-msgid "First Front Page Widget Area"
-msgstr "Första widgetfältet för startsidan"
-
-#: functions.php:310
-msgid "(Edit)"
-msgstr "(Redigera)"
-
-#: header.php:43
-msgid "Menu"
-msgstr "Meny"
-
-#: search.php:18
-msgid "Search Results for: %s"
-msgstr "Sökresultat för: %s"
-
-#: comments.php:44
-msgid "Newer Comments &rarr;"
-msgstr "Nyare kommentarer &rarr;"
-
-#. Template Name of the plugin/theme
-msgid "Full-width Page Template, No Sidebar"
-msgstr "Fullbreddsmall, utan sidofält"
-
-#. Author of the plugin/theme
-msgid "the WordPress team"
-msgstr "WordPress teamet"
-
-#. Theme Name of the plugin/theme
-msgid "Twenty Twelve"
-msgstr "Twenty Twelve"
-
-#: author.php:32
-msgid "Author Archives: %s"
-msgstr "Författararkiv: %s"
-
-#: author.php:63 content.php:62
-msgid "About %s"
-msgstr "Om %s"
-
-#. Template Name of the plugin/theme
-msgid "Front Page Template"
-msgstr "Mall för startsida"
-
-#: content.php:66
-msgid "View all posts by %s <span class=\"meta-nav\">&rarr;</span>"
-msgstr "Visa alla inlägg av %s <span class=\"meta-nav\">&rarr;</span>"
-
-#: archive.php:33
-msgid "Yearly Archives: %s"
-msgstr "Årsarkiv: %s"
-
-#: single.php:22
-msgctxt "Next post link"
-msgid "&rarr;"
-msgstr "&rarr;"
-
-#: functions.php:283 single.php:20
-msgid "Post navigation"
-msgstr "Inläggsnavigering"
-
-#: functions.php:241
-msgid "Main Sidebar"
-msgstr "Primär sidopanel"
-
-#: functions.php:64
-msgid "Primary Menu"
-msgstr "Primär meny"
-
-#: tag.php:21
-msgid "Tag Archives: %s"
-msgstr "Etikettarkiv: %s"
-
-#: archive.php:31
-msgid "Monthly Archives: %s"
-msgstr "månadsarkiv: %s"
-
-#: single.php:21
-msgctxt "Previous post link"
-msgid "&larr;"
-msgstr "&larr;"
-
-#: functions.php:284
-msgid "<span class=\"meta-nav\">&larr;</span> Older posts"
-msgstr "<span class=\"meta-nav\">&larr;</span> Äldre inlägg"
-
-#: archive.php:29
-msgid "Daily Archives: %s"
-msgstr "Dagsarkiv: %s"
-
-#: content-none.php:17 index.php:53
-msgid "Apologies, but no results were found. Perhaps searching will help find a related post."
-msgstr "Beklagar, inga resultat funna. Kanske kan en sökning hjälpa dig att hitta relaterat innehåll."
-
-#: functions.php:310
-msgid "Pingback:"
-msgstr "Pingback: "
-
-#: functions.php:337
-msgid "Your comment is awaiting moderation."
-msgstr "Din kommentar inväntar granskning."
-
-#: functions.php:285
-msgid "Newer posts <span class=\"meta-nav\">&rarr;</span>"
-msgstr "Nyare inlägg <span class=\"meta-nav\">&rarr;</span>"
-
-#: search.php:38
-msgid "Sorry, but nothing matched your search criteria. Please try again with some different keywords."
-msgstr "Ledsen, men inga matchande resultat kunde hittas baserat på dina kriterier. Var vänlig försök med andra sökord."
-
-#: footer.php:16
-msgid "Proudly powered by %s"
-msgstr "Drivs med %s"
-
-#: footer.php:16
-msgid "Semantic Personal Publishing Platform"
-msgstr "Semantisk plattform för personlig publicering"
-
-#. Translators: used between list items, there is a space after the comma.
-#: functions.php:367 functions.php:370
-msgid ", "
-msgstr ", "
-
-#: image.php:42
-msgid "Next &rarr;"
-msgstr "Nästa &rarr;"
-
-#: image.php:41
-msgid "&larr; Previous"
-msgstr "&larr; Föregående"
+#: comments.php:42
+msgid "Comment navigation"
+msgstr "Kommentarsnavigering"
 
 #: comments.php:31
 msgid "One thought on &ldquo;%2$s&rdquo;"
@@ -279,47 +265,61 @@ msgid_plural "%1$s thoughts on &ldquo;%2$s&rdquo;"
 msgstr[0] "En reaktion på &ldquo;%2$s&rdquo;"
 msgstr[1] "%1$s reaktion på &ldquo;%2$s&rdquo;"
 
-#: functions.php:253 functions.php:263
-msgid "Appears when using the optional Front Page template with a page set as Static Front Page"
-msgstr "Visas vid användning av den valfria mallen för startsidan när en statisk startsida är angiven"
+#: category.php:21
+msgid "Category Archives: %s"
+msgstr "Kategoriarkiv: %s"
 
-#. Description of the plugin/theme
-msgid "The 2012 theme for WordPress is a fully responsive theme that looks great on any device. Features include a front page template with its own widgets, an optional display font, styling for post formats on both index and single views, and an optional no-sidebar page template. Make it yours with a custom menu, header image, and background."
-msgstr "The 2012 theme for WordPress is a fully responsive theme that looks great on any device. Features include a front page template with its own widgets, an optional display font, styling for post formats on both index and single views, and an optional no-sidebar page template. Make it yours with a custom menu, header image, and background."
+#: author.php:63 content.php:62
+msgid "About %s"
+msgstr "Om %s"
 
-#: image.php:26
-msgid "<span class=\"meta-prep meta-prep-entry-date\">Published </span> <span class=\"entry-date\"><time class=\"entry-date\" datetime=\"%1$s\">%2$s</time></span> at <a href=\"%3$s\" title=\"Link to full-size image\">%4$s &times; %5$s</a> in <a href=\"%6$s\" title=\"Return to %7$s\" rel=\"gallery\">%8$s</a>."
-msgstr "<span class=\"meta-prep meta-prep-entry-date\">Publicerat </span> <span class=\"entry-date\"><time class=\"entry-date\" datetime=\"%1$s\">%2$s</time></span> i storleken <a href=\"%3$s\" title=\"Länk till bild i full storlek\">%4$s &times; %5$s</a> i <a href=\"%6$s\" title=\"Tillbaka till %7$s\" rel=\"gallery\">%8$s</a>."
+#: author.php:32
+msgid "Author Archives: %s"
+msgstr "Författararkiv: %s"
 
-#. translators: To add an additional Open Sans character subset specific to
-#. your language, translate this to 'greek', 'cyrillic' or 'vietnamese'. Do not
-#. translate into your own language.
-#: functions.php:107
-msgctxt "Open Sans font: add new subset (greek, cyrillic, vietnamese)"
-msgid "no-subset"
-msgstr "no-subset"
+#: archive.php:35
+msgid "Archives"
+msgstr "Arkiv"
 
-#. translators: If there are characters in your language that are not supported
-#. by Open Sans, translate this to 'off'. Do not translate into your own
-#. language.
-#: functions.php:101
-msgctxt "Open Sans font: on or off"
-msgid "on"
-msgstr "on"
+#: archive.php:33
+msgctxt "yearly archives date format"
+msgid "Y"
+msgstr "Y"
 
-#: functions.php:243
-msgid "Appears on posts and pages except the optional Front Page template, which has its own widgets"
-msgstr "Visas tillsammans med inlägg och sidor förutom i den valfria mallen för startsidan som har sina egna widgetfält"
+#: archive.php:33
+msgid "Yearly Archives: %s"
+msgstr "Årsarkiv: %s"
 
-#: functions.php:346
-msgid "Reply"
-msgstr "Svara"
+#: archive.php:31
+msgctxt "monthly archives date format"
+msgid "F Y"
+msgstr "F Y"
 
-#. #-#-#-#-#  twentytwelve.pot (Twenty Twelve 1.8)  #-#-#-#-#
+#: archive.php:31
+msgid "Monthly Archives: %s"
+msgstr "månadsarkiv: %s"
+
+#: archive.php:29
+msgid "Daily Archives: %s"
+msgstr "Dagsarkiv: %s"
+
+#: 404.php:21
+msgid "It seems we can&rsquo;t find what you&rsquo;re looking for. Perhaps searching can help."
+msgstr "Det verkar som det du letade efter inte kunde hittas. Kanske kan en sökning hjälpa."
+
+#: 404.php:17
+msgid "This is somewhat embarrassing, isn&rsquo;t it?"
+msgstr "Det här var ju lite pinsamt, eller hur?"
+
+#. #-#-#-#-#  twentytwelve.pot (Twenty Twelve 2.1)  #-#-#-#-#
 #. Author URI of the plugin/theme
 #: footer.php:16
 msgid "https://wordpress.org/"
 msgstr "https://wordpress.org/"
+
+#. Author of the plugin/theme
+msgid "the WordPress team"
+msgstr "WordPress teamet"
 
 #. Theme URI of the plugin/theme
 msgid "https://wordpress.org/themes/twentytwelve/"
