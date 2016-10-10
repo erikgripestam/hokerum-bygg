@@ -454,27 +454,8 @@ function project_options_factbox() {
 function project_options_images() {
 
 	global $wpdb;
-	
-	$path = dirname(dirname(dirname(__FILE__))) . '/blogs.dir/' . $wpdb->blogid . '/user/';
-	$existingImages = array();
 
-	// Scan contents
-	if (is_dir($path)) {
-
-		$dir = array_slice(scandir($path), 2);
-		foreach ($dir as $file) {
-		
-			$filename = pathinfo($file, PATHINFO_FILENAME);
-			
-			$existingImages[$filename] = $file;
-		
-		}
-	
-	} else {
-	
-		$existingImages = array();
-	
-	}
+	$existingImages = getUserImages();
 	
 	// Get all pages
 	$sql = "SELECT ID, post_title
@@ -775,6 +756,219 @@ function project_options_images() {
 	
 	</div>
 	
+	<?php
+}
+
+function project_options_countdown() {
+
+	global $wpdb;
+
+	$existingImages = getUserImages();
+
+	// Get image text
+	$countdownDescription = get_option('countdown-description');
+
+	// Get date information
+	$countdownYear = get_option('countdown-year') ? intval(get_option('countdown-year')) : false;
+	$countdownMonth = get_option('countdown-month') ? intval(get_option('countdown-month')) : false;
+	$countdownDay = get_option('countdown-day') ? intval(get_option('countdown-day')) : false;
+	$countdownHour = get_option('countdown-hour') ? intval(get_option('countdown-hour')) : false;
+	$countdownMinute = get_option('countdown-minute') ? intval(get_option('countdown-minute')) : false;
+
+	?>
+
+	<style type="text/css">
+		.form-wrap {
+			background: #eee;
+			border: 1px solid #888;
+			padding: 15px;
+			border-radius: 5px;
+			width: 750px;
+		}
+
+		.form-wrap h2 {
+			margin: 0 0 10px 0;
+			padding: 0;
+		}
+
+		.form-wrap input[type=file] {
+			background: none;
+		}
+	</style>
+
+	<div class="wrap">
+
+		<h2>Nedräkning</h2>
+
+		<p>
+			Här ställer du in datum och bilder för nedräkningsfunktionen på förstasidan.
+		</p>
+
+		<br />
+
+		<div class="form-wrap">
+
+			<h2>Datum</h2>
+
+			<p>Välj det datum och den tidpunkt du vill att nedräkningen ska gälla för.</p>
+
+			<form action="<?php echo $_SERVER['REQUEST_URI']; ?>" method="post">
+
+				<input type="submit" name="remove-countdown" class="button-primary" value="Nollställ">
+
+				<br><br>
+
+			</form>
+
+			<form action="options.php" method="post">
+
+				<?php settings_fields( 'project-countdown' ); ?>
+
+				<p>
+					<select name="countdown-year">
+						<option value="-">år</option>
+						<?php for ($year=date('Y'),$i=0; $i<5; $i++,$year++): ?>
+							<option value="<?php echo $year; ?>"<?php if ($year==$countdownYear): ?> selected="selected""<?php endif; ?>><?php echo $year; ?></option>
+						<?php endfor; ?>
+					</select>
+					<select name="countdown-month">
+						<option value="-">månad</option>
+						<?php for ($i=1; $i<=12; $i++): ?>
+							<option value="<?php echo str_pad($i, 2, '0', STR_PAD_LEFT); ?>"<?php if ($i==$countdownMonth): ?> selected="selected""<?php endif; ?>><?php echo str_pad($i, 2, '0', STR_PAD_LEFT); ?></option>
+						<?php endfor; ?>
+					</select>
+					<select name="countdown-day">
+						<option value="-">dag</option>
+						<?php for ($i=1; $i<=31; $i++): ?>
+							<option value="<?php echo str_pad($i, 2, '0', STR_PAD_LEFT); ?>"<?php if ($i==$countdownDay): ?> selected="selected""<?php endif; ?>><?php echo str_pad($i, 2, '0', STR_PAD_LEFT); ?></option>
+						<?php endfor; ?>
+					</select>
+
+					kl.
+
+					<select name="countdown-hour">
+						<option value="-">hh</option>
+						<?php for ($i=0; $i<24; $i++): ?>
+							<option value="<?php echo str_pad($i, 2, '0', STR_PAD_LEFT); ?>"<?php if ($i===$countdownHour): ?> selected="selected""<?php endif; ?>><?php echo str_pad($i, 2, '0', STR_PAD_LEFT); ?></option>
+						<?php endfor; ?>
+					</select>
+
+					<select name="countdown-minute">
+						<option value="-">mm</option>
+						<?php for ($i=0; $i<60; $i++): ?>
+							<option value="<?php echo str_pad($i, 2, '0', STR_PAD_LEFT); ?>"<?php if ($i===$countdownMinute): ?> selected="selected""<?php endif; ?>><?php echo str_pad($i, 2, '0', STR_PAD_LEFT); ?></option>
+						<?php endfor; ?>
+					</select>
+				</p>
+				
+				<p style="margin-top: 1em;">
+					<input type="submit" class="button-primary" value="Spara">
+				</p>
+
+			</form>
+
+		</div>
+
+		<br />
+
+		<div class="form-wrap">
+
+			<h2>Bildtext</h2>
+
+			<p>Fyll i den text du vill ska stå på nedräkningsbilden.</p>
+
+			<form action="options.php" method="post">
+
+				<?php settings_fields( 'project-countdown-text' ); ?>
+
+				<p>
+					<textarea name="countdown-description" cols="60" rows="5"><?php echo $countdownDescription; ?></textarea>
+				</p>
+
+				<p style="margin-top: 1em;">
+					<input type="submit" class="button-primary" value="Spara">
+				</p>
+
+			</form>
+
+		</div>
+
+		<br />
+
+		<div class="form-wrap">
+
+			<h2>Bakgrundsbild</h2>
+
+			<p>Bilden bör ha storleken <strong>1382x350</strong> men den anpassas automatiskt i fall den överskrider denna storlek.</p>
+
+			<form action="<?php echo $_SERVER['REQUEST_URI']; ?>" method="post" enctype="multipart/form-data">
+
+				<p>
+					<strong>Bild</strong><br />
+					<input type="file" name="countdown" style="border: none;" />
+				</p>
+
+				<p>
+					<input type="submit" name="upload-countdown" value="Ladda upp" class="button-primary" />
+				</p>
+
+			</form>
+
+			<?php if (array_key_exists('countdown', $existingImages)): ?>
+				<br />
+				<p>
+					<strong>Befintlig bild</strong><br />
+					<img style="margin-top: 5px;" src="/assets/projektsite/images/thumb.php?src=/wp-content/blogs.dir/<?php echo $wpdb->blogid; ?>/user/<?php echo $existingImages['countdown']; ?>&h=88&w=345&zc=1&<?php echo uniqid(); ?>" alt="" />
+				</p>
+				<form action="<?php echo $_SERVER['REQUEST_URI']; ?>" method="post">
+					<p>
+						<input type="submit" value="Ta bort" class="button-primary" name="delete-countdown" />
+						<input type="hidden" name="filename" value="<?php echo $existingImages['countdown']; ?>" />
+					</p>
+				</form>
+			<?php endif; ?>
+
+		</div>
+
+		<br />
+
+		<div class="form-wrap">
+
+			<h2>Bakgrundsbild mobil</h2>
+
+			<p>Bilden bör inte vara bredare än <strong>1080 pixlar</strong> men den anpassas automatiskt i fall den överskrider denna storlek.</p>
+
+			<form action="<?php echo $_SERVER['REQUEST_URI']; ?>" method="post" enctype="multipart/form-data">
+
+				<p>
+					<strong>Bild</strong><br />
+					<input type="file" name="countdown-mobile" style="border: none;" />
+				</p>
+
+				<p>
+					<input type="submit" name="upload-countdown-mobile" value="Ladda upp" class="button-primary" />
+				</p>
+
+			</form>
+
+			<?php if (array_key_exists('countdown-mobile', $existingImages)): ?>
+				<br />
+				<p>
+					<strong>Befintlig bild</strong><br />
+					<img style="margin-top: 5px;" src="/assets/projektsite/images/thumb.php?src=/wp-content/blogs.dir/<?php echo $wpdb->blogid; ?>/user/<?php echo $existingImages['countdown-mobile']; ?>&w=345&zc=1&<?php echo uniqid(); ?>" alt="" />
+				</p>
+				<form action="<?php echo $_SERVER['REQUEST_URI']; ?>" method="post">
+					<p>
+						<input type="submit" value="Ta bort" class="button-primary" name="delete-countdown-mobile" />
+						<input type="hidden" name="filename" value="<?php echo $existingImages['countdown-mobile']; ?>" />
+					</p>
+				</form>
+			<?php endif; ?>
+
+		</div>
+
+	</div>
+
 	<?php
 }
 
@@ -1443,6 +1637,76 @@ function receive_form_posts() {
 		exit;
 
 	}
+
+	// Countdown image upload
+	if (isset($_POST['upload-countdown'])) {
+
+		global $wpdb;
+
+		$path = dirname(dirname(dirname(__FILE__))) . '/blogs.dir/' . $wpdb->blogid . '/user/';
+		$file = $_FILES['countdown'];
+		$ext = pathinfo($file['name'], PATHINFO_EXTENSION);
+		$allowedTypes = array('jpg', 'jpeg', 'gif', 'png');
+
+		// If any errors during upload
+		if ($file['error'] != UPLOAD_ERR_OK) {
+			header("Location: admin.php?page=hb-project-countdown");
+			exit;
+		}
+
+		// If incorrect file extension
+		if (!in_array($ext, $allowedTypes)) {
+			header("Location: admin.php?page=hb-project-countdown");
+			exit;
+		}
+
+		// If user folder doesn't exist
+		if (!is_dir($path)) {
+			mkdir($path, 0777, true);
+		}
+
+		// Move file into place
+		move_uploaded_file($file['tmp_name'], $path . 'countdown.' . $ext);
+
+		header("Location: admin.php?page=hb-project-countdown");
+		exit;
+
+	}
+
+	// Countdown image upload
+	if (isset($_POST['upload-countdown-mobile'])) {
+
+		global $wpdb;
+
+		$path = dirname(dirname(dirname(__FILE__))) . '/blogs.dir/' . $wpdb->blogid . '/user/';
+		$file = $_FILES['countdown-mobile'];
+		$ext = pathinfo($file['name'], PATHINFO_EXTENSION);
+		$allowedTypes = array('jpg', 'jpeg', 'gif', 'png');
+
+		// If any errors during upload
+		if ($file['error'] != UPLOAD_ERR_OK) {
+			header("Location: admin.php?page=hb-project-countdown");
+			exit;
+		}
+
+		// If incorrect file extension
+		if (!in_array($ext, $allowedTypes)) {
+			header("Location: admin.php?page=hb-project-countdown");
+			exit;
+		}
+
+		// If user folder doesn't exist
+		if (!is_dir($path)) {
+			mkdir($path, 0777, true);
+		}
+
+		// Move file into place
+		move_uploaded_file($file['tmp_name'], $path . 'countdown-mobile.' . $ext);
+
+		header("Location: admin.php?page=hb-project-countdown");
+		exit;
+
+	}
 	
 	// Remove logotype
 	if (isset($_POST['delete-logotype'])) {
@@ -1526,6 +1790,48 @@ function receive_form_posts() {
 		header("Location: admin.php?page=hb-project-images");
 		exit;
 	
+	}
+
+	// Remove background image
+	if (isset($_POST['delete-countdown'])) {
+
+		global $wpdb;
+
+		$filepath = dirname(dirname(dirname(__FILE__))) . '/blogs.dir/' . $wpdb->blogid . '/user/' . $_POST['filename'];
+
+		unlink($filepath);
+
+		header("Location: admin.php?page=hb-project-countdown");
+		exit;
+
+	}
+
+	// Remove background image
+	if (isset($_POST['delete-countdown-mobile'])) {
+
+		global $wpdb;
+
+		$filepath = dirname(dirname(dirname(__FILE__))) . '/blogs.dir/' . $wpdb->blogid . '/user/' . $_POST['filename'];
+
+		unlink($filepath);
+
+		header("Location: admin.php?page=hb-project-countdown");
+		exit;
+
+	}
+
+	// Remove background image
+	if (isset($_POST['remove-countdown'])) {
+
+		delete_option( 'countdown-year' );
+		delete_option( 'countdown-month' );
+		delete_option( 'countdown-day' );
+		delete_option( 'countdown-hour' );
+		delete_option( 'countdown-minute' );
+
+		header("Location: admin.php?page=hb-project-countdown");
+		exit;
+
 	}
 
 	// Import apartments
@@ -1648,6 +1954,7 @@ function options_page() {
 		add_submenu_page( 'hb-project-general', 'Allmänt', 'Allmänt', 'manage_options', 'hb-project-general', 'project_options_general' );
 		add_submenu_page( 'hb-project-general', 'Faktarutan', 'Faktarutan', 'manage_options', 'hb-project-factbox', 'project_options_factbox' );
 		add_submenu_page( 'hb-project-general', 'Bilder', 'Bilder', 'manage_options', 'hb-project-images', 'project_options_images' );
+		add_submenu_page( 'hb-project-general', 'Nedräkning', 'Nedräkning', 'manage_options', 'hb-project-countdown', 'project_options_countdown' );
 		add_submenu_page( 'hb-project-general', 'Intresseanmälningar', 'Intresseanmälningar', 'manage_options', 'hb-project-interest', 'project_options_interest' );
 		add_submenu_page( 'hb-project-general', 'Importera lägenheter', 'Importera lägenheter', 'manage_options', 'hb-project-import', 'project_options_import' );
 		add_submenu_page( 'hb-project-general', 'Initiering', 'Initiering', 'manage_options', 'hb-project-init', 'project_options_init' );
@@ -1685,7 +1992,15 @@ function register_project_info() {
 
 	register_setting( 'project-images', 'images-infopuff-link' );
 	register_setting( 'project-images-mobile', 'images-infopuff-link-mobile' );
-	
+
+	register_setting( 'project-countdown', 'countdown-year' );
+	register_setting( 'project-countdown', 'countdown-month' );
+	register_setting( 'project-countdown', 'countdown-day' );
+	register_setting( 'project-countdown', 'countdown-hour' );
+	register_setting( 'project-countdown', 'countdown-minute' );
+
+	register_setting( 'project-countdown-text', 'countdown-description' );
+
 }
 
 
@@ -1814,6 +2129,70 @@ function front_page() {
 	}
 
 }
+
+function getUserImages() {
+
+	global $wpdb;
+
+	// Get image path
+	$path = dirname(dirname(dirname(__FILE__))) . '/blogs.dir/' . $wpdb->blogid . '/user/';
+	$existingImages = array();
+
+	// Scan contents
+	if (is_dir($path)) {
+
+		$dir = array_slice(scandir($path), 2);
+		foreach ($dir as $file) {
+
+			$filename = pathinfo($file, PATHINFO_FILENAME);
+
+			$existingImages[$filename] = $file;
+
+		}
+
+	} else {
+
+		$existingImages = array();
+
+	}
+
+	return $existingImages;
+
+}
+
+function hb_after_countdown() {
+
+	global $wpdb;
+
+	// Get necessary data
+	$existingImages = getUserImages();
+	$imagePrefix = "/assets/projektsite/images/thumb.php?src=/wp-content/blogs.dir/" . $wpdb->blogid . "/user/";
+	$infopuffLink = get_option('images-infopuff-link');
+	$infopuffLinkMobile = get_option('images-infopuff-link-mobile');
+
+	// Ajax response object
+	$response = new stdClass();
+
+	// Desktop data
+	$response->image = $imagePrefix . $existingImages['infopuff'] . '&h=350&w=1382&zc=1';
+	$response->link = get_permalink($infopuffLink);
+
+	// Mobile data
+	if (isset($existingImages['infopuff-mobile'])) {
+		$response->image_mobile = $imagePrefix . $existingImages['infopuff-mobile'] . '&w=1080';
+		$response->link_mobile = get_permalink($infopuffLinkMobile);
+	}
+
+	header("Content-Type: application/json");
+	echo json_encode($response);
+
+	wp_die();
+
+}
+
+// Ajax for countdown
+add_action( 'wp_ajax_hb_countdown', 'hb_after_countdown' );
+add_action( 'wp_ajax_nopriv_hb_countdown', 'hb_after_countdown' );
 
 add_action( 'init', 'front_page' );
 add_action( 'init', 'build_taxonomies', 0 );

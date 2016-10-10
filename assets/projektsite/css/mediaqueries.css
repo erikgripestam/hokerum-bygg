@@ -197,6 +197,28 @@ section.main nav.submenu li.menu-item-52 { display: none; }
 			height: auto;
 			width: 100%;
 		}
+
+	section.highlights .countdown-text {
+		background: rgba(255, 255, 255, .85);
+		border-radius: 5px;
+		font-size: .8em;
+		padding: .5em;
+		left: 1em;
+		right: 1em;
+		text-align: left;
+		top: 6.5em;
+		width: auto;
+		z-index: 10;
+	}
+
+	section.highlights .countdown {
+		bottom: auto;
+		top: 1em;
+	}
+
+		section.highlights .countdown .counter {
+			font-size: .7em;
+		}
 		
 	section.breaker {
 		background: #6d6e72;
@@ -562,8 +584,34 @@ section.main nav.submenu li.menu-item-52 { display: none; }
 		width: 100%;
 	}
 
+	section.highlights .highlight:last-of-type {
+		margin: 0;
+	}
+
 	section.highlights .highlight.wide {
 		display: none;
+	}
+
+	section.highlights .countdown-text {
+		background: rgba(255, 255, 255, .85);
+		border-radius: 5px;
+		font-size: 1em;
+		padding: .5em;
+		left: 1em;
+		right: 1em;
+		text-align: left;
+		top: 1em;
+		width: auto;
+		z-index: 10;
+	}
+
+	section.highlights .countdown {
+		bottom: 1em;
+		top: auto;
+	}
+
+	section.highlights .countdown .counter {
+		font-size: .85em;
 	}
 	
 	section.breaker {

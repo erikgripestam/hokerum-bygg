@@ -239,6 +239,7 @@ section.main {
 			}
 	
 	section.highlights {
+		position: relative;
 	}
 	
 		section.highlights .highlight {
@@ -254,6 +255,7 @@ section.main {
 		}
 
 		section.highlights .highlight.wide {
+			position: relative;
 			width: 691px;
 		}
 
@@ -261,6 +263,10 @@ section.main {
 				width: 100%;
 				height: auto;
 			}
+
+		section.highlights .highlight.highlight-full {
+			position: relative;
+		}
 
 		section.highlights .highlight-right {
 			margin-right: 0;
@@ -312,6 +318,72 @@ section.main {
 				section.highlights .highlight .fact-box p {
 					font-size: .7em;
 					margin: .5em 0 !important;
+				}
+
+		section.highlights .countdown-text {
+			background: rgba(255, 255, 255, .85);
+			border-radius: 5px;
+			padding: .5em;
+			position: absolute;
+			left: 1em;
+			text-align: left;
+			top: 1em;
+			width: 250px;
+			z-index: 10;
+		}
+
+			section.highlights .countdown-text p {
+				margin: 0;
+			}
+
+		section.highlights .countdown {
+			position: absolute;
+			bottom: 1em;
+			right: 1em;
+		}
+
+		.countdown-wrapper .countdown {
+			text-align: center;
+		}
+
+			section.highlights .countdown .counter,
+			.countdown-wrapper .countdown .counter {
+				background: black;
+				color: #fff;
+				float: left;
+				line-height: 1;
+				margin-left: 1em;
+				padding: .75em;
+				text-align: center;
+			}
+
+			.countdown-wrapper .countdown .counter {
+				float: none;
+				display: inline-block;
+			}
+
+			.countdown-wrapper .countdown .counter {
+				margin-left: 0;
+				margin-right: 1em;
+			}
+
+				section.highlights .countdown .counter .value,
+				section.highlights .countdown .counter .title,
+				.countdown-wrapper .countdown .counter .value,
+				.countdown-wrapper .countdown .counter .title {
+					display: block;
+				}
+
+				section.highlights .countdown .counter .value,
+				.countdown-wrapper .countdown .counter .value {
+					font-size: 3em;
+					font-weight: bold;
+				}
+
+				section.highlights .countdown .counter .title,
+				.countdown-wrapper .countdown .counter .title {
+					font-size: .7em;
+					text-transform: uppercase;
 				}
 	
 	section.all-facts {
@@ -587,16 +659,67 @@ section.main {
 			display: block;
 		}
 		
-		section.apply-interest input.text, section.apply-interest textarea {
+		section.apply-interest input.text, section.apply-interest textarea,
+		.wpcf7 .wpcf7-text, .wpcf7 .wpcf7-textarea {
 			border: 1px solid #bbb;
 			font-size: 14px;
 			outline: none;
 			padding: 5px;
-			width: 300px;
+			width: 400px;
 		}
 		
-		section.apply-interest input.text:focus, section.apply-interest textarea:focus {
+		section.apply-interest input.text:focus, section.apply-interest textarea:focus,
+		.wpcf7 .wpcf7-text:focus, .wpcf7 .wpcf7-textarea:focus {
 			background: #f5f5f5;
+		}
+
+		.wpcf7 label {
+			font-weight: bold;
+		}
+
+		.wpcf7-form-control-wrap .wpcf7-not-valid-tip {
+			color: #8a1f11;
+			display: block;
+			font-weight: normal;
+			margin: .5em 0;
+		}
+
+		.wpcf7-form-control-wrap .wpcf7-not-valid,
+		.wpcf7-form-control-wrap .wpcf7-not-valid:focus {
+			background: #fbe3e4;
+			border-color: #fbc2c4;
+			color: #8a1f11;
+		}
+
+		.wpcf7-validation-errors {
+			background: #fbe3e4;
+			border: 1px solid #fbc2c4;
+			color: #8a1f11;
+			font-size: .8em;
+			margin: 1em 0;
+			padding: .75em;
+			text-align: center;
+		}
+
+		.wpcf7-mail-sent-ok {
+			background: #e6efc2;
+			border: 1px solid #c6d880;
+			color: #264409;
+			font-size: .8em;
+			margin: 1em 0;
+			padding: .75em;
+			text-align: center;
+		}
+
+		.wpcf7 .screen-reader-response {
+			position: absolute;
+			overflow: hidden;
+			clip: rect(1px, 1px, 1px, 1px);
+			height: 1px;
+			width: 1px;
+			margin: 0;
+			padding: 0;
+			border: 0;
 		}
 		
 	section.project-status {

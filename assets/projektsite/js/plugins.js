@@ -2,6 +2,13 @@ window.log = function f(){ log.history = log.history || []; log.history.push(arg
 (function(a){function b(){}for(var c="assert,count,debug,dir,dirxml,error,exception,group,groupCollapsed,groupEnd,info,log,markTimeline,profile,profileEnd,time,timeEnd,trace,warn".split(","),d;!!(d=c.pop());){a[d]=a[d]||b;}})
 (function(){try{console.log();return window.console;}catch(a){return (window.console={});}}());
 
+// Date polyfill
+if (!Date.now) {
+	Date.now = function now() {
+		return new Date().getTime();
+	};
+}
+
 // Decode mail
 (function($) {
 
@@ -27,6 +34,124 @@ window.log = function f(){ log.history = log.history || []; log.history.push(arg
 	
 		$('.decode-email').decodeMail();
 	
+	});
+
+})(jQuery);
+
+(function($) {
+
+	$.fn.countdown = function() {
+
+		var container = this;
+
+		var url,
+			tsNow,
+			tsFuture,
+			offset,
+			tmplDesktop,
+			tmplMobile,
+			tmplDays,
+			tmplHours,
+			tmplMinutes,
+			tmplSeconds;
+
+		var days,
+			hours,
+			minutes,
+			seconds;
+
+		if (container.size())
+			init();
+
+		function init() {
+
+			// Vars
+			url = container.data('url');
+			tsFuture = container.data('time');
+			tmplDesktop = $('.highlight-right');
+			tmplMobile = $('.highlight-full.device-phone');
+			tmplDays = container.find('.countdown-days .value');
+			tmplHours = container.find('.countdown-hours .value');
+			tmplMinutes = container.find('.countdown-minutes .value');
+			tmplSeconds = container.find('.countdown-seconds .value');
+
+			// Methods
+			startCountdown();
+
+		}
+
+		function startCountdown() {
+
+			tsNow = Math.floor(Date.now()/1000);
+			offset = tsFuture - tsNow;
+
+			if (offset<=0) {
+				showOffer();
+				return;
+			}
+
+			days = Math.floor(offset/86400);
+			offset -= days*86400;
+
+			hours = Math.floor(offset/3600);
+			offset -= hours*3600;
+
+			minutes = Math.floor(offset/60);
+			seconds = offset - (minutes*60);
+
+			days = days<10 ? '0' + days : days;
+			hours = hours<10 ? '0' + hours : hours;
+			minutes = minutes<10 ? '0' + minutes : minutes;
+			seconds = seconds<10 ? '0' + seconds : seconds;
+
+			tmplDays.html(days);
+			tmplHours.html(hours);
+			tmplMinutes.html(minutes);
+			tmplSeconds.html(seconds);
+
+			setTimeout(startCountdown, 1000);
+
+		}
+
+		function showOffer() {
+
+			if (container.parent().hasClass('countdown-wrapper')) {
+				location.reload();
+				return;
+			}
+
+			$.post(url, { action: 'hb_countdown' }, function(response) {
+
+				container.fadeOut(function() {
+
+					tmplDesktop.html('<img src="'+response.image+'" alt="Information" />');
+
+					if (response.link) {
+						tmplDesktop.wrapInner('<a href="'+response.link+'"></a>');
+					}
+
+					if (tmplMobile.size() && response.image_mobile) {
+
+						tmplMobile.html('<img src="'+response.image_mobile+'" alt="Information" />');
+
+						if (response.link_mobile) {
+							tmplMobile.wrapInner('<a href="'+response.link_mobile+'"></a>');
+						}
+
+					}
+
+				});
+
+			}, 'json');
+
+		}
+
+	}
+
+	$(function() {
+
+		$('.countdown').countdown();
+
 	});
 
 })(jQuery);

@@ -32,6 +32,19 @@ $fact_roomcount = !is_array($fact_roomcount) ? array($fact_roomcount) : $fact_ro
 $fact_deposit = !is_array($fact_deposit) ? array($fact_deposit) : $fact_deposit;
 $fact_fee = !is_array($fact_fee) ? array($fact_fee) : $fact_fee;
 $fact_movein = !is_array($fact_movein) ? array($fact_movein) : $fact_movein;
+
+// Get countdown date information
+date_default_timezone_set('Europe/Stockholm');
+$countdownYear = get_option('countdown-year') ? intval(get_option('countdown-year')) : false;
+$countdownMonth = get_option('countdown-month') ? intval(get_option('countdown-month')) : false;
+$countdownDay = get_option('countdown-day') ? intval(get_option('countdown-day')) : false;
+$countdownHour = get_option('countdown-hour') ? intval(get_option('countdown-hour')) : false;
+$countdownMinute = get_option('countdown-minute') ? intval(get_option('countdown-minute')) : false;
+$countdownTS = strtotime("{$countdownYear}-{$countdownMonth}-{$countdownDay} {$countdownHour}:{$countdownMinute}");
+
+// Get countdown text
+$countdownDescription = get_option('countdown-description');
+
 get_header(); ?>
 		
 			<section class="feature">
@@ -92,26 +105,48 @@ get_header(); ?>
 			
 					<article class="highlight wide highlight-right">
 
-						<?php if ($infolink): ?>
-						<a href="<?php echo $infolink; ?>">
-						<?php endif; ?>
+						<?php if ($countdownYear && ($countdownTS > time()) && array_key_exists('countdown', $images)): ?>
 
-						<?php if (array_key_exists('infopuff', $images)): ?>
-						<img src="/assets/projektsite/images/thumb.php?src=/wp-content/blogs.dir/<?php echo $images['blogid']; ?>/user/<?php echo $images['infopuff']; ?>&h=350&w=1382&zc=1" alt="Information" />
+							<img src="/assets/projektsite/images/thumb.php?src=/wp-content/blogs.dir/<?php echo $images['blogid']; ?>/user/<?php echo $images['countdown']; ?>&h=350&w=1382&zc=1" alt="Nedräkningsbild" />
+
 						<?php else: ?>
-						<img src="http://placehold.it/1382x350&text=Information" alt="" />
+
+							<?php if ($infolink): ?>
+							<a href="<?php echo $infolink; ?>">
+							<?php endif; ?>
+
+							<?php if (array_key_exists('infopuff', $images)): ?>
+							<img src="/assets/projektsite/images/thumb.php?src=/wp-content/blogs.dir/<?php echo $images['blogid']; ?>/user/<?php echo $images['infopuff']; ?>&h=350&w=1382&zc=1" alt="Information" />
+							<?php else: ?>
+							<img src="http://placehold.it/1382x350&text=Information" alt="" />
+							<?php endif; ?>
+
+							<?php if ($infolink): ?>
+							</a>
+							<?php endif; ?>
+
 						<?php endif; ?>
 
-						<?php if ($infolink): ?>
-						</a>
+						<?php if ($countdownYear && ($countdownTS > time())): ?>
+							<div class="countdown-text">
+								<p>
+									<?php echo $countdownDescription; ?>
+								</p>
+							</div>
 						<?php endif; ?>
 
 					</article>
 
 					<article class="highlight highlight-full device-phone">
 
-						<?php if ($infolinkMobile): ?>
-						<a href="<?php echo $infolinkMobile; ?>">
+						<?php if ($countdownYear && ($countdownTS > time()) && array_key_exists('countdown-mobile', $images)): ?>
+
+							<img src="/assets/projektsite/images/thumb.php?src=/wp-content/blogs.dir/<?php echo $images['blogid']; ?>/user/<?php echo $images['countdown-mobile']; ?>&w=1080" alt="Nedräkningsbild" />
+
+						<?php else: ?>
+
+							<?php if ($infolinkMobile): ?>
+								<a href="<?php echo $infolinkMobile; ?>">
 							<?php endif; ?>
 
 							<?php if (array_key_exists('infopuff-mobile', $images)): ?>
@@ -121,10 +156,41 @@ get_header(); ?>
 							<?php endif; ?>
 
 							<?php if ($infolinkMobile): ?>
-						</a>
-					<?php endif; ?>
+								</a>
+							<?php endif; ?>
+
+						<?php endif; ?>
+
+						<?php if ($countdownYear && ($countdownTS > time())): ?>
+							<div class="countdown-text">
+								<p>
+									<?php echo $countdownDescription; ?>
+								</p>
+							</div>
+						<?php endif; ?>
 
 					</article>
+
+					<?php if ($countdownYear && ($countdownTS > time())): ?>
+						<div class="countdown" data-url="<?php echo admin_url( 'admin-ajax.php' ); ?>" data-time="<?php echo $countdownTS; ?>">
+							<div class="counter countdown-days">
+								<span class="value">00</span>
+								<span class="title">dagar</span>
+							</div>
+							<div class="counter countdown-hours">
+								<span class="value">00</span>
+								<span class="title">timmar</span>
+							</div>
+							<div class="counter countdown-minutes">
+								<span class="value">00</span>
+								<span class="title">minuter</span>
+							</div>
+							<div class="counter countdown-seconds">
+								<span class="value">00</span>
+								<span class="title">sekunder</span>
+							</div>
+						</div>
+					<?php endif; ?>
 
 				<?php else: ?>
 
@@ -166,6 +232,7 @@ get_header(); ?>
 
 							<?php if ($infolink): ?>
 						</a>
+
 					<?php endif; ?>
 
 					</article>
