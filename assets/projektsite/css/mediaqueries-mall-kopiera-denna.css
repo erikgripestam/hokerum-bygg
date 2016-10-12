@@ -73,17 +73,16 @@
 	section.highlights .countdown-text {
 		background: none; /* Bakgrundsfärg */
 		border-radius: 0px; /* Rundade hörn, 0 för ingen rundning */
-		color: #fff; /* Textfärg */
+		color: #000; /* Textfärg */
 		font-size: 1.25em; /* Textstorlek */
 		font-weight: bold; /* Fetstilt */
 		line-height: 1.25em; /* Radavstånd */
 		padding: 0em; /* Innermarginal */
-		text-shadow: 0 0 4px rgba(0, 0, 0, .75);
 		left: .75em; /* Marginal från vänsterkant */
 		text-align: left; /* Textjustering */
 		text-transform: uppercase;
-		top: .5em; /* Marginal från överkant */
-		width: 75%; /* Bred på rutan */
+		top: 3.75em; /* Marginal från överkant */
+		width: auto; /* Bred på rutan */
 	}
 
 }
@@ -131,11 +130,18 @@
 	/* Positionering av nedräkningsobjekt mobiltelefon */
 	section.highlights .countdown {
 		bottom: 1em;
+		left: 0;
+		right: 0;
+		text-align: center;
 		top: auto;
+		width: 100%;
 	}
 
 	/* Storlek på typsnitt i nedräkningsobjekt mobiltelefon */
 	section.highlights .countdown .counter {
+		display: inline-block;
+		float: none;
+		margin: 0 .5em;
 		font-size: .85em;
 	}
 
@@ -155,12 +161,11 @@
 	section.highlights .countdown-text {
 		background: none; /* Bakgrundsfärg */
 		border-radius: 0px; /* Rundade hörn, 0 för ingen rundning */
-		color: #fff; /* Textfärg */
+		color: #000; /* Textfärg */
 		font-size: 1.5em; /* Textstorlek */
 		font-weight: bold; /* Fetstilt */
 		line-height: 1.25em; /* Radavstånd */
 		padding: 0em; /* Innermarginal */
-		text-shadow: 0 0 4px rgba(0, 0, 0, .75);
 		left: .75em; /* Marginal från vänsterkant */
 		right: .75em; /* Marginal till högerkant */
 		text-align: center; /* Textjustering */

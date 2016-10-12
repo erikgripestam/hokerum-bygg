@@ -321,14 +321,19 @@ section.main {
 				}
 
 		section.highlights .countdown-text {
-			background: rgba(255, 255, 255, .85);
-			border-radius: 5px;
-			padding: .5em;
+			background: none;
+			border-radius: 0px;
+			color: #000;
+			font-size: 1.65em;
+			font-weight: bold;
+			line-height: 1.25em;
+			padding: 0em;
 			position: absolute;
-			left: 1em;
+			left: .75em;
 			text-align: left;
-			top: 1em;
-			width: 250px;
+			text-transform: uppercase;
+			top: .75em;
+			width: 75%;
 			z-index: 10;
 		}
 
@@ -378,6 +383,10 @@ section.main {
 				.countdown-wrapper .countdown .counter .value {
 					font-size: 3em;
 					font-weight: bold;
+				}
+
+				section.highlights .countdown .counter .value {
+					font-size: 2em;
 				}
 
 				section.highlights .countdown .counter .title,

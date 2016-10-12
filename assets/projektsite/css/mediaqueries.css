@@ -199,16 +199,18 @@ section.main nav.submenu li.menu-item-52 { display: none; }
 		}
 
 	section.highlights .countdown-text {
-		background: rgba(255, 255, 255, .85);
-		border-radius: 5px;
-		font-size: .8em;
-		padding: .5em;
-		left: 1em;
-		right: 1em;
+		background: none;
+		border-radius: 0px;
+		color: #000;
+		font-size: 1.25em;
+		font-weight: bold;
+		line-height: 1.25em;
+		padding: 0em;
+		left: .75em;
 		text-align: left;
-		top: 6.5em;
+		text-transform: uppercase;
+		top: 3.75em;
 		width: auto;
-		z-index: 10;
 	}
 
 	section.highlights .countdown {
@@ -592,26 +594,37 @@ section.main nav.submenu li.menu-item-52 { display: none; }
 		display: none;
 	}
 
-	section.highlights .countdown-text {
-		background: rgba(255, 255, 255, .85);
-		border-radius: 5px;
-		font-size: 1em;
-		padding: .5em;
-		left: 1em;
-		right: 1em;
-		text-align: left;
-		top: 1em;
-		width: auto;
-		z-index: 10;
-	}
 
 	section.highlights .countdown {
 		bottom: 1em;
+		left: 0;
+		right: 0;
+		text-align: center;
 		top: auto;
+		width: 100%;
 	}
 
 	section.highlights .countdown .counter {
+		display: inline-block;
+		float: none;
+		margin: 0 .5em;
 		font-size: .85em;
+	}
+
+	section.highlights .countdown-text {
+		background: none;
+		border-radius: 0px;
+		color: #000;
+		font-size: 1.5em;
+		font-weight: bold;
+		line-height: 1.25em;
+		padding: 0em;
+		left: .75em;
+		right: .75em;
+		text-align: center;
+		text-transform: uppercase;
+		top: .5em;
+		width: auto;
 	}
 	
 	section.breaker {
