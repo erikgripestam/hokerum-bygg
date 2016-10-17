@@ -318,7 +318,8 @@ section.highlights .countdown .counter .value,
 }
 
 /* Inställningar för textruta som talar om att användaren fyllt i felaktig data */
-.wpcf7-validation-errors {
+.wpcf7-validation-errors,
+.wpcf7-mail-sent-ng {
 	background: #fbe3e4;
 	border: 1px solid #fbc2c4;
 	color: #8a1f11;
