@@ -46,7 +46,7 @@ if (is_dir($path)) {
 	<?php endif; ?>
 	<meta name="description" content="<?php echo $slogan; ?>">
 	<link rel="stylesheet" href="/assets/main/css/font-awesome.min.css">
-	<link rel="stylesheet" href="/assets/projektsite/css/style.css?v=5">
+	<link rel="stylesheet" href="/assets/projektsite/css/style.css?v=6">
 	<link rel="stylesheet" type="text/css" href="/assets/projektsite/css/mediaqueries.css?v=3" media="all" />
 	<?php if (file_exists($fontsCssPath)): ?><link rel="stylesheet" type="text/css" href="/assets/projektsite/css/fonts/<?php echo $wpdb->blogid; ?>.css" media="all" /><?php endif; ?>
 	<?php if (file_exists($cssPath)): ?><link rel="stylesheet" type="text/css" href="/assets/projektsite/css/<?php echo $wpdb->blogid; ?>.css" media="all" /><?php endif; ?>

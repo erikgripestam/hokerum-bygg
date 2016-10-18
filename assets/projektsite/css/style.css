@@ -700,11 +700,20 @@ section.main {
 			color: #8a1f11;
 		}
 
-		.wpcf7-validation-errors,
-		.wpcf7-mail-sent-ng {
+		.wpcf7-validation-errors {
 			background: #fbe3e4;
 			border: 1px solid #fbc2c4;
 			color: #8a1f11;
+			font-size: .8em;
+			margin: 1em 0;
+			padding: .75em;
+			text-align: center;
+		}
+
+		.wpcf7-mail-sent-ng {
+			background: #FDF6C5;
+			border: 1px solid #F8D550;
+			color: #4F4727;
 			font-size: .8em;
 			margin: 1em 0;
 			padding: .75em;
