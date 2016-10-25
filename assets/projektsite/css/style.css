@@ -320,6 +320,10 @@ section.main {
 					margin: .5em 0 !important;
 				}
 
+		section.highlights .countdown-data {
+			display: none;
+		}
+
 		section.highlights .countdown-text {
 			background: none;
 			border-radius: 0px;

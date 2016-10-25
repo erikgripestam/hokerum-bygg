@@ -10,7 +10,8 @@ $countdownDay = get_option('countdown-day') ? intval(get_option('countdown-day')
 $countdownHour = get_option('countdown-hour') ? intval(get_option('countdown-hour')) : false;
 $countdownMinute = get_option('countdown-minute') ? intval(get_option('countdown-minute')) : false;
 $countdownTS = strtotime("{$countdownYear}-{$countdownMonth}-{$countdownDay} {$countdownHour}:{$countdownMinute}");
-$tsNow = time();
+$nowTS = time();
+$timeLeft = $countdownTS - $nowTS;
 
 get_header(); ?>
 
@@ -28,7 +29,7 @@ get_header(); ?>
 
 			<div class="countdown-wrapper">
 
-				<div class="countdown" data-url="<?php echo admin_url( 'admin-ajax.php' ); ?>" data-time="<?php echo $countdownTS; ?>">
+				<div class="countdown" data-time="<?php echo $timeLeft; ?>">
 					<div class="counter countdown-days">
 						<span class="value">00</span>
 						<span class="title">dagar</span>

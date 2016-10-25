@@ -24,9 +24,9 @@
 	<script src="//ajax.googleapis.com/ajax/libs/jquery/1.7.2/jquery.min.js"></script>
 	<script>window.jQuery || document.write('<script src="/assets/projektsite/js/libs/jquery-1.7.1.min.js"><\/script>')</script>
 	
-	<script src="/assets/projektsite/js/plugins.js?v=3"></script>
-	<script src="/assets/projektsite/js/script.js?v=2"></script>
-	
+	<script src="/assets/projektsite/js/plugins.js?v=4"></script>
+	<script src="/assets/projektsite/js/script.js?v=3"></script>
+
 	<!--[if lt IE 7]><p class=chromeframe>Your browser is <em>ancient!</em> <a href="http://browsehappy.com/">Upgrade to a different browser</a> or <a href="http://www.google.com/chromeframe/?redirect=true">install Google Chrome Frame</a> to experience this site.</p><![endif]-->
 	
 	<script>

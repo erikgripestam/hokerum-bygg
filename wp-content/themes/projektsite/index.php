@@ -41,6 +41,8 @@ $countdownDay = get_option('countdown-day') ? intval(get_option('countdown-day')
 $countdownHour = get_option('countdown-hour') ? intval(get_option('countdown-hour')) : false;
 $countdownMinute = get_option('countdown-minute') ? intval(get_option('countdown-minute')) : false;
 $countdownTS = strtotime("{$countdownYear}-{$countdownMonth}-{$countdownDay} {$countdownHour}:{$countdownMinute}");
+$nowTS = time();
+$timeLeft = $countdownTS - $nowTS;
 
 // Get countdown text
 $countdownDescription = get_option('countdown-description');
@@ -105,7 +107,7 @@ get_header(); ?>
 			
 					<article class="highlight wide highlight-right">
 
-						<?php if ($countdownYear && ($countdownTS > time()) && array_key_exists('countdown', $images)): ?>
+						<?php if ($countdownYear && ($timeLeft > 0) && array_key_exists('countdown', $images)): ?>
 
 							<img src="/assets/projektsite/images/thumb.php?src=/wp-content/blogs.dir/<?php echo $images['blogid']; ?>/user/<?php echo $images['countdown']; ?>&h=350&w=1382&zc=1" alt="Nedräkningsbild" />
 
@@ -127,7 +129,7 @@ get_header(); ?>
 
 						<?php endif; ?>
 
-						<?php if ($countdownYear && ($countdownTS > time())): ?>
+						<?php if ($countdownYear && ($timeLeft > 0)): ?>
 							<div class="countdown-text">
 								<p>
 									<?php echo $countdownDescription; ?>
@@ -139,7 +141,7 @@ get_header(); ?>
 
 					<article class="highlight highlight-full device-phone">
 
-						<?php if ($countdownYear && ($countdownTS > time()) && array_key_exists('countdown-mobile', $images)): ?>
+						<?php if ($countdownYear && ($timeLeft > 0) && array_key_exists('countdown-mobile', $images)): ?>
 
 							<img src="/assets/projektsite/images/thumb.php?src=/wp-content/blogs.dir/<?php echo $images['blogid']; ?>/user/<?php echo $images['countdown-mobile']; ?>&w=1080" alt="Nedräkningsbild" />
 
@@ -171,8 +173,8 @@ get_header(); ?>
 
 					</article>
 
-					<?php if ($countdownYear && ($countdownTS > time())): ?>
-						<div class="countdown" data-url="<?php echo admin_url( 'admin-ajax.php' ); ?>" data-time="<?php echo $countdownTS; ?>">
+					<?php if ($countdownYear && ($timeLeft > 0)): ?>
+						<div class="countdown" data-time="<?php echo $timeLeft; ?>">
 							<div class="counter countdown-days">
 								<span class="value">00</span>
 								<span class="title">dagar</span>
@@ -189,6 +191,9 @@ get_header(); ?>
 								<span class="value">00</span>
 								<span class="title">sekunder</span>
 							</div>
+						</div>
+						<div class="countdown-data">
+							<?php echo base64_encode(hb_after_countdown()); ?>
 						</div>
 					<?php endif; ?>
 

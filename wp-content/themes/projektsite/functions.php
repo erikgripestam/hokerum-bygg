@@ -2183,16 +2183,9 @@ function hb_after_countdown() {
 		$response->link_mobile = get_permalink($infopuffLinkMobile);
 	}
 
-	header("Content-Type: application/json");
-	echo json_encode($response);
-
-	wp_die();
+	return json_encode($response);
 
 }
-
-// Ajax for countdown
-add_action( 'wp_ajax_hb_countdown', 'hb_after_countdown' );
-add_action( 'wp_ajax_nopriv_hb_countdown', 'hb_after_countdown' );
 
 add_action( 'init', 'front_page' );
 add_action( 'init', 'build_taxonomies', 0 );
