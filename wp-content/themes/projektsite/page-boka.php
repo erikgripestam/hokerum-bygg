@@ -21,7 +21,7 @@ get_header(); ?>
 	
 	<section class="page-content">
 
-		<?php if ($tsNow >= $countdownTS || is_user_logged_in()): ?>
+		<?php if ($timeLeft <= 0 || is_user_logged_in()): ?>
 
 			<?php the_post(); the_content(); ?>
 
