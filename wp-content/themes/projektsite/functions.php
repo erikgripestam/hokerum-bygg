@@ -616,7 +616,7 @@ function project_options_images() {
 			<br />
 			<p>
 				<strong>Befintlig bild</strong><br />
-				<img style="margin-top: 5px;" src="/assets/projektsite/images/thumb.php?src=/wp-content/blogs.dir/<?php echo $wpdb->blogid; ?>/user/<?php echo $existingImages['infopuff']; ?>&h=175&w=227&zc=1&<?php echo uniqid(); ?>" alt="" />
+				<img style="margin-top: 5px;" src="/assets/projektsite/images/thumb.php?src=/wp-content/blogs.dir/<?php echo $wpdb->blogid; ?>/user/<?php echo $existingImages['infopuff']; ?>&w=600<?php echo uniqid(); ?>" alt="" />
 			</p>
 			<form action="<?php echo $_SERVER['REQUEST_URI']; ?>" method="post">
 				<p>
@@ -679,7 +679,7 @@ function project_options_images() {
 				<br />
 				<p>
 					<strong>Befintlig bild</strong><br />
-					<img style="margin-top: 5px;" src="/assets/projektsite/images/thumb.php?src=/wp-content/blogs.dir/<?php echo $wpdb->blogid; ?>/user/<?php echo $existingImages['infopuff-mobile']; ?>&h=175&w=227&zc=1&<?php echo uniqid(); ?>" alt="" />
+					<img style="margin-top: 5px;" src="/assets/projektsite/images/thumb.php?src=/wp-content/blogs.dir/<?php echo $wpdb->blogid; ?>/user/<?php echo $existingImages['infopuff-mobile']; ?>&w=600<?php echo uniqid(); ?>" alt="" />
 				</p>
 				<form action="<?php echo $_SERVER['REQUEST_URI']; ?>" method="post">
 					<p>

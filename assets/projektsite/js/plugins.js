@@ -112,9 +112,8 @@ if (!Date.now) {
 
 			// Vars
 			url = container.data('url');
-			timeLeft = container.data('time') + 5;
+			timeLeft = container.data('time') + 120;
 			dateCountdown = new Date(Date.now() + (timeLeft*1000));
-			//dateCountdown = new Date(Date.now() + 3 * 1000);
 			countdownData = $('.countdown-data');
 			tmplDesktop = $('.highlight-right');
 			tmplMobile = $('.highlight-full.device-phone');
