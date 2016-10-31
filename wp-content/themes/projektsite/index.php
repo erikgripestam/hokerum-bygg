@@ -193,7 +193,7 @@ get_header(); ?>
 							</div>
 						</div>
 						<div class="countdown-data">
-							<?php echo base64_encode(hb_after_countdown()); ?>
+							<?php echo hb_after_countdown(); ?>
 						</div>
 					<?php endif; ?>
 

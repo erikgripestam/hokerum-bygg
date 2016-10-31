@@ -113,6 +113,7 @@ if (!Date.now) {
 			// Vars
 			url = container.data('url');
 			timeLeft = container.data('time') + 120;
+			timeLeft = 5;
 			dateCountdown = new Date(Date.now() + (timeLeft*1000));
 			countdownData = $('.countdown-data');
 			tmplDesktop = $('.highlight-right');
@@ -166,7 +167,7 @@ if (!Date.now) {
 				return;
 			}
 
-			var response = $.parseJSON( base64_decode( countdownData.html() ) );
+			var response = $.parseJSON( countdownData.html() );
 
 			container.fadeOut(function() {
 
