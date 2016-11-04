@@ -174,7 +174,7 @@ get_header(); ?>
 					</article>
 
 					<?php if ($countdownYear && ($timeLeft > 0)): ?>
-						<div class="countdown" data-time="<?php echo $timeLeft; ?>">
+						<div class="countdown" data-time="<?php echo $timeLeft; ?>"<?php if (isset($_GET['test-countdown'])): ?> data-test="yes"<?php endif; ?>>
 							<div class="counter countdown-days">
 								<span class="value">00</span>
 								<span class="title">dagar</span>

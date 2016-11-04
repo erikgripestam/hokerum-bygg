@@ -113,7 +113,8 @@ if (!Date.now) {
 			// Vars
 			url = container.data('url');
 			timeLeft = container.data('time') + 120;
-			timeLeft = 5;
+			if (container.data('test') == 'yes')
+				timeLeft = 5;
 			dateCountdown = new Date(Date.now() + (timeLeft*1000));
 			countdownData = $('.countdown-data');
 			tmplDesktop = $('.highlight-right');
