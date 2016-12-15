@@ -109,14 +109,17 @@ get_header(); ?>
 						$apts = new WP_Query('post_type=lagenhet&orderby=menu_order&order=ASC&posts_per_page=-1');
 						
 						while ($apts->have_posts()): $apts->the_post();
-						
-						$rooms = get_post_meta($post->ID, 'apartment-rooms', true);
-						$size = get_post_meta($post->ID, 'apartment-size', true);
-						$deposit = get_post_meta($post->ID, 'apartment-deposit', true);
-						$floor = get_post_meta($post->ID, 'apartment-floor', true);
-						?>
-						<option value="<?php echo $post->ID; ?>"<?php if ($post->ID == $aid): ?> selected="selected"<?php endif; ?>><?php the_title(); ?> (<?php echo $rooms; ?>:a, vån. <?php echo $floor; ?>, <?php echo $size; ?> kvm, <?php echo number_format($deposit, 0, ' ', ' '); ?> kr)</option>
-						<?php endwhile; ?>
+
+							$status = get_post_meta($post->ID, 'apartment-status', true);
+
+							if ($status != 'Såld'):
+								$rooms = get_post_meta($post->ID, 'apartment-rooms', true);
+								$size = get_post_meta($post->ID, 'apartment-size', true);
+								$deposit = get_post_meta($post->ID, 'apartment-deposit', true);
+								$floor = get_post_meta($post->ID, 'apartment-floor', true);
+								?>
+								<option value="<?php echo $post->ID; ?>"<?php if ($post->ID == $aid): ?> selected="selected"<?php endif; ?>><?php the_title(); ?> (<?php echo $rooms; ?>:a, vån. <?php echo $floor; ?>, <?php echo $size; ?> kvm, <?php echo number_format($deposit, 0, ' ', ' '); ?> kr)</option>
+						<?php endif; endwhile; ?>
 					</select>
 				</p>
 				

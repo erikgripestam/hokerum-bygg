@@ -146,10 +146,12 @@ get_header(); the_post(); ?>
 						<?php echo $aptInfo['Beskrivning']; ?>
 					</p>
 					<?php endif; ?>
-					
+
+					<?php if ($aptStatus != 'Såld'): ?>
 					<p>
 						<a href="<?php bloginfo('wpurl'); ?>/intresseanmalan/?aid=<?php echo $post->ID; ?>">Gör en intresseanmälan på denna lägenhet &raquo;</a>
 					</p>
+					<?php endif; ?>
 				
 				</section>
 			
