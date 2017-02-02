@@ -92,6 +92,7 @@ if (!Date.now) {
 			timeLeft,
 			dateCountdown,
 			countdownData,
+			afterCountdownData,
 			offset,
 			tmplDesktop,
 			tmplMobile,
@@ -118,14 +119,16 @@ if (!Date.now) {
 			dateCountdown = new Date(Date.now() + (timeLeft*1000));
 			countdownData = $('.countdown-data');
 			tmplDesktop = $('.highlight-right');
-			tmplMobile = $('.highlight-full.device-phone');
+			tmplMobile = $('.highlight-full.device-phone').last();
 			tmplDays = container.find('.countdown-days .value');
 			tmplHours = container.find('.countdown-hours .value');
 			tmplMinutes = container.find('.countdown-minutes .value');
 			tmplSeconds = container.find('.countdown-seconds .value');
+			afterCountdownData = $.parseJSON( countdownData.html() );
 
 			// Methods
 			startCountdown();
+			preloadAfterCountdownImages();
 
 		}
 
@@ -161,6 +164,20 @@ if (!Date.now) {
 
 		}
 
+		function preloadAfterCountdownImages() {
+
+			if (afterCountdownData.image) {
+				var desktopImage = new Image();
+				desktopImage.src = afterCountdownData.image.replace(/&amp;/g, '&');
+			}
+
+			if (afterCountdownData.image) {
+				var mobileImage = new Image();
+				mobileImage.src = afterCountdownData.image_mobile.replace(/&amp;/g, '&');
+			}
+
+		}
+
 		function showOffer() {
 
 			if (container.parent().hasClass('countdown-wrapper')) {
@@ -168,22 +185,20 @@ if (!Date.now) {
 				return;
 			}
 
-			var response = $.parseJSON( countdownData.html() );
-
 			container.fadeOut(function() {
 
-				tmplDesktop.html('<img src="'+response.image+'" alt="Information" />');
+				tmplDesktop.html('<img src="'+afterCountdownData.image+'" alt="Information" />');
 
-				if (response.link) {
-					tmplDesktop.wrapInner('<a href="'+response.link+'"></a>');
+				if (afterCountdownData.link) {
+					tmplDesktop.wrapInner('<a href="'+afterCountdownData.link+'"></a>');
 				}
 
-				if (tmplMobile.size() && response.image_mobile) {
+				if (tmplMobile.size() && afterCountdownData.image_mobile) {
 
-					tmplMobile.html('<img src="'+response.image_mobile+'" alt="Information" />');
+					tmplMobile.html('<img src="'+afterCountdownData.image_mobile+'" alt="Information" />');
 
-					if (response.link_mobile) {
-						tmplMobile.wrapInner('<a href="'+response.link_mobile+'"></a>');
+					if (afterCountdownData.link_mobile) {
+						tmplMobile.wrapInner('<a href="'+afterCountdownData.link_mobile+'"></a>');
 					}
 
 				}

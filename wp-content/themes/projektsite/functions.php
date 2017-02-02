@@ -466,7 +466,9 @@ function project_options_images() {
 	
 	// Get infopuff link
 	$infopuffLink = get_option('images-infopuff-link');
+	$infopuffLink2 = get_option('images-infopuff-2-link');
 	$infopuffLinkMobile = get_option('images-infopuff-link-mobile');
+	$infopuffLinkMobile2 = get_option('images-infopuff-2-link-mobile');
 
 	?>
 	
@@ -595,9 +597,14 @@ function project_options_images() {
 		
 		<div class="form-wrap">
 		
-			<h2>Infobild <small>(puff förstasidan)</small></h2>
+			<h2>Infobild #1 <small>(puff förstasidan)</small></h2>
 			
-			<p>Bilden bör ha storleken <strong>1382x350</strong> men den anpassas automatiskt i fall den överskrider denna storlek.</p>
+			<p>
+				Bilden bör ha storleken <strong>689x350</strong> men den anpassas automatiskt i fall den överskrider denna storlek.<br />
+				Vill du inte använda bild två, det vill säga en tvåkolumnslayout på förstasidan, så kan bilden vara <strong>1382x350</strong>.
+			</p>
+
+			<br />
 			
 			<form action="<?php echo $_SERVER['REQUEST_URI']; ?>" method="post" enctype="multipart/form-data">
 			
@@ -616,7 +623,7 @@ function project_options_images() {
 			<br />
 			<p>
 				<strong>Befintlig bild</strong><br />
-				<img style="margin-top: 5px;" src="/assets/projektsite/images/thumb.php?src=/wp-content/blogs.dir/<?php echo $wpdb->blogid; ?>/user/<?php echo $existingImages['infopuff']; ?>&w=600<?php echo uniqid(); ?>" alt="" />
+				<img style="margin-top: 5px;" src="/assets/projektsite/images/thumb.php?src=/wp-content/blogs.dir/<?php echo $wpdb->blogid; ?>/user/<?php echo $existingImages['infopuff']; ?>&w=689&v=<?php echo uniqid(); ?>" alt="" />
 			</p>
 			<form action="<?php echo $_SERVER['REQUEST_URI']; ?>" method="post">
 				<p>
@@ -656,6 +663,71 @@ function project_options_images() {
 		
 		<br />
 
+		<?php if (array_key_exists('infopuff', $existingImages)): ?>
+			<div class="form-wrap">
+
+				<h2>Infobild #2 <small>(puff förstasidan)</small></h2>
+
+				<p>Bilden bör ha storleken <strong>689x350</strong> men den anpassas automatiskt i fall den överskrider denna storlek.</p>
+
+				<form action="<?php echo $_SERVER['REQUEST_URI']; ?>" method="post" enctype="multipart/form-data">
+
+					<p>
+						<strong>Bild</strong><br />
+						<input type="file" name="infopuff-2" style="border: none;" />
+					</p>
+
+					<p>
+						<input type="submit" name="upload-infopuff-2" value="Ladda upp" class="button-primary" />
+					</p>
+
+				</form>
+
+				<?php if (array_key_exists('infopuff-2', $existingImages)): ?>
+					<br />
+					<p>
+						<strong>Befintlig bild</strong><br />
+						<img style="margin-top: 5px;" src="/assets/projektsite/images/thumb.php?src=/wp-content/blogs.dir/<?php echo $wpdb->blogid; ?>/user/<?php echo $existingImages['infopuff-2']; ?>&w=689&v=<?php echo uniqid(); ?>" alt="" />
+					</p>
+					<form action="<?php echo $_SERVER['REQUEST_URI']; ?>" method="post">
+						<p>
+							<input type="submit" value="Ta bort" class="button-primary" name="delete-infopuff-2" />
+							<input type="hidden" name="filename" value="<?php echo $existingImages['infopuff-2']; ?>" />
+						</p>
+					</form>
+
+					<br />
+
+					<form action="options.php" method="post">
+
+						<?php settings_fields( 'project-images2' ); ?>
+
+						<p>
+							<strong>Länka till sida</strong>
+						</p>
+
+						<p>
+							<select name="images-infopuff-2-link" id="images-infopuff-2-link">
+								<option value="0"<?php if ($infopuffLink2 == 0): ?> selected="selected"<?php endif; ?>>- Ingen länk -</option>
+								<?php foreach ($pages as $p): ?>
+									<option value="<?php echo $p->ID; ?>"<?php if ($infopuffLink2 == $p->ID): ?> selected="selected"<?php endif; ?>><?php echo $p->post_title; ?></option>
+								<?php endforeach; ?>
+							</select>
+						</p>
+
+						<p>
+							<input type="submit" value="Spara" class="button-primary" />
+						</p>
+
+					</form>
+
+				<?php endif; ?>
+
+			</div>
+
+			<br />
+		<?php endif; ?>
+
 		<div class="form-wrap">
 
 			<h2>Infobild mobil <small>(puff förstasidan)</small></h2>
@@ -679,7 +751,7 @@ function project_options_images() {
 				<br />
 				<p>
 					<strong>Befintlig bild</strong><br />
-					<img style="margin-top: 5px;" src="/assets/projektsite/images/thumb.php?src=/wp-content/blogs.dir/<?php echo $wpdb->blogid; ?>/user/<?php echo $existingImages['infopuff-mobile']; ?>&w=600<?php echo uniqid(); ?>" alt="" />
+					<img style="margin-top: 5px;" src="/assets/projektsite/images/thumb.php?src=/wp-content/blogs.dir/<?php echo $wpdb->blogid; ?>/user/<?php echo $existingImages['infopuff-mobile']; ?>&w=600&v=<?php echo uniqid(); ?>" alt="" />
 				</p>
 				<form action="<?php echo $_SERVER['REQUEST_URI']; ?>" method="post">
 					<p>
@@ -703,6 +775,69 @@ function project_options_images() {
 							<option value="0"<?php if ($infopuffLinkMobile == 0): ?> selected="selected"<?php endif; ?>>- Ingen länk -</option>
 							<?php foreach ($pages as $p): ?>
 								<option value="<?php echo $p->ID; ?>"<?php if ($infopuffLinkMobile == $p->ID): ?> selected="selected"<?php endif; ?>><?php echo $p->post_title; ?></option>
+							<?php endforeach; ?>
+						</select>
+					</p>
+
+					<p>
+						<input type="submit" value="Spara" class="button-primary" />
+					</p>
+
+				</form>
+
+			<?php endif; ?>
+
+		</div>
+
+		<br />
+
+		<div class="form-wrap">
+
+			<h2>Infobild mobil #2 <small>(puff förstasidan)</small></h2>
+
+			<p>Bilden bör inte vara bredare än <strong>1080 pixlar</strong> men den anpassas automatiskt i fall den överskrider denna storlek.</p>
+
+			<form action="<?php echo $_SERVER['REQUEST_URI']; ?>" method="post" enctype="multipart/form-data">
+
+				<p>
+					<strong>Bild</strong><br />
+					<input type="file" name="infopuff-2-mobile" style="border: none;" />
+				</p>
+
+				<p>
+					<input type="submit" name="upload-infopuff-2-mobile" value="Ladda upp" class="button-primary" />
+				</p>
+
+			</form>
+
+			<?php if (array_key_exists('infopuff-2-mobile', $existingImages)): ?>
+				<br />
+				<p>
+					<strong>Befintlig bild</strong><br />
+					<img style="margin-top: 5px;" src="/assets/projektsite/images/thumb.php?src=/wp-content/blogs.dir/<?php echo $wpdb->blogid; ?>/user/<?php echo $existingImages['infopuff-2-mobile']; ?>&w=600&v=<?php echo uniqid(); ?>" alt="" />
+				</p>
+				<form action="<?php echo $_SERVER['REQUEST_URI']; ?>" method="post">
+					<p>
+						<input type="submit" value="Ta bort" class="button-primary" name="delete-infopuff-2-mobile" />
+						<input type="hidden" name="filename" value="<?php echo $existingImages['infopuff-2-mobile']; ?>" />
+					</p>
+				</form>
+
+				<br />
+
+				<form action="options.php" method="post">
+
+					<?php settings_fields( 'project-images2-mobile' ); ?>
+
+					<p>
+						<strong>Länka till sida</strong>
+					</p>
+
+					<p>
+						<select name="images-infopuff-2-link-mobile" id="images-infopuff-2-link-mobile">
+							<option value="0"<?php if ($infopuffLinkMobile2 == 0): ?> selected="selected"<?php endif; ?>>- Ingen länk -</option>
+							<?php foreach ($pages as $p): ?>
+								<option value="<?php echo $p->ID; ?>"<?php if ($infopuffLinkMobile2 == $p->ID): ?> selected="selected"<?php endif; ?>><?php echo $p->post_title; ?></option>
 							<?php endforeach; ?>
 						</select>
 					</p>
@@ -899,7 +1034,10 @@ function project_options_countdown() {
 
 			<h2>Bakgrundsbild</h2>
 
-			<p>Bilden bör ha storleken <strong>1382x350</strong> men den anpassas automatiskt i fall den överskrider denna storlek.</p>
+			<p>
+				Bilden bör ha storleken <strong>689x350</strong> men den anpassas automatiskt i fall den överskrider denna storlek.<br />
+				Använder du fortfarande den gamla enkolumnslayouten ska bilden ha en storlek på <strong>1382x350</strong>.
+			</p>
 
 			<form action="<?php echo $_SERVER['REQUEST_URI']; ?>" method="post" enctype="multipart/form-data">
 
@@ -1603,6 +1741,76 @@ function receive_form_posts() {
 
 	}
 
+	// Info highlight upload
+	if (isset($_POST['upload-infopuff-2'])) {
+
+		global $wpdb;
+
+		$path = dirname(dirname(dirname(__FILE__))) . '/blogs.dir/' . $wpdb->blogid . '/user/';
+		$file = $_FILES['infopuff-2'];
+		$ext = pathinfo($file['name'], PATHINFO_EXTENSION);
+		$allowedTypes = array('jpg', 'jpeg', 'gif', 'png');
+
+		// If any errors during upload
+		if ($file['error'] != UPLOAD_ERR_OK) {
+			header("Location: admin.php?page=hb-project-images");
+			exit;
+		}
+
+		// If incorrect file extension
+		if (!in_array($ext, $allowedTypes)) {
+			header("Location: admin.php?page=hb-project-images");
+			exit;
+		}
+
+		// If user folder doesn't exist
+		if (!is_dir($path)) {
+			mkdir($path, 0777, true);
+		}
+
+		// Move file into place
+		move_uploaded_file($file['tmp_name'], $path . 'infopuff-2.' . $ext);
+
+		header("Location: admin.php?page=hb-project-images");
+		exit;
+
+	}
+
+	// Info highlight mobile upload
+	if (isset($_POST['upload-infopuff-2-mobile'])) {
+
+		global $wpdb;
+
+		$path = dirname(dirname(dirname(__FILE__))) . '/blogs.dir/' . $wpdb->blogid . '/user/';
+		$file = $_FILES['infopuff-2-mobile'];
+		$ext = pathinfo($file['name'], PATHINFO_EXTENSION);
+		$allowedTypes = array('jpg', 'jpeg', 'gif', 'png');
+
+		// If any errors during upload
+		if ($file['error'] != UPLOAD_ERR_OK) {
+			header("Location: admin.php?page=hb-project-images");
+			exit;
+		}
+
+		// If incorrect file extension
+		if (!in_array($ext, $allowedTypes)) {
+			header("Location: admin.php?page=hb-project-images");
+			exit;
+		}
+
+		// If user folder doesn't exist
+		if (!is_dir($path)) {
+			mkdir($path, 0777, true);
+		}
+
+		// Move file into place
+		move_uploaded_file($file['tmp_name'], $path . 'infopuff-2-mobile.' . $ext);
+
+		header("Location: admin.php?page=hb-project-images");
+		exit;
+
+	}
+
 	// Info highlight mobile upload
 	if (isset($_POST['upload-infopuff-mobile'])) {
 
@@ -1764,8 +1972,36 @@ function receive_form_posts() {
 
 	}
 
+	// Remove info highlight
+	if (isset($_POST['delete-infopuff-2'])) {
+
+		global $wpdb;
+
+		$filepath = dirname(dirname(dirname(__FILE__))) . '/blogs.dir/' . $wpdb->blogid . '/user/' . $_POST['filename'];
+
+		unlink($filepath);
+
+		header("Location: admin.php?page=hb-project-images");
+		exit;
+
+	}
+
 	// Remove info highlight mobile
 	if (isset($_POST['delete-infopuff-mobile'])) {
+
+		global $wpdb;
+
+		$filepath = dirname(dirname(dirname(__FILE__))) . '/blogs.dir/' . $wpdb->blogid . '/user/' . $_POST['filename'];
+
+		unlink($filepath);
+
+		header("Location: admin.php?page=hb-project-images");
+		exit;
+
+	}
+
+	// Remove info highlight mobile
+	if (isset($_POST['delete-infopuff-2-mobile'])) {
 
 		global $wpdb;
 
@@ -1991,7 +2227,9 @@ function register_project_info() {
 	register_setting( 'project-factbox', 'factbox-roomcount' );
 
 	register_setting( 'project-images', 'images-infopuff-link' );
+	register_setting( 'project-images2', 'images-infopuff-2-link' );
 	register_setting( 'project-images-mobile', 'images-infopuff-link-mobile' );
+	register_setting( 'project-images2-mobile', 'images-infopuff-2-link-mobile' );
 
 	register_setting( 'project-countdown', 'countdown-year' );
 	register_setting( 'project-countdown', 'countdown-month' );
@@ -2009,6 +2247,20 @@ function register_my_menus() {
 	register_nav_menu( 'header', __( 'Sidhuvud' ) );
 	register_nav_menu( 'main-menu', __( 'Huvudmeny' ) );
 	register_nav_menu( 'submenu', __( 'Undersidesmeny' ) );
+
+}
+
+function getSavedLink($id) {
+
+	$link = get_option($id);
+	if ($link > 0) {
+		$link = new WP_Query('page_id='.$link);
+		$link->the_post();
+		$link = get_permalink();
+	} else
+		return false;
+
+	return $link;
 
 }
 
@@ -2167,20 +2419,42 @@ function hb_after_countdown() {
 	// Get necessary data
 	$existingImages = getUserImages();
 	$imagePrefix = "/assets/projektsite/images/thumb.php?src=/wp-content/blogs.dir/" . $wpdb->blogid . "/user/";
-	$infopuffLink = get_option('images-infopuff-link');
-	$infopuffLinkMobile = get_option('images-infopuff-link-mobile');
 
 	// Ajax response object
 	$response = new stdClass();
 
-	// Desktop data
-	$response->image = $imagePrefix . $existingImages['infopuff'] . '&h=350&w=1382&zc=1';
-	$response->link = get_permalink($infopuffLink);
+	if (isset($existingImages['infopuff-2'])) {
 
-	// Mobile data
-	if (isset($existingImages['infopuff-mobile'])) {
+		// Desktop data two column layout
+		$infopuffLink = get_option('images-infopuff-2-link');
+		$response->image = $imagePrefix . $existingImages['infopuff-2'] . '&h=350&w=689&zc=1';
+		$response->link = get_permalink($infopuffLink);
+
+	} else {
+
+		// Desktop data single column layout
+		$infopuffLink = get_option('images-infopuff-link');
+		$response->image = $imagePrefix . $existingImages['infopuff'] . '&h=350&w=1382&zc=1';
+		$response->link = get_permalink($infopuffLink);
+
+	}
+
+	if (isset($existingImages['infopuff-2-mobile'])) {
+
+		// Mobile data two images
+		if (isset($existingImages['infopuff-2-mobile'])) {
+			$infopuffLinkMobile = get_option('images-infopuff-link-mobile');
+			$response->image_mobile = $imagePrefix . $existingImages['infopuff-2-mobile'] . '&w=1080';
+			$response->link_mobile = get_permalink($infopuffLinkMobile);
+		}
+
+	} else {
+
+		// Mobile data one image
+		$infopuffLinkMobile = get_option('images-infopuff-2-link-mobile');
 		$response->image_mobile = $imagePrefix . $existingImages['infopuff-mobile'] . '&w=1080';
 		$response->link_mobile = get_permalink($infopuffLinkMobile);
+
 	}
 
 	return json_encode($response);

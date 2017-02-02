@@ -254,6 +254,16 @@ section.main {
 			        box-sizing: border-box;
 		}
 
+		section.highlights .highlight.split {
+			position: relative;
+			width: 343px;
+		}
+
+			section.highlights .highlight.split img {
+				width: 100%;
+				height: auto;
+			}
+
 		section.highlights .highlight.wide {
 			position: relative;
 			width: 691px;
@@ -362,7 +372,7 @@ section.main {
 				float: left;
 				line-height: 1;
 				margin-left: 1em;
-				padding: .75em;
+				padding: .6em;
 				text-align: center;
 			}
 
@@ -390,12 +400,12 @@ section.main {
 				}
 
 				section.highlights .countdown .counter .value {
-					font-size: 2em;
+					font-size: 1.5em;
 				}
 
 				section.highlights .countdown .counter .title,
 				.countdown-wrapper .countdown .counter .title {
-					font-size: .7em;
+					font-size: .6em;
 					text-transform: uppercase;
 				}
 	

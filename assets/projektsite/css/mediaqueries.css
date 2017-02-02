@@ -170,6 +170,16 @@ section.main nav.submenu li.menu-item-52 { display: none; }
 		width: 24.5%;
 	}
 
+	section.highlights .highlight.split {
+		height: auto;
+		margin: 0 .4% 0 0;
+		width: 37%;
+	}
+
+	section.highlights .highlight.highlight-right.split {
+		margin: 0;
+	}
+
 	section.highlights .highlight.wide {
 		height: auto;
 		margin: 0;
@@ -590,10 +600,10 @@ section.main nav.submenu li.menu-item-52 { display: none; }
 		margin: 0;
 	}
 
-	section.highlights .highlight.wide {
+	section.highlights .highlight.wide,
+	section.highlights .highlight.split {
 		display: none;
 	}
-
 
 	section.highlights .countdown {
 		bottom: 1em;

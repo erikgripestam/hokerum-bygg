@@ -4,20 +4,10 @@
 $images = findUserImages();
 
 // Get info puff link
-$infopuffLink = get_option('images-infopuff-link');
-if ($infopuffLink > 0) {
-	$ipl = new WP_Query('page_id='.$infopuffLink);
-	$ipl->the_post();
-	$infolink = get_permalink();
-}
-
-// Get info puff mobile link
-$infopuffLinkMobile = get_option('images-infopuff-link-mobile');
-if ($infopuffLinkMobile > 0) {
-	$ipl = new WP_Query('page_id='.$infopuffLinkMobile);
-	$ipl->the_post();
-	$infolinkMobile = get_permalink();
-}
+$infolink = getSavedLink('images-infopuff-link');
+$infolink2 = getSavedLink('images-infopuff-2-link');
+$infolinkMobile = getSavedLink('images-infopuff-link-mobile');
+$infolinkMobile2 = getSavedLink('images-infopuff-2-link-mobile');
 
 // Information about stages
 $stages = get_option('factbox-stages');
@@ -48,41 +38,41 @@ $timeLeft = $countdownTS - $nowTS;
 $countdownDescription = get_option('countdown-description');
 
 get_header(); ?>
-		
+
 			<section class="feature">
-			
-				<?php 
+
+				<?php
 				$frontimages = new WP_Query('post_type=frontbild&orderby=menu_order&order=ASC&posts_per_page=-1');
-				
+
 				while ($frontimages->have_posts()): $frontimages->the_post();
 				?>
 				<div class="slide">
 					<?php echo get_the_content(); ?>
 				</div>
 				<?php endwhile; ?>
-			
+
 			</section>
-			
+
 			<section class="breaker"></section>
-			
+
 			<section class="highlights clearfix">
-			
+
 				<article class="highlight fact-box">
-					
+
 					<section class="fact-box">
-						
+
 						<?php if ($stages > 1): ?>
 						<?php for ($i=1; $i<=$stages; $i++): ?><h3>Snabba fakta, etapp <?php echo $i; ?></h3><?php endfor; ?>
 						<?php else: ?>
 						<h3>Snabba fakta</h3>
 						<?php endif; ?>
-						
+
 						<?php if ($stages > 1): ?>
 						<p class="fact-stage-select">
 							Etapp: <?php for ($i=0; $i<$stages; $i++): ?><a href="#"><?php echo ($i+1); ?></a> <?php endfor; ?>
 						</p>
 						<?php endif; ?>
-						
+
 						<div class="quick-facts">
 							<?php for ($i=0; $i<$stages; $i++): ?>
 							<p>
@@ -90,160 +80,45 @@ get_header(); ?>
 								<strong>Antal rum: </strong> <?php echo $fact_roomcount[$i]; ?><br />
 								<strong>Insats: </strong> <?php echo $fact_deposit[$i]; ?><br />
 								<strong>Månadsavgift: </strong> <?php echo $fact_fee[$i]; ?><br />
-								<strong>Inflytt: </strong> <?php echo $fact_movein[$i]; ?> 
+								<strong>Inflytt: </strong> <?php echo $fact_movein[$i]; ?>
 							</p>
 							<?php endfor; ?>
 						</div>
-						
+
 						<p>
 							<a href="<?php bloginfo('wpurl'); ?>/om-projektet/">Läs mer om projektet</a>
 						</p>
-						
+
 					</section>
-					
+
 				</article>
 
-				<?php if (!array_key_exists('aptpuff', $images)): ?>
-			
-					<article class="highlight wide highlight-right">
+				<?php if (!array_key_exists('aptpuff', $images)): // New column layout ?>
 
-						<?php if ($countdownYear && ($timeLeft > 0) && array_key_exists('countdown', $images)): ?>
+					<?php if ($countdownYear && ($timeLeft > 0) && array_key_exists('countdown', $images)): // If countdown ?>
 
-							<img src="/assets/projektsite/images/thumb.php?src=/wp-content/blogs.dir/<?php echo $images['blogid']; ?>/user/<?php echo $images['countdown']; ?>&h=350&w=1382&zc=1" alt="Nedräkningsbild" />
+						<?php require 'includes/countdown.php'; ?>
 
-						<?php else: ?>
+					<?php else: // Info images ?>
 
-							<?php if ($infolink): ?>
-							<a href="<?php echo $infolink; ?>">
-							<?php endif; ?>
+						<?php if (!array_key_exists('infopuff-2', $images)): // Single image layout ?>
 
-							<?php if (array_key_exists('infopuff', $images)): ?>
-							<img src="/assets/projektsite/images/thumb.php?src=/wp-content/blogs.dir/<?php echo $images['blogid']; ?>/user/<?php echo $images['infopuff']; ?>&h=350&w=1382&zc=1" alt="Information" />
-							<?php else: ?>
-							<img src="http://placehold.it/1382x350&text=Information" alt="" />
-							<?php endif; ?>
+							<?php require 'includes/firstpage-single-column-layout.php'; ?>
 
-							<?php if ($infolink): ?>
-							</a>
-							<?php endif; ?>
+						<?php else: // Split layout ?>
+
+							<?php require 'includes/firstpage-two-column-layout.php'; ?>
 
 						<?php endif; ?>
-
-						<?php if ($countdownYear && ($timeLeft > 0)): ?>
-							<div class="countdown-text">
-								<p>
-									<?php echo $countdownDescription; ?>
-								</p>
-							</div>
-						<?php endif; ?>
-
-					</article>
-
-					<article class="highlight highlight-full device-phone">
-
-						<?php if ($countdownYear && ($timeLeft > 0) && array_key_exists('countdown-mobile', $images)): ?>
-
-							<img src="/assets/projektsite/images/thumb.php?src=/wp-content/blogs.dir/<?php echo $images['blogid']; ?>/user/<?php echo $images['countdown-mobile']; ?>&w=1080" alt="Nedräkningsbild" />
-
-						<?php else: ?>
-
-							<?php if ($infolinkMobile): ?>
-								<a href="<?php echo $infolinkMobile; ?>">
-							<?php endif; ?>
-
-							<?php if (array_key_exists('infopuff-mobile', $images)): ?>
-								<img src="/assets/projektsite/images/thumb.php?src=/wp-content/blogs.dir/<?php echo $images['blogid']; ?>/user/<?php echo $images['infopuff-mobile']; ?>&w=1080" alt="Information" />
-							<?php else: ?>
-								<img src="http://placehold.it/1080x500&text=Information" alt="" />
-							<?php endif; ?>
-
-							<?php if ($infolinkMobile): ?>
-								</a>
-							<?php endif; ?>
-
-						<?php endif; ?>
-
-						<?php if ($countdownYear && ($countdownTS > time())): ?>
-							<div class="countdown-text">
-								<p>
-									<?php echo $countdownDescription; ?>
-								</p>
-							</div>
-						<?php endif; ?>
-
-					</article>
-
-					<?php if ($countdownYear && ($timeLeft > 0)): ?>
-						<div class="countdown" data-time="<?php echo $timeLeft; ?>"<?php if (isset($_GET['test-countdown'])): ?> data-test="yes"<?php endif; ?>>
-							<div class="counter countdown-days">
-								<span class="value">00</span>
-								<span class="title">dagar</span>
-							</div>
-							<div class="counter countdown-hours">
-								<span class="value">00</span>
-								<span class="title">timmar</span>
-							</div>
-							<div class="counter countdown-minutes">
-								<span class="value">00</span>
-								<span class="title">minuter</span>
-							</div>
-							<div class="counter countdown-seconds">
-								<span class="value">00</span>
-								<span class="title">sekunder</span>
-							</div>
-						</div>
-						<div class="countdown-data">
-							<?php echo hb_after_countdown(); ?>
-						</div>
-					<?php endif; ?>
-
-				<?php else: ?>
-
-					<article class="highlight">
-
-						<a href="<?php bloginfo('wpurl'); ?>/lagenheter/">
-							<?php if (array_key_exists('aptpuff', $images)): ?>
-								<img src="/assets/projektsite/images/thumb.php?src=/wp-content/blogs.dir/<?php echo $images['blogid']; ?>/user/<?php echo $images['aptpuff']; ?>&h=175&w=227&zc=1&q=85" alt="Lägenheter" />
-							<?php else: ?>
-								<img src="http://placehold.it/227x175&text=Lägenheter" alt="" />
-							<?php endif; ?>
-						</a>
-
-					</article>
-
-					<article class="highlight">
-
-						<a href="<?php bloginfo('wpurl'); ?>/dokument/">
-							<?php if (array_key_exists('docpuff', $images)): ?>
-								<img src="/assets/projektsite/images/thumb.php?src=/wp-content/blogs.dir/<?php echo $images['blogid']; ?>/user/<?php echo $images['docpuff']; ?>&h=175&w=227&zc=1" alt="Broschyr" />
-							<?php else: ?>
-								<img src="http://placehold.it/227x175&text=Broschyr" alt="" />
-							<?php endif; ?>
-						</a>
-
-					</article>
-
-					<article class="highlight highlight-right">
-
-						<?php if ($infolink): ?>
-						<a href="<?php echo $infolink; ?>">
-							<?php endif; ?>
-
-							<?php if (array_key_exists('infopuff', $images)): ?>
-								<img src="/assets/projektsite/images/thumb.php?src=/wp-content/blogs.dir/<?php echo $images['blogid']; ?>/user/<?php echo $images['infopuff']; ?>&h=175&w=227&zc=1" alt="Broschyr" />
-							<?php else: ?>
-								<img src="http://placehold.it/227x175&text=Erbjudande" alt="" />
-							<?php endif; ?>
-
-							<?php if ($infolink): ?>
-						</a>
 
 					<?php endif; ?>
 
-					</article>
+				<?php else: // Old three column layout ?>
+
+					<?php require 'includes/firstpage-three-column-layout.php'; ?>
 
 				<?php endif; ?>
-			
+
 			</section>
 		
 <?php get_footer(); ?>
