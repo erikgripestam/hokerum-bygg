@@ -2264,6 +2264,16 @@ function getSavedLink($id) {
 
 }
 
+function getImageModTime($filename) {
+
+	global $wpdb;
+
+	$path = dirname(dirname(dirname(__FILE__))) . '/blogs.dir/' . $wpdb->blogid . '/user/';
+
+	return filemtime($path . $filename);
+
+}
+
 function findUserImages() {
 
 	global $wpdb;
@@ -2427,14 +2437,14 @@ function hb_after_countdown() {
 
 		// Desktop data two column layout
 		$infopuffLink = get_option('images-infopuff-2-link');
-		$response->image = $imagePrefix . $existingImages['infopuff-2'] . '&h=350&w=689&zc=1';
+		$response->image = $imagePrefix . $existingImages['infopuff-2'] . '&h=350&w=689&zc=1&v='.getImageModTime($existingImages['infopuff-2']);
 		$response->link = get_permalink($infopuffLink);
 
 	} else {
 
 		// Desktop data single column layout
 		$infopuffLink = get_option('images-infopuff-link');
-		$response->image = $imagePrefix . $existingImages['infopuff'] . '&h=350&w=1382&zc=1';
+		$response->image = $imagePrefix . $existingImages['infopuff'] . '&h=350&w=1382&zc=1&v='.getImageModTime($existingImages['infopuff']);
 		$response->link = get_permalink($infopuffLink);
 
 	}
@@ -2444,7 +2454,7 @@ function hb_after_countdown() {
 		// Mobile data two images
 		if (isset($existingImages['infopuff-2-mobile'])) {
 			$infopuffLinkMobile = get_option('images-infopuff-link-mobile');
-			$response->image_mobile = $imagePrefix . $existingImages['infopuff-2-mobile'] . '&w=1080';
+			$response->image_mobile = $imagePrefix . $existingImages['infopuff-2-mobile'] . '&w=1080&v='.getImageModTime($existingImages['infopuff-2-mobile']);
 			$response->link_mobile = get_permalink($infopuffLinkMobile);
 		}
 
@@ -2452,7 +2462,7 @@ function hb_after_countdown() {
 
 		// Mobile data one image
 		$infopuffLinkMobile = get_option('images-infopuff-2-link-mobile');
-		$response->image_mobile = $imagePrefix . $existingImages['infopuff-mobile'] . '&w=1080';
+		$response->image_mobile = $imagePrefix . $existingImages['infopuff-mobile'] . '&w=1080&v='.getImageModTime($existingImages['infopuff-mobile']);
 		$response->link_mobile = get_permalink($infopuffLinkMobile);
 
 	}
