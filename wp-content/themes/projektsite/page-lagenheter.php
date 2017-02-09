@@ -88,9 +88,10 @@ while ($apts->have_posts()) {
 		if ((!isset($roomVariants[$stage]) || !in_array($roomCount, $roomVariants[$stage])) && $status != 'Såld')
 			$roomVariants[$stage][] = $roomCount;
 	}
-	
+
 	// Sort so that small apartments are first	
-	sort($roomVariants[$stage]);
+	if (is_array($roomVariants[$stage]))
+		sort($roomVariants[$stage]);
 	
 	// Store status information
 	if ($status == 'Ledig')
