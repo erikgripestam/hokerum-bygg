@@ -1627,6 +1627,11 @@ function receive_form_posts() {
 		if (!is_dir($path)) {
 			mkdir($path, 0777, true);
 		}
+
+		// Remove existing image
+		foreach (glob($path . 'logo.*') as $oldFile) {
+			unlink($oldFile);
+		}
 		
 		// Move file into place
 		move_uploaded_file($file['tmp_name'], $path . 'logo.' . $ext);
@@ -1662,6 +1667,11 @@ function receive_form_posts() {
 		if (!is_dir($path)) {
 			mkdir($path, 0777, true);
 		}
+
+		// Remove existing image
+		foreach (glob($path . 'header.*') as $oldFile) {
+			unlink($oldFile);
+		}
 		
 		// Move file into place
 		move_uploaded_file($file['tmp_name'], $path . 'header.' . $ext);
@@ -1696,6 +1706,11 @@ function receive_form_posts() {
 		// If user folder doesn't exist
 		if (!is_dir($path)) {
 			mkdir($path, 0777, true);
+		}
+
+		// Remove existing image
+		foreach (glob($path . 'bgimage.*') as $oldFile) {
+			unlink($oldFile);
 		}
 		
 		// Move file into place
@@ -1733,8 +1748,53 @@ function receive_form_posts() {
 			mkdir($path, 0777, true);
 		}
 
+		// Remove existing image
+		foreach (glob($path . 'infopuff.*') as $oldFile) {
+			unlink($oldFile);
+		}
+
 		// Move file into place
 		move_uploaded_file($file['tmp_name'], $path . 'infopuff.' . $ext);
+
+		header("Location: admin.php?page=hb-project-images");
+		exit;
+
+	}
+
+	// Info highlight mobile upload
+	if (isset($_POST['upload-infopuff-mobile'])) {
+
+		global $wpdb;
+
+		$path = dirname(dirname(dirname(__FILE__))) . '/blogs.dir/' . $wpdb->blogid . '/user/';
+		$file = $_FILES['infopuff-mobile'];
+		$ext = pathinfo($file['name'], PATHINFO_EXTENSION);
+		$allowedTypes = array('jpg', 'jpeg', 'gif', 'png');
+
+		// If any errors during upload
+		if ($file['error'] != UPLOAD_ERR_OK) {
+			header("Location: admin.php?page=hb-project-images");
+			exit;
+		}
+
+		// If incorrect file extension
+		if (!in_array($ext, $allowedTypes)) {
+			header("Location: admin.php?page=hb-project-images");
+			exit;
+		}
+
+		// If user folder doesn't exist
+		if (!is_dir($path)) {
+			mkdir($path, 0777, true);
+		}
+
+		// Remove existing image
+		foreach (glob($path . 'infopuff-mobile.*') as $oldFile) {
+			unlink($oldFile);
+		}
+
+		// Move file into place
+		move_uploaded_file($file['tmp_name'], $path . 'infopuff-mobile.' . $ext);
 
 		header("Location: admin.php?page=hb-project-images");
 		exit;
@@ -1766,6 +1826,11 @@ function receive_form_posts() {
 		// If user folder doesn't exist
 		if (!is_dir($path)) {
 			mkdir($path, 0777, true);
+		}
+
+		// Remove existing image
+		foreach (glob($path . 'infopuff-2.*') as $oldFile) {
+			unlink($oldFile);
 		}
 
 		// Move file into place
@@ -1803,43 +1868,13 @@ function receive_form_posts() {
 			mkdir($path, 0777, true);
 		}
 
+		// Remove existing image
+		foreach (glob($path . 'infopuff-2-mobile.*') as $oldFile) {
+			unlink($oldFile);
+		}
+
 		// Move file into place
 		move_uploaded_file($file['tmp_name'], $path . 'infopuff-2-mobile.' . $ext);
-
-		header("Location: admin.php?page=hb-project-images");
-		exit;
-
-	}
-
-	// Info highlight mobile upload
-	if (isset($_POST['upload-infopuff-mobile'])) {
-
-		global $wpdb;
-
-		$path = dirname(dirname(dirname(__FILE__))) . '/blogs.dir/' . $wpdb->blogid . '/user/';
-		$file = $_FILES['infopuff-mobile'];
-		$ext = pathinfo($file['name'], PATHINFO_EXTENSION);
-		$allowedTypes = array('jpg', 'jpeg', 'gif', 'png');
-
-		// If any errors during upload
-		if ($file['error'] != UPLOAD_ERR_OK) {
-			header("Location: admin.php?page=hb-project-images");
-			exit;
-		}
-
-		// If incorrect file extension
-		if (!in_array($ext, $allowedTypes)) {
-			header("Location: admin.php?page=hb-project-images");
-			exit;
-		}
-
-		// If user folder doesn't exist
-		if (!is_dir($path)) {
-			mkdir($path, 0777, true);
-		}
-
-		// Move file into place
-		move_uploaded_file($file['tmp_name'], $path . 'infopuff-mobile.' . $ext);
 
 		header("Location: admin.php?page=hb-project-images");
 		exit;
@@ -1871,6 +1906,11 @@ function receive_form_posts() {
 		// If user folder doesn't exist
 		if (!is_dir($path)) {
 			mkdir($path, 0777, true);
+		}
+
+		// Remove existing image
+		foreach (glob($path . 'countdown.*') as $oldFile) {
+			unlink($oldFile);
 		}
 
 		// Move file into place
@@ -1906,6 +1946,11 @@ function receive_form_posts() {
 		// If user folder doesn't exist
 		if (!is_dir($path)) {
 			mkdir($path, 0777, true);
+		}
+
+		// Remove existing image
+		foreach (glob($path . 'countdown-mobile.*') as $oldFile) {
+			unlink($oldFile);
 		}
 
 		// Move file into place
