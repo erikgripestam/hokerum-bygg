@@ -113,7 +113,7 @@ if (!Date.now) {
 
 			// Vars
 			url = container.data('url');
-			timeLeft = container.data('time') + 120;
+			timeLeft = container.data('time') + 2;
 			if (container.data('test') == 'yes')
 				timeLeft = 5;
 			dateCountdown = new Date(Date.now() + (timeLeft*1000));

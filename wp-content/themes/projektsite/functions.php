@@ -1056,7 +1056,7 @@ function project_options_countdown() {
 				<br />
 				<p>
 					<strong>Befintlig bild</strong><br />
-					<img style="margin-top: 5px;" src="/assets/projektsite/images/thumb.php?src=/wp-content/blogs.dir/<?php echo $wpdb->blogid; ?>/user/<?php echo $existingImages['countdown']; ?>&h=88&w=345&zc=1&<?php echo uniqid(); ?>" alt="" />
+					<img style="margin-top: 5px;" src="/assets/projektsite/images/thumb.php?src=/wp-content/blogs.dir/<?php echo $wpdb->blogid; ?>/user/<?php echo $existingImages['countdown']; ?>&w=345&<?php echo uniqid(); ?>" alt="" />
 				</p>
 				<form action="<?php echo $_SERVER['REQUEST_URI']; ?>" method="post">
 					<p>
@@ -2496,16 +2496,14 @@ function hb_after_countdown() {
 
 	if (isset($existingImages['infopuff-2-mobile'])) {
 
-		// Mobile data two images
-		if (isset($existingImages['infopuff-2-mobile'])) {
-			$infopuffLinkMobile = get_option('images-infopuff-link-mobile');
-			$response->image_mobile = $imagePrefix . $existingImages['infopuff-2-mobile'] . '&w=1080&v='.getImageModTime($existingImages['infopuff-2-mobile']);
-			$response->link_mobile = get_permalink($infopuffLinkMobile);
-		}
+		// Mobile data two column layout
+		$infopuffLinkMobile = get_option('images-infopuff-2-link-mobile');
+		$response->image_mobile = $imagePrefix . $existingImages['infopuff-2-mobile'] . '&w=1080&v='.getImageModTime($existingImages['infopuff-2-mobile']);
+		$response->link_mobile = get_permalink($infopuffLinkMobile);
 
 	} else {
 
-		// Mobile data one image
+		// Mobile data single column layout
 		$infopuffLinkMobile = get_option('images-infopuff-2-link-mobile');
 		$response->image_mobile = $imagePrefix . $existingImages['infopuff-mobile'] . '&w=1080&v='.getImageModTime($existingImages['infopuff-mobile']);
 		$response->link_mobile = get_permalink($infopuffLinkMobile);
