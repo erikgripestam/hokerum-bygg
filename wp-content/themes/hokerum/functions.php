@@ -835,6 +835,16 @@ function hb_options_stats() {
 		$hide_stats[] = $r->blog_id . ':' . $r->stage_nr;
 	}
 
+	// Get projects that have sales log
+	$has_log = array();
+	$sql = "SELECT site_id
+			FROM hb_log
+			WHERE log_key = 'apartment-status'
+			GROUP BY site_id";
+	$results = $wpdb->get_results($sql);
+	foreach ($results as $row)
+		$has_log[] = $row->site_id;
+
 	// Get apartment projects, exclude those that have been marked as hidden
 	$sql = "SELECT b.blog_id
 			FROM wp_blogs b
@@ -983,6 +993,9 @@ function hb_options_stats() {
 					<th>Insatser tot</th>
 					<th>Insatser sålt</th>
 					<th>Procent</th>
+					<th></th>
+					<th></th>
+					<th></th>
 				</tr>
 			</thead>
 			
@@ -993,13 +1006,25 @@ function hb_options_stats() {
 						<td> <a href="<?php echo $project['site']['url']; ?>/lagenheter" target="_blank"><?php echo $project['name']; ?><?php if ($project_stages[$project_id] > 1): ?>, etapp <?php echo ($i+1); ?><?php endif; ?></a></td>
 						<td align="center"><?php echo $project['info']['aptcount'][$i]; ?></td>
 						<td align="center"><?php echo $project['info']['sold'][$i]; ?></td>
-						<td align="right"><?php echo round(($project['info']['sold'][$i] / $project['info']['aptcount'][$i])*100); ?>%</td>
+						<td align="right"><?php if ($project['info']['aptcount'][$i] > 0): echo round(($project['info']['sold'][$i] / $project['info']['aptcount'][$i])*100); ?>%<?php else: ?>-<?php endif; ?></td>
 						<td align="center"><?php echo $project['info']['reserved'][$i]; ?></td>
 						<td align="center"><?php echo $project['info']['free'][$i]; ?></td>
 						<td align="right"><?php echo number_format($project['info']['totalFee'][$i], 0, '', ' '); ?> kr</td>
 						<td align="right"><?php echo number_format($project['info']['soldFee'][$i], 0, '', ' '); ?> kr</td>
-						<td align="right"><?php echo round(($project['info']['soldFee'][$i] / $project['info']['totalFee'][$i])*100); ?>%</td>
-	                    <td align="right"><a class="hide-stats" href="<?php echo admin_url('admin.php?page=hb-options-stats&hide-blog-id=' .  $project['site']['id'] . '&stage-nr=' . ($i+1));?>">Göm</a></td>
+						<td align="right"><?php if ($project['info']['totalFee'][$i] > 0): echo round(($project['info']['soldFee'][$i] / $project['info']['totalFee'][$i])*100); ?>%<?php else: ?>-<?php endif; ?></td>
+						<td align="right">
+							<form action="admin-post.php" method="post">
+
+								<p>
+									<input type="submit" value="Översiktsblad">
+									<input type="hidden" name="action" value="hb_generate_aptstatus_excel">
+									<input type="hidden" name="blog_id" value="<?php echo $project['site']['id']; ?>">
+								</p>
+
+							</form>
+						</td>
+						<td align="right"><?php if (in_array($project['site']['id'], $has_log)): ?><a href="<?php echo admin_url('admin.php?page=hb-options-saleslog&blog-id=' .  $project['site']['id']); ?>">Logg</a><?php endif; ?></td>
+						<td align="right"><a class="hide-stats" href="<?php echo admin_url('admin.php?page=hb-options-stats&hide-blog-id=' .  $project['site']['id'] . '&stage-nr=' . ($i+1));?>">Göm</a></td>
 					</tr>
 					<?php $found = true; endif; endfor; ?>
 				<?php if ($found) $counter++; endforeach; ?>
@@ -1041,6 +1066,56 @@ function hb_options_stats() {
 	
 	})(jQuery);
 	</script>
+	<?php
+
+}
+
+function hb_options_saleslog() {
+
+	global $wpdb;
+
+	setlocale(LC_TIME, 'sv_SE.utf8');
+
+	$site_id = intval($_GET['blog-id']);
+
+	$sql = "SELECT *
+			FROM hb_log
+			WHERE log_key = 'apartment-status' AND site_id = {$site_id}
+			ORDER BY timestamp";
+	$results = $wpdb->get_results($sql);
+
+	$sales = array();
+	foreach ($results as $row)
+		$sales[current(explode(' ', $row->timestamp))][] = $row;
+
+	$search = array('Ledig', 'Bokad', 'Såld');
+	$replace = array(
+		'<span style="color:green;">Ledig</span>',
+		'<span style="color:orange;">Bokad</span>',
+		'<span style="color:red;">Såld</span>'
+	);
+
+	?>
+
+	<div class="wrap">
+
+		<h2>Försäljningslogg</h2>
+
+		<?php foreach ($sales as $day => $logs): ?>
+
+			<h3><?php echo strftime('%d %B, %Y', strtotime($day)); ?></h3>
+
+			<?php foreach ($logs as $log): ?>
+				<p>
+					<b><?php echo date('H:i', strtotime($log->timestamp)); ?></b> > <?php echo str_replace($search, $replace, $log->log_comment); ?>
+				</p>
+			<?php endforeach; ?>
+
+
+		<?php endforeach; ?>
+
+	</div>
+
 	<?php
 
 }
@@ -1441,6 +1516,138 @@ function hb_options_fault_reports() {
 
 }
 
+function hb_generate_aptstatus_excel() {
+
+	require_once 'vendor/autoload.php';
+
+	global $wpdb, $post;
+
+	$blog_id = intval($_POST['blog_id']);
+
+	// Get change timestamps
+	$last_updated = array();
+	$sql = "SELECT post_id, timestamp 
+			FROM hb_log l
+			WHERE site_id = {$blog_id} AND log_key = 'apartment-status' 
+				AND timestamp = (SELECT MAX(timestamp) 
+								 FROM hb_log 
+								 WHERE hb_log.post_id = l.post_id AND hb_log.log_key = 'apartment-status' AND hb_log.site_id = {$blog_id})
+			ORDER BY post_id";
+	$results = $wpdb->get_results($sql);
+	foreach ($results as $row)
+		$last_updated[$row->post_id] = $row->timestamp;
+
+	$stages = intval(get_option('factbox-stages'));
+	if (!$stages) {
+		$sql = "SELECT DISTINCT COALESCE(NULLIF(meta_value, ''),'1') as p
+			FROM wp_{$blog_id}_postmeta
+	    	WHERE meta_key = 'apartment-stage'";
+		$stages = $wpdb->get_results($sql);
+
+		$stages = sizeof($stages);
+	}
+
+	// Create apartment info storage arrays
+	for ($i=1; $i<=$stages; $i++)
+		$aptInfo[$i] = array();
+
+	// Switch to correct blog
+	switch_to_blog($blog_id);
+
+	// Get apartments from database
+	$apts = new WP_Query('post_type=lagenhet&orderby=title&order=asc&posts_per_page=-1');
+
+	// Sort apartments into array
+	while ($apts->have_posts()) {
+
+		$apts->the_post();
+
+		$stage = intval(get_post_meta($post->ID, 'apartment-stage', true));
+		$stage = (!$stage || empty($stage)) ? 1 : $stage;
+
+		$changed = isset($last_updated[$post->ID]) ? $last_updated[$post->ID] : $post->post_date;
+
+		$apt = array(
+			get_the_title(),
+			get_post_meta($post->ID, 'apartment-house', true),
+			get_post_meta($post->ID, 'apartment-floor', true),
+			get_post_meta($post->ID, 'apartment-rooms', true),
+			get_post_meta($post->ID, 'apartment-size', true),
+			get_post_meta($post->ID, 'apartment-deposit', true),
+			get_post_meta($post->ID, 'apartment-fee', true),
+			get_post_meta($post->ID, 'apartment-balcony', true),
+			get_post_meta($post->ID, 'apartment-status', true),
+			$changed
+		);
+
+		$aptInfo[$stage][] = $apt;
+
+	}
+
+	// Restore to correct blog
+	restore_current_blog();
+
+	// Data
+	$titles = array();
+	$titles[] = array('Nr', 'Hus', 'Våning', 'Rum', 'Storlek (m2)', 'Insats', 'Månadsavgift', 'Balkong (m2)', 'Status', 'Ändrad');
+
+	// Styles
+	$styleArray = array(
+		'font' => array(
+			'bold' => true
+		),
+		'alignment' => array(
+			'horizontal' => \PhpOffice\PhpSpreadsheet\Style\Alignment::HORIZONTAL_CENTER,
+		)
+	);
+
+	// Create new Spreadsheet object
+	$spreadsheet = new \PhpOffice\PhpSpreadsheet\Spreadsheet();
+
+	// Create more sheets if needed
+	if ($stages > 1) {
+
+		for ($i=2; $i<=$stages; $i++)
+			$spreadsheet->createSheet();
+
+	}
+
+	// Rename worksheets
+	for ($i=0; $i<$stages; $i++)
+		$spreadsheet->getSheet($i)->setTitle('Etapp ' . ($i+1));
+
+	// Set base info
+	for ($i=0; $i<$stages; $i++) {
+		$spreadsheet->setActiveSheetIndex($i);
+		$spreadsheet->getActiveSheet()->fromArray($titles);
+		$spreadsheet->getActiveSheet()->fromArray($aptInfo[$i+1], null, 'A2');
+		$spreadsheet->getActiveSheet()->getStyle('A1:J1')->applyFromArray($styleArray);
+		$spreadsheet->getActiveSheet()->getColumnDimension('A')->setAutoSize(true);
+		$spreadsheet->getActiveSheet()->getColumnDimension('B')->setAutoSize(true);
+		$spreadsheet->getActiveSheet()->getColumnDimension('C')->setAutoSize(true);
+		$spreadsheet->getActiveSheet()->getColumnDimension('D')->setAutoSize(true);
+		$spreadsheet->getActiveSheet()->getColumnDimension('E')->setAutoSize(true);
+		$spreadsheet->getActiveSheet()->getColumnDimension('F')->setAutoSize(true);
+		$spreadsheet->getActiveSheet()->getColumnDimension('G')->setAutoSize(true);
+		$spreadsheet->getActiveSheet()->getColumnDimension('H')->setAutoSize(true);
+		$spreadsheet->getActiveSheet()->getColumnDimension('I')->setAutoSize(true);
+		$spreadsheet->getActiveSheet()->getColumnDimension('J')->setAutoSize(true);
+	}
+
+	// Set active sheet index to the first sheet, so Excel opens this as the first sheet
+	$spreadsheet->setActiveSheetIndex(0);
+
+	// Redirect output to a client’s web browser (Xls)
+	header('Content-Type: application/vnd.ms-excel');
+	header('Content-Disposition: attachment;filename="lista.xlsx"');
+	header('Cache-Control: max-age=0');
+
+	$writer = \PhpOffice\PhpSpreadsheet\IOFactory::createWriter($spreadsheet, 'Excel2007');
+	$writer->save('php://output');
+	exit;
+
+}
+
 // Adds submenus
 function options_page() {
 
@@ -1451,6 +1658,7 @@ function options_page() {
 	add_submenu_page( 'hb-general', 'Intresseanmälningar', 'Intresseanmälningar', 'manage_options', 'hb-options-interests', 'hb_options_interests' );
 	add_submenu_page( 'hb-general', 'Felanmälningar', 'Felanmälningar', 'manage_options', 'hb-options-fault-reports', 'hb_options_fault_reports' );
 	add_submenu_page( 'hb-general', 'Statistik', 'Statistik', 'manage_options', 'hb-options-stats', 'hb_options_stats' );
+	add_submenu_page( 'hb-options-stats', 'Försäljningslogg', 'Försäljningslogg', 'manage_options', 'hb-options-saleslog', 'hb_options_saleslog' );
 
 }
 
@@ -1686,6 +1894,7 @@ add_action( 'admin_init', 'register_project_info' );
 add_action( 'admin_menu', 'options_page' );
 add_action( 'add_meta_boxes', 'add_custom_meta_boxes' );
 add_action( 'save_post', 'save_meta_box' );
+add_action( 'admin_post_hb_generate_aptstatus_excel', 'hb_generate_aptstatus_excel' );
 
 add_action( 'admin_init', 'do_stuff' );
 

@@ -184,7 +184,7 @@ function apartment_box_html() {
 
 function save_meta_box($post_id) {
 
-    global $post;
+    global $post, $wpdb;
     
     if (isset($_POST['apartment_wpnonce'])) {
     
@@ -193,6 +193,24 @@ function save_meta_box($post_id) {
    
     	if ( !current_user_can( 'edit_apartment', $post_id ) )  
     		return $post_id;
+
+	    if (isset($_POST['apartment-status'])) {
+
+		    $oldValue = get_post_meta($post_id, 'apartment-status', true);
+		    $newValue = trim($_POST['apartment-status']);
+
+		    if ($oldValue != $newValue) {
+
+		    	$post = get_post($post_id);
+				$site_id = get_current_blog_id();
+
+			    $sql = "INSERT INTO hb_log (site_id, post_id, log_type, log_key, log_value, log_comment)
+							VALUES($site_id, $post_id, 'post_meta', 'apartment-status', '{$newValue}', 'Lgh {$post->post_title} ({$oldValue} => {$newValue})')";
+			    $wpdb->query($sql);
+
+		    }
+
+	    }
     		
     	foreach ($_POST as $key => $value) {
     	
@@ -1108,6 +1126,65 @@ function project_options_countdown() {
 	</div>
 
 	<?php
+}
+
+function project_options_saleslog() {
+
+	global $wpdb;
+
+	setlocale(LC_TIME, 'sv_SE.utf8');
+
+	$site_id = get_current_blog_id();
+
+	$sql = "SELECT *
+			FROM hb_log
+			WHERE log_key = 'apartment-status' AND site_id = {$site_id}
+			ORDER BY timestamp";
+	$results = $wpdb->get_results($sql);
+
+	$sales = array();
+	foreach ($results as $row)
+		$sales[current(explode(' ', $row->timestamp))][] = $row;
+
+	$search = array('Ledig', 'Bokad', 'Såld');
+	$replace = array(
+		'<span style="color:green;">Ledig</span>',
+		'<span style="color:orange;">Bokad</span>',
+		'<span style="color:red;">Såld</span>'
+	);
+
+	?>
+
+	<div class="wrap">
+
+		<h2>Försäljningslogg</h2>
+
+		<form action="admin-post.php" method="post">
+
+			<p>
+				<input type="submit" value="Ladda hem översiktsblad">
+				<input type="hidden" name="action" value="hb_generate_aptstatus_excel">
+			</p>
+
+		</form>
+
+		<?php foreach ($sales as $day => $logs): ?>
+
+			<h3><?php echo strftime('%d %B, %Y', strtotime($day)); ?></h3>
+
+			<?php foreach ($logs as $log): ?>
+				<p>
+					<b><?php echo date('H:i', strtotime($log->timestamp)); ?></b> > <?php echo str_replace($search, $replace, $log->log_comment); ?>
+				</p>
+			<?php endforeach; ?>
+
+
+		<?php endforeach; ?>
+
+	</div>
+
+	<?php
+
 }
 
 function project_options_interest() {
@@ -2163,10 +2240,13 @@ function receive_form_posts() {
 		
 		// Enter information in database
 		foreach ($apartments as $apt) {
+
+			date_default_timezone_set('Europe/Stockholm');
+			$creation_date = date('Y-m-d H:i:s');
 			
 			$sql = "INSERT INTO `wp_{$wpdb->blogid}_posts` (`post_author`, `post_date`, `post_date_gmt`, `post_content`, `post_title`, `post_excerpt`, `post_status`, `comment_status`, `ping_status`, `post_password`, `post_name`, `to_ping`, `pinged`, `post_modified`, `post_modified_gmt`, `post_content_filtered`, `post_parent`, `menu_order`, `post_type`, `post_mime_type`, `comment_count`)
 VALUES
-	(1, '2012-04-18 11:47:08', '2012-04-18 11:47:08', '', '{$apt['nr']}', '', 'publish', 'closed', 'closed', '', '{$apt['nr']}', '', '', '2012-04-18 12:56:54', '2012-04-18 12:56:54', '', 0, 0, 'lagenhet', '', 0)";
+	(1, '{$creation_date}', '{$creation_date}', '', '{$apt['nr']}', '', 'publish', 'closed', 'closed', '', '{$apt['nr']}', '', '', '{$creation_date}', '{$creation_date}', '', 0, 0, 'lagenhet', '', 0)";
 			$wpdb->query($sql);
 			
 			$id = $wpdb->insert_id;
@@ -2226,6 +2306,132 @@ VALUES
 
 }
 
+function hb_generate_aptstatus_excel() {
+
+	require_once 'vendor/autoload.php';
+
+	global $wpdb, $post;
+
+	$blog_id = get_current_blog_id();
+
+	// Get change timestamps
+	$last_updated = array();
+	$sql = "SELECT post_id, timestamp 
+			FROM hb_log l
+			WHERE site_id = {$blog_id} AND log_key = 'apartment-status' 
+				AND timestamp = (SELECT MAX(timestamp) 
+								 FROM hb_log 
+								 WHERE hb_log.post_id = l.post_id AND hb_log.log_key = 'apartment-status' AND hb_log.site_id = {$blog_id})
+			ORDER BY post_id";
+	$results = $wpdb->get_results($sql);
+	foreach ($results as $row)
+		$last_updated[$row->post_id] = $row->timestamp;
+
+	$stages = intval(get_option('factbox-stages'));
+	if (!$stages) {
+		$sql = "SELECT DISTINCT COALESCE(NULLIF(meta_value, ''),'1') as p
+			FROM wp_{$wpdb->blogid}_postmeta
+	    	WHERE meta_key = 'apartment-stage'";
+		$stages = $wpdb->get_results($sql);
+
+		$stages = sizeof($stages);
+	}
+
+	// Create apartment info storage arrays
+	for ($i=1; $i<=$stages; $i++)
+		$aptInfo[$i] = array();
+
+	// Get apartments from database
+	$apts = new WP_Query('post_type=lagenhet&orderby=title&order=asc&posts_per_page=-1');
+
+	// Sort apartments into array
+	while ($apts->have_posts()) {
+
+		$apts->the_post();
+
+		$stage = intval(get_post_meta($post->ID, 'apartment-stage', true));
+		$stage = (!$stage || empty($stage)) ? 1 : $stage;
+
+		$changed = isset($last_updated[$post->ID]) ? $last_updated[$post->ID] : $post->post_date;
+
+		$apt = array(
+			get_the_title(),
+			get_post_meta($post->ID, 'apartment-house', true),
+			get_post_meta($post->ID, 'apartment-floor', true),
+			get_post_meta($post->ID, 'apartment-rooms', true),
+			get_post_meta($post->ID, 'apartment-size', true),
+			get_post_meta($post->ID, 'apartment-deposit', true),
+			get_post_meta($post->ID, 'apartment-fee', true),
+			get_post_meta($post->ID, 'apartment-balcony', true),
+			get_post_meta($post->ID, 'apartment-status', true),
+			$changed
+		);
+
+		$aptInfo[$stage][] = $apt;
+
+	}
+
+	// Data
+	$titles = array();
+	$titles[] = array('Nr', 'Hus', 'Våning', 'Rum', 'Storlek (m2)', 'Insats', 'Månadsavgift', 'Balkong (m2)', 'Status', 'Ändrad');
+
+	// Styles
+	$styleArray = array(
+			'font' => array(
+					'bold' => true
+			),
+			'alignment' => array(
+				'horizontal' => \PhpOffice\PhpSpreadsheet\Style\Alignment::HORIZONTAL_CENTER,
+			)
+	);
+
+	// Create new Spreadsheet object
+	$spreadsheet = new \PhpOffice\PhpSpreadsheet\Spreadsheet();
+
+	// Create more sheets if needed
+	if ($stages > 1) {
+
+		for ($i=2; $i<=$stages; $i++)
+			$spreadsheet->createSheet();
+
+	}
+
+	// Rename worksheets
+	for ($i=0; $i<$stages; $i++)
+		$spreadsheet->getSheet($i)->setTitle('Etapp ' . ($i+1));
+
+	// Set base info
+	for ($i=0; $i<$stages; $i++) {
+		$spreadsheet->setActiveSheetIndex($i);
+		$spreadsheet->getActiveSheet()->fromArray($titles);
+		$spreadsheet->getActiveSheet()->fromArray($aptInfo[$i+1], null, 'A2');
+		$spreadsheet->getActiveSheet()->getStyle('A1:J1')->applyFromArray($styleArray);
+		$spreadsheet->getActiveSheet()->getColumnDimension('A')->setAutoSize(true);
+		$spreadsheet->getActiveSheet()->getColumnDimension('B')->setAutoSize(true);
+		$spreadsheet->getActiveSheet()->getColumnDimension('C')->setAutoSize(true);
+		$spreadsheet->getActiveSheet()->getColumnDimension('D')->setAutoSize(true);
+		$spreadsheet->getActiveSheet()->getColumnDimension('E')->setAutoSize(true);
+		$spreadsheet->getActiveSheet()->getColumnDimension('F')->setAutoSize(true);
+		$spreadsheet->getActiveSheet()->getColumnDimension('G')->setAutoSize(true);
+		$spreadsheet->getActiveSheet()->getColumnDimension('H')->setAutoSize(true);
+		$spreadsheet->getActiveSheet()->getColumnDimension('I')->setAutoSize(true);
+		$spreadsheet->getActiveSheet()->getColumnDimension('J')->setAutoSize(true);
+	}
+
+	// Set active sheet index to the first sheet, so Excel opens this as the first sheet
+	$spreadsheet->setActiveSheetIndex(0);
+
+	// Redirect output to a client’s web browser (Xls)
+	header('Content-Type: application/vnd.ms-excel');
+	header('Content-Disposition: attachment;filename="lista.xlsx"');
+	header('Cache-Control: max-age=0');
+
+	$writer = \PhpOffice\PhpSpreadsheet\IOFactory::createWriter($spreadsheet, 'Excel2007');
+	$writer->save('php://output');
+	exit;
+
+}
+
 function options_page() {
 
 	$title = get_bloginfo('name');
@@ -2236,9 +2442,11 @@ function options_page() {
 		add_submenu_page( 'hb-project-general', 'Faktarutan', 'Faktarutan', 'manage_options', 'hb-project-factbox', 'project_options_factbox' );
 		add_submenu_page( 'hb-project-general', 'Bilder', 'Bilder', 'manage_options', 'hb-project-images', 'project_options_images' );
 		add_submenu_page( 'hb-project-general', 'Nedräkning', 'Nedräkning', 'manage_options', 'hb-project-countdown', 'project_options_countdown' );
+		add_submenu_page( 'hb-project-general', 'Försäljningslogg', 'Försäljningslogg', 'manage_options', 'hb-project-saleslog', 'project_options_saleslog' );
 		add_submenu_page( 'hb-project-general', 'Intresseanmälningar', 'Intresseanmälningar', 'manage_options', 'hb-project-interest', 'project_options_interest' );
 		add_submenu_page( 'hb-project-general', 'Importera lägenheter', 'Importera lägenheter', 'manage_options', 'hb-project-import', 'project_options_import' );
 		add_submenu_page( 'hb-project-general', 'Initiering', 'Initiering', 'manage_options', 'hb-project-init', 'project_options_init' );
+
 	} else {
 		add_menu_page( 'Intresseanmälan', 'Intresseanmälan', 'manage_interests', 'hb-project-interest', 'project_options_interest' );
 	}
@@ -2521,6 +2729,7 @@ add_action( 'init', 'register_my_menus' );
 add_action( 'init', 'register_post_types' );
 add_action( 'admin_menu', 'options_page' );
 add_action( 'save_post', 'save_meta_box' );
+add_action( 'admin_post_hb_generate_aptstatus_excel', 'hb_generate_aptstatus_excel' );
 
 add_action( 'admin_init', 'do_stuff' );
 
