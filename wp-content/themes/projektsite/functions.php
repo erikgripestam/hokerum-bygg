@@ -2313,6 +2313,7 @@ function hb_generate_aptstatus_excel() {
 	global $wpdb, $post;
 
 	$blog_id = get_current_blog_id();
+	$project_name = get_bloginfo('name');
 
 	// Get change timestamps
 	$last_updated = array();
@@ -2353,6 +2354,9 @@ function hb_generate_aptstatus_excel() {
 		$stage = (!$stage || empty($stage)) ? 1 : $stage;
 
 		$changed = isset($last_updated[$post->ID]) ? $last_updated[$post->ID] : $post->post_date;
+
+		if (strtotime($changed) <= strtotime('2017-01-01'))
+			$changed = '-';
 
 		$apt = array(
 			get_the_title(),
@@ -2398,7 +2402,7 @@ function hb_generate_aptstatus_excel() {
 
 	// Rename worksheets
 	for ($i=0; $i<$stages; $i++)
-		$spreadsheet->getSheet($i)->setTitle('Etapp ' . ($i+1));
+		$spreadsheet->getSheet($i)->setTitle($project_name . ', etapp ' . ($i+1));
 
 	// Set base info
 	for ($i=0; $i<$stages; $i++) {
@@ -2406,16 +2410,17 @@ function hb_generate_aptstatus_excel() {
 		$spreadsheet->getActiveSheet()->fromArray($titles);
 		$spreadsheet->getActiveSheet()->fromArray($aptInfo[$i+1], null, 'A2');
 		$spreadsheet->getActiveSheet()->getStyle('A1:J1')->applyFromArray($styleArray);
-		$spreadsheet->getActiveSheet()->getColumnDimension('A')->setAutoSize(true);
-		$spreadsheet->getActiveSheet()->getColumnDimension('B')->setAutoSize(true);
-		$spreadsheet->getActiveSheet()->getColumnDimension('C')->setAutoSize(true);
-		$spreadsheet->getActiveSheet()->getColumnDimension('D')->setAutoSize(true);
-		$spreadsheet->getActiveSheet()->getColumnDimension('E')->setAutoSize(true);
-		$spreadsheet->getActiveSheet()->getColumnDimension('F')->setAutoSize(true);
-		$spreadsheet->getActiveSheet()->getColumnDimension('G')->setAutoSize(true);
-		$spreadsheet->getActiveSheet()->getColumnDimension('H')->setAutoSize(true);
-		$spreadsheet->getActiveSheet()->getColumnDimension('I')->setAutoSize(true);
-		$spreadsheet->getActiveSheet()->getColumnDimension('J')->setAutoSize(true);
+		$spreadsheet->getActiveSheet()->setAutoFilter('A1:J1');
+		$spreadsheet->getActiveSheet()->getColumnDimension('A')->setWidth(10);
+		$spreadsheet->getActiveSheet()->getColumnDimension('B')->setWidth(12);
+		$spreadsheet->getActiveSheet()->getColumnDimension('C')->setWidth(14);
+		$spreadsheet->getActiveSheet()->getColumnDimension('D')->setWidth(12);
+		$spreadsheet->getActiveSheet()->getColumnDimension('E')->setWidth(16);
+		$spreadsheet->getActiveSheet()->getColumnDimension('F')->setWidth(14);
+		$spreadsheet->getActiveSheet()->getColumnDimension('G')->setWidth(16);
+		$spreadsheet->getActiveSheet()->getColumnDimension('H')->setWidth(16);
+		$spreadsheet->getActiveSheet()->getColumnDimension('I')->setWidth(14);
+		$spreadsheet->getActiveSheet()->getColumnDimension('J')->setWidth(20);
 	}
 
 	// Set active sheet index to the first sheet, so Excel opens this as the first sheet
@@ -2423,7 +2428,7 @@ function hb_generate_aptstatus_excel() {
 
 	// Redirect output to a client’s web browser (Xls)
 	header('Content-Type: application/vnd.ms-excel');
-	header('Content-Disposition: attachment;filename="lista.xlsx"');
+	header('Content-Disposition: attachment;filename="'. strtolower(remove_accents($project_name)) .'-'. date('Y-m-d') .'.xlsx"');
 	header('Cache-Control: max-age=0');
 
 	$writer = \PhpOffice\PhpSpreadsheet\IOFactory::createWriter($spreadsheet, 'Excel2007');
