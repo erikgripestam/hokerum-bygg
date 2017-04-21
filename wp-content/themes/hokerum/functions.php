@@ -1618,7 +1618,7 @@ function hb_generate_aptstatus_excel() {
 
 	// Rename worksheets
 	for ($i=0; $i<$stages; $i++)
-		$spreadsheet->getSheet($i)->setTitle($project_name . ', etapp ' . ($i+1));
+		$spreadsheet->getSheet($i)->setTitle(mb_substr($project_name, 0, 20, 'utf-8') . ', etapp ' . ($i+1));
 
 	// Set base info
 	for ($i=0; $i<$stages; $i++) {
