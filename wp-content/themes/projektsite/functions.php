@@ -2723,7 +2723,7 @@ function hb_after_countdown() {
 
 	}
 
-	return json_encode($response);
+	return base64_encode(json_encode($response));
 
 }
 

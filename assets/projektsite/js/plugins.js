@@ -124,7 +124,7 @@ if (!Date.now) {
 			tmplHours = container.find('.countdown-hours .value');
 			tmplMinutes = container.find('.countdown-minutes .value');
 			tmplSeconds = container.find('.countdown-seconds .value');
-			afterCountdownData = $.parseJSON( countdownData.html() );
+			afterCountdownData = $.parseJSON( base64_decode(countdownData.html()) );
 
 			// Methods
 			startCountdown();
