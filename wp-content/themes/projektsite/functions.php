@@ -2717,7 +2717,7 @@ function hb_after_countdown() {
 	} else {
 
 		// Mobile data single column layout
-		$infopuffLinkMobile = get_option('images-infopuff-2-link-mobile');
+		$infopuffLinkMobile = get_option('images-infopuff-link-mobile');
 		$response->image_mobile = $imagePrefix . $existingImages['infopuff-mobile'] . '&w=1080&v='.getImageModTime($existingImages['infopuff-mobile']);
 		$response->link_mobile = get_permalink($infopuffLinkMobile);
 
