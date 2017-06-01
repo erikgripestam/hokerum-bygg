@@ -1139,7 +1139,7 @@ function project_options_saleslog() {
 	$sql = "SELECT *
 			FROM hb_log
 			WHERE log_key = 'apartment-status' AND site_id = {$site_id}
-			ORDER BY timestamp";
+			ORDER BY timestamp DESC";
 	$results = $wpdb->get_results($sql);
 
 	$sales = array();
@@ -1153,6 +1153,7 @@ function project_options_saleslog() {
 		'<span style="color:red;">Såld</span>'
 	);
 
+	krsort($sales);
 	?>
 
 	<div class="wrap">
@@ -1170,7 +1171,7 @@ function project_options_saleslog() {
 
 		<?php foreach ($sales as $day => $logs): ?>
 
-			<h3><?php echo strftime('%d %B, %Y', strtotime($day)); ?></h3>
+			<h3><?php echo strftime('%e %B, %Y', strtotime($day)); ?></h3>
 
 			<?php foreach ($logs as $log): ?>
 				<p>
