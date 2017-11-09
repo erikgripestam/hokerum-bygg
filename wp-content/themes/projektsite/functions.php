@@ -2586,9 +2586,8 @@ function getPostImages($postID) {
 function getRealImagePath($url) {
 
 	global $wpdb, $current_blog;
-	
-	$url = str_replace(array(get_bloginfo('wpurl'), 'http://admin.hokerumbygg.se/'.str_replace('/', '', HB_SITEPATH)), '', $url);
-	$url = '/wp-content/blogs.dir/'.$wpdb->blogid.$url;
+
+	return '/wp-content/blogs.dir/' . $wpdb->blogid . substr($url, strpos($url, '/files/'));
 
 	return $url;
 
