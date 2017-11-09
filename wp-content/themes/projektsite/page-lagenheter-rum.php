@@ -1,4 +1,12 @@
 <?php
+add_filter('body_class', 'hokerum_body_classes');
+function hokerum_body_classes($classes) {
+
+	$classes[] = 'page-lagenheter-layout';
+	return $classes;	
+
+}
+
 global $wpdb;
 
 // Get apartment size

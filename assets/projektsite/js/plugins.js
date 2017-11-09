@@ -93,6 +93,7 @@ if (!Date.now) {
 			dateCountdown,
 			countdownData,
 			afterCountdownData,
+			hiddenData,
 			offset,
 			tmplDesktop,
 			tmplMobile,
@@ -124,8 +125,14 @@ if (!Date.now) {
 			tmplHours = container.find('.countdown-hours .value');
 			tmplMinutes = container.find('.countdown-minutes .value');
 			tmplSeconds = container.find('.countdown-seconds .value');
+
 			if (countdownData.size())
 				afterCountdownData = $.parseJSON( base64_decode(countdownData.html()) );
+
+			if (container.parent().hasClass('countdown-wrapper') && container.parent().find('.hidden-data').size() > 0)
+				hiddenData = container.parent().find('.hidden-data').html();
+			else
+				hiddenData = false;
 
 			// Methods
 			startCountdown();
@@ -167,12 +174,12 @@ if (!Date.now) {
 
 		function preloadAfterCountdownImages() {
 
-			if (afterCountdownData.image) {
+			if (afterCountdownData && afterCountdownData.image) {
 				var desktopImage = new Image();
 				desktopImage.src = afterCountdownData.image.replace(/&amp;/g, '&');
 			}
 
-			if (afterCountdownData.image) {
+			if (afterCountdownData && afterCountdownData.image) {
 				var mobileImage = new Image();
 				mobileImage.src = afterCountdownData.image_mobile.replace(/&amp;/g, '&');
 			}
@@ -180,6 +187,11 @@ if (!Date.now) {
 		}
 
 		function showOffer() {
+
+			if (hiddenData) {
+				container.parent().html(hiddenData);
+				return;
+			}
 
 			if (container.parent().hasClass('countdown-wrapper')) {
 				location.reload();

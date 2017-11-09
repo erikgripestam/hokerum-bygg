@@ -408,6 +408,10 @@ section.main {
 					font-size: .6em;
 					text-transform: uppercase;
 				}
+
+		.countdown-wrapper .hidden-data {
+			display: none;
+		}
 	
 	section.all-facts {
 		width: 690px;

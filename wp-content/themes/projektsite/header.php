@@ -46,7 +46,7 @@ if (is_dir($path)) {
 	<?php endif; ?>
 	<meta name="description" content="<?php echo $slogan; ?>">
 	<link rel="stylesheet" href="/assets/main/css/font-awesome.min.css">
-	<link rel="stylesheet" href="/assets/projektsite/css/style.css?v=8">
+	<link rel="stylesheet" href="/assets/projektsite/css/style.css?v=9">
 	<link rel="stylesheet" type="text/css" href="/assets/projektsite/css/mediaqueries.css?v=4" media="all" />
 	<?php if (file_exists($fontsCssPath)): ?><link rel="stylesheet" type="text/css" href="/assets/projektsite/css/fonts/<?php echo $wpdb->blogid; ?>.css" media="all" /><?php endif; ?>
 	<?php if (file_exists($cssPath)): ?><link rel="stylesheet" type="text/css" href="/assets/projektsite/css/<?php echo $wpdb->blogid; ?>.css" media="all" /><?php endif; ?>
@@ -89,6 +89,7 @@ if (is_dir($path)) {
 	</style>
 	<?php endif; ?>
 	<script src="/assets/projektsite/js/libs/modernizr-2.5.3.min.js"></script>
+	<script src="https://cdnjs.cloudflare.com/ajax/libs/iframe-resizer/3.5.15/iframeResizer.contentWindow.min.js"></script>
 </head>
 <body <?php body_class(); ?>>
 

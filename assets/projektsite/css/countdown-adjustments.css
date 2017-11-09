@@ -1,0 +1,94 @@
+header.main {
+	display: none;
+}
+
+section.main nav.mainmenu {
+	display: none; 
+}
+
+section.page-header {
+	display: none;
+}
+
+nav.headermenu {
+	display: none;
+}
+
+section.main nav.submenu {
+	display: none; 
+}
+
+section.page-content {
+	padding-top: 20px;
+}
+
+footer.main {
+	display: none;
+}
+
+.page-lagenheter-layout h1 {
+	text-align: center;
+	width: 100% !important;
+}
+
+.page-id-8 section.page-content,
+.single-lagenhet section.page-content,
+.page-id-24  section.page-content {
+	float: none;
+	width: 100%;
+}
+
+.single-lagenhet section.page-content,
+.page-id-24  section.page-content {
+	max-width: 690px;
+	margin: auto;
+}
+
+.page-id-8 section.apartment-list table {
+	width: 100%;
+}
+
+section.apartment-plans {
+	max-width: 690px;
+	margin-right: auto;
+	margin-left: auto;
+}
+
+.page-template-page-boka .page-content {
+	padding: 3em 0;
+	margin-left: auto;
+	margin-right: auto;
+	float: none;
+}
+
+.page-template-page-boka section.page-content p {
+	width: 100% !important;
+}
+
+.page-template-page-boka .page-content {
+	float: none;
+    width: 100%;
+}
+
+.booking-link a {
+	font-size: 1.5em;
+	text-transform: uppercase;
+}
+
+@media screen and (max-width: 500px) {
+
+	.countdown-wrapper .countdown .counter {
+		margin-right: 0em;
+		padding: .3em;
+	}
+
+	.countdown-wrapper .countdown .counter .value {
+		font-size: 1.5em;
+	}	
+
+	.countdown-wrapper .countdown .counter .title {
+    		font-size: .5em;
+    		margin-top: .25em;
+	}
+
+}
