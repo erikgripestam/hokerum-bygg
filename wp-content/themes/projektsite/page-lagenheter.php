@@ -205,19 +205,6 @@ get_header(); ?>
 		
 		<?php for ($i=1; $i<=$stages; $i++): ?>
 		
-		    <?php if ($stages>1): ?>
-		    <h3>Etapp <?php echo $i; ?></h3>
-		    <?php endif; ?>
-		    
-		    <p>
-		    	Antal lägenheter: <?php echo $totalAptCount[($i-1)]; ?><br />
-		    	Lediga lägenheter: <?php echo $stagesInfo[$i]['free']; ?>
-		    </p>
-		
-		<?php endfor; ?>
-		
-		<?php for ($i=1; $i<=$stages; $i++): ?>
-		
 		<section class="apartment-list">
 		
 			<?php if ($stages > 1): ?>
@@ -291,7 +278,7 @@ get_header(); ?>
 						<td align="center"><?php echo get_post_meta($post->ID, 'apartment-floor', true); ?></td>
 						<td align="center"><?php echo $rooms; ?></td>
 						<td align="center"><?php echo get_post_meta($post->ID, 'apartment-size', true); ?></td>
-						<td align="right"><?php if ($aptStatus == 'Såld'): ?>-<?php else: ?><span title="<?php echo get_post_meta($post->ID, 'apartment-deposit', true); ?>"></span><div class="device-tablet device-desktop"><?php echo $aptDeposit; ?> kr</div><div class="device-phone"><?php echo substr($aptDeposit, 0, -4); ?> tkr</div><?php endif; ?></td>
+						<td align="right"><?php if ($aptStatus == 'Såld'): ?><span title="0"></span><?php else: ?><span title="<?php echo get_post_meta($post->ID, 'apartment-deposit', true); ?>"></span><div class="device-tablet device-desktop"><?php echo $aptDeposit; ?> kr</div><div class="device-phone"><?php echo substr($aptDeposit, 0, -4); ?> tkr</div><?php endif; ?></td>
 						<td align="right"><span title="<?php echo get_post_meta($post->ID, 'apartment-fee', true); ?>"></span><?php echo number_format(intval(get_post_meta($post->ID, 'apartment-fee', true)), 0, ',', ' '); ?> kr</td>
 						<td align="center"><?php echo get_post_meta($post->ID, 'apartment-balcony', true); ?></td>
 						<td align="center" class="status-<?php echo mb_strtolower($aptStatus); ?>"><?php echo $aptStatus; ?></td>
