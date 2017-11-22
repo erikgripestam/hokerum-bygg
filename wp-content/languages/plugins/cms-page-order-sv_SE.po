@@ -1,0 +1,99 @@
+# Translation of Plugins - CMS Page Order - Stable (latest release) in Swedish
+# This file is distributed under the same license as the Plugins - CMS Page Order - Stable (latest release) package.
+msgid ""
+msgstr ""
+"PO-Revision-Date: 2017-10-13 20:56:53+0000\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+"X-Generator: GlotPress/2.4.0-alpha\n"
+"Language: sv_SE\n"
+"Project-Id-Version: Plugins - CMS Page Order - Stable (latest release)\n"
+
+#. Author URI of the plugin/theme
+msgid "http://www.billerickson.net"
+msgstr "http://www.billerickson.net"
+
+#. Author of the plugin/theme
+msgid "Bill Erickson"
+msgstr "Bill Erickson"
+
+#. Description of the plugin/theme
+msgid "Change the page order with quick and easy drag and drop."
+msgstr "Ordna dina sidor snabbt och enkelt genom att klicka och dra."
+
+#. Plugin URI of the plugin/theme
+msgid "http://wordpress.org/extend/plugins/cms-page-order/"
+msgstr "http://wordpress.org/extend/plugins/cms-page-order/"
+
+#. Plugin Name of the plugin/theme
+msgid "CMS Page Order"
+msgstr "CMS Sidordning"
+
+#: cms-page-order.php:448
+msgctxt "verb"
+msgid "Trash"
+msgstr "Slänga"
+
+#: cms-page-order.php:445
+msgid "Edit"
+msgstr "Redigera"
+
+#: cms-page-order.php:441
+msgid "View"
+msgstr "Visa"
+
+#: cms-page-order.php:408
+msgid "Publish page"
+msgstr "Publicera sidan"
+
+#: cms-page-order.php:406
+msgid "Make page public"
+msgstr "Gör publik"
+
+#: cms-page-order.php:395
+msgid "Scheduled"
+msgstr "Schemalagd"
+
+#: cms-page-order.php:379
+msgid "Password protected"
+msgstr "Lösenordsskyddad"
+
+#: cms-page-order.php:374
+msgid "! %s is editing this page. Page order might be overwritten."
+msgstr "! %s redigerar den här sidan. Sidordningen kan skrivas över."
+
+#: cms-page-order.php:253
+msgid "No pages found."
+msgstr "Inga sidor hittades."
+
+#: cms-page-order.php:233
+msgid "Undo"
+msgstr "Ångra"
+
+#: cms-page-order.php:112
+msgid "Collapse all"
+msgstr "Veckla in alla"
+
+#: cms-page-order.php:111
+msgid "Expand all"
+msgstr "Veckla ut alla"
+
+#: cms-page-order.php:102
+msgid "Ordering Instructions"
+msgstr "Orderinstruktioner"
+
+#: cms-page-order.php:97
+msgid "You can have one submenu."
+msgid_plural "You can have %d sets of submenus."
+msgstr[0] "Du kan ordna sidorna i en (1) undermeny."
+msgstr[1] "Du kan ordna sidorna i %d undermenyer."
+
+#: cms-page-order.php:95
+msgid "Rearrange the pages by dragging and dropping."
+msgstr "Ordna sidorna genom att klicka och dra."
+
+#: cms-page-order.php:59 cms-page-order.php:227
+msgid "Page Order"
+msgstr "Sidordning"

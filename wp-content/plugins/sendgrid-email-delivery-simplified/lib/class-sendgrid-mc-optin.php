@@ -10,7 +10,7 @@ class Sendgrid_OptIn_API_Endpoint{
    *
    * @return void
    */
-  public function __construct(){
+  public function __construct() {
     add_filter( 'query_vars', array( $this, 'add_query_vars' ), 0 );
     add_action( 'parse_request', array( $this, 'sniff_requests' ), 0 );
   }
@@ -21,7 +21,7 @@ class Sendgrid_OptIn_API_Endpoint{
    * @param array $vars List of current public query vars
    * @return array $vars 
    */
-  public function add_query_vars( $vars ){
+  public function add_query_vars( $vars ) {
     $vars[] = '__sg_api';
     $vars[] = 'token';
 
@@ -34,7 +34,7 @@ class Sendgrid_OptIn_API_Endpoint{
    *  
    * @return die if API request
    */
-  public function sniff_requests(){
+  public function sniff_requests() {
     global $wp;
 
     if( isset( $wp->query_vars['__sg_api'] ) )
@@ -43,40 +43,38 @@ class Sendgrid_OptIn_API_Endpoint{
       exit;
     }
   }
-  
-  /** 
+
+  /**
    * Handle Requests
    * This is where compute the email from the token and subscribe the user_error()
    *
-   * @return void 
+   * @return void
    */
-  protected function handle_request(){
+  protected function handle_request() {
     global $wp;
 
     $token = $wp->query_vars['token'];
-    if ( !$token )
+    if ( ! $token )
     {
       wp_redirect( 'sg-subscription-missing-token' );
-
       exit();
     }
-    
-    $transient = get_transient( $token );
 
-    if ( !$transient || 
-      !is_array( $transient ) || 
-      !isset( $transient['email'] )  || 
-      !isset( $transient['first_name'] ) || 
-      !isset( $transient['last_name'] ) )
+    $transient = Sendgrid_Tools::get_transient_sendgrid( $token );
+
+    if ( ! $transient or
+      ! is_array( $transient ) or
+      ! isset( $transient['email'] )  or
+      ! isset( $transient['first_name'] ) or
+      ! isset( $transient['last_name'] ) )
     {
       wp_redirect( 'sg-subscription-invalid-token' );
-
       exit();
     }
 
     $subscribed = Sendgrid_NLVX::create_and_add_recipient_to_list(
-                    $transient['email'], 
-                    $transient['first_name'], 
+                    $transient['email'],
+                    $transient['first_name'],
                     $transient['last_name'] );
 
     if ( $subscribed )
@@ -84,14 +82,15 @@ class Sendgrid_OptIn_API_Endpoint{
       $page = Sendgrid_Tools::get_mc_signup_confirmation_page_url();
 
       if ( $page == false ) {
-        set_transient( $token, null );
-        wp_redirect( 'sg-subscription-success' );
+        Sendgrid_Tools::set_transient_sendgrid( $token, null );
 
+        wp_redirect( 'sg-subscription-success' );
         exit();
       } 
       else 
       {
         $page = add_query_arg( 'sg_token', $token, $page );
+
         wp_redirect( $page );
         exit();
       }
@@ -100,24 +99,23 @@ class Sendgrid_OptIn_API_Endpoint{
     }
     else
     {
-       wp_redirect( 'sg-error' );
-
-       exit();
+      wp_redirect( 'sg-error' );
+      exit();
     }
   }
 
-  /** 
+  /**
    * Send OptIn email
-   *  
+   *
    * @param  string $email      Email of subscribed user
    * @param  string $first_name First Name of subscribed user
    * @param  string $last_name  Last Name of subscribed user
    * @return bool
    */
   public static function send_confirmation_email( $email, $first_name = '', $last_name = '', $from_settings = false ) {
-    $subject = Sendgrid_Tools::get_mc_signup_email_subject();
-    $content = Sendgrid_Tools::get_mc_signup_email_content();
-    $content_text = Sendgrid_Tools::get_mc_signup_email_content_text();
+    $subject = htmlspecialchars_decode( Sendgrid_Tools::get_mc_signup_email_subject() );
+    $content = htmlspecialchars_decode( Sendgrid_Tools::get_mc_signup_email_content() );
+    $content_text = htmlspecialchars_decode( Sendgrid_Tools::get_mc_signup_email_content_text() );
 
     if ( false == $subject or false == $content or false == $content_text ) {
       return false;
@@ -130,28 +128,28 @@ class Sendgrid_OptIn_API_Endpoint{
 
     $token = Sendgrid_OptIn_API_Endpoint::generate_email_token( $email, $first_name, $last_name );
 
-    $transient = get_transient($token);
+    $transient = Sendgrid_Tools::get_transient_sendgrid( $token );
 
     if ( $transient and isset( $transient['email'] ) and ! $from_settings ) {
       return false;
     }
 
-    if( false == set_transient( $token, 
-      array( 
-        'email' => $email, 
-        'first_name' => $first_name, 
+    if ( false == Sendgrid_Tools::set_transient_sendgrid( $token,
+      array(
+        'email' => $email,
+        'first_name' => $first_name,
         'last_name' => $last_name ),
-        24 * 60 * 60 ) and ! $from_settings and $transient ) {
-      return false;
+      24 * 60 * 60 ) and ! $from_settings and $transient ) {
+        return false;
     }
 
-    $confirmation_link = site_url() . '?__sg_api=1&token=' . $token;
+    $confirmation_link = site_url() . '/?__sg_api=1&token=' . $token;
     $headers = new SendGrid\Email();
     $headers->addSubstitution( '%confirmation_link%', array( $confirmation_link ) )
             ->addCategory( 'wp_sendgrid_subscription_widget' );
 
     add_filter( 'sendgrid_mail_text', function() use ( &$content_text ) { return $content_text; } );
-        
+
     $result = wp_mail( $to, $subject, $content, $headers );
 
     return $result;
@@ -181,7 +179,7 @@ function register_shortcode_first_name($atts)
   }
 
   $token = $_GET['sg_token'];
-  $transient = get_transient( $token );
+  $transient = Sendgrid_Tools::get_transient_sendgrid( $token );
 
   if ( ! $transient || 
     ! is_array( $transient ) || 
@@ -207,10 +205,10 @@ function register_shortcode_last_name($atts)
   }
 
   $token = $_GET['sg_token'];
-  $transient = get_transient( $token );
+  $transient = Sendgrid_Tools::get_transient_sendgrid( $token );
 
-  if ( ! $transient || 
-    ! is_array( $transient ) || 
+  if ( ! $transient or
+    ! is_array( $transient ) or
     ! isset( $transient['last_name'] ) )
   {
     return '';
@@ -233,10 +231,10 @@ function register_shortcode_email($atts)
   }
 
   $token = $_GET['sg_token'];
-  $transient = get_transient( $token );
+  $transient = Sendgrid_Tools::get_transient_sendgrid( $token );
 
-  if ( ! $transient || 
-    ! is_array( $transient ) || 
+  if ( ! $transient or 
+    ! is_array( $transient ) or 
     ! isset( $transient['email'] ) )
   {
     return '';
@@ -263,9 +261,10 @@ function sg_invalidate_token() {
   }
 
   $token = $_GET['sg_token'];
-  $transient = get_transient( $token );
-  if ( $token && $transient ) {
-    set_transient( $token, null );
+  $transient = Sendgrid_Tools::get_transient_sendgrid( $token );
+
+  if ( $token and $transient ) {
+    Sendgrid_Tools::set_transient_sendgrid( $token, null );
   }
 }
 
