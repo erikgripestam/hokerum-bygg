@@ -205,7 +205,7 @@ get_header(); ?>
 		
 		<?php for ($i=1; $i<=$stages; $i++): ?>
 		
-		<section class="apartment-list">
+		<section class="apartment-list stage-<?php echo $i; ?>">
 		
 			<?php if ($stages > 1): ?>
 				<?php if ($apt_list_setting[$i-1] == 'all'): ?>

@@ -48,9 +48,9 @@ if (is_dir($path)) {
 	<link rel="stylesheet" href="/assets/main/css/font-awesome.min.css">
 	<link rel="stylesheet" href="/assets/projektsite/css/style.css?v=9">
 	<link rel="stylesheet" type="text/css" href="/assets/projektsite/css/mediaqueries.css?v=4" media="all" />
-	<?php if (file_exists($fontsCssPath)): ?><link rel="stylesheet" type="text/css" href="/assets/projektsite/css/fonts/<?php echo $wpdb->blogid; ?>.css" media="all" /><?php endif; ?>
-	<?php if (file_exists($cssPath)): ?><link rel="stylesheet" type="text/css" href="/assets/projektsite/css/<?php echo $wpdb->blogid; ?>.css" media="all" /><?php endif; ?>
-	<?php if (file_exists($mediaqueriesCssPath)): ?><link rel="stylesheet" type="text/css" href="/assets/projektsite/css/mediaqueries-<?php echo $wpdb->blogid; ?>.css" media="all" /><?php endif; ?>
+	<?php if (file_exists($fontsCssPath)): ?><link rel="stylesheet" type="text/css" href="/assets/projektsite/css/fonts/<?php echo $wpdb->blogid; ?>.css?v=<?php echo md5(filemtime($fontsCssPath)); ?>" media="all" /><?php endif; ?>
+	<?php if (file_exists($cssPath)): ?><link rel="stylesheet" type="text/css" href="/assets/projektsite/css/<?php echo $wpdb->blogid; ?>.css?v=<?php echo md5(filemtime($cssPath)); ?>" media="all" /><?php endif; ?>
+	<?php if (file_exists($mediaqueriesCssPath)): ?><link rel="stylesheet" type="text/css" href="/assets/projektsite/css/mediaqueries-<?php echo $wpdb->blogid; ?>.css?v=<?php echo md5(filemtime($mediaqueriesCssPath)); ?>" media="all" /><?php endif; ?>
 	<?php if (!empty($bgColor) && !isset($existingImages['bgimage'])): ?>
 	<style type="text/css">
 	body {

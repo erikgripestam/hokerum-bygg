@@ -215,3 +215,7 @@ section.page-content h4 {
 section.all-facts strong {
 	color: #444444;
 }
+
+.apartment-list.stage-2 {
+	display: none;
+}
