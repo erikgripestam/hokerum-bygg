@@ -1,0 +1,316 @@
+section.main nav.submenu li.menu-item-52 { display: none; }
+.device-desktop, .device-tablet, .device-phone { display: none; }
+.lt-ie9 .device-desktop { display: block !important; }
+
+@media screen and (min-width: 1024px) {
+	
+	.device-desktop {
+		display: block;
+	}
+	
+	section.main .feature {
+		height: 327px !important;
+	}
+	
+}
+
+/* iPad and down */
+@media screen and (max-width: 1023px) {
+
+	#container {
+		max-width: 800px;
+		width: auto;
+	}
+
+	.page-wrapper {
+		padding: 20px;
+	}
+	
+	/* Apartment list */
+	.apt-layouts { overflow: hidden; }
+
+	/* Apartment groups */
+	section.apartment-group .images nav {
+		bottom: 0;
+	}
+
+		section.apartment-group .images nav li {
+			height: 20px;
+			margin-right: 10px;
+			margin-bottom: 7px;
+			width: 20px;
+		}
+		
+	/* Apartment */
+	section.apartment .apartment-info {
+		display: table;
+		width: 100%;
+	}
+	
+		section.apartment .images .image img {
+			height: auto;
+			width: 100%;
+		}
+	
+		section.apartment .fact-box, section.apartment section.info {
+			display: table-cell;
+			float: none;
+		}
+		
+		section.apartment .fact-box {
+			margin-right: 0;
+		}
+		
+		section.apartment section.info {
+			padding-left: 2em;
+		}
+		
+			section.apartment section.info p {
+				width: 100% !important;
+			}
+
+	/* Image gallery */
+	section.image-gallery {
+		width: auto;
+	}
+
+		section.image-gallery .image img {
+			height: auto;
+			width: 100%;
+		}
+
+		section.image-gallery .thumbnails img {
+			box-sizing: border-box;
+			margin: 0 .8% .25em 0;
+			width: 16% !important;
+		}
+
+		section.image-gallery .thumbnails img.right { margin: 0 0 .25em 0; }
+	
+	/* Pages */
+	section.page-content {
+		width: 100%;
+	}
+		
+		section.page-content h1 {
+			width: 100%;
+		}
+	
+		section.page-content p {
+			max-width: 600px;
+			width: 100%;
+		}
+	
+	section.main article.page {
+		width: 100%;
+	}
+	
+		section.main article.page h2 {
+			width: 100%;
+		}
+		
+		section.main article.page p {
+			max-width: 600px;
+			width: 100%;
+		}
+		
+		section.main article.page hr {
+			margin: 2em auto;
+		}
+	
+	.desktop-only { display: none !important; }
+	
+	.device-tablet {
+		display: block;
+	}
+
+}
+
+/* Phones */
+
+@media screen and (max-width: 600px) {
+
+	html,body { overflow-x: hidden; }
+
+	/* General */
+	.page-wrapper {
+		padding: 0 10px 20px 10px;
+	}
+
+	.hb-project {
+		font-size: .9em;
+		margin: -1em 0 1em 0;
+	}
+	
+	/* Pages */	
+	section.main article.page {
+		width: 100%;
+	}
+	
+		section.main article.page p {
+			width: 100%;
+		}
+		
+	p.no-free { margin: .5em; width: auto; }
+	
+	/* Sections */	
+	section.main article.page hr { width: 100%; }
+
+	/* Apartment list */
+	section.apartment-list table tr th:nth-of-type(2),
+	section.apartment-list table tr td:nth-of-type(2),
+	section.apartment-list table tr th:nth-of-type(3),
+	section.apartment-list table tr td:nth-of-type(3),
+	section.apartment-list table tr th:nth-of-type(8),
+	section.apartment-list table tr td:nth-of-type(8) { display: none; }
+	
+	section.apartment-list th { 
+		padding: 3px 4px;
+	}
+	
+	section.apartment-list td {
+		padding: 2px 4px;
+	}
+	
+	section.apartment-list td:nth-of-type(1) { text-align: center; }
+	
+	section.apartment-group {
+		float: none;
+		margin: 0 0 1em 0;
+		width: 100%;
+	}
+	
+	section.apartment-plan {
+		clear: none;
+		display: block;
+		float: none;
+		margin: 0 0 1em 0;
+		width: 100%;
+	}
+	
+	/* Apartment page */
+	section.apartment .apartment-info {
+		display: block;
+		width: 100%;
+	}
+	
+		section.apartment .fact-box {
+			box-sizing: border-box;
+			display: block;
+			float: none;
+			margin: 0 0 2em 0;
+			width: 100%;
+		}
+		
+		section.apartment section.info {
+			display: block;
+			float: none;
+			padding-left: 0;
+			width: 100%;
+		}
+		
+	section.images nav li {
+		font-size: .6em;
+		margin-right: 3px;
+		padding: 8px 10px;
+	}
+		
+	/* Forms */
+	section.apply-interest input.text, section.apply-interest textarea, section.apply-interest select { 
+		box-sizing: border-box;
+		width: 100%; 
+	}
+		
+	/* Lists */
+	
+	section.main article.page article.list-items {
+		display: table;
+	}
+	section.main article.page article.list-item {
+		display: table-row;
+	}
+	
+		article.page article.list-item .number, 
+		article.page article.list-item .content { 
+			display: table-cell;
+			float: none;
+			vertical-align: top;
+		}
+		
+		article.page article.list-item .number { 
+			padding-right: .75em; 
+			text-align: right;
+			width: auto; 
+		}
+		
+			article.page article.list-item .number h3 { font-size: 3em; }
+		
+		article.page article.list-item .content { width: auto; }
+	
+	/* Image gallery */
+	section.image-gallery .thumbnails img {
+		box-sizing: border-box;
+		margin: 0 1% 1% 0;
+		width: 24% !important;
+	}
+
+	section.image-gallery .thumbnails img.right { margin: 0 1% 1% 0; }
+
+	.image-gallery .swiper-container .gallery-slide {
+		position: relative;
+	}
+	.image-gallery.apartment-gallery .swiper-container .gallery-slide { border-top: 1px solid #ccc; padding-top: 1em; }
+	.image-gallery.apartment-gallery .images { margin: 0; }
+	
+		.image-gallery .swiper-container .gallery-slide img {
+			max-width: 100%;
+		}
+
+		.image-gallery .swiper-container .gallery-slide p {
+			bottom: 0;
+			background: rgba(0, 0, 0, .65);
+			color: #fff;
+			left: 0;
+			margin: 0;
+			padding: .5em;
+			position: absolute;
+		}
+		
+		.image-gallery .pagination {
+			margin-top: 5px;
+			text-align: left;
+		}
+		
+		.image-gallery .pagination .swiper-pagination-switch {
+			background: #ccc;
+			border-radius: 100%;
+			display: inline-block;
+			height: 12px;
+			margin: 0 .25em;
+			width: 12px;
+		}
+		.image-gallery .pagination .swiper-pagination-switch.swiper-active-switch { background: #444; }
+	
+	.device-phone { display: block; }
+	.device-tablet { display: none; }
+
+}
+
+/* Special adjustments for countdown on mobile */
+@media screen and (max-width: 420px) {
+
+	.countdown-wrapper .countdown .counter {
+		margin-right: 0em;
+		padding: .3em;
+	}
+
+	.countdown-wrapper .countdown .counter .value {
+		font-size: 1.5em;
+	}
+
+	.countdown-wrapper .countdown .counter .title {
+		font-size: .5em;
+		margin-top: .25em;
+	}
+
+}

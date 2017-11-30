@@ -1,0 +1,640 @@
+@import 'normalize';
+
+body {
+	background: #fff;
+	color: #000;
+	font-family: -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Oxygen-Sans,Ubuntu,Cantarell,"Helvetica Neue",sans-serif;
+	text-align: center;
+}
+
+.regular-page #container,
+.page-template-page-boka #container {
+	width: 600px;
+}
+
+#container {
+	margin: auto;
+	position: relative;
+	text-align: left;
+	width: 800px;
+}
+
+.page-wrapper {
+	background: #fff;
+}
+
+.booking-link a {
+	font-size: 1.5em;
+	text-transform: uppercase;
+}
+
+section.main {
+}
+
+		.countdown-wrapper .countdown {
+			text-align: center;
+		}
+
+			section.highlights .countdown .counter,
+			.countdown-wrapper .countdown .counter {
+				background: black;
+				color: #fff;
+				float: left;
+				line-height: 1;
+				margin-left: 1em;
+				padding: .6em;
+				text-align: center;
+			}
+
+			.countdown-wrapper .countdown .counter {
+				float: none;
+				display: inline-block;
+			}
+
+			.countdown-wrapper .countdown .counter {
+				margin-left: 0;
+				margin-right: 1em;
+			}
+
+				section.highlights .countdown .counter .value,
+				section.highlights .countdown .counter .title,
+				.countdown-wrapper .countdown .counter .value,
+				.countdown-wrapper .countdown .counter .title {
+					display: block;
+				}
+
+				section.highlights .countdown .counter .value,
+				.countdown-wrapper .countdown .counter .value {
+					font-size: 3em;
+					font-weight: bold;
+				}
+
+				section.highlights .countdown .counter .value {
+					font-size: 1.5em;
+				}
+
+				section.highlights .countdown .counter .title,
+				.countdown-wrapper .countdown .counter .title {
+					font-size: .6em;
+					text-transform: uppercase;
+				}
+
+		.countdown-wrapper .hidden-data {
+			display: none;
+		}
+		
+	section.page-content {
+		width: 100%;
+	}
+		
+	section.apartment-list {
+		margin: 50px 0 25px 0;
+	}
+	
+		section.apartment-list span.filter {
+			padding-right: 10px;
+		}
+		
+		section.apartment-list table {
+		 	font-size: .8em;
+			width: 100%;
+		}
+		
+			section.apartment-list th {
+				background: #c5c5c5;
+				cursor: pointer;
+				font-size: .8em;
+				padding: 3px 8px;
+				text-align: center;
+			}
+			
+			section.apartment-list th.right {
+				text-align: right;
+			}
+	
+			section.apartment-list td {
+				padding: 2px 8px;
+			}
+		
+			section.apartment-list tr.even td {
+				background: #eee;
+			}
+			
+			section.apartment-list tr:hover td {
+				background: #ccc;
+				cursor: pointer;
+			}
+			
+			td.status-ledig { color: green; }
+			td.status-bokad { color: orange; }
+			td.status-såld { color: red; }
+			
+	section.apartment-groups {
+		margin-bottom: 20px;
+		width: 100%;
+	}
+	
+	section.apartment-group {
+		box-sizing: border-box;
+		background: #eee;
+		float: left;
+		margin: 0 2% 1em 0;
+		padding: 20px;
+		width: 49%;
+	}
+
+	section.apartment-group:nth-of-type(even) {
+		margin: 0 0 1em 0;
+	}
+	section.apartment-group.right {
+		margin-right: 0;
+	}
+	
+		section.apartment-groups .apartment-group h3 {
+			font-size: 1em;
+			margin: 0;
+		}
+		
+		section.apartment-group .images {
+			background: #fff;
+			height: auto;
+			margin: 5px 0;
+			overflow: hidden;
+			padding: 25px;
+			padding-bottom: 35px;
+			position: relative;
+			width: auto;
+		}
+
+			section.apartment-group .images img {
+				height: auto;
+				width: 100%;
+			}
+		
+			section.apartment-group .images p {
+				left: 7px;
+				margin: 0;
+				position: absolute;
+				top: 7px;
+			}
+		
+			section.apartment-group .images nav {
+				bottom: 7px;
+				left: 7px;
+				position: absolute;
+			}
+			
+				section.apartment-group .images nav li {
+					background: #ddd;
+					height: 10px;
+					overflow: hidden;
+					padding: 0;
+					text-indent: -9999em;
+					width: 10px;
+				}
+				
+				section.apartment-group .images nav li.active {
+					background: #999;
+				}
+		
+		section.apartment-group .info {
+			margin-top: 10px;
+		}
+		
+			section.apartment-group .info p {
+				margin: 0;
+			}
+	
+	section.apartment-plans {
+	}
+	
+		section.apartment-plan {
+			background: #eee;
+			box-sizing: border-box;
+			display: inline;
+			float: left;
+			margin: 0 2% 1em 0;
+			padding: 20px;
+			width: 49%;
+			clear: both;
+		}
+
+		section.apartment-plan:nth-of-type(even) {
+			margin-right: 0;
+			clear: none;
+		}
+		
+		section.apartment-plan.right {
+			margin: 0 0 20px 0;
+		}
+		
+			section.apartment-plans section.apartment-plan h3 {
+				font-size: 1em;
+				margin: 0 0 .5em 0;
+			}
+		
+			section.apartment-plan header {
+				box-sizing: border-box;
+				background: #fff;
+				height: auto;
+				padding: 10px;
+				width: 100%;
+			}
+
+			section.apartment-plan img {
+				width: 100%;
+			}
+			
+			section.apartment-plan table {
+				font-size: .7em;
+				margin-top: 10px;
+				width: 100%;
+			}
+			
+				section.apartment-plan tr {
+					cursor: pointer;
+				}
+			
+				section.apartment-plan th {
+					background: #c5c5c5;
+				}
+				
+				section.apartment-plan tr.even td {
+					background: #fff;
+				}
+				
+				section.apartment-plan tr.odd td {
+					background: #f5f5f5;
+				}
+			
+				section.apartment-plan th,
+				section.apartment-plan td {
+					padding: 3px 4px;
+					text-align: center;
+				}
+				
+				section.apartment-plan tr:hover td {
+					background: #aaa;
+				}
+				
+				section.apartment-plan th.left,
+				section.apartment-plan td.left {
+					text-align: left;
+				}
+				
+				section.apartment-plan th.right,
+				section.apartment-plan td.right {
+					text-align: right;
+				}
+	
+	section.apartment {
+		
+	}
+	
+		section.apartment .images {
+			margin-bottom: 30px;
+		}
+		
+			section.images nav {
+				width: 100%;
+			}
+			
+				section.images nav li {
+					background: #e8e8e8;
+					color: #444;
+					cursor: pointer;
+					float: left;
+					font-size: .8em;
+					font-weight: bold;
+					margin-right: 5px;
+					padding: 10px 12px;
+					text-transform: uppercase;
+				}
+				
+				section.images nav li.active {
+					background: #ddd;
+				}
+		
+			section.apartment .images .image {
+				border: 1px solid #ddd;
+				margin-bottom: 10px;
+			}
+
+				section.apartment .images .image img {
+					height: auto;
+					width: 100%;
+				}
+			
+			section.apartment .images.with-nav .image {
+				margin-bottom: 0;
+			}
+
+		section.apartment .fact-box, section.apartment section.info {
+			display: table-cell;
+			float: none;
+		}
+
+		section.apartment section.info {
+			padding-left: 2em;
+		}
+
+			section.apartment section.info p {
+				width: 100% !important;
+			}
+	
+		section.apartment .fact-box {
+			border: 1px solid #ddd;
+			display: inline;
+			float: left;
+			padding: 15px;
+			width: 200px;
+		}
+		
+			section.apartment .fact-box h3 {
+				color: #444;
+				font-size: 1.25em;
+				margin: 0 0 .5em 0;
+			}
+		
+			section.apartment .fact-box p {
+				margin: 0;
+				width: 100%;
+			}
+			
+	section.apply-interest {
+		
+	}
+	
+		section.apply-interest form {
+			margin-top: 20px;
+		}
+	
+		section.apply-interest label {
+			cursor: pointer;
+			display: block;
+		}
+		
+		.wpcf7 .wpcf7-text, .wpcf7 .wpcf7-textarea, .wpcf7 .wpcf7-select {
+			background: #f5f5f5;
+			border: 1px solid #bbb;
+			box-sizing: border-box;
+			font-size: .9em;
+			outline: none;
+			padding: .5em;
+			width: 100%;
+		}
+
+		.wpcf7 .wpcf7-submit {
+			background: #444;
+			border: 0;
+			border-radius: 0;
+			color: #fff;
+			padding: .5em .75em;
+			text-transform: uppercase;
+		}
+		
+		.wpcf7 .wpcf7-text:focus, .wpcf7 .wpcf7-textarea:focus {
+			background: #fff;
+		}
+
+		.wpcf7 label {
+			font-weight: bold;
+		}
+
+		.wpcf7-form-control-wrap .wpcf7-not-valid-tip {
+			color: #8a1f11;
+			display: block;
+			font-weight: normal;
+			margin: .5em 0;
+		}
+
+		.wpcf7-form-control-wrap .wpcf7-not-valid,
+		.wpcf7-form-control-wrap .wpcf7-not-valid:focus {
+			background: #fbe3e4;
+			border-color: #fbc2c4;
+			color: #8a1f11;
+		}
+
+		.wpcf7-validation-errors {
+			background: #fbe3e4;
+			border: 1px solid #fbc2c4;
+			color: #8a1f11;
+			font-size: .8em;
+			margin: 1em 0;
+			padding: .75em;
+			text-align: center;
+		}
+
+		.wpcf7-mail-sent-ng {
+			background: #e6efc2;
+			border: 1px solid #c6d880;
+			color: #264409;
+			font-size: .8em;
+			margin: 1em 0;
+			padding: .75em;
+			text-align: center;
+		}
+
+		.wpcf7-mail-sent-ok {
+			background: #e6efc2;
+			border: 1px solid #c6d880;
+			color: #264409;
+			font-size: .8em;
+			margin: 1em 0;
+			padding: .75em;
+			text-align: center;
+		}
+
+		.wpcf7 .screen-reader-response {
+			position: absolute;
+			overflow: hidden;
+			clip: rect(1px, 1px, 1px, 1px);
+			height: 1px;
+			width: 1px;
+			margin: 0;
+			padding: 0;
+			border: 0;
+		}
+		
+	section.project-status {
+		
+	}
+	
+		section.project-status .phase {
+			float: left;
+			margin-right: 3px;
+			width: 135px;
+		}
+		
+		section.project-status .phase.last {
+			margin-right: 0;
+		}
+		
+			section.project-status .phase .marker {
+				background: #ddd;
+				height: 30px;
+				width: 100%;
+			}
+		
+			section.project-status .phase.active .marker {
+				background: #999;
+			}
+			
+			section.project-status .phase h4 {
+				color: #aaa;
+				font-size: .9em;
+				margin: 5px 0 0 0;
+				text-align: center;
+			}
+			
+			section.project-status .phase.active h4 {
+				color: #666;
+			}
+
+	section.image-gallery {
+		margin-top: 2em;
+	}
+
+		section.image-gallery .image {
+			margin-bottom: 25px;
+			position: relative;
+		}
+
+		section.image-gallery .thumbnails {
+			margin-top: 10px;
+		}
+
+			section.image-gallery .thumbnails img {
+				border: 2px solid #fff;
+				cursor: pointer;
+				float: left;
+				margin: 0 5px 4px 0;
+			}
+
+			section.image-gallery .thumbnails img.right {
+				margin: 0 0 5px 0;
+			}
+
+			section.image-gallery .thumbnails img.active {
+				border: 2px solid #666;
+			}
+
+		section.image-gallery.with-thumbnails .image {
+			margin-bottom: 0;
+		}
+
+			section.image-gallery .image p {
+				margin: 10px 0;
+			}
+
+			section.image-gallery.with-thumbnails .image p {
+				background: rgba(0, 0, 0, 0.6);
+				bottom: 0;
+				color: #fff;
+				font-size: 1em;
+				left: 0;
+				margin: 0;
+				padding: 8px 10px;
+				position: absolute;
+				width: 670px;
+			}
+
+footer.main {
+	clear: both;
+	margin-top: 10px;
+}
+
+	footer.main p {
+		color: #444;
+		font-size: .75em;
+		margin: 0;
+		text-align: left;
+	}
+
+section.breaker {
+	background: #888;
+	clear: both;
+	height: 25px;
+	margin: 3px 0;
+	width: 100%;
+}
+
+section.page-header {
+	background: #888;
+	float: left;
+	height: 52px;
+	margin-bottom: 5px;
+	width: 690px;
+}
+
+section.page-content h1 { 
+	color: #666;
+	font-size: 2.75em;
+	line-height: 1.15em; 
+	margin: 0em 0 .5em 0;
+}
+
+section.page-content h2 {
+	color: #666;
+	font-size: 2em;
+	line-height: 1.35em;
+	margin: 1.25em 0 .5em 0;
+}
+
+section.page-content h3 {
+	color: #666;
+	font-size: 1.5em;
+	margin: 1em 0 .5em 0;
+}
+
+section.page-content h4 {
+	color: #888;
+	font-size: 2em;
+	line-height: 1.15em; 
+	margin: 0em 0 .4em 0;
+}
+
+section.page-content h5 {
+	color: #888;
+	font-size: 1.25em;
+	margin: .4em 0 .5em 0;
+}
+
+section.page-content a {
+    color: #444;
+    font-weight: bold;
+}
+
+    section.page-content a:hover {
+    	text-decoration: underline;
+    }
+
+section.page-content p {
+	color: #444;
+	font-size: 1em;
+	line-height: 1.5em;
+	margin: 0 0 1em 0;
+}
+
+section.page-content hr {
+	margin: 25px 0;
+}
+
+img.alignleft {
+	float: left;
+	margin: 10px 15px 15px 15px;
+}
+
+img.alignright {
+	float: right;
+	margin: 10px 15px 15px 15px;
+}
+
+img.aligncenter {
+	display: block;
+	margin: 10px auto;
+}
+
+
+@import 'mediaqueries';
+@import 'swiper';

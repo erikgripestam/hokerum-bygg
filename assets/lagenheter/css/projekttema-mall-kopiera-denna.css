@@ -1,0 +1,245 @@
+/* Rubrik */
+section.page-content h1 {
+	color: #b09970;
+}
+
+/* Länkar innehåll */
+section.page-content a {
+	color: #998054;
+}	
+
+/* Lägenhetslista huvud */
+section.apartment-list th {
+	background: #b09970;
+	color: #fff;
+}
+
+/* Lägenhetslista jämna rader */
+section.apartment-list tr.even td {
+	background: #f2efe8;
+}
+
+/* Lägenhetsgrupp */
+section.apartment-group {
+	background: #f2efe8;
+}
+
+/* Planlösning */
+section.apartment-plan {
+	background: #f2efe8;
+}
+
+/* Planlösning listhuvud */
+section.apartment-plan th {
+	background: #b09970;
+	color: #fff;
+}
+
+/* Planlösning lista udda */
+section.apartment-plan tr.odd td {
+	background: #f2efe8;
+}
+
+/* Planlösning lista jämn */
+section.apartment-plan tr.even td {
+	background: #fff;
+}
+
+/* Bildnavigering lägenhetssida */
+section.images nav li {
+	background: #b09970;
+	color: #fff;
+}
+
+/* Bildnavigering lägenhetssida, aktiv */
+section.images nav li.active {
+	background: #998054;
+}
+
+/* Bildram bilder lägenhetssida */
+section.apartment .images .image {
+	border: 1px solid #b09970;
+}
+
+/* Faktaruta lägenhetssida */
+section.apartment .fact-box {
+	border: 1px solid #b09970;
+}
+
+/* Rubrik faktaruta lägenhetssida */
+section.apartment .fact-box h3 {
+	color: #b09970;
+}
+
+/* Fetstilt faktaruta lägenhetssida */
+section.apartment .fact-box strong {
+	color: #b09970;
+}
+
+/* Underrubrik "Bläddra bland lägenheter" */
+section.page-content h2 {
+	color: #666;
+	font-size: 2em;
+	margin: 1.25em 0 .5em 0;
+}
+
+/* Underrubriker etapper "Lediga och bokade lägenheter i..." */
+section.page-content h3 {
+	color: #666;
+	font-size: 1.5em;
+	margin: 1em 0 .5em 0;
+}
+
+/* Bokningslänk */
+.booking-link a {
+	color: #000;
+	font-size: 1.5em;
+	text-transform: uppercase;
+}
+
+/*################ NEDRÄKNING ################*/
+
+/* Placering av nedräkningsobjekt */
+section.highlights .countdown {
+	bottom: 1em; /* Från botten */
+	right: 1em; /* Från höger */
+}
+
+/* Mittenjustera nedräkningsobjekt på anmälningssidan */
+.countdown-wrapper .countdown {
+	text-align: center;
+}
+
+/* Inställningar för sifferobjekten */
+section.highlights .countdown .counter,
+.countdown-wrapper .countdown .counter {
+	background: black; /* Bakgrundsfärg */
+	color: #fff; /* Textfärg */
+	margin-left: 1em; /* Vänstermarginal */
+	padding: .75em; /* Marginal från siffror till ytterkant på sifferobjekt */
+}
+
+/* Högermarginal mellan sifferobjekten på anmälningssidan */
+.countdown-wrapper .countdown .counter {
+	margin-right: 1em;
+}
+
+/* Inställningar för siffror */
+section.highlights .countdown .counter .value,
+.countdown-wrapper .countdown .counter .value {
+	font-size: 3em; /* Typsnittsstorlek */
+	font-weight: bold; /* Fetstilt */
+}
+
+/* Inställningar för text under siffror */
+section.highlights .countdown .counter .title,
+.countdown-wrapper .countdown .counter .title {
+	font-size: .7em; /* Typsnittsstorlek */
+	text-transform: uppercase; /* Använd enbart stora bokstäver */
+}
+
+/* Inställningar för nedräkningstext */
+section.highlights .countdown-text {
+	background: rgba(255, 255, 255, .85); /* Bakgrundsfärg */
+	border-radius: 5px; /* Rundade hörn, 0 för ingen rundning */
+	color: #000; /* Textfärg */
+	font-size: 1em; /* Textstorlek */
+	padding: .5em; /* Innermarginal */
+	left: 1em; /* Marginal från vänsterkant */
+	text-align: left; /* Textjustering */
+	top: 1em; /* Marginal från överkant */
+	width: 250px; /* Bred på rutan */
+}
+
+/* Nedräkningstext, alternativ version, ta bort denna för standard */
+section.highlights .countdown-text {
+	background: none; /* Bakgrundsfärg */
+	border-radius: 0px; /* Rundade hörn, 0 för ingen rundning */
+	color: #000; /* Textfärg */
+	font-size: 2em; /* Textstorlek */
+	font-weight: bold; /* Fetstilt */
+	line-height: 1.25em; /* Radavstånd */
+	padding: 0em; /* Innermarginal */
+	left: .75em; /* Marginal från vänsterkant */
+	text-align: left; /* Textjustering */
+	text-transform: uppercase;
+	top: .75em; /* Marginal från överkant */
+	width: auto; /* Bred på rutan */
+}
+
+/*##################### KONTAKTFORMULÄR ANMÄLNINGSSIDAN #####################*/
+
+/* Inställningar för textfält och textyta */
+.wpcf7 .wpcf7-text, .wpcf7 .wpcf7-textarea {
+	border: 1px solid #bbb;
+	font-size: .9em;
+	outline: none;
+	padding: .5em;
+	width: 100%;
+}
+
+/* Bakgrundsfärg för markerad textruta */
+.wpcf7 .wpcf7-text:focus, .wpcf7 .wpcf7-textarea:focus {
+	background: #fff;
+}
+
+/* Skicka-knapp */
+.wpcf7 .wpcf7-submit {
+	background: #b09970;
+	border: 0;
+	color: #fff;
+	padding: .5em .75em;
+	text-transform: uppercase;
+}
+
+/* Fet text på textfältsbeskrivning */
+.wpcf7 label {
+	font-weight: bold;
+}
+
+/* Marginal- och färgjustering för text som markerar felaktig inmatning */
+.wpcf7-form-control-wrap .wpcf7-not-valid-tip {
+	color: #8a1f11;
+	font-weight: normal;
+	margin: .5em 0;
+}
+
+/* Inställning för textfält som markerats som felaktigt ifyllt */
+.wpcf7-form-control-wrap .wpcf7-not-valid,
+.wpcf7-form-control-wrap .wpcf7-not-valid:focus {
+	background: #fbe3e4;
+	border-color: #fbc2c4;
+	color: #8a1f11;
+}
+
+/* Inställningar för textruta som talar om att användaren fyllt i felaktig data */
+.wpcf7-validation-errors {
+	background: #fbe3e4;
+	border: 1px solid #fbc2c4;
+	color: #8a1f11;
+	font-size: .8em;
+	margin: 1em 0;
+	padding: .75em;
+	text-align: center;
+}
+
+.wpcf7-mail-sent-ng {
+	background: #e6efc2;
+	border: 1px solid #c6d880;
+	color: #264409;
+	font-size: .8em;
+	margin: 1em 0;
+	padding: .75em;
+	text-align: center;
+}
+
+/* Inställningar för textruta som säger att informationen tagits emot korrekt */
+.wpcf7-mail-sent-ok {
+	background: #e6efc2;
+	border: 1px solid #c6d880;
+	color: #264409;
+	font-size: .8em;
+	margin: 1em 0;
+	padding: .75em;
+	text-align: center;
+}
