@@ -455,8 +455,8 @@ HB.apartmentFilter.filterRooms = function(stage, e, checkbox) {
 				var roomVal = checkbox.data('rooms');
 				
 				for (var i=0; i<this.rooms[stage].length; i++) {
-					if (this.rooms[i] != roomVal)
-						tempRooms.push(this.rooms[i]);
+					if (this.rooms[stage][i] != roomVal)
+						tempRooms.push(this.rooms[stage][i]);
 				}
 				
 				this.rooms[stage] = tempRooms;
