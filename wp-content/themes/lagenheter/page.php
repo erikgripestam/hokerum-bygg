@@ -11,10 +11,6 @@ function my_body_classes( $classes ) {
 get_header(); ?>
 	
 	<section class="page-content">
-
-		<p>
-			<a href="/">&laquo; Tillbaka till lägenhetslistan</a>
-		</p>
 	
 		<?php the_post(); the_content(); ?>
 	

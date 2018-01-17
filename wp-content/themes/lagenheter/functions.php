@@ -26,7 +26,6 @@ function register_post_types() {
 		'show_in_menu' => true, 
 		'query_var' => true,
 		'rewrite' => true,
-		'capability_type' => 'apartment',
 		'has_archive' => false,
 		'exclude_from_search' => true, 
 		'hierarchical' => false,
@@ -64,7 +63,7 @@ function apartment_box_html() {
 		margin-bottom: 0;
 		padding: 5px;
 	}
-	<?php if (!current_user_can('manage_options')): ?>
+	<?php if (!current_user_can('manage_categories')): ?>
 	#postdivrich, #pageparentdiv, #planlosningdiv {
 		display: none !important;
 	}
@@ -82,7 +81,7 @@ function apartment_box_html() {
 		    </select>
 		</div>
 		
-		<?php if (current_user_can('manage_options')): ?>
+		<?php if (current_user_can('manage_categories')): ?>
 
 		<div class="form-field">  
 		    <label for="apartment-house">Hus</label>  
@@ -1077,13 +1076,19 @@ function options_page() {
 
 	$title = get_bloginfo('name');
 
-	if (current_user_can('manage_options')) {
-		add_menu_page( $title, $title, 'manage_options', 'hb-project-general', 'project_options_general' );
-		add_submenu_page( 'hb-project-general', 'Allmänt', 'Allmänt', 'manage_options', 'hb-project-general', 'project_options_general' );
-		add_submenu_page( 'hb-project-general', 'Nedräkning', 'Nedräkning', 'manage_options', 'hb-project-countdown', 'project_options_countdown' );
-		add_submenu_page( 'hb-project-general', 'Försäljningslogg', 'Försäljningslogg', 'manage_options', 'hb-project-saleslog', 'project_options_saleslog' );
-		add_submenu_page( 'hb-project-general', 'Importera lägenheter', 'Importera lägenheter', 'manage_options', 'hb-project-import', 'project_options_import' );
-		add_submenu_page( 'hb-project-general', 'Initiering', 'Initiering', 'manage_options', 'hb-project-init', 'project_options_init' );
+	if (current_user_can('manage_categories')) {
+
+		if (current_user_can('manage_options')) {
+			add_menu_page( $title, $title, 'manage_categories', 'hb-project-general', 'project_options_general' );
+			add_submenu_page( 'hb-project-general', 'Allmänt', 'Allmänt', 'manage_options', 'hb-project-general', 'project_options_general' );
+			add_submenu_page( 'hb-project-general', 'Nedräkning', 'Nedräkning', 'manage_options', 'hb-project-countdown', 'project_options_countdown' );
+			add_submenu_page( 'hb-project-general', 'Försäljningslogg', 'Försäljningslogg', 'manage_categories', 'hb-project-saleslog', 'project_options_saleslog' );
+			add_submenu_page( 'hb-project-general', 'Importera lägenheter', 'Importera lägenheter', 'manage_options', 'hb-project-import', 'project_options_import' );
+			add_submenu_page( 'hb-project-general', 'Initiering', 'Initiering', 'manage_options', 'hb-project-init', 'project_options_init' );
+		} else {
+			add_menu_page( 'Försäljningslogg', 'Försäljningslogg', 'manage_categories', 'hb-project-general', 'project_options_saleslog' );
+			add_submenu_page( 'hb-project-general', 'Försäljningslogg', 'Försäljningslogg', 'manage_categories', 'hb-project-general', 'project_options_saleslog' );
+		}
 
 	}
 	

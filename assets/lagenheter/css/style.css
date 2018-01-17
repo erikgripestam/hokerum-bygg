@@ -302,7 +302,7 @@ body {
 
 .regular-page #container,
 .page-template-page-boka #container {
-  width: 600px; }
+  max-width: 600px; }
 
 #container {
   margin: auto;

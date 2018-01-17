@@ -43,6 +43,13 @@ $bgColor = get_option('general-background-color');
 	<?php endif; ?>
 	<script src="/assets/lagenheter/js/libs/modernizr-2.5.3.min.js"></script>
 	<script src="https://cdnjs.cloudflare.com/ajax/libs/iframe-resizer/3.5.15/iframeResizer.contentWindow.min.js"></script>
+	<script type="text/javascript">
+		window.iFrameResizer = {
+			readyCallback: function() {
+				parentIFrame.sendMessage(location.pathname + location.search);
+			}
+		};
+	</script>
 </head>
 <body <?php body_class(); ?>>
 
