@@ -25,6 +25,20 @@ if ($count == 0) {
 	exit;
 }
 
+$stages = intval(get_option('factbox-stages'));
+if (!$stages) {
+	$sql = "SELECT DISTINCT COALESCE(NULLIF(meta_value, ''),'1') as p
+			FROM wp_{$wpdb->blogid}_postmeta
+	    	WHERE meta_key = 'apartment-stage'";
+	$stages = $wpdb->get_results($sql);
+
+	$stages = sizeof($stages);
+}
+$stageCount = array();
+for ($i=1; $i<=$stages; $i++) {
+	$stageCount[$i] = 0;
+}
+
 // Get apartments from database
 $apts = new WP_Query('post_type=lagenhet&orderby=title&order=asc&posts_per_page=-1&meta_key=apartment-rooms&meta_value='.$size);
 
@@ -44,6 +58,8 @@ while ($apts->have_posts()) {
 	$apt['floor'] = get_post_meta($post->ID, 'apartment-floor', true);
 	$apt['status'] = get_post_meta($post->ID, 'apartment-status', true);
 	$apt['stage'] = get_post_meta($post->ID, 'apartment-stage', true);
+
+	$stageCount[intval($apt['stage'])]++;
 	
 	list($terms) = wp_get_post_terms($post->ID, 'planlosning');
 	
@@ -70,16 +86,6 @@ while ($apts->have_posts()) {
 }
 ksort($aptPlans);
 
-$stages = intval(get_option('factbox-stages'));
-if (!$stages) {
-	$sql = "SELECT DISTINCT COALESCE(NULLIF(meta_value, ''),'1') as p
-			FROM wp_{$wpdb->blogid}_postmeta
-	    	WHERE meta_key = 'apartment-stage'";
-	$stages = $wpdb->get_results($sql);
-	
-	$stages = sizeof($stages);
-}
-
 get_header(); ?>
 	
 	<section class="page-content">
@@ -93,9 +99,9 @@ get_header(); ?>
 		<?php if ($stages > 1): ?>
 		<p>
 			Visa lägenheter från: 
-			<?php for ($i=1; $i<=$stages; $i++): ?>
+			<?php for ($i=1; $i<=$stages; $i++): if ($stageCount[$i] > 0): ?>
 			<input class="stage-selector" type="checkbox" id="stage-selector-<?php echo $i; ?>" checked="checked" data-stage="stage-<?php echo $i; ?>" /> <label for="stage-selector-<?php echo $i; ?>">Etapp <?php echo $i; ?></label> 
-			<?php endfor; ?>
+			<?php endif; endfor; ?>
 		</p>
 		<?php endif; ?>
 		

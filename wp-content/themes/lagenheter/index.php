@@ -198,7 +198,7 @@ get_header(); ?>
 	
 		<?php the_post(); the_content(); ?>
 		
-		<?php for ($i=1; $i<=$stages; $i++): ?>
+		<?php for ($i=1; $i<=$stages; $i++): if ($totalAptCount[$i-1] > 0): ?>
 		
 		<section class="apartment-list stage-<?php echo $i; ?>">
 		
@@ -288,7 +288,7 @@ get_header(); ?>
 		
 		</section>
 		
-		<?php endfor; ?>
+		<?php endif; endfor; ?>
 		
 		<br />
 		
