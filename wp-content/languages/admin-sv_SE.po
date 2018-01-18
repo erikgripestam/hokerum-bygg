@@ -2,7 +2,7 @@
 # This file is distributed under the same license as the WordPress - 4.9.x - Development - Administration package.
 msgid ""
 msgstr ""
-"PO-Revision-Date: 2017-11-13 07:06:49+0000\n"
+"PO-Revision-Date: 2018-01-08 22:15:45+0000\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -26,37 +26,37 @@ msgctxt "start of week"
 msgid "1"
 msgstr "1"
 
-#: wp-admin/about.php:244
+#: wp-admin/about.php:262
 msgid "Improvements to Roles and Capabilities"
 msgstr "Förbättring av roller och behörigheter"
 
-#: wp-admin/about.php:245
+#: wp-admin/about.php:263
 msgid "New capabilities have been introduced that allow granular management of plugins and translation files. In addition, the site switching process in multisite has been fine-tuned to update the available roles and capabilities in a more reliable and coherent way."
 msgstr "Nya behörigheter har lagts till, vilka möjliggör mer detaljerad hantering av tillägg och översättingsfiler. Dessutom har proceduren för byte av webbplats i nätverksinstallationer finjusterats genom en uppdatering av roller och behörigheter så att de blir mer tillförlitliga och konsekventa."
 
-#: wp-admin/about.php:241
+#: wp-admin/about.php:259
 msgid "WordPress 4.9 includes an upgraded version of MediaElement.js, which removes dependencies on jQuery, improves accessibility, modernizes the UI, and fixes many bugs."
 msgstr "WordPress 4.9 innehåller en uppdaterad version av MediaElements.js som tar bort beroenden av jQuery, ger förbättrar tillgänglighet, innehåller ett moderniserat UI och fixar många buggar."
 
-#: wp-admin/about.php:240
+#: wp-admin/about.php:258
 msgid "MediaElement.js upgraded to 4.2.6"
 msgstr "MediaElement.js uppdaterat till 4.2.6"
 
-#: wp-admin/about.php:237
+#: wp-admin/about.php:255
 msgid "We&#8217;ve introduced a new code editing library, CodeMirror, for use within core. Use it to improve any code writing or editing experiences within your plugins, like CSS or JavaScript include fields."
 msgstr "Vi har introducerat ett nytt bibliotek för redigering av kod, CodeMirror, för användning i WordPress-kärnan. Använd det för att förbättra upplevelsen av varje slags skrivning och redigering av kod i dina tillägg, såsom fält för inkludering av CSS-kod eller JavaScript."
 
-#: wp-admin/about.php:236
+#: wp-admin/about.php:254
 msgid "CodeMirror available for use in your themes and plugins"
 msgstr "Nu kan du använda CodeMirror i dina teman och tillägg"
 
 #. translators: %s:
 #. https://make.wordpress.org/core/2017/11/01/improvements-to-the-customize-js-api-in-4-9/
-#: wp-admin/about.php:230
+#: wp-admin/about.php:248
 msgid "We&#8217;ve made numerous improvements to the Customizer JS API in WordPress 4.9, eliminating many pain points and making it just as easy to work with as the PHP API. There are also new base control templates, a date/time control, and section/panel/global notifications to name a few. <a href=\"%s\">Check out the full list.</a>"
-msgstr "I WordPress 4.9 har vi genomfört en rad förbättringar i API:et för Customer JS genom att vi eliminerat en rad krångligheter och gjort det lika lätt att använda som PHP-API:et. Bland mycket annat har vi även lagt till nya grundläggande inställningsmallar, en mall för datum och tid och meddelanden för sektion, kontrollpanel och globalt. <a href=\"%s\">Kolla in hela listan.</a>"
+msgstr "I WordPress 4.9 har vi genomfört en rad förbättringar i API:et för Customizer JS genom att vi eliminerat en rad krångligheter och gjort det lika lätt att använda som PHP-API:et. Bland mycket annat har vi även lagt till nya grundläggande inställningsmallar, en mall för datum och tid och meddelanden för sektion, kontrollpanel och globalt. <a href=\"%s\">Kolla in hela listan.</a>"
 
-#: wp-admin/about.php:226
+#: wp-admin/about.php:244
 msgid "Customizer JS API Improvements"
 msgstr "Förbättringar av API:et för Customizer JS"
 
@@ -64,7 +64,7 @@ msgstr "Förbättringar av API:et för Customizer JS"
 msgid "This data is used to provide general enhancements to WordPress, which includes helping to protect your site by finding and automatically installing new updates. It is also used to calculate statistics, such as those shown on the <a href=\"%s\">WordPress.org stats page</a>."
 msgstr "Denna information används för allmänna förbättringar av WordPress, bland annat för att skydda din webbplats genom att automatiskt hitta och installera nya uppdateringar. Den används också till att beräkna statistik, såsom det som visas på <a href=\"%s\">statistik-sidan för WordPress.org</a>."
 
-#: wp-admin/about.php:139
+#: wp-admin/about.php:157
 msgid "When you edit themes and plugins directly, WordPress 4.9 will politely warn you that this is a dangerous practice. It will recommend that you backup your files before saving, so they don&#8217;t get overwritten by the next update. Take the safe route: your future self will thank you. Your team and customers will thank you."
 msgstr "När du redigerar teman och tillägg direkt från adminpanelen kommer WordPress 4.9 att försynt varna dig att det är riskabelt. Det kommer att råda dig att reservkopiera dina filer innan du sparar för att de inte ska skrivas över nästa gång en uppdatering rullas ut. Ta det säkra före det osäkra: ditt framtida jag kommer att tacka dig. Dina arbetskamrater och kunder kommer också att tacka dig."
 
@@ -141,52 +141,52 @@ msgid "Enter the address here if you <a href=\"%s\">want your site home page to 
 msgstr "Skriv in adressen här om du vill att <a href=\"%s\">startsidan för din webbplats ska ligga i en annan katalog än där WordPress är installerat</a>."
 
 #. translators: %s: smiling face with smiling eyes emoji
-#: wp-admin/about.php:219
+#: wp-admin/about.php:237
 msgid "Developer Happiness %s"
 msgstr "Lycka för utvecklare %s"
 
-#: wp-admin/about.php:209
+#: wp-admin/about.php:227
 msgid "https://wordpress.org/plugins/gutenberg/"
 msgstr "https://wordpress.org/plugins/gutenberg/"
 
-#: wp-admin/about.php:208
+#: wp-admin/about.php:226
 msgid "WordPress is working on a new way to create and control your content and we&#8217;d love to have your help. Interested in being an <a href=\"%s\">early tester</a> or getting involved with the Gutenberg project? <a href=\"%s\">Contribute on GitHub</a>."
 msgstr "WordPress håller på att utveckla ett nytt sätt att skapa och styra ditt innehåll, och vi skulle vara väldigt tacksamma för din hjälp. Är du intresserad av att delta som <a href=\"%s\">testare i ett tidigt skede</a> eller delta i Gutenberg-projektet? <a href=\"%s\">Hjälp till på GitHub</a>."
 
 #. translators: %s: handshake emoji
-#: wp-admin/about.php:202
+#: wp-admin/about.php:220
 msgid "Lend a Hand with Gutenberg %s"
 msgstr "Ge ett handtag till Gutenberg %s"
 
-#: wp-admin/about.php:177
+#: wp-admin/about.php:195
 msgid "More Reliable Theme Switching"
 msgstr "Mera tillförlitliga temabyten"
 
-#: wp-admin/about.php:169
+#: wp-admin/about.php:187
 msgid "Site Building Improvements"
 msgstr "Förbättringar vid webbplatsbyggande"
 
-#: wp-admin/about.php:154
+#: wp-admin/about.php:172
 msgid "The New Gallery Widget"
 msgstr "Den nya galleri-widgeten"
 
-#: wp-admin/about.php:146
+#: wp-admin/about.php:164
 msgid "Even More Widget Updates"
 msgstr "Änny fler widget-nyheter"
 
-#: wp-admin/about.php:116
+#: wp-admin/about.php:134
 msgid "Coding Enhancements"
 msgstr "Programmeringsförbättringar"
 
-#: wp-admin/about.php:109
+#: wp-admin/about.php:127
 msgid "Were you lured away from your desk before you saved your new draft design? Fear not, when you return, WordPress 4.9 will politely ask whether or not you&#8217;d like to save your unsaved changes."
 msgstr "Var du tvungen att gå ifrån datorn innan du hunnit spara din nya design? Var inte orolig, när du kommer tillbaka kommer WordPress 4.9 vänligt att fråga om du skulle vilja spara ändringarna du ännu inte sparat."
 
-#: wp-admin/about.php:108
+#: wp-admin/about.php:126
 msgid "A Prompt to Protect Your Work"
 msgstr "En påminnelse om att skydda ditt arbete"
 
-#: wp-admin/about.php:101
+#: wp-admin/about.php:119
 msgid "Design Locking To Guard Your Changes"
 msgstr "Designlåsning för att skydda dina ändringar"
 
@@ -198,80 +198,80 @@ msgstr "Vi ser seriöst på personlig integritet och öppenhet. För att läsa m
 msgid "From time to time, your WordPress site may send data to WordPress.org &#8212; including, but not limited to &#8212; the version of WordPress you are using, and a list of installed plugins and themes."
 msgstr "Emellanåt kan din WordPress-webbplats skicka data till WordPress.org som bland annat innehåller uppgift om vilken version av WordPress du har, samt en lista med installerade tillägg och teman."
 
-#: wp-admin/about.php:185
+#: wp-admin/about.php:203
 msgid "Were you confused by the steps to create a new menu? Perhaps no longer! We&#8217;ve ironed out the UX for a smoother menu creation process. Newly updated copy will guide you."
 msgstr "Var det förvirrande med alla olika steg för att skapa en ny meny? Nu har det blivit enklare! Vi har strömlinjeformat gränssnittet så att det nu är smidigare än någonsin att skapa en meny. Nyligen uppdaterade hjälptexter hjälper dig på vägen."
 
-#: wp-admin/about.php:184
+#: wp-admin/about.php:202
 msgid "Better Menu Instructions = Less Confusion"
 msgstr "Bättre menyinstruktioner = mindre förvirring"
 
-#: wp-admin/about.php:178
+#: wp-admin/about.php:196
 msgid "When you switch themes, widgets sometimes think they can just up and move location. Improvements in WordPress 4.9 offer more persistent menu and widget placement when you decide it&#8217;s time for a new theme. Additionally, you can preview installed themes or download, install, and preview new themes right. Nothing says handy like being able to preview before you deploy. "
 msgstr "När du byter tema, får en del widgetar för sig att helt plötsligt flytta någon annanstans. Förbättringar i WordPress 4.9 hjälper till att låta widgetar och menyer finnas kvar där de hör hemma när du känner att det är dags att ändra tema. Dessutom kan du förhandsvisa installerade teman eller ladda hem, installera och förhandsvisa nya teman på rätt sätt. Vad kan vara bättre än att kunna se en förhandsvisning innan du aktiverar det nya? "
 
-#: wp-admin/about.php:162
+#: wp-admin/about.php:180
 msgid "Want to add media to your text widget? Embed images, video, and audio directly into the widget along with your text, with our simple but useful Add Media button. Woo!"
 msgstr "Vill du lägga till media i din text-widget? Bädda in bilder, video och ljud direkt i widgeten tillsammans med din text med hjälp av vår enkla, men synnerligen användbara knapp ”Lägg till media”. Jippie!"
 
-#: wp-admin/about.php:161
+#: wp-admin/about.php:179
 msgid "Press a Button, Add Media"
 msgstr "Tryck på en knapp för att lägga till media"
 
-#: wp-admin/about.php:155
+#: wp-admin/about.php:173
 msgid "An incremental improvement to the media changes hatched in WordPress 4.8, you can now add a gallery via widget. Yes!"
 msgstr "Mediaförbättringarna som såg dagens ljus med WordPress 4.8 har nu blivit ännu lite bättre. Nu kan du lägga till ett galleri via en Widget. Det du!"
 
-#: wp-admin/about.php:138
+#: wp-admin/about.php:156
 msgid "Warning: Potential Danger Ahead!"
 msgstr "Varning: Risk för faror längre fram!"
 
-#: wp-admin/about.php:132
+#: wp-admin/about.php:150
 msgid "The dreaded white screen. You&#8217;ll avoid it when working on themes and plugin code because WordPress 4.9 will warn you about saving an error. You&#8217;ll sleep better at night."
 msgstr "Den fruktade känslan när du trycker på enter och din webbplats har förvandlats till en tom, vit sida… Nu blir den lättare att undvika om du ger dig på att direktredigera teman och tillägg tack vare att WordPress 4.9 varnar dig om du är på väg att spara en fil med ogiltig programkod. Du kommer att bli en något lugnare person."
 
-#: wp-admin/about.php:131
+#: wp-admin/about.php:149
 msgid "Sandbox for Safety"
 msgstr "Sandlåde-testning för säkerhets skull"
 
-#: wp-admin/about.php:125
+#: wp-admin/about.php:143
 msgid "You&#8217;ve got a display problem but can&#8217;t quite figure out exactly what went wrong in the CSS you lovingly wrote. With syntax highlighting and error checking for CSS editing and the Custom HTML widget introduced in WordPress 4.8.1, you&#8217;ll pinpoint coding errors quickly. Practically guaranteed to help you scan code more easily and suss out and fix code errors quickly."
 msgstr "Du har ett litet problem med hur sidan visas men kan inte alls se vad som inte stämmer i den CSS du så kärleksfullt kokade ihop. Med ny syntax-markering och felkontroll för CSS-redigering och i widgeten för anpassad HTML (som lanserades med WordPress 4.8.1) hittar du snabbt misstagen. Det är nästan säkert att du nu snabbare kan kolla igenom din kod och fixa din kod."
 
-#: wp-admin/about.php:124
+#: wp-admin/about.php:142
 msgid "Syntax Highlighting and Error Checking? Yes, Please!"
 msgstr "Syntaxmarkering och kontroll av fel? Ja, gärna!"
 
-#: wp-admin/about.php:102
+#: wp-admin/about.php:120
 msgid "Ever encounter a scenario where two designers walk into a project and designer A overrides designer B&#8217;s beautiful changes? WordPress 4.9&#8217;s design lock feature (similar to post locking) secures your draft design so that no one can make changes to it or erase all your hard work."
 msgstr "Har du varit med om att två designers arbetar på samma projekt och den ena personens arbete omintetgör den andra personens snygga ändringar? WordPress 4.9 innehåller en funktion för designlåsning (ungefär på samma sätt som postlåsning i databaser) som sparar dina design-utkast så att ingen annan råkar radera resultatet av dina vederrmödor."
 
-#: wp-admin/about.php:95
+#: wp-admin/about.php:113
 msgid "Need to get some feedback on proposed site design changes? WordPress 4.9 gives you a preview link you can send to your team and customers so that you can collect and integrate feedback before you schedule the changes to go live. Can we say collaboration&#43;&#43;?"
 msgstr "Vill du att någon ska ge kommentarer på föreslagna designförändringar? I WordPress 4.9 får du en speciell länk för förhandsvisning som du kan skicka till dina kollegor och kunder, så att du kan samlar in och ta hänsyn till deras kommentarer innan du schemalägger när ändringarna ska publiceras. Vi skulle vilja kalla detta för ”Samarbete++”."
 
-#: wp-admin/about.php:94
+#: wp-admin/about.php:112
 msgid "Collaborate with Design Preview Links"
 msgstr "Samarbeta med hjälp av länkar för förhandsvisning av design"
 
-#: wp-admin/about.php:88
+#: wp-admin/about.php:106
 msgid "Yes, you read that right. Just like you can draft and revise posts and schedule them to go live on the date and time you choose, you can now tinker with your site&#8217;s design and schedule those design changes to go live as you please."
 msgstr "Jo. Du läste rätt. Precis på samma sätt som du kan göra utkast och revidera inlägg och schemalägga deras publicering önskat datum och tid – kan du nu fila på webbplatsens design och schemalägga när det passar dig att ändringarna genomförs på webbplatsen."
 
-#: wp-admin/about.php:87
+#: wp-admin/about.php:105
 msgid "Draft and Schedule Site Design Customizations"
 msgstr "Gör utkast och schemalägg anpassningar av webbplatsens design"
 
-#: wp-admin/about.php:79
+#: wp-admin/about.php:97
 msgid "Customizer Workflow Improved"
 msgstr "Förbättrat arbetsflöde i anpassaren"
 
-#: wp-admin/about.php:66
+#: wp-admin/about.php:84
 msgid "Welcome to an improved Customizer workflow with design drafts, locking, scheduling, and preview links. What&#8217;s more, code syntax highlighting and error checking will make for a clean and smooth site building experience. Finally, if all that wasn&#8217;t pretty great, we&#8217;ve got a great new Gallery widget and improvements to theme browsing and switching."
 msgstr "Välkommen till ett förbättrat arbetsflöde i Anpassaren med designutkast, designlåsning, schemaläggning och länkar för förhandsvisning. Dessutom kommer syntaxmarkerad kod och felkontroller göra det enklare och smidigare att bygga på din webbplats. Som om inte det vore nog har vi dessutom en ny underbar galleriwidget och förbättringar för när du provar och byter teman."
 
 #. translators: %s: party popper emoji
-#: wp-admin/about.php:61
+#: wp-admin/about.php:79
 msgid "Major Customizer Improvements, Code Error Checking, and More! %s"
 msgstr "Stora förbrättringar i Anpassaren, kontroll av programmeringsfel m.m.! %s"
 
@@ -1702,7 +1702,7 @@ msgid "Welcome to %s. This is your first post. Edit or delete it, then start blo
 msgstr "Välkommen till %s. Det här är ditt första inlägg. Redigera eller radera det, sen kan du börja blogga."
 
 #. translators: %s: WordPress version number
-#: wp-admin/about.php:372
+#: wp-admin/about.php:390
 msgid "<strong>Version %s</strong> addressed one security issue."
 msgstr "<strong>Version %s</strong> åtgärdar en sårbarhet."
 
@@ -1719,15 +1719,15 @@ msgstr "Du kan ändra din profilbild på <a href=\"%s\">Gravatar</a>."
 msgid "Profile Picture"
 msgstr "Profilbild"
 
-#: wp-admin/about.php:34 wp-admin/about.php:369
+#: wp-admin/about.php:34 wp-admin/about.php:387
 msgid "Maintenance and Security Releases"
 msgstr "Underhålls- och säkerhetsrelease"
 
-#: wp-admin/about.php:366
+#: wp-admin/about.php:384
 msgid "Security Releases"
 msgstr "Säkerhetsrelease"
 
-#: wp-admin/about.php:363
+#: wp-admin/about.php:381
 msgid "Maintenance Releases"
 msgstr "Underhållsrelease"
 
@@ -3124,11 +3124,11 @@ msgstr "Filtrera efter kategori"
 
 #: wp-admin/custom-background.php:229
 msgid "You can now manage and live-preview Custom Backgrounds in the <a href=\"%1$s\">Customizer</a>."
-msgstr "Du kan nu hantera och förhandsgranska anpassade bakgrunder live i <a href=\"%1$s\">anpassaren</a>."
+msgstr "Du kan nu hantera och förhandsgranska anpassade bakgrunder live i <a href=\"%1$s\">Anpassaren</a>."
 
 #: wp-admin/custom-header.php:459
 msgid "You can now manage and live-preview Custom Header in the <a href=\"%1$s\">Customizer</a>."
-msgstr "Du kan nu hantera och förhandsgranska anpassade sidhuvuden live i <a href=\"%1$s\">anpassaren</a>."
+msgstr "Du kan nu hantera och förhandsgranska anpassade sidhuvuden live i <a href=\"%1$s\">Anpassaren</a>."
 
 #: wp-admin/edit-link-form.php:100
 #: wp-admin/includes/class-wp-links-list-table.php:126
@@ -3797,8 +3797,8 @@ msgstr "WordPress %s är också tillgängligt nu."
 
 #: wp-admin/includes/class-core-upgrader.php:137
 #: wp-admin/includes/class-wp-upgrader.php:164
-#: wp-admin/includes/update-core.php:885 wp-admin/includes/update-core.php:962
-#: wp-admin/includes/update-core.php:985
+#: wp-admin/includes/update-core.php:921 wp-admin/includes/update-core.php:998
+#: wp-admin/includes/update-core.php:1021
 msgid "The update cannot be installed because we will be unable to copy some files. This is usually due to inconsistent file permissions."
 msgstr "Uppdateringen kan inte installeras eftersom vi inte kommer kunna kopiera vissa filer. Detta beror oftast på inkonsekventa filrättigheter."
 
@@ -3909,7 +3909,7 @@ msgstr "Uppdaterar översättningar för %1$s (%2$s)&#8230;"
 msgid "Update Translations"
 msgstr "Uppdatera översättningar"
 
-#: wp-admin/includes/update-core.php:1022
+#: wp-admin/includes/update-core.php:1058
 msgid "There is not enough free disk space to complete the update."
 msgstr "Det finns inte tillräckligt med ledigt utrymme för att slutföra uppdateringen."
 
@@ -3988,11 +3988,11 @@ msgstr "Angivet användarnamn innehåller ogiltiga tecken."
 msgid "Please provide a valid username."
 msgstr "Vänligen ange ett giltigt användarnamn."
 
-#: wp-admin/includes/update-core.php:975
+#: wp-admin/includes/update-core.php:1011
 msgid "Copying the required files&#8230;"
 msgstr "Kopierar nödvändiga filer&#8230;"
 
-#: wp-admin/includes/update-core.php:913
+#: wp-admin/includes/update-core.php:949
 msgid "Preparing to install the latest version&#8230;"
 msgstr "Förbereder installation av den senaste versionen&#8230;"
 
@@ -4716,7 +4716,7 @@ msgstr "Synlighet i sökmotorer"
 msgid "You can also control the display of your content in RSS feeds, including the maximum number of posts to display and whether to show full text or a summary."
 msgstr "Du kan även kontrollera visningen av innehållet i dina RSS-flöden, inklusive maximalt antal inlägg att visa och om de ska visas fullständiga eller som utdrag."
 
-#: wp-admin/includes/update-core.php:1261 wp-admin/update-core.php:511
+#: wp-admin/includes/update-core.php:1301 wp-admin/update-core.php:511
 msgid "Welcome to WordPress %1$s. You will be redirected to the About WordPress screen. If not, click <a href=\"%2$s\">here</a>."
 msgstr "Välkommen till WordPress %1$s. Du kommer att omdirigeras till sidan om WordPress. Om inte, klicka <a href=\"%2$s\">här</a>."
 
@@ -5538,7 +5538,7 @@ msgid "Show Toolbar when viewing site"
 msgstr "Visa verktygsrad på framsidan"
 
 #. translators: 1: WordPress version number, 2: plural number of bugs.
-#: wp-admin/about.php:377
+#: wp-admin/about.php:395
 msgid "<strong>Version %1$s</strong> addressed %2$s bug."
 msgid_plural "<strong>Version %1$s</strong> addressed %2$s bugs."
 msgstr[0] "<strong>Version %1$s</strong> åtgärdar %2$s bugg."
@@ -5547,20 +5547,20 @@ msgstr[1] "<strong>Version %1$s</strong> åtgärdar %2$s buggar."
 #. translators: 1: WordPress version number, 2: plural number of bugs.
 #. translators: 1: WordPress version number, 2: plural number of bugs. More
 #. than one security issue.
-#: wp-admin/about.php:39 wp-admin/about.php:385
+#: wp-admin/about.php:39 wp-admin/about.php:57 wp-admin/about.php:403
 msgid "<strong>Version %1$s</strong> addressed some security issues and fixed %2$s bug."
 msgid_plural "<strong>Version %1$s</strong> addressed some security issues and fixed %2$s bugs."
 msgstr[0] "<strong>Version %1$s</strong> åtgärdar ett par sårbarheter och %2$s bugg."
 msgstr[1] "<strong>Version %1$s</strong> åtgärdar ett par sårbarheter och %2$s buggar."
 
 #. translators: %s: Codex URL
-#: wp-admin/about.php:50 wp-admin/about.php:389
+#: wp-admin/about.php:50 wp-admin/about.php:68 wp-admin/about.php:407
 msgid "For more information, see <a href=\"%s\">the release notes</a>."
 msgstr "För mer information, se <a href=\"%s\">detaljer för releasen</a>."
 
 #. translators: 1: WordPress version number, 2: plural number of bugs. Singular
 #. security issue.
-#: wp-admin/about.php:381
+#: wp-admin/about.php:399
 msgid "<strong>Version %1$s</strong> addressed a security issue and fixed %2$s bug."
 msgid_plural "<strong>Version %1$s</strong> addressed a security issue and fixed %2$s bugs."
 msgstr[0] "<strong>Version %1$s</strong> åtgärdar en säkerhetsrisk och %2$s bugg."
@@ -5571,15 +5571,15 @@ msgid "Welcome to your WordPress Dashboard! This is the screen you will see when
 msgstr "Välkommen till din adminpanel för WordPress! Det här är sidan du kommer att se när du loggar in på din webbplats. Den ger dig tillgång till alla administrativa sidor för att hantera din webbplats. Du kan hitta hjälp för alla sidor i administrationen genom att klicka på fliken Hjälp uppe i hörnet."
 
 #. translators: %s: WordPress version number
-#: wp-admin/about.php:374
+#: wp-admin/about.php:392
 msgid "<strong>Version %s</strong> addressed some security issues."
 msgstr "<strong>Version %s</strong> åtgärdar sårbarheter."
 
-#: wp-admin/about.php:362
+#: wp-admin/about.php:380
 msgid "Maintenance Release"
 msgstr "Underhållsrelease"
 
-#: wp-admin/about.php:365
+#: wp-admin/about.php:383
 msgid "Security Release"
 msgstr "Säkerhetsrelease"
 
@@ -5588,7 +5588,7 @@ msgstr "Säkerhetsrelease"
 msgid "What&#8217;s New"
 msgstr "Vad är nytt"
 
-#: wp-admin/about.php:368
+#: wp-admin/about.php:386
 msgid "Maintenance and Security Release"
 msgstr "Underhålls och säkerhetsrelease"
 
@@ -5596,11 +5596,11 @@ msgstr "Underhålls och säkerhetsrelease"
 msgid "This screen allows you to choose your permalink structure. You can choose from common settings or create custom URL structures."
 msgstr "Den här sidan låter dig välja din permalänksstruktur, Du kan välja mellan vanligt använda inställningar eller skapa en anpassad URL-struktur."
 
-#: wp-admin/includes/update-core.php:1262 wp-admin/update-core.php:512
+#: wp-admin/includes/update-core.php:1302 wp-admin/update-core.php:512
 msgid "Welcome to WordPress %1$s. <a href=\"%2$s\">Learn more</a>."
 msgstr "Välkommen till WordPress %1$s. <a href=\"%2$s\">Läs mer</a>."
 
-#: wp-admin/about.php:255
+#: wp-admin/about.php:273
 msgid "Return to Updates"
 msgstr "Återgå till uppdateringar"
 
@@ -5872,11 +5872,11 @@ msgstr "Eftersom detta är en Multisite-installation kan du lägga till konton s
 msgid "Welcome to WordPress %s"
 msgstr "Välkommen till WordPress %s"
 
-#: wp-admin/about.php:255
+#: wp-admin/about.php:273
 msgid "Return to Dashboard &rarr; Updates"
 msgstr "Återgå till Adminpanel &rarr; Uppdateringar"
 
-#: wp-admin/about.php:258
+#: wp-admin/about.php:276
 msgid "Go to Dashboard &rarr; Home"
 msgstr "Gå till Adminpanel &rarr; Hem"
 
@@ -7676,7 +7676,7 @@ msgid "Update WordPress"
 msgstr "Uppdatera WordPress"
 
 #: wp-admin/includes/class-wp-automatic-updater.php:349
-#: wp-admin/includes/update-core.php:1258 wp-admin/update-core.php:510
+#: wp-admin/includes/update-core.php:1298 wp-admin/update-core.php:510
 msgid "WordPress updated successfully"
 msgstr "WordPress uppdaterades utan problem"
 
@@ -7710,7 +7710,7 @@ msgstr "Visa alla"
 msgid "Please enter a valid menu name."
 msgstr "Var vänlig ange ett giltigt menynamn."
 
-#: wp-admin/about.php:258
+#: wp-admin/about.php:276
 msgid "Go to Dashboard"
 msgstr "Gå till adminpanelen"
 
@@ -8465,7 +8465,7 @@ msgstr "Organisera mina uppladdade filer i kataloger enligt månad och år"
 
 #: wp-admin/options-media.php:120
 msgid "Configuring this is optional. By default, it should be blank."
-msgstr "Konfigurering av det här är valfritt, som standard så bör det lämnas tomt."
+msgstr "Konfigurering av det här är valfritt, som standard bör det lämnas tomt."
 
 #: wp-admin/options-media.php:118
 msgid "Full URL path to files"
@@ -8949,27 +8949,27 @@ msgstr "Uppdatera till %s"
 msgid "You are using a development version (%1$s). Cool! Please <a href=\"%2$s\">stay updated</a>."
 msgstr "Du använder en utvecklingsversion (%1$s). Coolt! Vänligen <a href=\"%2$s\">håll dig uppdaterad</a>."
 
-#: wp-admin/includes/update-core.php:1132
+#: wp-admin/includes/update-core.php:1172
 msgid "Upgrading database&#8230;"
 msgstr "Uppdaterar databasen&#8230;"
 
-#: wp-admin/includes/update-core.php:872
+#: wp-admin/includes/update-core.php:908
 msgid "The update could not be unpacked"
 msgstr "Uppdateringen kunde inte packas upp"
 
-#: wp-admin/includes/update-core.php:859
+#: wp-admin/includes/update-core.php:895
 msgid "Verifying the unpacked files&#8230;"
 msgstr "Verifierar uppackade filer&#8230;"
 
-#: wp-admin/includes/update-core.php:910
+#: wp-admin/includes/update-core.php:946
 msgid "The update cannot be installed because WordPress %1$s requires MySQL version %2$s or higher. You are running version %3$s."
 msgstr "Uppdateringen kan inte installeras eftersom WordPress %1$s kräver minst MySQL %2$s eller nyare. Du kör MySQL %3$s."
 
-#: wp-admin/includes/update-core.php:908
+#: wp-admin/includes/update-core.php:944
 msgid "The update cannot be installed because WordPress %1$s requires PHP version %2$s or higher. You are running version %3$s."
 msgstr "Uppdateringen kan inte installeras eftersom WordPress %1$s kräver minst PHP %2$s eller senare. Du kör PHP %3$s."
 
-#: wp-admin/includes/update-core.php:906
+#: wp-admin/includes/update-core.php:942
 msgid "The update cannot be installed because WordPress %1$s requires PHP version %2$s or higher and MySQL version %3$s or higher. You are running PHP version %4$s and MySQL version %5$s."
 msgstr "Uppdateringen kan inte installeras eftersom WordPress %1$s kräver minst PHP %2$s och MySQL %3$s eller senare. Du kör PHP %4$s och MySQL %5$s."
 
@@ -9981,8 +9981,8 @@ msgid "Empty archive."
 msgstr "Tomt arkiv."
 
 #: wp-admin/includes/file.php:1195 wp-admin/includes/file.php:1299
-#: wp-admin/includes/file.php:1334 wp-admin/includes/update-core.php:1091
-#: wp-admin/includes/update-core.php:1202
+#: wp-admin/includes/file.php:1334 wp-admin/includes/update-core.php:1127
+#: wp-admin/includes/update-core.php:1242
 msgid "Could not copy file."
 msgstr "Kunde inte kopiera fil."
 
@@ -10316,12 +10316,12 @@ msgid "The plugin is at the latest version."
 msgstr "Tillägget är av den senaste versionen."
 
 #: wp-admin/includes/class-wp-upgrader.php:167
-#: wp-admin/includes/update-core.php:1054
+#: wp-admin/includes/update-core.php:1090
 msgid "Disabling Maintenance mode&#8230;"
 msgstr "Inaktiverar underhållsläge&#8230;"
 
 #: wp-admin/includes/class-wp-upgrader.php:166
-#: wp-admin/includes/update-core.php:967
+#: wp-admin/includes/update-core.php:1003
 msgid "Enabling Maintenance mode&#8230;"
 msgstr "Aktiverar underhållsläge&#8230;"
 
@@ -10331,7 +10331,7 @@ msgstr "Inkompatibelt arkiv."
 
 #: wp-admin/includes/class-wp-upgrader.php:162 wp-admin/includes/file.php:1170
 #: wp-admin/includes/file.php:1281 wp-admin/includes/file.php:1339
-#: wp-admin/includes/update-core.php:1207
+#: wp-admin/includes/update-core.php:1247
 msgid "Could not create directory."
 msgstr "Kunde inte skapa katalogen."
 
