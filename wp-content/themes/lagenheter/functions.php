@@ -438,6 +438,316 @@ function project_options_saleslog() {
 
 }
 
+function project_options_images() {
+
+	wp_enqueue_style( 'hb-pdf-images', get_template_directory_uri() . '/pdf-images/css/styles.css', null, '1.0' );
+	wp_enqueue_style( 'uppy', '//transloadit.edgly.net/releases/uppy/v0.22.2/dist/uppy.min.css', null, '0.22.2' );
+
+	wp_enqueue_script( 'uppy', '//transloadit.edgly.net/releases/uppy/v0.22.2/dist/uppy.min.js', null, '0.22.2' );
+	wp_enqueue_script( 'hb-pdf-images', get_template_directory_uri() . '/pdf-images/js/scripts.min.js', null, '1.0' );
+
+	$blog_id = get_current_blog_id();
+
+	$path = WP_CONTENT_DIR . "/blogs.dir/{$blog_id}/pdf/";
+	$previous_uploads = glob($path . '*', GLOB_ONLYDIR);
+
+	?>
+	<div class="wrap pdf-images upload" data-blog-id="<?php echo $blog_id; ?>">
+
+		<div id="icon-options-general" class="icon32"></div>
+
+		<h2>Ladda upp bilder</h2>
+
+		<p>Här kan du ladda upp en PDF med bildinformation, anpassa denna och sedan koppla den till dina lägenheter. </p>
+
+		<div class="UppyDragDrop">
+
+		</div>
+
+		<br>
+
+		<div class="UppyInput-Progress"></div>
+
+		<br>
+
+		<div class="pdf-conversion-progress-wrapper">
+			<span class="status"></span>
+			<span class="progress"></span>
+		</div>
+
+		<?php if ($previous_uploads): ?>
+			<h2>Tidigare uppladdningar</h2>
+
+			<?php
+			foreach (array_reverse($previous_uploads) as $upload):
+
+				$pageCount = sizeof(glob($upload . '/thumbs/*.png'));
+				$pdf_name = basename(glob($upload . '/*.pdf')[0]);
+			?>
+			<p>
+				<a href="admin.php?page=hb-project-images-crop&pdf_id=<?php echo basename($upload); ?>"><b><?php echo $pdf_name; ?></b></a><br><?php echo date('Y-m-d H:i', filemtime($upload)); ?><br><?php echo $pageCount; ?> sidor
+			</p>
+			<?php endforeach; ?>
+
+		<?php endif; ?>
+
+	</div>
+	<?php
+
+}
+
+function project_options_images_crop() {
+
+	if (!isset($_GET['pdf_id']) || empty($_GET['pdf_id'])) {
+		return false;
+	}
+
+	global $post;
+
+	wp_enqueue_style( 'hb-pdf-images', get_template_directory_uri() . '/pdf-images/css/styles.css', null, '1.0' );
+	wp_enqueue_script( 'hb-pdf-images', get_template_directory_uri() . '/pdf-images/js/scripts.min.js', null, '1.0' );
+
+	$blog_id = get_current_blog_id();
+
+	$pdf_id = trim($_GET['pdf_id']);
+
+	$path = WP_CONTENT_DIR . "/blogs.dir/{$blog_id}/pdf/{$pdf_id}";
+	$thumbs_path = $path . '/thumbs';
+
+	$thumbs = array_slice(scandir($thumbs_path), 2);
+
+	$args = array(
+			'post_type' => 'lagenhet',
+			'posts_per_page' => -1,
+			'orderby' => 'title',
+			'order' => 'asc'
+	);
+	$apts = new WP_Query($args);
+
+	$apartments = array();
+	while ($apts->have_posts()) {
+		$apts->the_post();
+
+		$apartments[$post->ID] = get_the_title();
+	}
+
+	?>
+	<div class="wrap pdf-images crop">
+
+		<div id="icon-options-general" class="icon32"></div>
+
+		<h2>Behandla och associera dina bilder</h2>
+
+		<div class="photos-to-crop" data-pdf-id="<?php echo $pdf_id; ?>">
+
+			<form action="admin-post.php" method="post">
+				<p>
+					<input class="button-primary" type="submit" value="Påbörja bearbetning">
+					<input type="hidden" name="action" value="crop_pdf_images">
+					<input type="hidden" name="photos-id" value="<?php echo $pdf_id; ?>">
+				</p>
+
+				<div class="pdf-conversion-progress-wrapper">
+					<span class="status"></span>
+					<span class="progress"></span>
+				</div>
+
+				<br>
+
+				<div class="photos">
+					<?php $counter=1; foreach ($thumbs as $t): ?>
+						<div class="photo-wrapper" data-image="<?php echo $t; ?>">
+
+							<h2>Sida <?php echo $counter; ?></h2>
+
+							<div class="photo"><img src="/wp-content/blogs.dir/<?php echo $blog_id; ?>/pdf/<?php echo $pdf_id . '/thumbs/' . $t; ?>" alt=""></div>
+
+							<p class="settings">
+
+								Inställning:
+								<select class="crop-setting">
+									<option value="skip">Hoppa över</option>
+									<option value="own" selected>Egen</option>
+									<?php for ($i=1; $i<=sizeof($thumbs); $i++): if ($counter!=$i): ?>
+										<option value="<?php echo $i; ?>">Sida #<?php echo $i; ?></option>
+									<?php endif; endfor; ?>
+								</select>
+
+								<br>
+
+								Typ av bild:
+								<select class="picture-type" name="picture-type[]">
+									<option value="Planlösning">Planlösning</option>
+									<option value="3D-planlösning">3D-planlösning</option>
+									<option value="Läget">Läget</option>
+									<option value="0">Annan</option>
+								</select>
+
+								<span class="other hidden">
+									Bildnamn: <input class="picture-name" type="text" name="picture-name[]">
+								</span>
+
+								<br>
+
+								<b>Koppla till lägenhet</b><br>
+								<select class="apt-connection" name="apt-connection[]" multiple size="5">
+									<?php foreach ($apartments as $id => $title): ?>
+										<option value="<?php echo $id; ?>"><?php echo $title; ?></option>
+									<?php endforeach; ?>
+								</select>
+
+							</p>
+
+							<p>
+								<button class="copy-settings-to-all button-secondary">Kopiera beskärning till samtliga sidor</button>
+							</p>
+
+							<input class="photo-settings" type="hidden" name="photos[<?php echo $t; ?>]" value="">
+						</div>
+						<?php $counter++; endforeach; ?>
+				</div>
+
+			</form>
+
+		</div>
+
+	</div>
+	<?php
+
+}
+
+function hb_crop_process_image() {
+
+	$blog_id = get_current_blog_id();
+	$pdf_id = trim($_POST['pdf_id']);
+
+	$path = WP_CONTENT_DIR . "/blogs.dir/{$blog_id}/pdf/{$pdf_id}";
+
+	$data = json_decode(stripslashes($_POST['settings']));
+	$file = $path . '/' . $_POST['image'];
+	$parent_post_id = (!empty($_POST['apts']) && sizeof($_POST['apts']) == 1) ? intval($_POST['apts'][0]) : 0;
+
+	$picture_type = ($_POST['type'] == '0') ? trim($_POST['name']) : $_POST['type'];
+	$filename = $picture_type . '-' . $parent_post_id;
+	$filename = friendly_name($filename) . '.png';
+
+	$x_per = $data->x/$data->photoWidth;
+	$y_per = $data->y/$data->photoHeight;
+	$width_per = $data->width/$data->photoWidth;
+	$height_per = $data->height/$data->photoHeight;
+
+	list($width, $height) = getimagesize($file);
+
+	$new_x = floor($width * $x_per);
+	$new_y = floor($height * $y_per);
+	$new_width = floor($width * $width_per);
+	$new_height = floor($height * $height_per);
+
+
+	if ($width_per == 1 && $height_per == 1) {
+		$image_data = file_get_contents($file);
+	} else {
+		$image = imagecreatefrompng($file);
+		$cropped_image = imagecreatetruecolor($new_width, $new_height);
+		imagecopyresized($cropped_image, $image, 0, 0, $new_x, $new_y, $new_width, $new_height, $new_width, $new_height);
+
+		ob_start();
+		imagepng($cropped_image);
+		$image_data = ob_get_clean();
+	}
+
+	$upload_file = wp_upload_bits($filename, null, $image_data);
+	if (!$upload_file['error']) {
+		$wp_filetype   = wp_check_filetype( $filename, null );
+		$attachment    = array(
+			'post_mime_type' => $wp_filetype['type'],
+			'post_parent'    => $parent_post_id,
+			'post_title'     => preg_replace( '/\.[^.]+$/', '', $picture_type ),
+			'post_content'   => '',
+			'post_status'    => 'inherit'
+		);
+		$attachment_id = wp_insert_attachment( $attachment, $upload_file['file'], $parent_post_id );
+		if ( ! is_wp_error( $attachment_id ) ) {
+			require_once( ABSPATH . "wp-admin" . '/includes/image.php' );
+			$attachment_data = wp_generate_attachment_metadata( $attachment_id, $upload_file['file'] );
+			wp_update_attachment_metadata( $attachment_id, $attachment_data );
+		}
+	}
+
+	if (is_array($_POST['apts'])) {
+
+		$apts = array();
+
+		foreach ($_POST['apts'] as $apt)
+			$apts[$apt] = array($attachment_id, $picture_type);
+
+		echo json_encode($apts);
+
+	}
+
+	exit;
+
+}
+
+function hb_connect_apt_images() {
+
+	global $wpdb;
+
+	$table = $wpdb->prefix . 'postmeta';
+	$images = $_POST['connections'];
+
+	foreach ($images as $post => $image_group) {
+
+		$wpdb->insert($table, array(
+			'post_id' => $post,
+			'meta_key' => 'images',
+			'meta_value' => sizeof($images[$post])
+		));
+
+		$wpdb->insert($table, array(
+			'post_id' => $post,
+			'meta_key' => '_images',
+			'meta_value' => 'field_5a79e9070fc2b'
+		));
+
+		$counter=0;
+		foreach ($image_group as $image) {
+
+			$wpdb->insert($table, array(
+				'post_id' => $post,
+				'meta_key' => "_images_{$counter}_image",
+				'meta_value' => 'field_5a79e9a20fc2c'
+			));
+
+			$wpdb->insert($table, array(
+				'post_id' => $post,
+				'meta_key' => "_images_{$counter}_name",
+				'meta_value' => 'field_5a79e9c90fc2d'
+			));
+
+			$wpdb->insert($table, array(
+				'post_id' => $post,
+				'meta_key' => "images_{$counter}_image",
+				'meta_value' => $image[0]
+			));
+
+			$wpdb->insert($table, array(
+				'post_id' => $post,
+				'meta_key' => "images_{$counter}_name",
+				'meta_value' => $image[1]
+			));
+
+			$counter++;
+
+		}
+
+	}
+
+	sleep(1);
+	exit;
+
+}
+
 function project_options_import() {
 
 	?>
@@ -446,6 +756,14 @@ function project_options_import() {
 		<div id="icon-options-general" class="icon32"></div>
 	
 		<h2>Importera lägenheter</h2>
+
+		<?php if (isset($_GET['apts'])): ?>
+		<div class="updated notice">
+			<p>
+				Importade <?php echo $_GET['apts']; ?> lägenheter!
+			</p>
+		</div>
+		<?php endif; ?>
 		
 		<p>Här kan du importera lägenheter från en CSV-fil. Den ska vara sparad med UTF-8 som teckenkodning, kommatecken som fältseparator och citationstecken som textangivare. Välj eventuell etapp vid behov. Filen ska innehålla följande fält i ordning:</p>
 		
@@ -859,13 +1177,14 @@ function receive_form_posts() {
 		
 			$apt = array();
 			
-			list($apt['nr'], $apt['vaning']) = explode('/', $row[0]);
-			$apt['rok'] = trim($row[1]);
-			$apt['yta'] = trim($row[2]);
-			$apt['balkong'] = trim($row[3]);
-			$apt['insats'] = preg_replace('/[^\d]/', '', trim($row[4]));
-			$apt['manadsavgift'] = preg_replace('/[^\d]/', '', trim($row[5]));
-			$apt['bokostnad'] = preg_replace('/[^\d]/', '', trim($row[6]));
+			$apt['nr'] = trim($row[0]);
+			$apt['vaning'] = trim($row[1]);
+			$apt['rok'] = trim($row[2]);
+			$apt['yta'] = trim($row[3]);
+			$apt['balkong'] = trim($row[4]);
+			$apt['insats'] = preg_replace('/[^\d]/', '', trim($row[5]));
+			$apt['manadsavgift'] = preg_replace('/[^\d]/', '', trim($row[6]));
+			$apt['bokostnad'] = preg_replace('/[^\d]/', '', trim($row[7]));
 			
 			$apartments[] = $apt;
 		
@@ -1084,7 +1403,10 @@ function options_page() {
 			add_submenu_page( 'hb-project-general', 'Nedräkning', 'Nedräkning', 'manage_options', 'hb-project-countdown', 'project_options_countdown' );
 			add_submenu_page( 'hb-project-general', 'Försäljningslogg', 'Försäljningslogg', 'manage_categories', 'hb-project-saleslog', 'project_options_saleslog' );
 			add_submenu_page( 'hb-project-general', 'Importera lägenheter', 'Importera lägenheter', 'manage_options', 'hb-project-import', 'project_options_import' );
+			add_submenu_page( 'hb-project-general', 'Ladda upp bilder', 'Ladda upp bilder', 'manage_options', 'hb-project-images', 'project_options_images' );
 			add_submenu_page( 'hb-project-general', 'Initiering', 'Initiering', 'manage_options', 'hb-project-init', 'project_options_init' );
+
+			add_submenu_page( 'hb-project-general', 'Beskär bilder', null, 'manage_options', 'hb-project-images-crop', 'project_options_images_crop' );
 		} else {
 			add_menu_page( 'Försäljningslogg', 'Försäljningslogg', 'manage_categories', 'hb-project-general', 'project_options_saleslog' );
 			add_submenu_page( 'hb-project-general', 'Försäljningslogg', 'Försäljningslogg', 'manage_categories', 'hb-project-general', 'project_options_saleslog' );
@@ -1334,14 +1656,128 @@ function custom_apartments_form_tag_handler( $tag ) {
 
 }
 
+function friendly_name($str) {
+
+	$clean = iconv('UTF-8', 'ASCII//TRANSLIT', $str);
+	$clean = preg_replace("/[^a-zA-Z0-9\/_| -]/", '', $clean);
+	$clean = strtolower(trim($clean, '-'));
+	$clean = preg_replace("/[\/_| -]+/", '-', $clean);
+
+	return $clean;
+
+}
+
+if( function_exists('acf_add_local_field_group') ):
+
+	acf_add_local_field_group(array(
+		'key' => 'group_5a79e8ffdf5ed',
+		'title' => 'Lägenhetsbilder',
+		'fields' => array(
+			array(
+				'key' => 'field_5a79e9070fc2b',
+				'label' => 'Bilder',
+				'name' => 'images',
+				'type' => 'repeater',
+				'instructions' => '',
+				'required' => 0,
+				'conditional_logic' => 0,
+				'wrapper' => array(
+					'width' => '',
+					'class' => '',
+					'id' => '',
+				),
+				'collapsed' => '',
+				'min' => 0,
+				'max' => 0,
+				'layout' => 'table',
+				'button_label' => '',
+				'sub_fields' => array(
+					array(
+						'key' => 'field_5a79e9a20fc2c',
+						'label' => 'Bild',
+						'name' => 'image',
+						'type' => 'image',
+						'instructions' => '',
+						'required' => 1,
+						'conditional_logic' => 0,
+						'wrapper' => array(
+							'width' => '',
+							'class' => '',
+							'id' => '',
+						),
+						'return_format' => 'array',
+						'preview_size' => 'thumbnail',
+						'library' => 'all',
+						'min_width' => '',
+						'min_height' => '',
+						'min_size' => '',
+						'max_width' => '',
+						'max_height' => '',
+						'max_size' => '',
+						'mime_types' => '',
+					),
+					array(
+						'key' => 'field_5a79e9c90fc2d',
+						'label' => 'Namn',
+						'name' => 'name',
+						'type' => 'text',
+						'instructions' => '',
+						'required' => 1,
+						'conditional_logic' => 0,
+						'wrapper' => array(
+							'width' => '',
+							'class' => '',
+							'id' => '',
+						),
+						'default_value' => '',
+						'placeholder' => '',
+						'prepend' => '',
+						'append' => '',
+						'maxlength' => '',
+					),
+				),
+			),
+		),
+		'location' => array(
+			array(
+				array(
+					'param' => 'post_type',
+					'operator' => '==',
+					'value' => 'lagenhet',
+				),
+			),
+		),
+		'menu_order' => 0,
+		'position' => 'normal',
+		'style' => 'default',
+		'label_placement' => 'top',
+		'instruction_placement' => 'label',
+		'hide_on_screen' => '',
+		'active' => 1,
+		'description' => '',
+	));
+
+endif;
+
+function add_hb_styles() {
+
+	wp_enqueue_style('hokerum-bygg', get_template_directory_uri() . '/css/hb.css');
+
+}
+
 add_action( 'init', 'build_taxonomies', 0 );
 add_action( 'init', 'receive_form_posts' );
 add_action( 'init', 'register_my_menus' );
 add_action( 'init', 'register_post_types' );
+add_action( 'init', 'add_hb_styles' );
 add_action( 'admin_menu', 'options_page' );
 add_action( 'save_post', 'save_meta_box' );
 add_action( 'admin_post_hb_generate_aptstatus_excel', 'hb_generate_aptstatus_excel' );
 add_action( 'wpcf7_init', 'custom_add_form_tag_apartments' );
+
+add_action( 'wp_ajax_crop_process_image', 'hb_crop_process_image' );
+add_action( 'wp_ajax_connect_apt_images', 'hb_connect_apt_images' );
+add_action( 'admin_post_crop_pdf_images', 'hb_crop_pdf_images' );
 
 
 add_filter( 'wp_title', 'change_wp_title' );
