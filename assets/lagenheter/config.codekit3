@@ -7,7 +7,7 @@
 		"uuidString": "54444C71-0CE3-4F5D-B4F4-D57FDD4B94C5"
 		}
 	],
-"creatorBuild": "26148",
+"creatorBuild": "26261",
 "files": {
 	"\/css": {
 		"ft": 65536,
@@ -206,7 +206,7 @@
 	},
 "projectAttributes": {
 	"creationDate": 533641986,
-	"displayValue": "Hökerum Bygg Lägenheter",
+	"displayValue": "Hökerum Bygg Lägenheter assets",
 	"displayValueWasSetByUser": 1,
 	"iconImageName": "brackets_green"
 	},
@@ -779,6 +779,10 @@
 		"id-match": {
 			"active": 0,
 			"optionString": "'^[a-z]+([A-Z][a-z]+)*$', {'properties': false, 'onlyDeclarations': true}"
+			},
+		"implicit-arrow-linebreak": {
+			"active": 0,
+			"optionString": "'beside'"
 			},
 		"indent": {
 			"active": 0,
