@@ -768,7 +768,8 @@ function project_options_import() {
 		<p>Här kan du importera lägenheter från en CSV-fil. Den ska vara sparad med UTF-8 som teckenkodning, kommatecken som fältseparator och citationstecken som textangivare. Välj eventuell etapp vid behov. Filen ska innehålla följande fält i ordning:</p>
 		
 		<ol>
-			<li>Lägenhet/våning</li>
+			<li>Lägenhet</li>
+			<li>Våning</li>
 			<li>Rum och kök</li>
 			<li>Boyta</li>
 			<li>Balkongyta</li>
