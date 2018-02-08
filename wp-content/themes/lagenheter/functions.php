@@ -760,7 +760,7 @@ function project_options_import() {
 		<?php if (isset($_GET['apts'])): ?>
 		<div class="updated notice">
 			<p>
-				Importade <?php echo $_GET['apts']; ?> lägenheter!
+				Importerade <?php echo $_GET['apts']; ?> lägenheter!
 			</p>
 		</div>
 		<?php endif; ?>
