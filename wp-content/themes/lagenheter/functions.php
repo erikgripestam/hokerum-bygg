@@ -547,6 +547,21 @@ function project_options_images_crop() {
 					<input type="hidden" name="photos-id" value="<?php echo $pdf_id; ?>">
 				</p>
 
+				<p>
+					Lägenhetsinfo börjar på sida:
+					<select class="apt-start-page">
+						<?php for ($i=1; $i<=sizeof($thumbs); $i++): ?>
+						<option><?php echo $i; ?></option>
+						<?php endfor; ?>
+					</select> <br>
+					Börja på lägenhet:
+					<select class="apt-start-apt">
+						<?php foreach ($apartments as $title): ?>
+						<option><?php echo $title; ?></option>
+						<?php endforeach; ?>
+					</select>
+				</p>
+
 				<div class="pdf-conversion-progress-wrapper">
 					<span class="status"></span>
 					<span class="progress"></span>
@@ -591,21 +606,28 @@ function project_options_images_crop() {
 
 								<b>Koppla till lägenhet</b><br>
 								<select class="apt-connection" name="apt-connection[]" multiple size="5">
-									<?php foreach ($apartments as $id => $title): ?>
-										<option value="<?php echo $id; ?>"><?php echo $title; ?></option>
-									<?php endforeach; ?>
+									<?php $counter2=1; foreach ($apartments as $id => $title): ?>
+										<option value="<?php echo $id; ?>"<?php if ($counter==$counter2): ?> selected="selected"<?php endif; ?>><?php echo $title; ?></option>
+									<?php $counter2++; endforeach; ?>
 								</select>
 
 							</p>
 
 							<p>
-								<button class="copy-settings-to-all button-secondary">Kopiera beskärning till samtliga sidor</button>
+								<button class="copy-settings-to-all button-secondary">Kopiera till alla</button>
+								<button class="copy-settings-to-rest button-secondary">Kopiera till efterföljande</button>
 							</p>
 
 							<input class="photo-settings" type="hidden" name="photos[<?php echo $t; ?>]" value="">
 						</div>
 						<?php $counter++; endforeach; ?>
 				</div>
+
+				<br>
+
+				<p>
+					<input class="button-primary" type="submit" value="Påbörja bearbetning">
+				</p>
 
 			</form>
 

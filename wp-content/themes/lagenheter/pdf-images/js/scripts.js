@@ -127,7 +127,8 @@
 		var photos,
 			settings,
 			pictureType,
-			submitBtn;
+			submitBtn,
+			startApt;
 
 		var progressWrapper,
 			progressStatus,
@@ -143,6 +144,7 @@
 		function init() {
 
 			// Vars
+			startApt = 0;
 			photos = container.find('.photo');
 			settings = container.find('.crop-setting');
 			pictureType = container.find('.picture-type');
@@ -154,7 +156,10 @@
 			// Events
 			settings.on('change', selectSetting);
 			pictureType.on('change', setPictureType);
+			container.on('change', '.apt-start-page', changeStartPage);
+			container.on('change', '.apt-start-apt', changeStartApt);
 			container.on('click', '.copy-settings-to-all', copySettingsToAll);
+			container.on('click', '.copy-settings-to-rest', copySettingsToRest);
 			container.on('submit', 'form', startProcessing);
 
 			photos.each(function(index) {
@@ -175,6 +180,41 @@
 				});
 
 			});
+
+		}
+
+		function changeStartPage() {
+
+			var index = $('.apt-start-page')[0].selectedIndex;
+			var counter = startApt;
+
+			if (index > 0) {
+
+				photos.slice(0, index).each(function() {
+
+					var connection = $(this).parent().find('.apt-connection')[0];
+
+					connection.selectedIndex = -1;
+
+				});
+
+			}
+
+			photos.slice(index).each(function() {
+
+				var connection = $(this).parent().find('.apt-connection')[0];
+
+				connection.selectedIndex = counter++;
+
+			});
+
+		}
+
+		function changeStartApt() {
+
+			startApt = this.selectedIndex;
+
+			changeStartPage();
 
 		}
 
@@ -273,6 +313,9 @@
 
 			e.preventDefault();
 
+			if (!confirm('Vill du verkligen kopiera till samtliga?'))
+				return false;
+
 			var photo = $(this).closest('.photo-wrapper').find('.photo');
 			var values = {};
 
@@ -284,6 +327,37 @@
 			values.photoHeight = photo.CropSelectJs('getImageHeight');
 
 			photos.not(photo).each(function() {
+
+				var temp_photo = $(this);
+				var input = temp_photo.parent().find('.photo-settings');
+
+				temp_photo.CropSelectJs('setSelectionBoxWidth', values.width);
+				temp_photo.CropSelectJs('setSelectionBoxHeight', values.height);
+				temp_photo.CropSelectJs('setSelectionBoxX', values.x);
+				temp_photo.CropSelectJs('setSelectionBoxY', values.y);
+
+				input.val(JSON.stringify(values));
+
+			});
+
+		}
+
+		function copySettingsToRest(e) {
+
+			e.preventDefault();
+
+			var wrapper = $(this).closest('.photo-wrapper');
+			var photo = wrapper.find('.photo');
+			var values = {};
+
+			values.x = photo.CropSelectJs('getSelectionBoxX');
+			values.y = photo.CropSelectJs('getSelectionBoxY');
+			values.width = photo.CropSelectJs('getSelectionBoxWidth');
+			values.height = photo.CropSelectJs('getSelectionBoxHeight');
+			values.photoWidth = photo.CropSelectJs('getImageWidth');
+			values.photoHeight = photo.CropSelectJs('getImageHeight');
+
+			photos.slice(wrapper.index()).each(function() {
 
 				var temp_photo = $(this);
 				var input = temp_photo.parent().find('.photo-settings');
