@@ -9,7 +9,7 @@ if (isset($_GET['sid'])) {
 	return false;
 }
 
-global $wpdb;
+global $wpdb, $post;
 
 $stages = intval(get_option('factbox-stages'));
 if (!$stages) {
@@ -98,21 +98,28 @@ while ($apts->have_posts()) {
 	else
 		$stagesInfo[$stage]['occupied']++;
 	
-	// Figure out if they belong to any planning image category
-	$cat = wp_get_post_terms($post->ID, 'planlosning');
-	
-	if (sizeof($cat) > 0) {
-		$planningCats[$roomCount]['catInfo'][$cat[0]->term_id]['desc'] = $cat[0]->description;
-		$planningCats[$roomCount]['aptInfo'][$cat[0]->term_id][] = array(
-			'name' => get_the_title(),
-			'floor' => get_post_meta($post->ID, 'apartment-floor', true),
-			'size' => get_post_meta($post->ID, 'apartment-size', true),
-			'deposit' => get_post_meta($post->ID, 'apartment-deposit', true),
-			'fee' => get_post_meta($post->ID, 'apartment-fee', true),
-			'house' => get_post_meta($post->ID, 'apartment-house', true),
-			'status' => $status,
-			'plan' => $cat[0]->term_id
-		);
+	if (have_rows('images')) {
+		$images = get_field('images');
+
+		foreach ($images as $image) {
+
+			if ($image['name'] == 'Planlösning') {
+
+				$planningCats[$roomCount]['apts'][$post->ID][] = array(
+					'name' => get_the_title(),
+					'floor' => get_post_meta($post->ID, 'apartment-floor', true),
+					'size' => get_post_meta($post->ID, 'apartment-size', true),
+					'deposit' => get_post_meta($post->ID, 'apartment-deposit', true),
+					'fee' => get_post_meta($post->ID, 'apartment-fee', true),
+					'house' => get_post_meta($post->ID, 'apartment-house', true),
+					'status' => $status,
+					'image' => $image['image']['url'],
+					'link' => get_permalink()
+				);
+
+			}
+
+		}
 	}
 
 }
@@ -120,28 +127,7 @@ while ($apts->have_posts()) {
 // Fix data in each apartment room size category
 foreach ($planningCats as &$roomCountCat) {
 	
-	foreach ($roomCountCat['catInfo'] as &$cat) {
-	 
-		$aptInfo = explode("\n", $cat['desc']);
-		foreach ($aptInfo as &$info)
-		    $info = explode(': ', $info);
-		unset($info);
-		
-		$tmpInfo = array();
-		foreach ($aptInfo as $info)
-		    $tmpInfo[$info[0]] = $info[1];
-		    
-		if (!isset($tmpInfo['Planlösning']))
-			$tmpInfo['Planlösning'] = $tmpInfo['Planlösning alt 1'];
-		    
-		$aptInfo = $tmpInfo;
-		
-		$cat['desc'] = $aptInfo;
-	 
-	}
-	unset($cat);
-	
-	foreach ($roomCountCat['aptInfo'] as $plan => $apartments) {
+	foreach ($roomCountCat['apts'] as $plan => $apartments) {
 
 		$catMaxMin = array(
 			'floorMin' => 9999999999,
@@ -300,7 +286,7 @@ get_header(); ?>
 			
 			<section class="apartment-group<?php if ($counter%2 == 0): ?> right<?php endif; ?>" data-url="<?php bloginfo('wpurl'); ?>/lagenheter/?sid=<?php echo $rooms; ?>">
 			
-				<a href="<?php bloginfo('wpurl'); ?>/?sid=<?php echo $rooms; ?>"><h3>Alla <?php echo $rooms; ?>:or</h3></a>
+				<h3>Alla <?php echo $rooms; ?>:or</h3>
 				
 				<section class="images">
 					
@@ -308,10 +294,10 @@ get_header(); ?>
 					
 						<div class="swiper-wrapper">
 						
-							<?php foreach ($aptInfo['catInfo'] as $cat): ?>
+							<?php foreach ($aptInfo['apts'] as $apt): ?>
 							<div class="swiper-slide layout-slide">
-								<a href="<?php bloginfo('wpurl'); ?>/lagenheter/?sid=<?php echo $rooms; ?>">
-								<img src="/assets/projektsite/images/thumb.php?src=<?php echo getRealImagePath($cat['desc']['Planlösning']); ?>&w=360&h=250&zc=2" alt="Planlösning" />
+								<a href="<?php echo $apt[0]['link']; ?>">
+								<img src="/assets/projektsite/images/thumb.php?src=<?php echo getRealImagePath($apt[0]['image']); ?>&w=360&h=250&zc=2" alt="Planlösning" />
 								</a>
 							</div>
 							<?php endforeach; ?>
@@ -324,7 +310,7 @@ get_header(); ?>
 				
 				<section class="info">
 				
-					<?php foreach (array_keys($aptInfo['aptInfo']) as $plan): ?>
+					<?php foreach (array_keys($aptInfo['maxMin']) as $plan): ?>
 				
 					<div class="plan plan-<?php echo $plan; ?>">
 				
@@ -333,8 +319,7 @@ get_header(); ?>
 							<strong>Finns i följande hus: </strong><?php echo implode(', ', array_unique($aptInfo['maxMin'][$plan]['houseTotal'])); ?> <br />
 							<strong>Våning: </strong><?php echo implode(', ', array_unique($aptInfo['maxMin'][$plan]['floorTotal'])); ?> <br />
 							<strong>Storlek: </strong><?php if ($aptInfo['maxMin'][$plan]['sizeMin'] != $aptInfo['maxMin'][$plan]['sizeMax']): ?> <?php echo $aptInfo['maxMin'][$plan]['sizeMin']; ?> - <?php echo $aptInfo['maxMin'][$plan]['sizeMax']; ?> <?php else: ?> <?php echo $aptInfo['maxMin'][$plan]['sizeMin']; ?> <?php endif; ?> m<sup>2</sup> <br />
-							<strong>Mån.avgift: </strong><?php if ($aptInfo['maxMin'][$plan]['feeMin'] != $aptInfo['maxMin'][$plan]['feeMax']): ?> <?php echo number_format(intval($aptInfo['maxMin'][$plan]['feeMin']), 0, ',', ' '); ?> - <?php echo number_format(intval($aptInfo['maxMin'][$plan]['feeMax']), 0, ',', ' '); ?> <?php else: ?> <?php echo number_format(intval($aptInfo['maxMin'][$plan]['feeMin']), 0, ',', ' '); ?> <?php endif; ?> kr <br />
-							<strong>Lediga lägenheter: </strong><?php echo $aptInfo['maxMin'][$plan]['aptFreeCount']; ?> av <?php echo sizeof($aptInfo['aptInfo'][$plan]); ?>
+							<strong>Mån.avgift: </strong><?php if ($aptInfo['maxMin'][$plan]['feeMin'] != $aptInfo['maxMin'][$plan]['feeMax']): ?> <?php echo number_format(intval($aptInfo['maxMin'][$plan]['feeMin']), 0, ',', ' '); ?> - <?php echo number_format(intval($aptInfo['maxMin'][$plan]['feeMax']), 0, ',', ' '); ?> <?php else: ?> <?php echo number_format(intval($aptInfo['maxMin'][$plan]['feeMin']), 0, ',', ' '); ?> <?php endif; ?> kr
 	 					</p>
 	 					
 					</div>
