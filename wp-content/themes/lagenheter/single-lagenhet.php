@@ -100,7 +100,7 @@ get_header(); the_post(); ?>
 							<?php if ($key != 'Beskrivning'): ?>
 
 							<div class="image">
-								<a href="<?php echo getRealImagePath($info); ?>" target="_blank" rel="shadowbox[apartment]">
+								<a href="<?php echo getRealImagePath($info); ?>" target="_blank">
 									<img src="/assets/projektsite/images/thumb.php?src=<?php echo getRealImagePath($info); ?>&w=688&h=400&zc=2" alt="<?php echo $key; ?>" data-name="<?php echo $key; ?>" />
 								</a>
 							</div>
@@ -114,7 +114,7 @@ get_header(); the_post(); ?>
 							<?php foreach ($images['Bildgalleri'] as $img): ?>
 
 							<div class="image">
-								<a href="<?php echo getRealImagePath($img['guid']); ?>" target="_blank" rel="shadowbox[apartment]">
+								<a href="<?php echo getRealImagePath($img['guid']); ?>" target="_blank">
 									<img src="/assets/projektsite/images/thumb.php?src=<?php echo getRealImagePath($img['guid']); ?>&w=688&h=400&zc=2" alt="<?php echo $img['desc']; ?>" data-name="<?php echo $img['desc']; ?>" />
 								</a>
 							</div>
@@ -125,9 +125,9 @@ get_header(); the_post(); ?>
 					<?php else: ?>
 						<?php foreach ($images as $image): ?>
 
-						<div class="image">
-							<a href="<?php echo $image['image']['url']; ?>" class="href" target="_blank" rel="shadowbox[apartment]">
-								<img src="/assets/projektsite/images/thumb.php?src=<?php echo getRealImagePath($image['image']['url']); ?>&w=688&h=400&zc=2" alt="<?php echo $image['name']; ?>" data-name="<?php echo $image['name']; ?>">
+						<div class="image" data-src="<?php echo $image['image']['url']; ?>">
+							<a href="<?php echo $image['image']['url']; ?>" class="href" target="_blank">
+								<img src="/assets/projektsite/images/thumb.php?src=<?php echo getRealImagePath($image['image']['url']); ?>&w=1200&h=698&zc=2" alt="<?php echo $image['name']; ?>" data-name="<?php echo $image['name']; ?>">
 							</a>
 						</div>
 
