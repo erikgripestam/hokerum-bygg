@@ -1599,7 +1599,7 @@ function hb_after_countdown() {
 
 	// Get necessary data
 	$existingImages = getUserImages();
-	$imagePrefix = "/assets/projektsite/images/thumb.php?src=/wp-content/blogs.dir/" . $wpdb->blogid . "/user/";
+	$imagePrefix = "/assets/lagenheter/images/thumb.php?src=/wp-content/blogs.dir/" . $wpdb->blogid . "/user/";
 
 	// Ajax response object
 	$response = new stdClass();

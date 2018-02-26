@@ -297,7 +297,7 @@ get_header(); ?>
 							<?php foreach ($aptInfo['apts'] as $apt): ?>
 							<div class="swiper-slide layout-slide">
 								<a href="<?php echo $apt[0]['link']; ?>">
-								<img src="/assets/projektsite/images/thumb.php?src=<?php echo getRealImagePath($apt[0]['image']); ?>&w=360&h=250&zc=2" alt="Planlösning" />
+								<img src="/assets/lagenheter/images/thumb.php?src=<?php echo getRealImagePath($apt[0]['image']); ?>&w=360&h=250&zc=2" alt="Planlösning" />
 								</a>
 							</div>
 							<?php endforeach; ?>

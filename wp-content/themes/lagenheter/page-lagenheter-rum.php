@@ -117,7 +117,7 @@ get_header(); ?>
 				</h3>
 			
 				<header>
-					<img src="/assets/projektsite/images/thumb.php?src=<?php echo getRealImagePath($apts['planinfo']['Planlösning']); ?>&w=270&h=200&zc=2" alt="Planlösning <?php bloginfo('name'); ?>" />
+					<img src="/assets/lagenheter/images/thumb.php?src=<?php echo getRealImagePath($apts['planinfo']['Planlösning']); ?>&w=270&h=200&zc=2" alt="Planlösning <?php bloginfo('name'); ?>" />
 				</header>
 				
 				<table cellpadding="0" cellspacing="0">
