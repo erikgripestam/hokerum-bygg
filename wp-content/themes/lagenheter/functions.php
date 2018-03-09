@@ -731,19 +731,44 @@ function hb_connect_apt_images() {
 
 	foreach ($images as $post => $image_group) {
 
-		$wpdb->insert($table, array(
-			'post_id' => $post,
-			'meta_key' => 'images',
-			'meta_value' => sizeof($images[$post])
-		));
+		$sql = "SELECT meta_value
+				FROM $table
+				WHERE post_id = {$post} AND meta_key = 'images'";
+		$imageCount = $wpdb->get_var($sql);
 
-		$wpdb->insert($table, array(
-			'post_id' => $post,
-			'meta_key' => '_images',
-			'meta_value' => 'field_5a79e9070fc2b'
-		));
+		if ($imageCount) {
 
-		$counter=0;
+			$wpdb->update($table,
+				array(
+					'meta_value' => (intval($imageCount)+sizeof($images[$post]))
+				),
+				array(
+					'post_id' => $post,
+					'meta_key' => 'images'
+				),
+				array(
+					'%d',
+					'%s'
+				)
+			);
+
+		} else {
+
+			$wpdb->insert($table, array(
+				'post_id' => $post,
+				'meta_key' => 'images',
+				'meta_value' => sizeof($images[$post])
+			));
+
+			$wpdb->insert($table, array(
+				'post_id' => $post,
+				'meta_key' => '_images',
+				'meta_value' => 'field_5a79e9070fc2b'
+			));
+
+		}
+
+		$counter = ($imageCount) ? intval($imageCount) : 0;
 		foreach ($image_group as $image) {
 
 			$wpdb->insert($table, array(
