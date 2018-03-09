@@ -158,9 +158,11 @@
 			pictureType.on('change', setPictureType);
 			container.on('change', '.apt-start-page', changeStartPage);
 			container.on('change', '.apt-start-apt', changeStartApt);
+			container.parent().on('change', '.apt-default-image', changeDefaultImageType);
 			container.on('click', '.copy-settings-to-all', copySettingsToAll);
 			container.on('click', '.copy-settings-to-rest', copySettingsToRest);
 			container.on('submit', 'form', startProcessing);
+			window.onbeforeunload = function() { return 'Har du redigerat färdigt dina bilder?'; }
 
 			photos.each(function(index) {
 
@@ -183,16 +185,27 @@
 
 		}
 
+		function changeDefaultImageType() {
+
+			for (var i=0; i<pictureType.length; i++) {
+
+				pictureType[i].selectedIndex = this.selectedIndex;
+
+			}
+
+		}
+
 		function changeStartPage() {
 
 			var index = $('.apt-start-page')[0].selectedIndex;
+			var photoWrappers = $('.photo-wrapper').not('.disabled');
 			var counter = startApt;
 
 			if (index > 0) {
 
-				photos.slice(0, index).each(function() {
+				photoWrappers.slice(0, index).each(function() {
 
-					var connection = $(this).parent().find('.apt-connection')[0];
+					var connection = $(this).find('.apt-connection')[0];
 
 					connection.selectedIndex = -1;
 
@@ -200,9 +213,9 @@
 
 			}
 
-			photos.slice(index).each(function() {
+			photoWrappers.slice(index).each(function() {
 
-				var connection = $(this).parent().find('.apt-connection')[0];
+				var connection = $(this).find('.apt-connection')[0];
 
 				connection.selectedIndex = counter++;
 
@@ -290,7 +303,7 @@
 				progressWrapper.addClass('complete');
 				submitBtn.removeAttr('disabled');
 
-				progressStatus.html('Klart!');
+				progressStatus.html('Klart! <a href="upload.php">Du hittar alla dina bilder i mediabiblioteket.</a>');
 
 			}, 'json');
 
@@ -404,6 +417,8 @@
 
 				photoWrapper.addClass('disabled');
 				input_fields.attr('disabled', 'disabled');
+
+				changeStartPage();
 
 				return;
 

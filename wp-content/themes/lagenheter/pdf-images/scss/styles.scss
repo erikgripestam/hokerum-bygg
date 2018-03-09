@@ -8,6 +8,10 @@
 	}
 }
 
+.setting-select {
+	margin-bottom: .5em;
+}
+
 .pdf-conversion-progress-wrapper {
 
 	background: #828282;
@@ -29,7 +33,7 @@
 		a:hover {
 			color: #fff;
 			font-weight: bold;
-			text-decoration: none;
+			text-decoration: underline;
 		}
 	}
 

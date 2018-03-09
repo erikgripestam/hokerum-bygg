@@ -504,8 +504,8 @@ function project_options_images_crop() {
 
 	global $post;
 
-	wp_enqueue_style( 'hb-pdf-images', get_template_directory_uri() . '/pdf-images/css/styles.css', null, '1.0' );
-	wp_enqueue_script( 'hb-pdf-images', get_template_directory_uri() . '/pdf-images/js/scripts.min.js', null, '1.0' );
+	wp_enqueue_style( 'hb-pdf-images', get_template_directory_uri() . '/pdf-images/css/styles.css', null, '1.1' );
+	wp_enqueue_script( 'hb-pdf-images', get_template_directory_uri() . '/pdf-images/js/scripts.min.js', null, '1.1' );
 
 	$blog_id = get_current_blog_id();
 
@@ -531,6 +531,12 @@ function project_options_images_crop() {
 		$apartments[$post->ID] = get_the_title();
 	}
 
+	$imageTypes = array(
+		'Planlösning' => 'Planlösning',
+		'3D-planlösning' => '3D-planlösning',
+		'Läget' => 'Läget'
+	);
+
 	?>
 	<div class="wrap pdf-images crop">
 
@@ -538,36 +544,32 @@ function project_options_images_crop() {
 
 		<h2>Behandla och associera dina bilder</h2>
 
+		<p>
+			Lägenhetsinfo börjar på sida:
+			<select class="setting-select apt-start-page">
+				<?php for ($i=1; $i<=sizeof($thumbs); $i++): ?>
+					<option><?php echo $i; ?></option>
+				<?php endfor; ?>
+			</select> <br>
+			Börja på lägenhet:
+			<select class="setting-select apt-start-apt">
+				<?php foreach ($apartments as $title): ?>
+					<option><?php echo $title; ?></option>
+				<?php endforeach; ?>
+			</select> <br>
+			Standardtyp av bild:
+			<select class="setting-select apt-default-image">
+				<?php foreach ($imageTypes as $value => $desc): ?>
+					<option value="<?php echo $value; ?>"><?php echo $desc; ?></option>
+				<?php endforeach; ?>
+			</select>
+		</p>
+
+		<br>
+
 		<div class="photos-to-crop" data-pdf-id="<?php echo $pdf_id; ?>">
 
 			<form action="admin-post.php" method="post">
-				<p>
-					<input class="button-primary" type="submit" value="Påbörja bearbetning">
-					<input type="hidden" name="action" value="crop_pdf_images">
-					<input type="hidden" name="photos-id" value="<?php echo $pdf_id; ?>">
-				</p>
-
-				<p>
-					Lägenhetsinfo börjar på sida:
-					<select class="apt-start-page">
-						<?php for ($i=1; $i<=sizeof($thumbs); $i++): ?>
-						<option><?php echo $i; ?></option>
-						<?php endfor; ?>
-					</select> <br>
-					Börja på lägenhet:
-					<select class="apt-start-apt">
-						<?php foreach ($apartments as $title): ?>
-						<option><?php echo $title; ?></option>
-						<?php endforeach; ?>
-					</select>
-				</p>
-
-				<div class="pdf-conversion-progress-wrapper">
-					<span class="status"></span>
-					<span class="progress"></span>
-				</div>
-
-				<br>
 
 				<div class="photos">
 					<?php $counter=1; foreach ($thumbs as $t): ?>
@@ -627,7 +629,16 @@ function project_options_images_crop() {
 
 				<p>
 					<input class="button-primary" type="submit" value="Påbörja bearbetning">
+					<input type="hidden" name="action" value="crop_pdf_images">
+					<input type="hidden" name="photos-id" value="<?php echo $pdf_id; ?>">
 				</p>
+
+				<br>
+
+				<div class="pdf-conversion-progress-wrapper">
+					<span class="status"></span>
+					<span class="progress"></span>
+				</div>
 
 			</form>
 
