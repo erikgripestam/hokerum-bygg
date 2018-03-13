@@ -544,30 +544,30 @@ function project_options_images_crop() {
 
 		<h2>Behandla och associera dina bilder</h2>
 
-		<p>
-			Lägenhetsinfo börjar på sida:
-			<select class="setting-select apt-start-page">
-				<?php for ($i=1; $i<=sizeof($thumbs); $i++): ?>
-					<option><?php echo $i; ?></option>
-				<?php endfor; ?>
-			</select> <br>
-			Börja på lägenhet:
-			<select class="setting-select apt-start-apt">
-				<?php foreach ($apartments as $title): ?>
-					<option><?php echo $title; ?></option>
-				<?php endforeach; ?>
-			</select> <br>
-			Standardtyp av bild:
-			<select class="setting-select apt-default-image">
-				<?php foreach ($imageTypes as $value => $desc): ?>
-					<option value="<?php echo $value; ?>"><?php echo $desc; ?></option>
-				<?php endforeach; ?>
-			</select>
-		</p>
-
-		<br>
-
 		<div class="photos-to-crop" data-pdf-id="<?php echo $pdf_id; ?>">
+
+			<p>
+				Lägenhetsinfo börjar på sida:
+				<select class="setting-select apt-start-page">
+					<?php for ($i=1; $i<=sizeof($thumbs); $i++): ?>
+						<option><?php echo $i; ?></option>
+					<?php endfor; ?>
+				</select> <br>
+				Börja på lägenhet:
+				<select class="setting-select apt-start-apt">
+					<?php foreach ($apartments as $title): ?>
+						<option><?php echo $title; ?></option>
+					<?php endforeach; ?>
+				</select> <br>
+				Standardtyp av bild:
+				<select class="setting-select apt-default-image">
+					<?php foreach ($imageTypes as $value => $desc): ?>
+						<option value="<?php echo $value; ?>"><?php echo $desc; ?></option>
+					<?php endforeach; ?>
+				</select>
+			</p>
+
+			<br>
 
 			<form action="admin-post.php" method="post">
 
