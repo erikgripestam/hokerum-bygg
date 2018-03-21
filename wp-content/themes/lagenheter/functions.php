@@ -52,7 +52,7 @@ function apartment_box_html() {
 	$meta[] = get_post_meta($post->ID, 'apartment-other', true);
 	$meta[] = get_post_meta($post->ID, 'apartment-house', true);
 	$meta[] = get_post_meta($post->ID, 'apartment-stage', true);
-	$meta[] = get_post_meta($post->ID, 'apartment-livingfee', true);
+	//$meta[] = get_post_meta($post->ID, 'apartment-livingfee', true);
 	
 	wp_nonce_field( 'apartment-info', 'apartment_wpnonce', false, true );
 
@@ -120,11 +120,13 @@ function apartment_box_html() {
 		    <label for="apartment-fee">Månadsavgift</label>  
 		    <input type="text" name="apartment-fee" id="apartment-fee" value="<?php echo $meta[5]; ?>" />
 		</div>
-		
+
+        <!--
 		<div class="form-field">  
 		    <label for="apartment-livingfee">Bokostnad</label>  
 		    <input type="text" name="apartment-livingfee" id="apartment-livingfee" value="<?php echo $meta[10]; ?>" />
 		</div>
+		-->
 		
 		<div class="form-field">  
 		    <label for="apartment-balcony">Balkong</label>  
@@ -826,18 +828,18 @@ function project_options_import() {
 		<p>Här kan du importera lägenheter från en CSV-fil. Den ska vara sparad med UTF-8 som teckenkodning, kommatecken som fältseparator och citationstecken som textangivare. Välj eventuell etapp vid behov. Filen ska innehålla följande fält i ordning:</p>
 		
 		<ol>
-			<li>Lägenhet</li>
-			<li>Våning</li>
+			<li>Lägenhetsnr/Namn</li>
+            <li>Våning</li>
+            <li>Hus</li>
 			<li>Rum och kök</li>
 			<li>Boyta</li>
 			<li>Balkongyta</li>
 			<li>Insats</li>
 			<li>Månadsavgift</li>
-			<li>Bokostnad</li>
 		</ol>
 		
 		<p>
-			Exempelfil hittar du här: <a href="http://admin.hokerumbygg.se/prislista.csv">prislista.csv</a>
+            Exempelfil hittar du här: <a href="http://admin.hokerumbygg.se/prislista.xls">Excel</a> | <a href="http://admin.hokerumbygg.se/prislista.csv">CSV</a>
 		</p>
 		
 		<form action="<?php echo $_SERVER['REQUEST_URI']; ?>" method="post" enctype="multipart/form-data">
@@ -1237,13 +1239,13 @@ function receive_form_posts() {
 			$apt = array();
 			
 			$apt['nr'] = trim($row[0]);
-			$apt['vaning'] = trim($row[1]);
-			$apt['rok'] = trim($row[2]);
-			$apt['yta'] = trim($row[3]);
-			$apt['balkong'] = trim($row[4]);
-			$apt['insats'] = preg_replace('/[^\d]/', '', trim($row[5]));
-			$apt['manadsavgift'] = preg_replace('/[^\d]/', '', trim($row[6]));
-			$apt['bokostnad'] = preg_replace('/[^\d]/', '', trim($row[7]));
+            $apt['vaning'] = trim($row[1]);
+            $apt['hus'] = trim($row[2]);
+			$apt['rok'] = trim($row[3]);
+			$apt['yta'] = trim($row[4]);
+			$apt['balkong'] = trim($row[5]);
+			$apt['insats'] = preg_replace('/[^\d]/', '', trim($row[6]));
+			$apt['manadsavgift'] = preg_replace('/[^\d]/', '', trim($row[7]));
 			
 			$apartments[] = $apt;
 		
@@ -1272,10 +1274,14 @@ VALUES
 			$sql = "INSERT INTO wp_{$wpdb->blogid}_postmeta (post_id, meta_key, meta_value)
 								VALUES ({$id}, 'apartment-status', 'Ledig')";
 			$wpdb->query($sql);
-			
-			$sql = "INSERT INTO wp_{$wpdb->blogid}_postmeta (post_id, meta_key, meta_value)
+
+            $sql = "INSERT INTO wp_{$wpdb->blogid}_postmeta (post_id, meta_key, meta_value)
 								VALUES ({$id}, 'apartment-floor', '{$apt['vaning']}')";
-			$wpdb->query($sql);
+            $wpdb->query($sql);
+
+            $sql = "INSERT INTO wp_{$wpdb->blogid}_postmeta (post_id, meta_key, meta_value)
+								VALUES ({$id}, 'apartment-house', '{$apt['hus']}')";
+            $wpdb->query($sql);
 			
 			$sql = "INSERT INTO wp_{$wpdb->blogid}_postmeta (post_id, meta_key, meta_value)
 								VALUES ({$id}, 'apartment-rooms', '{$apt['rok']}')";
