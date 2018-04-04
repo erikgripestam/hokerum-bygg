@@ -8,7 +8,7 @@ $pdf_file = glob($path . '/*.pdf')[0];
 $filename = 'page-' . str_pad($page, 3, '0', STR_PAD_LEFT) . '.png';
 
 chdir($path);
-exec('gs -dNOPAUSE -dBATCH -dUseArtBox -sDEVICE=png16m -sPageList='.$page.' -r300 -dTextAlphaBits=4 -dGraphicsAlphaBits=4 -sOutputFile="'.$filename.'" ' . $pdf_file);
+exec('gs -dNOPAUSE -dBATCH -dUseArtBox -sDEVICE=png16m -dFirstPage='.$page.' -dLastPage='.$page.' -r300 -dTextAlphaBits=4 -dGraphicsAlphaBits=4 -sOutputFile="'.$filename.'" ' . $pdf_file);
 
 chdir($path . '/thumbs');
-exec('gs -dNOPAUSE -dBATCH -dUseArtBox -sDEVICE=png16m -sPageList='.$page.' -r50 -sOutputFile="'.$filename.'" ' . $pdf_file);
+exec('gs -dNOPAUSE -dBATCH -dUseArtBox -sDEVICE=png16m -dFirstPage='.$page.' -dLastPage='.$page.' -r50 -sOutputFile="'.$filename.'" ' . $pdf_file);
