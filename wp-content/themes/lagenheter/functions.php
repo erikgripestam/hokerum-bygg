@@ -756,6 +756,10 @@ function hb_connect_apt_images() {
 
 		} else {
 
+		    $sql = "DELETE FROM $table
+		            WHERE post_id = {$post} AND (meta_key LIKE 'images%' OR meta_key LIKE '_images%')";
+		    $wpdb->query($sql);
+
 			$wpdb->insert($table, array(
 				'post_id' => $post,
 				'meta_key' => 'images',
