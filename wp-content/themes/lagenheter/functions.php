@@ -52,7 +52,7 @@ function apartment_box_html() {
 	$meta[] = get_post_meta($post->ID, 'apartment-other', true);
 	$meta[] = get_post_meta($post->ID, 'apartment-house', true);
 	$meta[] = get_post_meta($post->ID, 'apartment-stage', true);
-	//$meta[] = get_post_meta($post->ID, 'apartment-livingfee', true);
+	$meta[] = get_post_meta($post->ID, 'apartment-deposit-sale', true);
 	
 	wp_nonce_field( 'apartment-info', 'apartment_wpnonce', false, true );
 
@@ -110,23 +110,21 @@ function apartment_box_html() {
 		    <label for="apartment-size">Storlek</label>  
 		    <input type="text" name="apartment-size" id="apartment-size" value="<?php echo $meta[3]; ?>" />
 		</div>
-		
-		<div class="form-field">  
-		    <label for="apartment-deposit">Insats</label>  
-		    <input type="text" name="apartment-deposit" id="apartment-deposit" value="<?php echo $meta[4]; ?>" />
+
+		<div class="form-field">
+			<label for="apartment-deposit">Insats</label>
+			<input type="text" name="apartment-deposit" id="apartment-deposit" value="<?php echo $meta[4]; ?>" />
+		</div>
+
+		<div class="form-field">
+			<label for="apartment-deposit-sale">Rabatterad insats</label>
+			<input type="text" name="apartment-deposit-sale" id="apartment-deposit-sale" value="<?php echo $meta[10]; ?>" />
 		</div>
 		
 		<div class="form-field">  
 		    <label for="apartment-fee">Månadsavgift</label>  
 		    <input type="text" name="apartment-fee" id="apartment-fee" value="<?php echo $meta[5]; ?>" />
 		</div>
-
-        <!--
-		<div class="form-field">  
-		    <label for="apartment-livingfee">Bokostnad</label>  
-		    <input type="text" name="apartment-livingfee" id="apartment-livingfee" value="<?php echo $meta[10]; ?>" />
-		</div>
-		-->
 		
 		<div class="form-field">  
 		    <label for="apartment-balcony">Balkong</label>  
@@ -1540,12 +1538,6 @@ function getImageModTime($filename) {
 
 }
 
-function build_taxonomies() {
-
-	register_taxonomy( 'planlosning', array('lagenhet'), array( 'hierarchical' => true, 'label' => 'Planlösning', 'query_var' => true, 'rewrite' => array('slug' => 'planlosning') ) );
-
-}
-
 function getPostImages($postID) {
 
 	$images = array();
@@ -1834,7 +1826,6 @@ function add_hb_styles() {
 
 }
 
-add_action( 'init', 'build_taxonomies', 0 );
 add_action( 'init', 'receive_form_posts' );
 add_action( 'init', 'register_my_menus' );
 add_action( 'init', 'register_post_types' );
