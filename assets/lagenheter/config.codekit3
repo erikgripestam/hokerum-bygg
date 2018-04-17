@@ -7,12 +7,43 @@
 		"uuidString": "54444C71-0CE3-4F5D-B4F4-D57FDD4B94C5"
 		}
 	],
-"creatorBuild": "26261",
+"creatorBuild": "26330",
 "files": {
 	"\/css": {
 		"ft": 65536,
 		"oA": 1,
 		"oAP": "\/build\/css",
+		"oF": 0
+		},
+	"\/fonts\/lg.eot": {
+		"cB": 0,
+		"ft": 8192,
+		"oA": 0,
+		"oAP": "\/fonts\/lg.eot",
+		"oF": 0
+		},
+	"\/fonts\/lg.svg": {
+		"ft": 2097152,
+		"miP": 0,
+		"oA": 2,
+		"oAP": "\/fonts\/lg.svg",
+		"oF": 0,
+		"opt": 0,
+		"plM": 3758088159,
+		"prP": 0
+		},
+	"\/fonts\/lg.ttf": {
+		"cB": 0,
+		"ft": 8192,
+		"oA": 0,
+		"oAP": "\/fonts\/lg.ttf",
+		"oF": 0
+		},
+	"\/fonts\/lg.woff": {
+		"cB": 0,
+		"ft": 8192,
+		"oA": 0,
+		"oAP": "\/fonts\/lg.woff",
 		"oF": 0
 		},
 	"\/images\/cache": {
@@ -59,6 +90,47 @@
 		"iS": 2831,
 		"oA": 0,
 		"oAP": "\/images\/icons\/sort-desc.png",
+		"oF": 0,
+		"oIPL": 0,
+		"opt": 0,
+		"oT": 1,
+		"q": 100
+		},
+	"\/images\/lg\/loading.gif": {
+		"ft": 4194304,
+		"iS": 4178,
+		"oA": 0,
+		"oAP": "\/images\/lg\/loading.gif",
+		"oF": 0,
+		"opt": 0
+		},
+	"\/images\/lg\/video-play.png": {
+		"ft": 32768,
+		"iS": 4526,
+		"oA": 0,
+		"oAP": "\/images\/lg\/video-play.png",
+		"oF": 0,
+		"oIPL": 0,
+		"opt": 0,
+		"oT": 1,
+		"q": 100
+		},
+	"\/images\/lg\/vimeo-play.png": {
+		"ft": 32768,
+		"iS": 5428,
+		"oA": 0,
+		"oAP": "\/images\/lg\/vimeo-play.png",
+		"oF": 0,
+		"oIPL": 0,
+		"opt": 0,
+		"oT": 1,
+		"q": 100
+		},
+	"\/images\/lg\/youtube-play.png": {
+		"ft": 32768,
+		"iS": 5177,
+		"oA": 0,
+		"oAP": "\/images\/lg\/youtube-play.png",
 		"oF": 0,
 		"oIPL": 0,
 		"opt": 0,
@@ -139,6 +211,19 @@
 		"sC": 0,
 		"tS": 0
 		},
+	"\/scss\/_lightgallery.scss": {
+		"aP": 0,
+		"bl": 0,
+		"dP": 10,
+		"dS": 0,
+		"ft": 4,
+		"ma": 0,
+		"oA": 1,
+		"oAP": "\/css\/_lightgallery.css",
+		"oF": 0,
+		"oS": 0,
+		"uL": 1
+		},
 	"\/scss\/_mediaqueries.scss": {
 		"aP": 0,
 		"bl": 0,
@@ -216,6 +301,7 @@
 	"animateCSSInjections": 1,
 	"autoBuildNewItems": 1,
 	"autoprefixerBrowserString": "> 1%, last 2 versions, Firefox ESR, Opera 12.1",
+	"autoprefixerEnableIEGrid": 0,
 	"babelAuxiliaryCommentAfter": "",
 	"babelAuxiliaryCommentBefore": "",
 	"babelConfigFileHandlingType": 0,
