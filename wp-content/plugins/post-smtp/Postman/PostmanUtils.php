@@ -431,24 +431,24 @@ class PostmanUtils {
 		}
 	}
 
-	public static function getServerIp() {
-		$ip = '';
+	public static function getServerName() {
+        $result = 'localhost.localdomain';
+        
+        if (isset($_SERVER) and array_key_exists('SERVER_NAME', $_SERVER)) {
+            $result = $_SERVER['SERVER_NAME'];
+        } elseif (function_exists('gethostname') and gethostname() !== false) {
+            $result = gethostname();
+        } elseif (php_uname('n') !== false) {
+            $result = php_uname('n');
+        }
 
-		if ( strpos( $_SERVER['SERVER_SOFTWARE'], 'iis' ) !== false ) {
-			$ip = $_SERVER['LOCAL_ADDR'];
-		}
+        return $result;
+	}
 
-		if ( empty( $ip ) ) {
-			$ip = $_SERVER['SERVER_ADDR'];
-		}
+	public static function getHost( $url ) {
+		$host = parse_url( trim( $url ), PHP_URL_HOST );
 
-	    $serverIp = filter_var( $ip, FILTER_VALIDATE_IP, FILTER_FLAG_IPV4 );
-
-	    if ( ! $serverIp ) {
-	    	$serverIp = filter_var( gethostbyname( $_SERVER['SERVER_NAME'] ), FILTER_VALIDATE_IP, FILTER_FLAG_IPV4 );
-	    }
-
-	    return $serverIp ? $serverIp : 'localhost';
+		return str_replace('www.', '', $host );
 	}
 }
 PostmanUtils::staticInit();
