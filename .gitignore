@@ -16,3 +16,5 @@ _tmp
 thumb.php
 assets/*/images/cache/*
 phpoffice
+wp-content/themes/projektsite/vendor
+wp-content/themes/lagenheter/vendor
