@@ -43,7 +43,7 @@ if (!Date.now) {
 	
 		var mailFields = this;
 		
-		if (mailFields.size() > 0) {
+		if (mailFields.length > 0) {
 		
 			mailFields.each(function(index, obj) {
 			
@@ -74,7 +74,7 @@ if (!Date.now) {
 		var subBtn,
 			posting;
 
-		if (form.size())
+		if (form.length)
 			init();
 
 		function init() {
@@ -134,7 +134,7 @@ if (!Date.now) {
 			minutes,
 			seconds;
 
-		if (container.size())
+		if (container.length)
 			init();
 
 		function init() {
@@ -153,10 +153,10 @@ if (!Date.now) {
 			tmplMinutes = container.find('.countdown-minutes .value');
 			tmplSeconds = container.find('.countdown-seconds .value');
 
-			if (countdownData.size())
+			if (countdownData.length)
 				afterCountdownData = $.parseJSON( base64_decode(countdownData.html()) );
 
-			if (container.parent().hasClass('countdown-wrapper') && container.parent().find('.hidden-data').size() > 0)
+			if (container.parent().hasClass('countdown-wrapper') && container.parent().find('.hidden-data').length > 0)
 				hiddenData = container.parent().find('.hidden-data').html();
 			else
 				hiddenData = false;
@@ -233,7 +233,7 @@ if (!Date.now) {
 					tmplDesktop.wrapInner('<a href="'+afterCountdownData.link+'"></a>');
 				}
 
-				if (tmplMobile.size() && afterCountdownData.image_mobile) {
+				if (tmplMobile.length && afterCountdownData.image_mobile) {
 
 					tmplMobile.html('<img src="'+afterCountdownData.image_mobile+'" alt="Information" />');
 
@@ -266,7 +266,7 @@ if (!Date.now) {
 		var stages,
 			apartments;
 		
-		if (selectors.size() > 0)
+		if (selectors.length > 0)
 			init();
 			
 		function init() {
