@@ -1826,6 +1826,62 @@ function add_hb_styles() {
 
 }
 
+if( function_exists('acf_add_local_field_group') ):
+
+	acf_add_local_field_group(array(
+		'key' => 'group_5ad6f93f05799',
+		'title' => 'Utvalda lägenheter',
+		'fields' => array(
+			array(
+				'key' => 'field_5ad6f970ddacc',
+				'label' => 'Lägenheter',
+				'name' => 'apartments',
+				'type' => 'relationship',
+				'instructions' => 'Välj de lägenheter du vill visa överst på lägenhetssidan',
+				'required' => 0,
+				'conditional_logic' => 0,
+				'wrapper' => array(
+					'width' => '',
+					'class' => '',
+					'id' => '',
+				),
+				'post_type' => array(
+					0 => 'lagenhet',
+				),
+				'taxonomy' => array(
+				),
+				'filters' => array(
+					0 => 'search',
+					1 => 'post_type',
+					2 => 'taxonomy',
+				),
+				'elements' => '',
+				'min' => '',
+				'max' => '',
+				'return_format' => 'object',
+			),
+		),
+		'location' => array(
+			array(
+				array(
+					'param' => 'page_type',
+					'operator' => '==',
+					'value' => 'front_page',
+				),
+			),
+		),
+		'menu_order' => 0,
+		'position' => 'normal',
+		'style' => 'default',
+		'label_placement' => 'top',
+		'instruction_placement' => 'label',
+		'hide_on_screen' => '',
+		'active' => 1,
+		'description' => '',
+	));
+
+endif;
+
 add_action( 'init', 'receive_form_posts' );
 add_action( 'init', 'register_my_menus' );
 add_action( 'init', 'register_post_types' );
