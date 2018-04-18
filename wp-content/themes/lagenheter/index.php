@@ -227,8 +227,8 @@ get_header(); ?>
 						<th><div class="device-desktop device-tablet">Våning</div><div class="device-phone">Vån.</div></th>
 						<th>Rum</th>
 						<th><div class="device-desktop device-tablet">Storlek <small>(m<sup>2</sup>)</small></div><div class="device-phone">Storlek</div></th>
-						<th class="right">Insats</th>
-						<th class="right">Mån. avgift*</th>
+						<th class="align-right">Insats</th>
+						<th class="align-right">Mån. avgift*</th>
 						<th>Balkong <small>(m<sup>2</sup>)</small></th>
 						<th class="last">Status</th>
 					</tr>
@@ -255,14 +255,14 @@ get_header(); ?>
 					?>
 					<tr class="<?php if ($odd): ?>odd<?php else: ?>even<?php endif; ?> rooms-<?php echo str_replace('.', '-', $rooms); ?> status-<?php echo mb_strtolower($aptStatus); ?>" data-url="<?php echo get_permalink(); ?>">
 						<td><?php the_title(); ?></td>
-						<td align="center"><?php echo get_post_meta($post->ID, 'apartment-house', true); ?></td>
-						<td align="center"><?php echo get_post_meta($post->ID, 'apartment-floor', true); ?></td>
-						<td align="center"><?php echo $rooms; ?></td>
-						<td align="center"><?php echo get_post_meta($post->ID, 'apartment-size', true); ?></td>
-						<td align="right"><?php if ($aptStatus == 'Såld'): ?><span title="0"></span><?php else: ?><span title="<?php echo get_post_meta($post->ID, 'apartment-deposit', true); ?>"></span><div class="device-tablet device-desktop"><?php echo $aptDeposit; ?> kr</div><div class="device-phone"><?php echo substr($aptDeposit, 0, -4); ?> tkr</div><?php endif; ?></td>
-						<td align="right"><span title="<?php echo get_post_meta($post->ID, 'apartment-fee', true); ?>"></span><?php echo number_format(intval(get_post_meta($post->ID, 'apartment-fee', true)), 0, ',', ' '); ?> kr</td>
-						<td align="center"><?php echo get_post_meta($post->ID, 'apartment-balcony', true); ?></td>
-						<td align="center" class="status-<?php echo mb_strtolower($aptStatus); ?>"><?php echo $aptStatus; ?></td>
+						<td><?php echo get_post_meta($post->ID, 'apartment-house', true); ?></td>
+						<td><?php echo get_post_meta($post->ID, 'apartment-floor', true); ?></td>
+						<td><?php echo $rooms; ?></td>
+						<td><?php echo get_post_meta($post->ID, 'apartment-size', true); ?></td>
+						<td class="align-right"><?php if ($aptStatus == 'Såld'): ?><span title="0"></span><?php else: ?><span title="<?php echo get_post_meta($post->ID, 'apartment-deposit', true); ?>"></span><div class="device-tablet device-desktop"><?php echo $aptDeposit; ?> kr</div><div class="device-phone"><?php echo substr($aptDeposit, 0, -4); ?> tkr</div><?php endif; ?></td>
+						<td class="align-right"><span title="<?php echo get_post_meta($post->ID, 'apartment-fee', true); ?>"></span><?php echo number_format(intval(get_post_meta($post->ID, 'apartment-fee', true)), 0, ',', ' '); ?> kr</td>
+						<td><?php echo get_post_meta($post->ID, 'apartment-balcony', true); ?></td>
+						<td class="status-<?php echo mb_strtolower($aptStatus); ?>"><?php echo $aptStatus; ?></td>
 					</tr>
 					<?php $odd=!$odd; endif; endwhile; ?>
 				

@@ -317,6 +317,12 @@ body {
   font-size: 1.5em;
   text-transform: uppercase; }
 
+.align-right {
+  text-align: right; }
+
+.align-center {
+  text-align: center; }
+
 .countdown-wrapper .countdown {
   text-align: center; }
 
@@ -377,12 +383,11 @@ section.apartment-list th {
   background: #c5c5c5;
   cursor: pointer;
   font-size: .8em;
-  padding: 3px 8px;
-  text-align: center; }
+  padding: 8px 4px; }
 
-section.apartment-list th.right {
-  text-align: right; }
-
+/*section.apartment-list th.right {
+				text-align: right;
+			}*/
 section.apartment-list td {
   padding: 2px 8px; }
 

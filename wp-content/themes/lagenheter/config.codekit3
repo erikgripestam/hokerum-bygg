@@ -7,7 +7,7 @@
 		"uuidString": "72855360-41F6-4D74-9B15-1D1FC856C021"
 		}
 	],
-"creatorBuild": "26330",
+"creatorBuild": "26680",
 "files": {
 	"\/404.php": {
 		"cB": 0,
@@ -1954,6 +1954,7 @@
 	"\/vendor\/phpoffice\/phpspreadsheet\/samples\/images\/officelogo.jpg": {
 		"ft": 16384,
 		"iS": 5597,
+		"jF": 0,
 		"oA": 0,
 		"oAP": "\/vendor\/phpoffice\/phpspreadsheet\/samples\/images\/officelogo.jpg",
 		"oF": 0,
@@ -1986,6 +1987,7 @@
 	"\/vendor\/phpoffice\/phpspreadsheet\/samples\/images\/termsconditions.jpg": {
 		"ft": 16384,
 		"iS": 528,
+		"jF": 0,
 		"oA": 0,
 		"oAP": "\/vendor\/phpoffice\/phpspreadsheet\/samples\/images\/termsconditions.jpg",
 		"oF": 0,
@@ -6513,7 +6515,8 @@
 	"creationDate": 539548175,
 	"displayValue": "Hökerum Bygg Lägenheter tema",
 	"displayValueWasSetByUser": 1,
-	"iconImageName": "meme-fry"
+	"iconImageName": "meme-fry",
+	"iconImageWasSetByUser": 0
 	},
 "projectSettings": {
 	"abortBuildOnError": 1,
@@ -8316,6 +8319,7 @@
 		"autoOutputPathReplace1": "",
 		"autoOutputPathReplace2": "",
 		"autoOutputPathStyle": 0,
+		"outputFormat": 0,
 		"quality": 100
 		},
 	"languageDefaultsJS": {
