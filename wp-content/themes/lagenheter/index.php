@@ -61,6 +61,12 @@ for ($i=1; $i<=$stages; $i++) {
 	
 	$stagesInfo[$i]['free'] = 0;
 	$stagesInfo[$i]['occupied'] = 0;
+	$stagesInfo[$i]['min-deposit'] = 9999999999;
+	$stagesInfo[$i]['max-deposit'] = 0;
+	$stagesInfo[$i]['min-size'] = 1000;
+	$stagesInfo[$i]['max-size'] = 0;
+	$stagesInfo[$i]['min-floor'] = 1000;
+	$stagesInfo[$i]['max-floor'] = 0;
 	
 }
 
@@ -78,6 +84,23 @@ while ($apts->have_posts()) {
 	// Get stage
 	$stage = get_post_meta($post->ID, 'apartment-stage', true);
 	$stage = (!$stage || empty($stage)) ? 1 : $stage;
+
+	// Update stage info
+	$deposit = intval(get_post_meta($post->ID, 'apartment-deposit', true));
+	$size = intval(get_post_meta($post->ID, 'apartment-size', true));
+	$floor = intval(get_post_meta($post->ID, 'apartment-floor', true));
+	if ($deposit < $stagesInfo[$stage]['min-deposit'])
+		$stagesInfo[$stage]['min-deposit'] = $deposit;
+	if ($deposit > $stagesInfo[$stage]['max-deposit'])
+		$stagesInfo[$stage]['max-deposit'] = $deposit;
+	if ($size < $stagesInfo[$stage]['min-size'])
+		$stagesInfo[$stage]['min-size'] = $size;
+	if ($size > $stagesInfo[$stage]['max-size'])
+		$stagesInfo[$stage]['max-size'] = $size;
+	if ($floor < $stagesInfo[$stage]['min-floor'])
+		$stagesInfo[$stage]['min-floor'] = $floor;
+	if ($floor > $stagesInfo[$stage]['max-floor'])
+		$stagesInfo[$stage]['max-floor'] = $floor;
 	
 	// Store room count for stage
 	if ($apt_list_setting[$stage-1] == 'all') {
@@ -107,9 +130,9 @@ while ($apts->have_posts()) {
 
 				$planningCats[$roomCount]['apts'][$post->ID][] = array(
 					'name' => get_the_title(),
-					'floor' => get_post_meta($post->ID, 'apartment-floor', true),
-					'size' => get_post_meta($post->ID, 'apartment-size', true),
-					'deposit' => get_post_meta($post->ID, 'apartment-deposit', true),
+					'floor' => $floor,
+					'size' => $size,
+					'deposit' => $deposit,
 					'fee' => get_post_meta($post->ID, 'apartment-fee', true),
 					'house' => get_post_meta($post->ID, 'apartment-house', true),
 					'status' => $status,
@@ -206,6 +229,15 @@ get_header(); ?>
 
 				<h5>Filtrera</h5>
 
+				<div class="status-filter button-filter" data-value="status">
+					<p><b>Status</b></p>
+					<ul>
+						<li class="btn" data-value="Ledig">Ledig</li>
+						<li class="btn" data-value="Bokad">Bokad</li>
+						<li class="btn" data-value="Såld">Såld</li>
+					</ul>
+				</div>
+
 				<div class="size-filter button-filter" data-value="rooms">
 					<p><b>Antal rum</b></p>
 					<ul>
@@ -215,7 +247,11 @@ get_header(); ?>
 					</ul>
 				</div>
 
-				<div class="range" data-title="Pris" data-value="deposit" data-min="0" data-max="5000000"></div>
+				<div class="range" data-title="Pris" data-value="deposit" data-step="10000" data-min="<?php echo $stagesInfo[$i]['min-deposit']; ?>" data-max="<?php echo $stagesInfo[$i]['max-deposit']; ?>" data-replace="\B(?=(\d{3})+(?!\d))" data-replace-with=" " data-suffix=" kr"></div>
+
+				<div class="range" data-title="Storlek" data-value="size" data-step="1" data-min="<?php echo $stagesInfo[$i]['min-size']; ?>" data-max="<?php echo $stagesInfo[$i]['max-size']; ?>" data-suffix=" m²"></div>
+
+				<div class="range" data-title="Våning" data-value="floor" data-step="1" data-min="<?php echo $stagesInfo[$i]['min-floor']; ?>" data-max="<?php echo $stagesInfo[$i]['max-floor']; ?>"></div>
 
 			</div>
 			

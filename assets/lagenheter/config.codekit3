@@ -672,13 +672,13 @@
 	"\/js\/scripts.js": [
 		{
 			"followForSyntaxChecking": 1,
-			"linkedFileAbbreviatedPath": "\/js\/libs\/jquery-ui.js",
+			"linkedFileAbbreviatedPath": "\/js\/plugins.js",
 			"position": 0,
 			"type": 0
 			},
 		{
 			"followForSyntaxChecking": 1,
-			"linkedFileAbbreviatedPath": "\/js\/plugins.js",
+			"linkedFileAbbreviatedPath": "\/js\/libs\/jquery-ui.js",
 			"position": 1,
 			"type": 0
 			}

@@ -30,6 +30,46 @@ if (!Date.now) {
 	$.fn.dataTable.ext.search.push(
 		function( settings, data, dataIndex ) {
 
+			var min = $(settings.nTable).data('size-min');
+			var max = $(settings.nTable).data('size-max');
+
+			if (typeof min != 'undefined' && typeof max != 'undefined') {
+
+				var size = parseInt(data[4]);
+
+				if (size < min || size > max)
+					return false;
+
+			}
+
+			return true;
+
+		}
+	);
+
+	$.fn.dataTable.ext.search.push(
+		function( settings, data, dataIndex ) {
+
+			var min = $(settings.nTable).data('floor-min');
+			var max = $(settings.nTable).data('floor-max');
+
+			if (typeof min != 'undefined' && typeof max != 'undefined') {
+
+				var floor = parseInt(data[2]);
+
+				if (floor < min || floor > max)
+					return false;
+
+			}
+
+			return true;
+
+		}
+	);
+
+	$.fn.dataTable.ext.search.push(
+		function( settings, data, dataIndex ) {
+
 			var rooms = $(settings.nTable).data('rooms');
 
 			if (typeof rooms != 'undefined' && rooms.length > 0) {
@@ -37,6 +77,25 @@ if (!Date.now) {
 				rooms = rooms.split('::');
 
 				if (rooms.indexOf(data[3]) < 0)
+					return false;
+
+			}
+
+			return true;
+
+		}
+	);
+
+	$.fn.dataTable.ext.search.push(
+		function( settings, data, dataIndex ) {
+
+			var status = $(settings.nTable).data('status');
+
+			if (typeof status != 'undefined' && status.length > 0) {
+
+				status = status.split('::');
+
+				if (status.indexOf(data[8]) < 0)
 					return false;
 
 			}
@@ -96,8 +155,8 @@ if (!Date.now) {
 
 			});
 
-			aptList.data('rooms', selected.join('::'));
-			aptList.find('table').data('rooms', selected.join('::'));
+			aptList.data(filterValue, selected.join('::'));
+			aptList.find('table').data(filterValue, selected.join('::'));
 
 			aptList.trigger('apt-filtered')
 
@@ -142,33 +201,71 @@ if (!Date.now) {
 		function createSliders(node) {
 
 			var aptList = $(node);
-			var el = aptList.find('.range');
-			var value = el.data('value');
-			var html = '<p><b>' + el.data('title') + ':</b> <span class="min">0 kr</span> – <span class="max">5 000 000 kr</span></p>';
-			var parent = el.wrap('<div class="range-wrapper"></div>').parent().prepend(html);
-			var min = parent.find('.min');
-			var max = parent.find('.max');
+			var sliders = aptList.find('.range');
 
-			el.slider({
-				range: true,
-				min: el.data('min'),
-				max: el.data('max'),
-				values: [el.data('min'), el.data('max')],
-				step: 50000,
-				slide: function(event, ui) {
-					min.html(ui.values[0].toString().replace(/\B(?=(\d{3})+(?!\d))/g, " ") + ' kr');
-					max.html(ui.values[1].toString().replace(/\B(?=(\d{3})+(?!\d))/g, " ") + ' kr');
+			sliders.each(function() {
 
-					var table = aptList.find('table');
+				var el = $(this);
+				var value = el.data('value');
+				var suffix = el.data('suffix');
+				var replace = el.data('replace');
 
-					aptList.data(value+'-min', ui.values[0]);
-					aptList.data(value+'-max', ui.values[1]);
+				var startMinVal = el.data('min');
+				var startMaxVal = el.data('max');
 
-					table.data(value+'-min', ui.values[0]);
-					table.data(value+'-max', ui.values[1]);
-
-					aptList.trigger('apt-filtered');
+				if (replace) {
+					var regex = new RegExp(replace, 'g');
+					startMinVal = startMinVal.toString().replace(regex, el.data('replace-with'));
+					startMaxVal = startMaxVal.toString().replace(regex, el.data('replace-with'));
 				}
+
+				if (suffix) {
+					startMinVal += suffix;
+					startMaxVal += suffix;
+				}
+
+				var html = '<p><b>' + el.data('title') + ':</b> <span class="min">'+startMinVal+'</span> – <span class="max">'+startMaxVal+'</span></p>';
+				var parent = el.wrap('<div class="range-wrapper"></div>').parent().prepend(html);
+
+				var min = parent.find('.min');
+				var max = parent.find('.max');
+
+				el.slider({
+					range: true,
+					min: el.data('min'),
+					max: el.data('max'),
+					values: [el.data('min'), el.data('max')],
+					step: el.data('step'),
+					slide: function(event, ui) {
+						var minVal = ui.values[0];
+						var maxVal = ui.values[1];
+
+						if (replace) {
+							var regex = new RegExp(replace, 'g');
+							minVal = minVal.toString().replace(regex, el.data('replace-with'));
+							maxVal = maxVal.toString().replace(regex, el.data('replace-with'));
+						}
+
+						if (suffix) {
+							minVal += suffix;
+							maxVal += suffix;
+						}
+
+						min.html(minVal);
+						max.html(maxVal);
+
+						var table = aptList.find('table');
+
+						aptList.data(value+'-min', ui.values[0]);
+						aptList.data(value+'-max', ui.values[1]);
+
+						table.data(value+'-min', ui.values[0]);
+						table.data(value+'-max', ui.values[1]);
+
+						aptList.trigger('apt-filtered');
+					}
+				});
+
 			});
 
 		}

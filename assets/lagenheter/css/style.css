@@ -6391,14 +6391,14 @@ img.aligncenter {
 .apartment-list .dataTables_filter {
   display: none; }
 
-.apartment-list .size-filter p {
+.apartment-list .button-filter p {
   margin: 0; }
 
-.apartment-list .size-filter ul {
+.apartment-list .button-filter ul {
   list-style: none;
   margin: .5em 0 1em 0;
   padding: 0; }
-  .apartment-list .size-filter ul li {
+  .apartment-list .button-filter ul li {
     display: inline-block;
     margin-right: .5em; }
 
