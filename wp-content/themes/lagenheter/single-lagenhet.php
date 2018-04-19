@@ -6,7 +6,7 @@ $images = get_field('images');
 if (!$images) {
 
 	list($terms) = wp_get_post_terms($post->ID, 'planlosning');
-
+	
 	$aptInfo = $terms->description;
 	$aptInfo = explode("\n", $aptInfo);
 	foreach ($aptInfo as &$info)
