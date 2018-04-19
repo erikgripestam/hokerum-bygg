@@ -220,17 +220,44 @@ get_header(); ?>
 			
 				<thead>
 					<tr>
-						<th class="first">Nr</th>
-						<th>
-						<?php if ($wpdb->blogid == '22'): ?> Entré <?php else: ?> Hus <?php endif; ?>
+						<th class="first">
+							Nr
+							<span><i class="fal fa-angle-up"></i><i class="fal fa-angle-down"></i></span>
 						</th>
-						<th><div class="device-desktop device-tablet">Våning</div><div class="device-phone">Vån.</div></th>
-						<th>Rum</th>
-						<th><div class="device-desktop device-tablet">Storlek <small>(m<sup>2</sup>)</small></div><div class="device-phone">Storlek</div></th>
-						<th class="align-right">Insats</th>
-						<th class="align-right">Mån. avgift*</th>
-						<th>Balkong <small>(m<sup>2</sup>)</small></th>
-						<th class="last">Status</th>
+						<th>
+							Hus
+							<span><i class="fal fa-angle-up"></i><i class="fal fa-angle-down"></i></span>
+						</th>
+						<th>
+							<span class="device-desktop device-tablet">Våning</span>
+							<span class="device-phone">Vån.</span>
+							<span><i class="fal fa-angle-up"></i><i class="fal fa-angle-down"></i></span>
+						</th>
+						<th>
+							Rum
+							<span><i class="fal fa-angle-up"></i><i class="fal fa-angle-down"></i></span>
+						</th>
+						<th>
+							<span class="device-desktop device-tablet">Storlek <small>(m<sup>2</sup>)</small></span>
+							<span class="device-phone">Storlek</span>
+							<span><i class="fal fa-angle-up"></i><i class="fal fa-angle-down"></i></span>
+						</th>
+						<th class="align-right">
+							Insats
+							<span><i class="fal fa-angle-up"></i><i class="fal fa-angle-down"></i></span>
+						</th>
+						<th class="align-right">
+							Mån. avgift*
+							<span><i class="fal fa-angle-up"></i><i class="fal fa-angle-down"></i></span>
+						</th>
+						<th>
+							Balkong <small>(m<sup>2</sup>)</small>
+							<span><i class="fal fa-angle-up"></i><i class="fal fa-angle-down"></i></span>
+						</th>
+						<th class="last">
+							Status
+							<span><i class="fal fa-angle-up"></i><i class="fal fa-angle-down"></i></span>
+						</th>
 					</tr>
 				</thead>
 				
