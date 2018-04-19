@@ -1,11 +1,10 @@
 section.main nav.submenu li.menu-item-52 { display: none; }
 .device-desktop, .device-tablet, .device-phone { display: none; }
-.lt-ie9 .device-desktop { display: block !important; }
 
 @media screen and (min-width: 1024px) {
 	
 	.device-desktop {
-		display: block;
+		display: initial;
 	}
 	
 	section.main .feature {
@@ -121,7 +120,7 @@ section.main nav.submenu li.menu-item-52 { display: none; }
 	.desktop-only { display: none !important; }
 	
 	.device-tablet {
-		display: block;
+		display: initial;
 	}
 
 }
@@ -282,7 +281,7 @@ section.main nav.submenu li.menu-item-52 { display: none; }
 		}
 		.image-gallery .pagination .swiper-pagination-switch.swiper-active-switch { background: #444; }
 	
-	.device-phone { display: block; }
+	.device-phone { display: initial; }
 	.device-tablet { display: none; }
 
 }

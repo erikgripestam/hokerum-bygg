@@ -3,35 +3,14 @@
 $old_image_setting = false;
 $images = get_field('images');
 
-if (!$images) {
-
-	list($terms) = wp_get_post_terms($post->ID, 'planlosning');
-	
-	$aptInfo = $terms->description;
-	$aptInfo = explode("\n", $aptInfo);
-	foreach ($aptInfo as &$info)
-		$info = explode(': ', $info);
-	unset($info);
-
-	$tmpInfo = array();
-	foreach ($aptInfo as $info)
-		$tmpInfo[$info[0]] = $info[1];
-
-	$aptInfo = $tmpInfo;
-	$aptStatus = get_post_meta($post->ID, 'apartment-status', true);
-
-	$images = getPostImages($post->ID);
-
-	$old_image_setting = true;
-
-}
+$aptStatus = get_post_meta($post->ID, 'apartment-status', true);
 
 get_header(); the_post(); ?>
 
 	<section class="page-content">
 
 		<p>
-			<a href="/">&laquo; Tillbaka till lägenhetslistan</a>
+			<a href="<?php echo get_bloginfo('home'); ?>">&laquo; Tillbaka till lägenhetslistan</a>
 		</p>
 
 		<section class="apartment">

@@ -2,15 +2,15 @@ var DEVICE = { phone: false,  tablet: false }
 
 $(function() {
 
-	DEVICE.tablet = ($('.device-tablet:visible').size() > 0);
-	DEVICE.phone = ($('.device-phone:visible').size() > 0);
+	DEVICE.tablet = ($('.device-tablet:visible').length > 0);
+	DEVICE.phone = ($('.device-phone:visible').length > 0);
 	
 	// If apartment
-	if ($('section.apartment').size() > 0 && !DEVICE.phone)
+	if ($('section.apartment').length > 0 && !DEVICE.phone)
 		HB.aptGallery();
 		
 	// If apartment plans
-	if ($('section.apartment-plans').size() > 0) {
+	if ($('section.apartment-plans').length > 0) {
 		
 		$('.apartment-plan tbody tr').click(function(e) {
 		
@@ -23,15 +23,15 @@ $(function() {
 	}
 	
 	// If apartment groups
-	if ($('section.apartment-groups').size() > 0)
+	if ($('section.apartment-groups').length > 0)
 		HB.aptGroupGallery();
 	
 	// If interest apply
-	if ($('section.apply-interest').size() > 0)
+	if ($('section.apply-interest').length > 0)
 		HB.interest();
 		
 	// If apartment list
-	if ($('.apartment-list').size() > 0) {
+	if ($('.apartment-list').length > 0) {
 	
 		HB.apartmentFilter();
 		
@@ -72,7 +72,7 @@ $(function() {
 	}
 
 	// Responsive stuff
-	if ($('.image-gallery .swiper-container .swiper-slide').size() > 1 && !$('.image-gallery').hasClass('apartment-gallery')) {
+	if ($('.image-gallery .swiper-container .swiper-slide').length > 1 && !$('.image-gallery').hasClass('apartment-gallery')) {
 		var gallery = $('.image-gallery .swiper-container');
 		var pagination = gallery.next();
 		$('.image-gallery .swiper-container').swiper({
@@ -81,7 +81,7 @@ $(function() {
 			pagination: pagination[0]
 		});
 	}
-	if ($('.image-gallery .swiper-container .swiper-slide').size() > 1 && $('.image-gallery').hasClass('apartment-gallery')) {
+	if ($('.image-gallery .swiper-container .swiper-slide').length > 1 && $('.image-gallery').hasClass('apartment-gallery')) {
 		var gallery = $('.image-gallery .swiper-container');
 		var galleryNav = $('.image-gallery .gallery-nav li');
 		$('.image-gallery .swiper-container').swiper({
@@ -138,7 +138,7 @@ HB.aptGroupGallery.init = function() {
 		images.eq(0).show();
 		
 		var navHtml = '<ul>';
-		for (var x = 0; x < images.size(); x++)
+		for (var x = 0; x < images.length; x++)
 			navHtml += '<li>'+(x+1)+'</li>';
 		navHtml += '</ul>';
 		navContainer.html(navHtml);
@@ -259,7 +259,7 @@ HB.apartmentFilter = function() {
 
 HB.apartmentFilter.init = function() {
 
-	this.stages = $('.apartment-list').size();
+	this.stages = $('.apartment-list').length;
 	this.roomsCheckboxes = [];
 	this.allCheckbox = [];
 	this.statusCheckbox = [];
@@ -280,7 +280,7 @@ HB.apartmentFilter.init = function() {
 		HB.apartmentFilter.aptRows[index] = $('tbody tr', obj);
 	
 		HB.apartmentFilter.checked[index] = 0;
-		HB.apartmentFilter.checkCount[index] = HB.apartmentFilter.roomsCheckboxes[index].size();
+		HB.apartmentFilter.checkCount[index] = HB.apartmentFilter.roomsCheckboxes[index].length;
 		HB.apartmentFilter.status[index] = false;
 		HB.apartmentFilter.rooms[index] = [];
 		HB.apartmentFilter[index] = '';

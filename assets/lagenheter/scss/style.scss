@@ -678,7 +678,45 @@ img.aligncenter {
 	margin: 10px auto;
 }
 
+.apartment-list {
+
+	table {
+
+		th {
+			width: auto !important;
+
+			i {
+				display: none;
+			}
+
+			&.sorting_asc {
+
+				.fa-angle-up {
+					display: inline-block;
+				}
+
+			}
+
+			&.sorting_desc {
+
+				.fa-angle-down {
+					display: inline-block;
+				}
+
+			}
+
+		}
+
+	}
+
+}
+
 
 @import 'mediaqueries';
 @import 'swiper';
 @import 'lightgallery';
+
+@import 'fontawesome/fontawesome';
+@import 'fontawesome/fa-regular';
+@import 'fontawesome/fa-solid';
+@import 'fontawesome/fa-light';
