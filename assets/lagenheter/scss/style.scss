@@ -97,6 +97,31 @@ section.main {
 	section.page-content {
 		width: 100%;
 	}
+	
+	
+	section.apartment-list {
+		
+		.select-view {
+			margin-bottom: .5rem;
+			text-align: right;
+			
+			.icon {
+				color: #bbb;
+				cursor: pointer;
+				font-size: 1.2rem;
+				margin-right: .5rem;
+				transition: all .3s ease-in-out;
+				
+				&.active,
+				&:hover {
+					color: #222;
+				}
+				&:last-of-type {
+					margin-right: 0;
+				}
+			}
+		}
+	}
 		
 	section.apartment-list {
 		margin: 50px 0 25px 0;
@@ -113,19 +138,48 @@ section.main {
 			section.apartment-list th {
 				//background: #dadada;//#c5c5c5;
 				border-bottom: 1px solid #dadada;
+				border-top: 1px solid #dadada;
 				cursor: pointer;
 				font-size: .625rem;
-				padding: 6px 8px 4px;
+				padding: 6px 8px;
 				white-space: nowrap;
 					
 				//text-align: center;
 				@media screen and (min-width: 64em) {
-					padding: 8px 16px 4px;
+					padding: 8px 16px 6px;
 				}
 				@media screen and (min-width: 80em) { 
 					font-size: .8rem;
 				}
+				
+				
+				&.sorting_asc {
+				
+					.fa-caret-up {
+						display: inline-block;
+					}
+				
+				}
+				
+				&.sorting_desc {
+				
+					.fa-caret-down {
+						display: inline-block;
+					}
+				
+				}
+				
+				.sort-icons {
+					margin-left: 4px;
+					
+					i {
+						display: none;
+						vertical-align: middle;
+					}
+				}
 			}
+			
+			
 			
 			/*section.apartment-list th.right {
 				text-align: right;
@@ -684,26 +738,6 @@ img.aligncenter {
 
 		th {
 			width: auto !important;
-
-			i {
-				display: none;
-			}
-
-			&.sorting_asc {
-
-				.fa-angle-up {
-					display: inline-block;
-				}
-
-			}
-
-			&.sorting_desc {
-
-				.fa-angle-down {
-					display: inline-block;
-				}
-
-			}
 
 		}
 

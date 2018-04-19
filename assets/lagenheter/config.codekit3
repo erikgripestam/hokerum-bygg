@@ -15,158 +15,6 @@
 		"oAP": "\/build\/css",
 		"oF": 0
 		},
-	"\/fonts\/fontawesome\/fa-brands-400.eot": {
-		"cB": 0,
-		"ft": 8192,
-		"oA": 0,
-		"oAP": "\/fonts\/fontawesome\/fa-brands-400.eot",
-		"oF": 0
-		},
-	"\/fonts\/fontawesome\/fa-brands-400.svg": {
-		"ft": 2097152,
-		"miP": 0,
-		"oA": 2,
-		"oAP": "\/fonts\/fontawesome\/fa-brands-400.svg",
-		"oF": 0,
-		"opt": 0,
-		"plM": 3758088159,
-		"prP": 0
-		},
-	"\/fonts\/fontawesome\/fa-brands-400.ttf": {
-		"cB": 0,
-		"ft": 8192,
-		"oA": 0,
-		"oAP": "\/fonts\/fontawesome\/fa-brands-400.ttf",
-		"oF": 0
-		},
-	"\/fonts\/fontawesome\/fa-brands-400.woff": {
-		"cB": 0,
-		"ft": 8192,
-		"oA": 0,
-		"oAP": "\/fonts\/fontawesome\/fa-brands-400.woff",
-		"oF": 0
-		},
-	"\/fonts\/fontawesome\/fa-brands-400.woff2": {
-		"cB": 0,
-		"ft": 8192,
-		"oA": 0,
-		"oAP": "\/fonts\/fontawesome\/fa-brands-400.woff2",
-		"oF": 0
-		},
-	"\/fonts\/fontawesome\/fa-light-300.eot": {
-		"cB": 0,
-		"ft": 8192,
-		"oA": 0,
-		"oAP": "\/fonts\/fontawesome\/fa-light-300.eot",
-		"oF": 0
-		},
-	"\/fonts\/fontawesome\/fa-light-300.svg": {
-		"ft": 2097152,
-		"miP": 0,
-		"oA": 2,
-		"oAP": "\/fonts\/fontawesome\/fa-light-300.svg",
-		"oF": 0,
-		"opt": 0,
-		"plM": 3758088159,
-		"prP": 0
-		},
-	"\/fonts\/fontawesome\/fa-light-300.ttf": {
-		"cB": 0,
-		"ft": 8192,
-		"oA": 0,
-		"oAP": "\/fonts\/fontawesome\/fa-light-300.ttf",
-		"oF": 0
-		},
-	"\/fonts\/fontawesome\/fa-light-300.woff": {
-		"cB": 0,
-		"ft": 8192,
-		"oA": 0,
-		"oAP": "\/fonts\/fontawesome\/fa-light-300.woff",
-		"oF": 0
-		},
-	"\/fonts\/fontawesome\/fa-light-300.woff2": {
-		"cB": 0,
-		"ft": 8192,
-		"oA": 0,
-		"oAP": "\/fonts\/fontawesome\/fa-light-300.woff2",
-		"oF": 0
-		},
-	"\/fonts\/fontawesome\/fa-regular-400.eot": {
-		"cB": 0,
-		"ft": 8192,
-		"oA": 0,
-		"oAP": "\/fonts\/fontawesome\/fa-regular-400.eot",
-		"oF": 0
-		},
-	"\/fonts\/fontawesome\/fa-regular-400.svg": {
-		"ft": 2097152,
-		"miP": 0,
-		"oA": 2,
-		"oAP": "\/fonts\/fontawesome\/fa-regular-400.svg",
-		"oF": 0,
-		"opt": 0,
-		"plM": 3758088159,
-		"prP": 0
-		},
-	"\/fonts\/fontawesome\/fa-regular-400.ttf": {
-		"cB": 0,
-		"ft": 8192,
-		"oA": 0,
-		"oAP": "\/fonts\/fontawesome\/fa-regular-400.ttf",
-		"oF": 0
-		},
-	"\/fonts\/fontawesome\/fa-regular-400.woff": {
-		"cB": 0,
-		"ft": 8192,
-		"oA": 0,
-		"oAP": "\/fonts\/fontawesome\/fa-regular-400.woff",
-		"oF": 0
-		},
-	"\/fonts\/fontawesome\/fa-regular-400.woff2": {
-		"cB": 0,
-		"ft": 8192,
-		"oA": 0,
-		"oAP": "\/fonts\/fontawesome\/fa-regular-400.woff2",
-		"oF": 0
-		},
-	"\/fonts\/fontawesome\/fa-solid-900.eot": {
-		"cB": 0,
-		"ft": 8192,
-		"oA": 0,
-		"oAP": "\/fonts\/fontawesome\/fa-solid-900.eot",
-		"oF": 0
-		},
-	"\/fonts\/fontawesome\/fa-solid-900.svg": {
-		"ft": 2097152,
-		"miP": 0,
-		"oA": 2,
-		"oAP": "\/fonts\/fontawesome\/fa-solid-900.svg",
-		"oF": 0,
-		"opt": 0,
-		"plM": 3758088159,
-		"prP": 0
-		},
-	"\/fonts\/fontawesome\/fa-solid-900.ttf": {
-		"cB": 0,
-		"ft": 8192,
-		"oA": 0,
-		"oAP": "\/fonts\/fontawesome\/fa-solid-900.ttf",
-		"oF": 0
-		},
-	"\/fonts\/fontawesome\/fa-solid-900.woff": {
-		"cB": 0,
-		"ft": 8192,
-		"oA": 0,
-		"oAP": "\/fonts\/fontawesome\/fa-solid-900.woff",
-		"oF": 0
-		},
-	"\/fonts\/fontawesome\/fa-solid-900.woff2": {
-		"cB": 0,
-		"ft": 8192,
-		"oA": 0,
-		"oAP": "\/fonts\/fontawesome\/fa-solid-900.woff2",
-		"oF": 0
-		},
 	"\/fonts\/lg.eot": {
 		"cB": 0,
 		"ft": 8192,
@@ -303,12 +151,32 @@
 		"oAP": "\/images\/timthumb-config.php",
 		"oF": 0
 		},
-	"\/js\/libs\/jquery-3.3.1.min.js": {
+	"\/js\/libs\/jquery-1.7.1.js": {
 		"ft": 64,
 		"ma": 0,
 		"mi": 1,
 		"oA": 0,
-		"oAP": "\/js\/libs\/min\/jquery-3.3.1.min-min.js",
+		"oAP": "\/js\/libs\/min\/jquery-1.7.1-min.js",
+		"oF": 0,
+		"sC": 1,
+		"tS": 0
+		},
+	"\/js\/libs\/jquery-1.7.1.min.js": {
+		"ft": 64,
+		"ma": 0,
+		"mi": 1,
+		"oA": 0,
+		"oAP": "\/js\/libs\/min\/jquery-1.7.1.min-min.js",
+		"oF": 0,
+		"sC": 1,
+		"tS": 0
+		},
+	"\/js\/libs\/modernizr-2.5.3.min.js": {
+		"ft": 64,
+		"ma": 0,
+		"mi": 1,
+		"oA": 0,
+		"oAP": "\/js\/libs\/min\/modernizr-2.5.3.min-min.js",
 		"oF": 0,
 		"sC": 1,
 		"tS": 0
@@ -342,19 +210,6 @@
 		"oF": 3,
 		"sC": 0,
 		"tS": 0
-		},
-	"\/scss\/_datatables.scss": {
-		"aP": 0,
-		"bl": 0,
-		"dP": 10,
-		"dS": 0,
-		"ft": 4,
-		"ma": 0,
-		"oA": 1,
-		"oAP": "\/css\/_datatables.css",
-		"oF": 0,
-		"oS": 0,
-		"uL": 1
 		},
 	"\/scss\/_lightgallery.scss": {
 		"aP": 0,
@@ -443,19 +298,6 @@
 		"ma": 0,
 		"oA": 1,
 		"oAP": "\/scss\/css\/_core.css",
-		"oF": 0,
-		"oS": 0,
-		"uL": 1
-		},
-	"\/scss\/fontawesome\/_fa-brands.scss": {
-		"aP": 0,
-		"bl": 0,
-		"dP": 10,
-		"dS": 0,
-		"ft": 4,
-		"ma": 0,
-		"oA": 0,
-		"oAP": "\/scss\/css\/_fa-brands.css",
 		"oF": 0,
 		"oS": 0,
 		"uL": 1
