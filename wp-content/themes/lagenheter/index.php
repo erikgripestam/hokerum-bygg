@@ -218,48 +218,53 @@ get_header(); ?>
 				<div class="range" data-title="Pris" data-value="deposit" data-min="0" data-max="5000000"></div>
 
 			</div>
-	
+			
+			<div class="select-view">
+				<i class="icon fal fa-th-large"></i>
+				<i class="icon active fal fa-bars"></i>
+			</div>
+
 			<table>
 			
 				<thead>
 					<tr>
 						<th class="first">
 							Nr
-							<span><i class="fal fa-angle-up"></i><i class="fal fa-angle-down"></i></span>
+							<span class="sort-icons"><i class="fas fa-caret-up"></i><i class="fas fa-caret-down"></i></span>
 						</th>
 						<th>
 							Hus
-							<span><i class="fal fa-angle-up"></i><i class="fal fa-angle-down"></i></span>
+							<span class="sort-icons"><i class="fas fa-caret-up"></i><i class="fas fa-caret-down"></i></span>
 						</th>
 						<th>
 							<span class="device-desktop device-tablet">Våning</span>
 							<span class="device-phone">Vån.</span>
-							<span><i class="fal fa-angle-up"></i><i class="fal fa-angle-down"></i></span>
+							<span class="sort-icons"><i class="fas fa-caret-up"></i><i class="fas fa-caret-down"></i></span>
 						</th>
 						<th>
 							Rum
-							<span><i class="fal fa-angle-up"></i><i class="fal fa-angle-down"></i></span>
+							<span class="sort-icons"><i class="fas fa-caret-up"></i><i class="fas fa-caret-down"></i></span>
 						</th>
 						<th>
 							<span class="device-desktop device-tablet">Storlek <small>(m<sup>2</sup>)</small></span>
 							<span class="device-phone">Storlek</span>
-							<span><i class="fal fa-angle-up"></i><i class="fal fa-angle-down"></i></span>
+							<span class="sort-icons"><i class="fas fa-caret-up"></i><i class="fas fa-caret-down"></i></span>
 						</th>
 						<th class="align-right">
 							Insats
-							<span><i class="fal fa-angle-up"></i><i class="fal fa-angle-down"></i></span>
+							<span class="sort-icons"><i class="fas fa-caret-up"></i><i class="fas fa-caret-down"></i></span>
 						</th>
 						<th class="align-right">
 							Mån. avgift*
-							<span><i class="fal fa-angle-up"></i><i class="fal fa-angle-down"></i></span>
+							<span class="sort-icons"><i class="fas fa-caret-up"></i><i class="fas fa-caret-down"></i></span>
 						</th>
 						<th>
 							Balkong <small>(m<sup>2</sup>)</small>
-							<span><i class="fal fa-angle-up"></i><i class="fal fa-angle-down"></i></span>
+							<span class="sort-icons"><i class="fas fa-caret-up"></i><i class="fas fa-caret-down"></i></span>
 						</th>
 						<th class="last">
 							Status
-							<span><i class="fal fa-angle-up"></i><i class="fal fa-angle-down"></i></span>
+							<span class="sort-icons"><i class="fas fa-caret-up"></i><i class="fas fa-caret-down"></i></span>
 						</th>
 					</tr>
 				</thead>
