@@ -1,3 +1,489 @@
+// Date polyfill
+if (!Date.now) {
+	Date.now = function now() {
+		return new Date().getTime();
+	};
+}
+
+(function($) {
+
+	$.fn.dataTable.ext.search.push(
+		function( settings, data, dataIndex ) {
+
+			var min = $(settings.nTable).data('deposit-min');
+			var max = $(settings.nTable).data('deposit-max');
+
+			if (typeof min != 'undefined' && typeof max != 'undefined') {
+
+				var deposit = parseInt($(data[5]).attr('title'));
+
+				if (deposit < min || deposit > max)
+					return false;
+
+			}
+
+			return true;
+
+		}
+	);
+
+	$.fn.dataTable.ext.search.push(
+		function( settings, data, dataIndex ) {
+
+			var rooms = $(settings.nTable).data('rooms');
+
+			if (typeof rooms != 'undefined' && rooms.length > 0) {
+
+				rooms = rooms.split('::');
+
+				if (rooms.indexOf(data[3]) < 0)
+					return false;
+
+			}
+
+			return true;
+
+		}
+	);
+
+})(jQuery);
+
+(function($) {
+
+	$.fn.filterApartments = function() {
+
+		var containers = this;
+
+		if (containers.length)
+			init();
+
+		function init() {
+
+			// Vars
+
+			// Methods
+			createDataTables();
+			createFilters();
+
+			// Events
+			containers.on('apt-filtered', updateList);
+			containers.on('click', '.button-filter .btn', filterSelect);
+
+		}
+
+		function updateList() {
+
+			var node = $(this);
+			var dataTable = node.data('datatable');
+
+			dataTable.draw();
+
+		}
+
+		function filterSelect() {
+
+			var btn = $(this);
+			var filterGroup = btn.closest('.button-filter');
+			var filterValue = filterGroup.data('value');
+			var aptList = filterGroup.closest('.apartment-list');
+			var selected = [];
+
+			btn.toggleClass('active');
+
+			filterGroup.find('.btn.active').each(function() {
+
+				selected.push($(this).data('value'));
+
+			});
+
+			aptList.data('rooms', selected.join('::'));
+			aptList.find('table').data('rooms', selected.join('::'));
+
+			aptList.trigger('apt-filtered')
+
+		}
+
+		function createFilters() {
+
+			containers.each(function() {
+
+				createSliders(this);
+
+			});
+		}
+
+		function createDataTables() {
+
+			var dt_settings = {
+				'searching': true,
+				'info': false,
+				'paging': false,
+				'aoColumns': [
+					{ "aDataSort": [ 1, 0 ] },
+					null,
+					null,
+					null,
+					null,
+					{ 'sType': 'title-numeric' },
+					{ 'sType': 'title-numeric' },
+					null,
+					null
+				]
+			};
+
+			containers.each(function() {
+
+				$(this).data('datatable', $(this).find('table').DataTable(dt_settings));
+
+			});
+
+		}
+
+		function createSliders(node) {
+
+			var aptList = $(node);
+			var el = aptList.find('.range');
+			var value = el.data('value');
+			var html = '<p><b>' + el.data('title') + ':</b> <span class="min">0 kr</span> – <span class="max">5 000 000 kr</span></p>';
+			var parent = el.wrap('<div class="range-wrapper"></div>').parent().prepend(html);
+			var min = parent.find('.min');
+			var max = parent.find('.max');
+
+			el.slider({
+				range: true,
+				min: el.data('min'),
+				max: el.data('max'),
+				values: [el.data('min'), el.data('max')],
+				step: 50000,
+				slide: function(event, ui) {
+					min.html(ui.values[0].toString().replace(/\B(?=(\d{3})+(?!\d))/g, " ") + ' kr');
+					max.html(ui.values[1].toString().replace(/\B(?=(\d{3})+(?!\d))/g, " ") + ' kr');
+
+					var table = aptList.find('table');
+
+					aptList.data(value+'-min', ui.values[0]);
+					aptList.data(value+'-max', ui.values[1]);
+
+					table.data(value+'-min', ui.values[0]);
+					table.data(value+'-max', ui.values[1]);
+
+					aptList.trigger('apt-filtered');
+				}
+			});
+
+		}
+
+	}
+
+	$('.apartment-list').filterApartments();
+
+})(jQuery);
+
+// Light gallery
+(function($) {
+
+	$.fn.aptGallery = function() {
+
+		var container = this;
+
+		if (container.length > 0)
+			init();
+
+		function init() {
+
+			container.lightGallery();
+
+		}
+
+	}
+
+	$(function() {
+
+		$('.apartment .device-desktop .images').aptGallery();
+
+	});
+
+
+})(jQuery);
+
+// Decode mail
+(function($) {
+
+	$.fn.decodeMail = function() {
+
+		var mailFields = this;
+
+		if (mailFields.length > 0) {
+
+			mailFields.each(function(index, obj) {
+
+				var field = $(obj);
+
+				field.html(base64_decode(field.data('mail')));
+
+			});
+
+		}
+
+	}
+
+	$(function() {
+
+		$('.decode-email').decodeMail();
+
+	});
+
+})(jQuery);
+
+(function() {
+
+	$.fn.postBooking = function() {
+
+		var form = this;
+
+		var subBtn,
+			posting;
+
+		if (form.length)
+			init();
+
+		function init() {
+
+			// Vars
+			subBtn = form.find('input:submit');
+
+			// Events
+			form.submit(send);
+
+		}
+
+		function send(e) {
+
+			if (posting) {
+				e.preventDefault();
+				return false;
+			}
+
+			posting = true;
+			subBtn.css('visibility', 'hidden');
+
+		};
+
+	}
+
+	$(function() {
+
+		$('.wpcf7 form').postBooking();
+
+	});
+
+})(jQuery);
+
+(function($) {
+
+	$.fn.countdown = function() {
+
+		var container = this;
+
+		var url,
+			timeLeft,
+			dateCountdown,
+			countdownData,
+			afterCountdownData,
+			hiddenData,
+			offset,
+			tmplDesktop,
+			tmplMobile,
+			tmplDays,
+			tmplHours,
+			tmplMinutes,
+			tmplSeconds;
+
+		var days,
+			hours,
+			minutes,
+			seconds;
+
+		if (container.length)
+			init();
+
+		function init() {
+
+			// Vars
+			url = container.data('url');
+			timeLeft = container.data('time') + 2;
+			if (container.data('test') == 'yes')
+				timeLeft = 5;
+			dateCountdown = new Date(Date.now() + (timeLeft*1000));
+			countdownData = $('.countdown-data');
+			tmplDesktop = $('.highlight-right');
+			tmplMobile = $('.highlight-full.device-phone').last();
+			tmplDays = container.find('.countdown-days .value');
+			tmplHours = container.find('.countdown-hours .value');
+			tmplMinutes = container.find('.countdown-minutes .value');
+			tmplSeconds = container.find('.countdown-seconds .value');
+
+			if (countdownData.length)
+				afterCountdownData = $.parseJSON( base64_decode(countdownData.html()) );
+
+			if (container.parent().hasClass('countdown-wrapper') && container.parent().find('.hidden-data').length > 0)
+				hiddenData = container.parent().find('.hidden-data').html();
+			else
+				hiddenData = false;
+
+			// Methods
+			startCountdown();
+			preloadAfterCountdownImages();
+
+		}
+
+		function startCountdown() {
+
+			offset = Math.floor(dateCountdown.getTime()/1000) - Math.floor(Date.now()/1000);
+
+			if (offset<=0) {
+				showOffer();
+				return;
+			}
+
+			days = Math.floor(offset/86400);
+			offset -= days*86400;
+
+			hours = Math.floor(offset/3600);
+			offset -= hours*3600;
+
+			minutes = Math.floor(offset/60);
+			seconds = offset - (minutes*60);
+
+			days = days<10 ? '0' + days : days;
+			hours = hours<10 ? '0' + hours : hours;
+			minutes = minutes<10 ? '0' + minutes : minutes;
+			seconds = seconds<10 ? '0' + seconds : seconds;
+
+			tmplDays.html(days);
+			tmplHours.html(hours);
+			tmplMinutes.html(minutes);
+			tmplSeconds.html(seconds);
+
+			setTimeout(startCountdown, 1000);
+
+		}
+
+		function preloadAfterCountdownImages() {
+
+			if (afterCountdownData && afterCountdownData.image) {
+				var desktopImage = new Image();
+				desktopImage.src = afterCountdownData.image.replace(/&amp;/g, '&');
+			}
+
+			if (afterCountdownData && afterCountdownData.image) {
+				var mobileImage = new Image();
+				mobileImage.src = afterCountdownData.image_mobile.replace(/&amp;/g, '&');
+			}
+
+		}
+
+		function showOffer() {
+
+			if (hiddenData) {
+				container.parent().html(hiddenData);
+				return;
+			}
+
+			if (container.parent().hasClass('countdown-wrapper')) {
+				location.reload();
+				return;
+			}
+
+			container.fadeOut(function() {
+
+				tmplDesktop.html('<img src="'+afterCountdownData.image+'" alt="Information" />');
+
+				if (afterCountdownData.link) {
+					tmplDesktop.wrapInner('<a href="'+afterCountdownData.link+'"></a>');
+				}
+
+				if (tmplMobile.length && afterCountdownData.image_mobile) {
+
+					tmplMobile.html('<img src="'+afterCountdownData.image_mobile+'" alt="Information" />');
+
+					if (afterCountdownData.link_mobile) {
+						tmplMobile.wrapInner('<a href="'+afterCountdownData.link_mobile+'"></a>');
+					}
+
+				}
+
+			});
+
+		}
+
+	}
+
+	$(function() {
+
+		$('.countdown').countdown();
+
+	});
+
+})(jQuery);
+
+(function($) {
+
+	$.fn.stageSelector = function() {
+
+		var selectors = this;
+
+		var stages,
+			apartments;
+
+		if (selectors.length > 0)
+			init();
+
+		function init() {
+
+			// Vars
+			apartments = $('tr.apartment');
+
+
+			// Methods
+			selectors.change(updateSelected);
+
+		}
+
+		function updateApartments() {
+
+			apartments.show();
+
+			apartments.not(stages.join(',')).hide();
+
+		}
+
+		function updateSelected() {
+
+			var selected = selectors.filter(':checked');
+
+			stages = [];
+
+			selected.each(function() {
+
+				stages.push('.' + $(this).data('stage'));
+
+			});
+
+			updateApartments();
+
+		}
+
+	}
+
+	$(function() {
+
+		$('.stage-selector').stageSelector();;
+
+	});
+
+})(jQuery);
+
 var DEVICE = { phone: false,  tablet: false }
 
 $(function() {
@@ -32,8 +518,6 @@ $(function() {
 		
 	// If apartment list
 	if ($('.apartment-list').length > 0) {
-	
-		HB.apartmentFilter();
 		
 		// If user clicks table row it takes them to that apartment
 		$('.apartment-list tbody tr').click(function(e) {
@@ -43,32 +527,6 @@ $(function() {
 			window.location = url;
 		
 		});
-
-        // Make it sortable
-        $('.apartment-list table').dataTable({
-            'bFilter': false,
-            'bInfo': false,
-            'bPaginate': false,
-            'aoColumns': [
-                { "aDataSort": [ 1, 0 ] },
-                null,
-                null,
-                null,
-                null,
-                { 'sType': 'title-numeric' },
-                { 'sType': 'title-numeric' },
-                null,
-                null
-            ],
-            'fnDrawCallback': function() {
-            	
-            	for (var i=0; i<HB.apartmentFilter.stages; i++) {	
-	                HB.apartmentFilter.aptRows[i] = $('.apartment-list').eq(i).find('tbody tr');
-	                HB.apartmentFilter.oddEvenAfterFilter(i);
-                }
-            
-            }
-        });
 	}
 
 	// Responsive stuff
@@ -249,157 +707,4 @@ HB.aptGallery.init = function() {
 	
 	});
 
-}
-
-HB.apartmentFilter = function() {
-
-	HB.apartmentFilter.init();
-
-}
-
-HB.apartmentFilter.init = function() {
-
-	this.stages = $('.apartment-list').length;
-	this.roomsCheckboxes = [];
-	this.allCheckbox = [];
-	this.statusCheckbox = [];
-	this.aptRows = [];
-
-	this.checked = [];
-	this.checkCount = [];
-	this.status = [];
-	this.rooms = [];
-	this.selector = [];
-
-	$('.apartment-list').each(function(index, obj) {
-	
-		// Init vars
-		HB.apartmentFilter.roomsCheckboxes[index] = $('input.filter-rooms', obj);
-		HB.apartmentFilter.allCheckbox[index] = $('input.filter-all', obj);
-		HB.apartmentFilter.statusCheckbox[index] = $('input.filter-status', obj);
-		HB.apartmentFilter.aptRows[index] = $('tbody tr', obj);
-	
-		HB.apartmentFilter.checked[index] = 0;
-		HB.apartmentFilter.checkCount[index] = HB.apartmentFilter.roomsCheckboxes[index].length;
-		HB.apartmentFilter.status[index] = false;
-		HB.apartmentFilter.rooms[index] = [];
-		HB.apartmentFilter[index] = '';
-
-		// Bind rooms selectors
-		HB.apartmentFilter.roomsCheckboxes[index].click(function(e) { HB.apartmentFilter.filterRooms(index, e, this); });
-		HB.apartmentFilter.allCheckbox[index].click(function(e) { HB.apartmentFilter.filterRooms(index, e, this); });
-		HB.apartmentFilter.statusCheckbox[index].click(function(e) { HB.apartmentFilter.toggleStatus(index); });
-		
-	});
-
-}
-
-HB.apartmentFilter.filterRooms = function(stage, e, checkbox) {
-
-	var checkbox = $(checkbox);
-
-	// If pressing show all apartments
-	if (checkbox.hasClass('filter-all')) {
-		this.roomsCheckboxes[stage].removeAttr('checked');
-		this.checked[stage] = 0;
-		this.rooms[stage] = [];
-		
-		if (!this.allCheckbox[stage][0].checked)
-			e.preventDefault();
-		
-		this.aptRows[stage].show();
-	}
-	
-	// If selecting with room count
-	if (checkbox.hasClass('filter-rooms')) {
-	
-		// If checking or unchecking
-		if (checkbox[0].checked) {
-			this.checked[stage]++;
-			this.rooms[stage].push(checkbox.data('rooms'));
-		} else {
-			this.checked[stage]--;
-			
-			if (this.checked[stage] == 0)
-				this.rooms[stage] = [];
-			else {
-			
-				var tempRooms = [];
-				var roomVal = checkbox.data('rooms');
-				
-				for (var i=0; i<this.rooms[stage].length; i++) {
-					if (this.rooms[stage][i] != roomVal)
-						tempRooms.push(this.rooms[stage][i]);
-				}
-				
-				this.rooms[stage] = tempRooms;
-			
-			}
-		}
-			
-		// If none are checked or all, check show all
-		if (this.checked[stage] == this.checkCount[stage] || this.checked[stage] == 0) {
-			this.roomsCheckboxes[stage].removeAttr('checked');
-			this.allCheckbox[stage].attr('checked', 'checked');
-			
-			this.checked[stage] = 0;
-			this.rooms[stage] = [];
-			
-			this.aptRows[stage].show();
-		}
-		
-		// If inbetween, remove show all checking and filter apartments
-		if (this.checked[stage] > 0 && this.checked[stage] < this.checkCount[stage]) {
-			this.allCheckbox[stage].removeAttr('checked');
-			
-			this.selector[stage] = [];
-			for (var i=0; i<this.rooms[stage].length; i++)
-				this.selector[stage].push('tr.rooms-'+this.rooms[stage][i]);
-			this.selector[stage] = this.selector[stage].join();
-			
-			this.aptRows[stage].hide();
-			this.aptRows[stage].filter(this.selector[stage]).show();
-		}
-	
-	}
-		
-	if (this.status[stage])
-	    this.aptRows[stage].not('.status-ledig').hide();
-	
-	this.oddEvenAfterFilter(stage);
-
-}
-
-HB.apartmentFilter.toggleStatus = function(stage) {
-
-	this.status[stage] = !this.status[stage];
-	
-	if (this.status[stage]) {
-		this.aptRows[stage].not('.status-ledig').hide();
-	} else {
-		
-		this.aptRows[stage].hide();
-		
-		if (this.checked[stage] > 0 && this.checked[stage] < this.checkCount[stage])
-			$(this.selector[stage]).show();
-		else
-			this.aptRows[stage].show();
-		
-	}
-	
-	this.oddEvenAfterFilter(stage);
-
-}
-
-HB.apartmentFilter.oddEvenAfterFilter = function(stage) {
-	
-	this.aptRows[stage].removeClass('odd even').not(':hidden').addClass(function(index, oldClass) {
-		
-		if (((index+1) % 2) == 0)
-			return 'even';
-		
-		return 'odd';
-		
-	});
-	
 }

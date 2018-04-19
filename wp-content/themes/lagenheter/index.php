@@ -23,7 +23,7 @@ if (!$stages) {
 
 // Get apartment list setting, basically decide what status an apartment
 // can have and still be shown
-$apt_list_setting = get_option('factbox-show-list');
+$apt_list_setting = get_option('general-apt-show-list');
 
 // Get apartments from database
 $apts = new WP_Query('post_type=lagenhet&orderby=title&order=asc&posts_per_page=-1');
@@ -201,20 +201,23 @@ get_header(); ?>
 			<p>Det finns inga lediga lägenheter i den här etappen.</p>
 			
 			<?php else: ?>
-		
-			<p>
-				<?php foreach ($roomVariants[$i] as $rooms): ?>
-				<span class="filter"><input type="checkbox" class="filter-rooms" data-rooms="<?php echo str_replace('.', '-', $rooms); ?>" /> <?php echo $rooms; ?>:or</span>
-				<?php endforeach; ?>
-				<input type="checkbox" class="filter-all" checked="checked" /> Visa alla<br />
-			
-			</p>
-			
-			<?php if ($apt_list_setting[$i-1] == 'all'): ?>
-			<p>
-				<input type="checkbox" class="filter-status" /> Visa endast lediga lägenheter
-			</p>
-			<?php endif; ?>
+
+			<div class="filter">
+
+				<h5>Filtrera</h5>
+
+				<div class="size-filter button-filter" data-value="rooms">
+					<p><b>Antal rum</b></p>
+					<ul>
+						<?php foreach ($roomVariants[$i] as $rooms): ?>
+						<li class="btn" data-value="<?php echo $rooms; ?>"><?php echo $rooms; ?> rok</li>
+						<?php endforeach; ?>
+					</ul>
+				</div>
+
+				<div class="range" data-title="Pris" data-value="deposit" data-min="0" data-max="5000000"></div>
+
+			</div>
 	
 			<table>
 			
