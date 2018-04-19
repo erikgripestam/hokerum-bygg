@@ -25,7 +25,6 @@ $bgColor = get_option('general-background-color');
 	<title><?php wp_title('|', true, 'right'); ?><?php bloginfo('name'); ?></title>
 	<?php endif; ?>
 	<meta name="description" content="<?php echo $slogan; ?>">
-	<link rel="stylesheet" href="/assets/main/css/font-awesome.min.css">
 	<link rel="stylesheet" href="/assets/lagenheter/css/style.css">
 	<?php if (file_exists($fontsCssPath)): ?><link rel="stylesheet" type="text/css" href="/assets/lagenheter/css/fonts/<?php echo $wpdb->blogid; ?>.css?v=<?php echo md5(filemtime($fontsCssPath)); ?>" media="all" /><?php endif; ?>
 	<?php if (file_exists($cssPath)): ?><link rel="stylesheet" type="text/css" href="/assets/lagenheter/css/<?php echo $wpdb->blogid; ?>.css?v=<?php echo md5(filemtime($cssPath)); ?>" media="all" /><?php endif; ?>
