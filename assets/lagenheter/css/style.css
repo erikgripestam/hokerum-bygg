@@ -294,6 +294,883 @@ td {
   h2, h3 {
     page-break-after: avoid; } }
 
+.pure-g {
+  display: -webkit-flex;
+  -webkit-flex-flow: row wrap;
+  display: -ms-flexbox;
+  -ms-flex-flow: row wrap;
+  display: flex;
+  flex-flow: row wrap;
+  -ms-align-content: flex-start;
+  -webkit-align-content: flex-start;
+  align-content: flex-start; }
+  .pure-g.center-items {
+    justify-content: center; }
+
+/* ==========================================================================
+   ADDITIONS
+   ========================================================================== */
+/*
+ * When using boxes inside pure grid
+ * use gutters to "reset" visual 
+ * alignment on container (.pure-g) 
+ */
+.pure-g__gutters {
+  margin: 0 -1rem; }
+  .pure-g__gutters--no-y-margin {
+    margin-bottom: -1rem;
+    margin-top: -1rem; }
+
+.pure-g__gutters-x2 {
+  margin: 0 -2rem; }
+  .pure-g__gutters-x2--no-y-margin {
+    margin-bottom: -1rem;
+    margin-top: -1rem; }
+
+.pure-g__gutters-x3 {
+  margin: 0 -2rem; }
+  @media screen and (min-width: 64em) {
+    .pure-g__gutters-x3 {
+      margin: 0 -3rem; } }
+  .pure-g__gutters-x3--no-y-margin {
+    margin-bottom: -1rem;
+    margin-top: -1rem; }
+
+.pure-g__gutters-x2--half-x-mobile {
+  margin: 0 -1rem; }
+
+@media screen and (min-width: 48em) {
+  .pure-g__gutters-x2 {
+    margin: 0 -2rem; } }
+
+.pure__box--air {
+  margin: 1rem; }
+
+.pure__box--air-x2 {
+  margin: 1rem 2rem; }
+  .pure__box--air-x2--half-x-mobile {
+    margin: 1rem; }
+    @media screen and (min-width: 48em) {
+      .pure__box--air-x2--half-x-mobile {
+        margin: 1rem 2rem; } }
+
+.pure__box--air-x3 {
+  margin: 1rem 2rem; }
+  @media screen and (min-width: 64em) {
+    .pure__box--air-x3 {
+      margin: 1rem 3rem; } }
+
+.pure__box--wrap {
+  position: relative;
+  z-index: 0; }
+
+.pure__box--border {
+  margin: .5rem;
+  padding: .5rem; }
+
+.pure__box--border:after {
+  border: 1px solid #f0f0f0;
+  bottom: 0;
+  content: '';
+  position: absolute;
+  left: 0;
+  margin: .5rem;
+  right: 0;
+  top: .0;
+  z-index: -1; }
+
+.pure__box--card {
+  margin: .5rem; }
+
+.pure__box--card:after {
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.15);
+  bottom: 0;
+  content: '';
+  position: absolute;
+  left: 0;
+  margin: .5rem;
+  right: 0;
+  top: .0;
+  z-index: -1; }
+
+.pure-u-1,
+.pure-u-1-1 {
+  width: 100%; }
+
+.pure-u-1-2 {
+  width: 50%; }
+
+.pure-u-1-3 {
+  width: 33.3333%; }
+
+.pure-u-1-4 {
+  width: 25%; }
+
+@media screen and (min-width: 35.5em) {
+  .pure-u-sm-1,
+  .pure-u-sm-1-1,
+  .pure-u-sm-1-2,
+  .pure-u-sm-1-3,
+  .pure-u-sm-2-3,
+  .pure-u-sm-1-4,
+  .pure-u-sm-3-4,
+  .pure-u-sm-1-5,
+  .pure-u-sm-2-5,
+  .pure-u-sm-3-5,
+  .pure-u-sm-4-5,
+  .pure-u-sm-5-5,
+  .pure-u-sm-1-6,
+  .pure-u-sm-5-6,
+  .pure-u-sm-1-8,
+  .pure-u-sm-3-8,
+  .pure-u-sm-5-8,
+  .pure-u-sm-7-8,
+  .pure-u-sm-1-12,
+  .pure-u-sm-5-12,
+  .pure-u-sm-7-12,
+  .pure-u-sm-11-12,
+  .pure-u-sm-1-24,
+  .pure-u-sm-2-24,
+  .pure-u-sm-3-24,
+  .pure-u-sm-4-24,
+  .pure-u-sm-5-24,
+  .pure-u-sm-6-24,
+  .pure-u-sm-7-24,
+  .pure-u-sm-8-24,
+  .pure-u-sm-9-24,
+  .pure-u-sm-10-24,
+  .pure-u-sm-11-24,
+  .pure-u-sm-12-24,
+  .pure-u-sm-13-24,
+  .pure-u-sm-14-24,
+  .pure-u-sm-15-24,
+  .pure-u-sm-16-24,
+  .pure-u-sm-17-24,
+  .pure-u-sm-18-24,
+  .pure-u-sm-19-24,
+  .pure-u-sm-20-24,
+  .pure-u-sm-21-24,
+  .pure-u-sm-22-24,
+  .pure-u-sm-23-24,
+  .pure-u-sm-24-24 {
+    display: inline-block;
+    *display: inline;
+    zoom: 1;
+    vertical-align: top; }
+  .pure-u-sm-1-24 {
+    width: 4.1667%;
+    *width: 4.1357%; }
+  .pure-u-sm-1-12,
+  .pure-u-sm-2-24 {
+    width: 8.3333%;
+    *width: 8.3023%; }
+  .pure-u-sm-1-8,
+  .pure-u-sm-3-24 {
+    width: 12.5000%;
+    *width: 12.4690%; }
+  .pure-u-sm-1-6,
+  .pure-u-sm-4-24 {
+    width: 16.6667%;
+    *width: 16.6357%; }
+  .pure-u-sm-1-5 {
+    width: 20%;
+    *width: 19.9690%; }
+  .pure-u-sm-5-24 {
+    width: 20.8333%;
+    *width: 20.8023%; }
+  .pure-u-sm-1-4,
+  .pure-u-sm-6-24 {
+    width: 25%;
+    *width: 24.9690%; }
+  .pure-u-sm-7-24 {
+    width: 29.1667%;
+    *width: 29.1357%; }
+  .pure-u-sm-1-3,
+  .pure-u-sm-8-24 {
+    width: 33.3333%;
+    *width: 33.3023%; }
+  .pure-u-sm-3-8,
+  .pure-u-sm-9-24 {
+    width: 37.5000%;
+    *width: 37.4690%; }
+  .pure-u-sm-2-5 {
+    width: 40%;
+    *width: 39.9690%; }
+  .pure-u-sm-5-12,
+  .pure-u-sm-10-24 {
+    width: 41.6667%;
+    *width: 41.6357%; }
+  .pure-u-sm-11-24 {
+    width: 45.8333%;
+    *width: 45.8023%; }
+  .pure-u-sm-1-2,
+  .pure-u-sm-12-24 {
+    width: 50%;
+    *width: 49.9690%; }
+  .pure-u-sm-13-24 {
+    width: 54.1667%;
+    *width: 54.1357%; }
+  .pure-u-sm-7-12,
+  .pure-u-sm-14-24 {
+    width: 58.3333%;
+    *width: 58.3023%; }
+  .pure-u-sm-3-5 {
+    width: 60%;
+    *width: 59.9690%; }
+  .pure-u-sm-5-8,
+  .pure-u-sm-15-24 {
+    width: 62.5000%;
+    *width: 62.4690%; }
+  .pure-u-sm-2-3,
+  .pure-u-sm-16-24 {
+    width: 66.6667%;
+    *width: 66.6357%; }
+  .pure-u-sm-17-24 {
+    width: 70.8333%;
+    *width: 70.8023%; }
+  .pure-u-sm-3-4,
+  .pure-u-sm-18-24 {
+    width: 75%;
+    *width: 74.9690%; }
+  .pure-u-sm-19-24 {
+    width: 79.1667%;
+    *width: 79.1357%; }
+  .pure-u-sm-4-5 {
+    width: 80%;
+    *width: 79.9690%; }
+  .pure-u-sm-5-6,
+  .pure-u-sm-20-24 {
+    width: 83.3333%;
+    *width: 83.3023%; }
+  .pure-u-sm-7-8,
+  .pure-u-sm-21-24 {
+    width: 87.5000%;
+    *width: 87.4690%; }
+  .pure-u-sm-11-12,
+  .pure-u-sm-22-24 {
+    width: 91.6667%;
+    *width: 91.6357%; }
+  .pure-u-sm-23-24 {
+    width: 95.8333%;
+    *width: 95.8023%; }
+  .pure-u-sm-1,
+  .pure-u-sm-1-1,
+  .pure-u-sm-5-5,
+  .pure-u-sm-24-24 {
+    width: 100%; } }
+
+@media screen and (min-width: 48em) {
+  .pure-u-md-1,
+  .pure-u-md-1-1,
+  .pure-u-md-1-2,
+  .pure-u-md-1-3,
+  .pure-u-md-2-3,
+  .pure-u-md-1-4,
+  .pure-u-md-3-4,
+  .pure-u-md-1-5,
+  .pure-u-md-2-5,
+  .pure-u-md-3-5,
+  .pure-u-md-4-5,
+  .pure-u-md-5-5,
+  .pure-u-md-1-6,
+  .pure-u-md-5-6,
+  .pure-u-md-1-8,
+  .pure-u-md-3-8,
+  .pure-u-md-5-8,
+  .pure-u-md-7-8,
+  .pure-u-md-1-12,
+  .pure-u-md-5-12,
+  .pure-u-md-7-12,
+  .pure-u-md-11-12,
+  .pure-u-md-1-24,
+  .pure-u-md-2-24,
+  .pure-u-md-3-24,
+  .pure-u-md-4-24,
+  .pure-u-md-5-24,
+  .pure-u-md-6-24,
+  .pure-u-md-7-24,
+  .pure-u-md-8-24,
+  .pure-u-md-9-24,
+  .pure-u-md-10-24,
+  .pure-u-md-11-24,
+  .pure-u-md-12-24,
+  .pure-u-md-13-24,
+  .pure-u-md-14-24,
+  .pure-u-md-15-24,
+  .pure-u-md-16-24,
+  .pure-u-md-17-24,
+  .pure-u-md-18-24,
+  .pure-u-md-19-24,
+  .pure-u-md-20-24,
+  .pure-u-md-21-24,
+  .pure-u-md-22-24,
+  .pure-u-md-23-24,
+  .pure-u-md-24-24 {
+    display: inline-block;
+    *display: inline;
+    zoom: 1;
+    vertical-align: top; }
+  .pure-u-md-1-24 {
+    width: 4.1667%;
+    *width: 4.1357%; }
+  .pure-u-md-1-12,
+  .pure-u-md-2-24 {
+    width: 8.3333%;
+    *width: 8.3023%; }
+  .pure-u-md-1-8,
+  .pure-u-md-3-24 {
+    width: 12.5000%;
+    *width: 12.4690%; }
+  .pure-u-md-1-6,
+  .pure-u-md-4-24 {
+    width: 16.6667%;
+    *width: 16.6357%; }
+  .pure-u-md-1-5 {
+    width: 20%;
+    *width: 19.9690%; }
+  .pure-u-md-5-24 {
+    width: 20.8333%;
+    *width: 20.8023%; }
+  .pure-u-md-1-4,
+  .pure-u-md-6-24 {
+    width: 25%;
+    *width: 24.9690%; }
+  .pure-u-md-7-24 {
+    width: 29.1667%;
+    *width: 29.1357%; }
+  .pure-u-md-1-3,
+  .pure-u-md-8-24 {
+    width: 33.3333%;
+    *width: 33.3023%; }
+  .pure-u-md-3-8,
+  .pure-u-md-9-24 {
+    width: 37.5000%;
+    *width: 37.4690%; }
+  .pure-u-md-2-5 {
+    width: 40%;
+    *width: 39.9690%; }
+  .pure-u-md-5-12,
+  .pure-u-md-10-24 {
+    width: 41.6667%;
+    *width: 41.6357%; }
+  .pure-u-md-11-24 {
+    width: 45.8333%;
+    *width: 45.8023%; }
+  .pure-u-md-1-2,
+  .pure-u-md-12-24 {
+    width: 50%;
+    *width: 49.9690%; }
+  .pure-u-md-13-24 {
+    width: 54.1667%;
+    *width: 54.1357%; }
+  .pure-u-md-7-12,
+  .pure-u-md-14-24 {
+    width: 58.3333%;
+    *width: 58.3023%; }
+  .pure-u-md-3-5 {
+    width: 60%;
+    *width: 59.9690%; }
+  .pure-u-md-5-8,
+  .pure-u-md-15-24 {
+    width: 62.5000%;
+    *width: 62.4690%; }
+  .pure-u-md-2-3,
+  .pure-u-md-16-24 {
+    width: 66.6667%;
+    *width: 66.6357%; }
+  .pure-u-md-17-24 {
+    width: 70.8333%;
+    *width: 70.8023%; }
+  .pure-u-md-3-4,
+  .pure-u-md-18-24 {
+    width: 75%;
+    *width: 74.9690%; }
+  .pure-u-md-19-24 {
+    width: 79.1667%;
+    *width: 79.1357%; }
+  .pure-u-md-4-5 {
+    width: 80%;
+    *width: 79.9690%; }
+  .pure-u-md-5-6,
+  .pure-u-md-20-24 {
+    width: 83.3333%;
+    *width: 83.3023%; }
+  .pure-u-md-7-8,
+  .pure-u-md-21-24 {
+    width: 87.5000%;
+    *width: 87.4690%; }
+  .pure-u-md-11-12,
+  .pure-u-md-22-24 {
+    width: 91.6667%;
+    *width: 91.6357%; }
+  .pure-u-md-23-24 {
+    width: 95.8333%;
+    *width: 95.8023%; }
+  .pure-u-md-1,
+  .pure-u-md-1-1,
+  .pure-u-md-5-5,
+  .pure-u-md-24-24 {
+    width: 100%; } }
+
+@media screen and (min-width: 64em) {
+  .pure-u-lg-1,
+  .pure-u-lg-1-1,
+  .pure-u-lg-1-2,
+  .pure-u-lg-1-3,
+  .pure-u-lg-2-3,
+  .pure-u-lg-1-4,
+  .pure-u-lg-3-4,
+  .pure-u-lg-1-5,
+  .pure-u-lg-2-5,
+  .pure-u-lg-3-5,
+  .pure-u-lg-4-5,
+  .pure-u-lg-5-5,
+  .pure-u-lg-1-6,
+  .pure-u-lg-5-6,
+  .pure-u-lg-1-8,
+  .pure-u-lg-3-8,
+  .pure-u-lg-5-8,
+  .pure-u-lg-7-8,
+  .pure-u-lg-1-12,
+  .pure-u-lg-5-12,
+  .pure-u-lg-7-12,
+  .pure-u-lg-11-12,
+  .pure-u-lg-1-24,
+  .pure-u-lg-2-24,
+  .pure-u-lg-3-24,
+  .pure-u-lg-4-24,
+  .pure-u-lg-5-24,
+  .pure-u-lg-6-24,
+  .pure-u-lg-7-24,
+  .pure-u-lg-8-24,
+  .pure-u-lg-9-24,
+  .pure-u-lg-10-24,
+  .pure-u-lg-11-24,
+  .pure-u-lg-12-24,
+  .pure-u-lg-13-24,
+  .pure-u-lg-14-24,
+  .pure-u-lg-15-24,
+  .pure-u-lg-16-24,
+  .pure-u-lg-17-24,
+  .pure-u-lg-18-24,
+  .pure-u-lg-19-24,
+  .pure-u-lg-20-24,
+  .pure-u-lg-21-24,
+  .pure-u-lg-22-24,
+  .pure-u-lg-23-24,
+  .pure-u-lg-24-24 {
+    display: inline-block;
+    *display: inline;
+    zoom: 1;
+    vertical-align: top; }
+  .pure-u-lg-1-24 {
+    width: 4.1667%;
+    *width: 4.1357%; }
+  .pure-u-lg-1-12,
+  .pure-u-lg-2-24 {
+    width: 8.3333%;
+    *width: 8.3023%; }
+  .pure-u-lg-1-8,
+  .pure-u-lg-3-24 {
+    width: 12.5000%;
+    *width: 12.4690%; }
+  .pure-u-lg-1-6,
+  .pure-u-lg-4-24 {
+    width: 16.6667%;
+    *width: 16.6357%; }
+  .pure-u-lg-1-5 {
+    width: 20%;
+    *width: 19.9690%; }
+  .pure-u-lg-5-24 {
+    width: 20.8333%;
+    *width: 20.8023%; }
+  .pure-u-lg-1-4,
+  .pure-u-lg-6-24 {
+    width: 25%;
+    *width: 24.9690%; }
+  .pure-u-lg-7-24 {
+    width: 29.1667%;
+    *width: 29.1357%; }
+  .pure-u-lg-1-3,
+  .pure-u-lg-8-24 {
+    width: 33.3333%;
+    *width: 33.3023%; }
+  .pure-u-lg-3-8,
+  .pure-u-lg-9-24 {
+    width: 37.5000%;
+    *width: 37.4690%; }
+  .pure-u-lg-2-5 {
+    width: 40%;
+    *width: 39.9690%; }
+  .pure-u-lg-5-12,
+  .pure-u-lg-10-24 {
+    width: 41.6667%;
+    *width: 41.6357%; }
+  .pure-u-lg-11-24 {
+    width: 45.8333%;
+    *width: 45.8023%; }
+  .pure-u-lg-1-2,
+  .pure-u-lg-12-24 {
+    width: 50%;
+    *width: 49.9690%; }
+  .pure-u-lg-13-24 {
+    width: 54.1667%;
+    *width: 54.1357%; }
+  .pure-u-lg-7-12,
+  .pure-u-lg-14-24 {
+    width: 58.3333%;
+    *width: 58.3023%; }
+  .pure-u-lg-3-5 {
+    width: 60%;
+    *width: 59.9690%; }
+  .pure-u-lg-5-8,
+  .pure-u-lg-15-24 {
+    width: 62.5000%;
+    *width: 62.4690%; }
+  .pure-u-lg-2-3,
+  .pure-u-lg-16-24 {
+    width: 66.6667%;
+    *width: 66.6357%; }
+  .pure-u-lg-17-24 {
+    width: 70.8333%;
+    *width: 70.8023%; }
+  .pure-u-lg-3-4,
+  .pure-u-lg-18-24 {
+    width: 75%;
+    *width: 74.9690%; }
+  .pure-u-lg-19-24 {
+    width: 79.1667%;
+    *width: 79.1357%; }
+  .pure-u-lg-4-5 {
+    width: 80%;
+    *width: 79.9690%; }
+  .pure-u-lg-5-6,
+  .pure-u-lg-20-24 {
+    width: 83.3333%;
+    *width: 83.3023%; }
+  .pure-u-lg-7-8,
+  .pure-u-lg-21-24 {
+    width: 87.5000%;
+    *width: 87.4690%; }
+  .pure-u-lg-11-12,
+  .pure-u-lg-22-24 {
+    width: 91.6667%;
+    *width: 91.6357%; }
+  .pure-u-lg-23-24 {
+    width: 95.8333%;
+    *width: 95.8023%; }
+  .pure-u-lg-1,
+  .pure-u-lg-1-1,
+  .pure-u-lg-5-5,
+  .pure-u-lg-24-24 {
+    width: 100%; } }
+
+@media screen and (min-width: 80em) {
+  .pure-u-xl-1,
+  .pure-u-xl-1-1,
+  .pure-u-xl-1-2,
+  .pure-u-xl-1-3,
+  .pure-u-xl-2-3,
+  .pure-u-xl-1-4,
+  .pure-u-xl-3-4,
+  .pure-u-xl-1-5,
+  .pure-u-xl-2-5,
+  .pure-u-xl-3-5,
+  .pure-u-xl-4-5,
+  .pure-u-xl-5-5,
+  .pure-u-xl-1-6,
+  .pure-u-xl-5-6,
+  .pure-u-xl-1-8,
+  .pure-u-xl-3-8,
+  .pure-u-xl-5-8,
+  .pure-u-xl-7-8,
+  .pure-u-xl-1-12,
+  .pure-u-xl-5-12,
+  .pure-u-xl-7-12,
+  .pure-u-xl-11-12,
+  .pure-u-xl-1-24,
+  .pure-u-xl-2-24,
+  .pure-u-xl-3-24,
+  .pure-u-xl-4-24,
+  .pure-u-xl-5-24,
+  .pure-u-xl-6-24,
+  .pure-u-xl-7-24,
+  .pure-u-xl-8-24,
+  .pure-u-xl-9-24,
+  .pure-u-xl-10-24,
+  .pure-u-xl-11-24,
+  .pure-u-xl-12-24,
+  .pure-u-xl-13-24,
+  .pure-u-xl-14-24,
+  .pure-u-xl-15-24,
+  .pure-u-xl-16-24,
+  .pure-u-xl-17-24,
+  .pure-u-xl-18-24,
+  .pure-u-xl-19-24,
+  .pure-u-xl-20-24,
+  .pure-u-xl-21-24,
+  .pure-u-xl-22-24,
+  .pure-u-xl-23-24,
+  .pure-u-xl-24-24 {
+    display: inline-block;
+    *display: inline;
+    zoom: 1;
+    vertical-align: top; }
+  .pure-u-xl-1-24 {
+    width: 4.1667%;
+    *width: 4.1357%; }
+  .pure-u-xl-1-12,
+  .pure-u-xl-2-24 {
+    width: 8.3333%;
+    *width: 8.3023%; }
+  .pure-u-xl-1-8,
+  .pure-u-xl-3-24 {
+    width: 12.5000%;
+    *width: 12.4690%; }
+  .pure-u-xl-1-6,
+  .pure-u-xl-4-24 {
+    width: 16.6667%;
+    *width: 16.6357%; }
+  .pure-u-xl-1-5 {
+    width: 20%;
+    *width: 19.9690%; }
+  .pure-u-xl-5-24 {
+    width: 20.8333%;
+    *width: 20.8023%; }
+  .pure-u-xl-1-4,
+  .pure-u-xl-6-24 {
+    width: 25%;
+    *width: 24.9690%; }
+  .pure-u-xl-7-24 {
+    width: 29.1667%;
+    *width: 29.1357%; }
+  .pure-u-xl-1-3,
+  .pure-u-xl-8-24 {
+    width: 33.3333%;
+    *width: 33.3023%; }
+  .pure-u-xl-3-8,
+  .pure-u-xl-9-24 {
+    width: 37.5000%;
+    *width: 37.4690%; }
+  .pure-u-xl-2-5 {
+    width: 40%;
+    *width: 39.9690%; }
+  .pure-u-xl-5-12,
+  .pure-u-xl-10-24 {
+    width: 41.6667%;
+    *width: 41.6357%; }
+  .pure-u-xl-11-24 {
+    width: 45.8333%;
+    *width: 45.8023%; }
+  .pure-u-xl-1-2,
+  .pure-u-xl-12-24 {
+    width: 50%;
+    *width: 49.9690%; }
+  .pure-u-xl-13-24 {
+    width: 54.1667%;
+    *width: 54.1357%; }
+  .pure-u-xl-7-12,
+  .pure-u-xl-14-24 {
+    width: 58.3333%;
+    *width: 58.3023%; }
+  .pure-u-xl-3-5 {
+    width: 60%;
+    *width: 59.9690%; }
+  .pure-u-xl-5-8,
+  .pure-u-xl-15-24 {
+    width: 62.5000%;
+    *width: 62.4690%; }
+  .pure-u-xl-2-3,
+  .pure-u-xl-16-24 {
+    width: 66.6667%;
+    *width: 66.6357%; }
+  .pure-u-xl-17-24 {
+    width: 70.8333%;
+    *width: 70.8023%; }
+  .pure-u-xl-3-4,
+  .pure-u-xl-18-24 {
+    width: 75%;
+    *width: 74.9690%; }
+  .pure-u-xl-19-24 {
+    width: 79.1667%;
+    *width: 79.1357%; }
+  .pure-u-xl-4-5 {
+    width: 80%;
+    *width: 79.9690%; }
+  .pure-u-xl-5-6,
+  .pure-u-xl-20-24 {
+    width: 83.3333%;
+    *width: 83.3023%; }
+  .pure-u-xl-7-8,
+  .pure-u-xl-21-24 {
+    width: 87.5000%;
+    *width: 87.4690%; }
+  .pure-u-xl-11-12,
+  .pure-u-xl-22-24 {
+    width: 91.6667%;
+    *width: 91.6357%; }
+  .pure-u-xl-23-24 {
+    width: 95.8333%;
+    *width: 95.8023%; }
+  .pure-u-xl-1,
+  .pure-u-xl-1-1,
+  .pure-u-xl-5-5,
+  .pure-u-xl-24-24 {
+    width: 100%; } }
+
+@media screen and (min-width: 120em) {
+  .pure-u-xxl-1,
+  .pure-u-xxl-1-1,
+  .pure-u-xxl-1-2,
+  .pure-u-xxl-1-3,
+  .pure-u-xxl-2-3,
+  .pure-u-xxl-1-4,
+  .pure-u-xxl-3-4,
+  .pure-u-xxl-1-5,
+  .pure-u-xxl-2-5,
+  .pure-u-xxl-3-5,
+  .pure-u-xxl-4-5,
+  .pure-u-xxl-5-5,
+  .pure-u-xxl-1-6,
+  .pure-u-xxl-5-6,
+  .pure-u-xxl-1-8,
+  .pure-u-xxl-3-8,
+  .pure-u-xxl-5-8,
+  .pure-u-xxl-7-8,
+  .pure-u-xxl-1-12,
+  .pure-u-xxl-5-12,
+  .pure-u-xxl-7-12,
+  .pure-u-xxl-11-12,
+  .pure-u-xxl-1-24,
+  .pure-u-xxl-2-24,
+  .pure-u-xxl-3-24,
+  .pure-u-xxl-4-24,
+  .pure-u-xxl-5-24,
+  .pure-u-xxl-6-24,
+  .pure-u-xxl-7-24,
+  .pure-u-xxl-8-24,
+  .pure-u-xxl-9-24,
+  .pure-u-xxl-10-24,
+  .pure-u-xxl-11-24,
+  .pure-u-xxl-12-24,
+  .pure-u-xxl-13-24,
+  .pure-u-xxl-14-24,
+  .pure-u-xxl-15-24,
+  .pure-u-xxl-16-24,
+  .pure-u-xxl-17-24,
+  .pure-u-xxl-18-24,
+  .pure-u-xxl-19-24,
+  .pure-u-xxl-20-24,
+  .pure-u-xxl-21-24,
+  .pure-u-xxl-22-24,
+  .pure-u-xxl-23-24,
+  .pure-u-xxl-24-24 {
+    display: inline-block;
+    *display: inline;
+    zoom: 1;
+    vertical-align: top; }
+  .pure-u-xxl-1-24 {
+    width: 4.1667%;
+    *width: 4.1357%; }
+  .pure-u-xxl-1-12,
+  .pure-u-xxl-2-24 {
+    width: 8.3333%;
+    *width: 8.3023%; }
+  .pure-u-xxl-1-8,
+  .pure-u-xxl-3-24 {
+    width: 12.5000%;
+    *width: 12.4690%; }
+  .pure-u-xxl-1-6,
+  .pure-u-xxl-4-24 {
+    width: 16.6667%;
+    *width: 16.6357%; }
+  .pure-u-xxl-1-5 {
+    width: 20%;
+    *width: 19.9690%; }
+  .pure-u-xxl-5-24 {
+    width: 20.8333%;
+    *width: 20.8023%; }
+  .pure-u-xxl-1-4,
+  .pure-u-xxl-6-24 {
+    width: 25%;
+    *width: 24.9690%; }
+  .pure-u-xxl-7-24 {
+    width: 29.1667%;
+    *width: 29.1357%; }
+  .pure-u-xxl-1-3,
+  .pure-u-xxl-8-24 {
+    width: 33.3333%;
+    *width: 33.3023%; }
+  .pure-u-xxl-3-8,
+  .pure-u-xxl-9-24 {
+    width: 37.5000%;
+    *width: 37.4690%; }
+  .pure-u-xxl-2-5 {
+    width: 40%;
+    *width: 39.9690%; }
+  .pure-u-xxl-5-12,
+  .pure-u-xxl-10-24 {
+    width: 41.6667%;
+    *width: 41.6357%; }
+  .pure-u-xxl-11-24 {
+    width: 45.8333%;
+    *width: 45.8023%; }
+  .pure-u-xxl-1-2,
+  .pure-u-xxl-12-24 {
+    width: 50%;
+    *width: 49.9690%; }
+  .pure-u-xxl-13-24 {
+    width: 54.1667%;
+    *width: 54.1357%; }
+  .pure-u-xxl-7-12,
+  .pure-u-xxl-14-24 {
+    width: 58.3333%;
+    *width: 58.3023%; }
+  .pure-u-xxl-3-5 {
+    width: 60%;
+    *width: 59.9690%; }
+  .pure-u-xxl-5-8,
+  .pure-u-xxl-15-24 {
+    width: 62.5000%;
+    *width: 62.4690%; }
+  .pure-u-xxl-2-3,
+  .pure-u-xxl-16-24 {
+    width: 66.6667%;
+    *width: 66.6357%; }
+  .pure-u-xxl-17-24 {
+    width: 70.8333%;
+    *width: 70.8023%; }
+  .pure-u-xxl-3-4,
+  .pure-u-xxl-18-24 {
+    width: 75%;
+    *width: 74.9690%; }
+  .pure-u-xxl-19-24 {
+    width: 79.1667%;
+    *width: 79.1357%; }
+  .pure-u-xxl-4-5 {
+    width: 80%;
+    *width: 79.9690%; }
+  .pure-u-xxl-5-6,
+  .pure-u-xxl-20-24 {
+    width: 83.3333%;
+    *width: 83.3023%; }
+  .pure-u-xxl-7-8,
+  .pure-u-xxl-21-24 {
+    width: 87.5000%;
+    *width: 87.4690%; }
+  .pure-u-xxl-11-12,
+  .pure-u-xxl-22-24 {
+    width: 91.6667%;
+    *width: 91.6357%; }
+  .pure-u-xxl-23-24 {
+    width: 95.8333%;
+    *width: 95.8023%; }
+  .pure-u-xxl-1,
+  .pure-u-xxl-1-1,
+  .pure-u-xxl-5-5,
+  .pure-u-xxl-24-24 {
+    width: 100%; } }
+
 /*
  * Swiper 2.6.1
  * Mobile touch slider and framework with hardware accelerated transitions
@@ -5822,9 +6699,15 @@ html {
 
 body {
   background: #fff;
-  color: #000;
+  color: #222;
   font-family: -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Oxygen-Sans,Ubuntu,Cantarell,"Helvetica Neue",sans-serif;
   text-align: center; }
+
+h6 {
+  color: #222;
+  font-size: .8rem;
+  margin: 0 0 .5rem;
+  text-transform: uppercase; }
 
 .regular-page #container,
 .page-template-page-boka #container {
@@ -5964,13 +6847,13 @@ section.apartment-list tr:hover td {
   background: #dadada;
   cursor: pointer; }
 
-td.status-ledig {
+.status-ledig {
   color: #24A724; }
 
-td.status-bokad {
+.status-bokad {
   color: #ffa500; }
 
-td.status-såld {
+.status-såld, .status-sald {
   color: #ec0808; }
 
 section.apartment-groups {
@@ -6351,7 +7234,7 @@ section.page-content h3 {
 
 section.page-content h4 {
   color: #888;
-  font-size: 2em;
+  font-size: 1.8em;
   line-height: 1.15em;
   margin: 0em 0 .4em 0; }
 
@@ -6402,19 +7285,99 @@ img.aligncenter {
     display: inline-block;
     margin-right: .5em; }
 
+.btn {
+  border: 1px solid #ddd;
+  cursor: pointer;
+  font-size: .8rem;
+  padding: .5em 1em; }
+  .btn:hover {
+    border: 1px solid #222; }
+  .btn.active {
+    background: #222;
+    color: #fff; }
+
+.apartment-grid .apt {
+  position: relative; }
+  .apartment-grid .apt .apt-header {
+    margin: 1rem 1rem .5rem; }
+    .apartment-grid .apt .apt-header .apt-title {
+      font-size: 1.2rem;
+      font-weight: 300;
+      margin: 0; }
+    .apartment-grid .apt .apt-header .apt-size {
+      color: #888;
+      font-size: .8rem;
+      margin: 0; }
+    .apartment-grid .apt .apt-header .apt-status {
+      font-size: .8rem;
+      position: absolute;
+      top: .8rem;
+      right: 1rem; }
+  .apartment-grid .apt .apt-image {
+    border-bottom: 1px solid #eee;
+    border-top: 1px solid #eee;
+    padding-bottom: 50%;
+    position: relative; }
+    .apartment-grid .apt .apt-image img {
+      position: absolute;
+      left: 0;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      margin: auto;
+      max-width: calc(100% - 1rem);
+      max-height: 96%; }
+  .apartment-grid .apt .apt-footer {
+    font-size: .8rem;
+    padding: 1rem; }
+    .apartment-grid .apt .apt-footer .left, .apartment-grid .apt .apt-footer .right {
+      color: #888;
+      float: left;
+      margin-bottom: 1rem;
+      width: 50%; }
+
+/* Resets */
+.ui-corner-all, .ui-corner-top, .ui-corner-left, .ui-corner-tl {
+  border-radius: 0; }
+
+.ui-widget.ui-widget-content {
+  border: none;
+  background: #ddd; }
+
+.ui-state-default, .ui-widget-content .ui-state-default, .ui-widget-header .ui-state-default, .ui-button, html .ui-button.ui-state-disabled:hover, html .ui-button.ui-state-disabled:active {
+  border: none;
+  border-radius: 50%;
+  background: #222;
+  width: 16px;
+  height: 16px; }
+
+.ui-widget-header {
+  background: #222;
+  color: #333333;
+  font-weight: bold; }
+
+.ui-slider-horizontal {
+  height: 1px; }
+
+.ui-slider-horizontal .ui-slider-handle {
+  cursor: pointer;
+  cursor: -moz-grab;
+  cursor: -webkit-grab;
+  cursor: grab;
+  top: -8px; }
+  .ui-slider-horizontal .ui-slider-handle:focus {
+    outline: 0; }
+  .ui-slider-horizontal .ui-slider-handle:active {
+    cursor: grabbing;
+    cursor: -moz-grabbing;
+    cursor: -webkit-grabbing; }
+
 .range-wrapper .range {
   margin: 0 .5em;
   margin-bottom: 2em; }
 
-.btn {
-  background: #eee;
-  border-radius: 5px;
-  cursor: pointer;
-  padding: .5em 1em; }
-  .btn:hover {
-    background: #ccc; }
-  .btn.active {
-    background: #ccc; }
+.range-wrapper span.min, .range-wrapper span.max {
+  font-size: .8rem; }
 
 section.main nav.submenu li.menu-item-52 {
   display: none; }

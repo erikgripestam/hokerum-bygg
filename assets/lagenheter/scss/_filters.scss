@@ -1,0 +1,55 @@
+/* Resets */
+.ui-corner-all, .ui-corner-top, .ui-corner-left, .ui-corner-tl {
+	border-radius: 0;
+}
+.ui-widget.ui-widget-content {
+    border: none;
+    background: #ddd;
+}
+.ui-state-default, .ui-widget-content .ui-state-default, .ui-widget-header .ui-state-default, .ui-button, html .ui-button.ui-state-disabled:hover, html .ui-button.ui-state-disabled:active {
+    border: none;
+    border-radius: 50%;
+    background: #222;
+    width: 16px;
+    height: 16px;
+}
+.ui-widget-header {
+    background: #222;
+    color: #333333;
+    font-weight: bold;
+}
+.ui-slider-horizontal {
+    height: 1px;
+}
+.ui-slider-horizontal .ui-slider-handle {
+	cursor: pointer;
+	cursor: -moz-grab;
+    cursor: -webkit-grab;
+	cursor: grab;
+    top: -8px;
+    
+    &:focus {
+	    outline: 0;
+    }
+    &:active {
+	    cursor: grabbing;
+		cursor: -moz-grabbing;
+    	cursor: -webkit-grabbing;
+    }
+}
+
+
+
+
+.range-wrapper {
+
+	.range {
+		margin: 0 .5em;
+		margin-bottom: 2em;
+	}
+	
+	span.min, span.max {
+		font-size: .8rem;
+	}
+	
+}

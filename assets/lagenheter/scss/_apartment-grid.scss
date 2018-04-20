@@ -1,0 +1,57 @@
+.apartment-grid {
+	
+	.apt {
+		position: relative;
+		
+		.apt-header {
+			margin: 1rem 1rem .5rem;
+			
+			.apt-title {
+				font-size: 1.2rem;
+				font-weight: 300;
+				margin: 0;
+			}
+			.apt-size {
+				color: #888;
+				font-size: .8rem;
+				margin: 0;
+			}
+			.apt-status {
+				font-size: .8rem;
+				position: absolute;
+				top: .8rem;
+				right: 1rem;
+			}
+		}
+		.apt-image {
+			border-bottom: 1px solid #eee;
+			border-top: 1px solid #eee;
+			padding-bottom: 50%;
+    		position: relative;
+			
+			img {
+				position: absolute;
+			    left: 0;
+			    top: 0;
+			    right: 0;
+			    bottom: 0;
+			    margin: auto;
+			    max-width: calc(100% - 1rem);
+				max-height: 96%;
+			}
+		}
+		.apt-footer {
+			font-size: .8rem; 
+			padding: 1rem;
+			
+			.left, .right {
+				color: #888;
+				float: left;
+				margin-bottom: 1rem;
+				width: 50%;
+			}
+		}
+	}
+	
+	
+}

@@ -1,5 +1,6 @@
 @import 'normalize';
 
+@import 'grid';
 @import 'swiper';
 @import 'lightgallery';
 @import 'jquery-ui';
@@ -15,9 +16,16 @@ html {
 
 body {
 	background: #fff;
-	color: #000;
+	color: #222;
 	font-family: -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Oxygen-Sans,Ubuntu,Cantarell,"Helvetica Neue",sans-serif;
 	text-align: center;
+}
+
+h6 {
+	color: #222;
+	font-size: .8rem;
+	margin: 0 0 .5rem;
+	text-transform: uppercase;
 }
 
 .regular-page #container,
@@ -218,13 +226,13 @@ section.main {
 				cursor: pointer;
 			}
 			
-			td.status-ledig { 
+			.status-ledig { 
 				color: #24A724;
 			}
-			td.status-bokad {
+			.status-bokad {
 				color: #ffa500;
 			}
-			td.status-såld {
+			.status-såld, .status-sald {
 				color: #ec0808;
 			}
 			
@@ -697,7 +705,7 @@ section.page-content h3 {
 
 section.page-content h4 {
 	color: #888;
-	font-size: 2em;
+	font-size: 1.8em;
 	line-height: 1.15em; 
 	margin: 0em 0 .4em 0;
 }
@@ -778,29 +786,24 @@ img.aligncenter {
 
 }
 
-.range-wrapper {
 
-	.range {
-		margin: 0 .5em;
-		margin-bottom: 2em;
-	}
-
-}
 
 .btn {
-	background: #eee;
-	border-radius: 5px;
+	border: 1px solid #ddd;
 	cursor: pointer;
+	font-size: .8rem;
 	padding: .5em 1em;
 
 	&:hover {
-		background: #ccc;
+		border: 1px solid #222;
 	}
 
 	&.active {
-		background: #ccc;
+		background: #222;
+		color: #fff;
 	}
 }
 
-
+@import 'apartment-grid';
+@import 'filters';
 @import 'mediaqueries';
