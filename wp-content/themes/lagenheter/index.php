@@ -209,7 +209,7 @@ get_header(); ?>
 		
 		<?php for ($i=1; $i<=$stages; $i++): if ($totalAptCount[$i-1] > 0): ?>
 		
-		<section class="apartment-list stage-<?php echo $i; ?>">
+		<section class="apartment-list stage-<?php echo $i; ?>" data-stage="<?php echo $i; ?>">
 		
 			<?php if ($stages > 1): ?>
 				<?php if ($apt_list_setting[$i-1] == 'all'): ?>
@@ -229,7 +229,7 @@ get_header(); ?>
 
 				<h5>Filtrera</h5>
 
-				<div class="status-filter button-filter" data-value="status">
+				<div class="status-filter button-filter filter-status" data-value="status" data-type="buttons">
 					<p><b>Status</b></p>
 					<ul>
 						<li class="btn" data-value="Ledig">Ledig</li>
@@ -238,7 +238,7 @@ get_header(); ?>
 					</ul>
 				</div>
 
-				<div class="size-filter button-filter" data-value="rooms">
+				<div class="size-filter button-filter filter-rooms" data-value="rooms" data-type="buttons">
 					<p><b>Antal rum</b></p>
 					<ul>
 						<?php foreach ($roomVariants[$i] as $rooms): ?>
@@ -247,11 +247,11 @@ get_header(); ?>
 					</ul>
 				</div>
 
-				<div class="range" data-title="Pris" data-value="deposit" data-step="10000" data-min="<?php echo $stagesInfo[$i]['min-deposit']; ?>" data-max="<?php echo $stagesInfo[$i]['max-deposit']; ?>" data-replace="\B(?=(\d{3})+(?!\d))" data-replace-with=" " data-suffix=" kr"></div>
+				<div class="range filter-deposit" data-type="range" data-title="Pris" data-value="deposit" data-step="10000" data-min="<?php echo $stagesInfo[$i]['min-deposit']; ?>" data-max="<?php echo $stagesInfo[$i]['max-deposit']; ?>" data-replace="\B(?=(\d{3})+(?!\d))" data-replace-with=" " data-suffix=" kr"></div>
 
-				<div class="range" data-title="Storlek" data-value="size" data-step="1" data-min="<?php echo $stagesInfo[$i]['min-size']; ?>" data-max="<?php echo $stagesInfo[$i]['max-size']; ?>" data-suffix=" m²"></div>
+				<div class="range filter-size" data-type="range" data-title="Storlek" data-value="size" data-step="1" data-min="<?php echo $stagesInfo[$i]['min-size']; ?>" data-max="<?php echo $stagesInfo[$i]['max-size']; ?>" data-suffix=" m²"></div>
 
-				<div class="range" data-title="Våning" data-value="floor" data-step="1" data-min="<?php echo $stagesInfo[$i]['min-floor']; ?>" data-max="<?php echo $stagesInfo[$i]['max-floor']; ?>"></div>
+				<div class="range filter-floor" data-type="range" data-title="Våning" data-value="floor" data-step="1" data-min="<?php echo $stagesInfo[$i]['min-floor']; ?>" data-max="<?php echo $stagesInfo[$i]['max-floor']; ?>"></div>
 
 			</div>
 			
