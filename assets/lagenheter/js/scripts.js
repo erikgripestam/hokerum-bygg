@@ -117,7 +117,8 @@ if (!Date.now) {
 		var containers = this;
 
 		var filters,
-			hashTimer;
+			hashTimer,
+			loadedSettings;
 
 		if (containers.length)
 			init();
@@ -126,6 +127,7 @@ if (!Date.now) {
 
 			// Vars
 			hashTimer = false;
+			loadedSettings = false;
 			filters = [];
 
 			// Events
@@ -135,11 +137,11 @@ if (!Date.now) {
 			// Methods
 			createDataTables();
 			createFilters();
-			readHash();
+			readSettings();
 
 		}
 
-		function updateList() {
+		function updateList(e) {
 
 			var aptList = $(this);
 			var stage = aptList.data('stage');
@@ -164,14 +166,17 @@ if (!Date.now) {
 
 		}
 
-		function readHash() {
+		function readSettings() {
 
 			var hash = [];
 			var local_filters = {};
 
-			if (window.location.hash.length) {
+			if (window.location.hash.length || typeof list_settings != 'undefined') {
 
-				hash = decodeURI(window.location.hash).substr(1).split(':::');
+				if (window.location.hash.length)
+					hash = decodeURI(window.location.hash).substr(1).split(':::');
+				else
+					hash = list_settings.split(':::');
 
 				for (var i=0; i<hash.length; i++) {
 
@@ -187,9 +192,16 @@ if (!Date.now) {
 
 			setFilters(local_filters);
 
+			loadedSettings = true;
+
 		}
 
 		function buildHash() {
+
+			if (!loadedSettings) {
+				loadedSettings = true;
+				return;
+			}
 
 			var hash = [];
 
@@ -209,8 +221,6 @@ if (!Date.now) {
 			}, 500);
 
 		}
-
-
 
 		function setFilters(filter_list) {
 
@@ -249,6 +259,14 @@ if (!Date.now) {
 					var values = state.split('–');
 					values[0] = parseInt(values[0]);
 					values[1] = parseInt(values[1]);
+
+					var oldValues = el.slider('values');
+
+					if (isNaN(values[0]))
+						values[0] = oldValues[0];
+
+					if (isNaN(values[1]))
+						values[1] = oldValues[1];
 
 					el.slider('values', values);
 					el.slider('option', 'update').call(el, values);
