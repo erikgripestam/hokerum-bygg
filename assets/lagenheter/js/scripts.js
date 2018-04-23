@@ -166,6 +166,31 @@ if (!Date.now) {
 
 		}
 
+		function buildHash() {
+
+			if (!loadedSettings) {
+				return;
+			}
+
+			var hash = [];
+
+			for (var stage in filters) {
+
+				hash.push((parseInt(stage)) + '==' + encodeURI(filters[stage].join(',')));
+
+			}
+
+			if (hashTimer)
+				clearTimeout(hashTimer);
+
+			hashTimer = setTimeout(function() {
+
+				window.location.hash = hash.join(':::');
+
+			}, 500);
+
+		}
+
 		function readSettings() {
 
 			var hash = [];
@@ -193,32 +218,6 @@ if (!Date.now) {
 			setFilters(local_filters);
 
 			loadedSettings = true;
-
-		}
-
-		function buildHash() {
-
-			if (!loadedSettings) {
-				loadedSettings = true;
-				return;
-			}
-
-			var hash = [];
-
-			for (var stage in filters) {
-
-				hash.push((parseInt(stage)) + '==' + encodeURI(filters[stage].join(',')));
-
-			}
-
-			if (hashTimer)
-				clearTimeout(hashTimer);
-
-			hashTimer = setTimeout(function() {
-
-				window.location.hash = hash.join(':::');
-
-			}, 500);
 
 		}
 
