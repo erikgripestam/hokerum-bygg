@@ -210,7 +210,6 @@ function project_options_general() {
 
 		$stages = sizeof($stages);
 	}
-	$fact_show_list = get_option('general-apt-show-list');
 	
 	?>
 	<div class="wrap">
@@ -245,16 +244,6 @@ function project_options_general() {
 					<?php endfor; ?>
 				</select>
 			</p>
-
-			<?php for ($i=0; $i<$stages; $i++): ?>
-			<p>
-				<strong>Lägenhetslista<?php if ($stages>1): ?> etapp <?php echo ($i+1); ?><?php endif; ?></strong><br />
-				<select name="general-apt-show-list[]" id="general-apt-show-list">
-					<option value="all"<?php if ($fact_show_list[$i] == 'all'): ?> selected="selected"<?php endif; ?>>Visa alla</option>
-					<option value="free-booked"<?php if ($fact_show_list[$i] == 'free-booked'): ?> selected="selected"<?php endif; ?>>Visa lediga och bokade</option>
-				</select>
-			</p>
-			<?php endfor; ?>
 			
 			<p>
 				<input type="submit" value="Spara" class="button-primary" />
@@ -263,7 +252,182 @@ function project_options_general() {
 		</form>
 		
 	</div>
-	<script type="text/javascript" src="<?php echo get_template_directory_uri(); ?>/plugins.js"></script>
+	<?php
+
+}
+
+function project_options_aptlist() {
+
+	global $wpdb, $post;
+
+	$stages = get_option('general-stages');
+	if (!$stages) {
+		$sql = "SELECT DISTINCT COALESCE(NULLIF(meta_value, ''),'1') as p
+				FROM wp_{$wpdb->blogid}_postmeta
+		    	WHERE meta_key = 'apartment-stage'";
+		$stages = $wpdb->get_results($sql);
+
+		$stages = sizeof($stages);
+	}
+
+	// Get data
+	$fact_show_list = get_option('general-apt-show-list');
+	$apt_list_status = get_option('apt-list-status');
+	$apt_list_rooms = get_option('apt-list-rooms');
+	$apt_list_deposit_min = get_option('apt-list-deposit-min');
+	$apt_list_deposit_max = get_option('apt-list-deposit-max');
+	$apt_list_size_min = get_option('apt-list-size-min');
+	$apt_list_size_max = get_option('apt-list-size-max');
+	$apt_list_floor_min = get_option('apt-list-floor-min');
+	$apt_list_floor_max = get_option('apt-list-floor-max');
+
+	// Get apartments from database
+	$apts = new WP_Query('post_type=lagenhet&orderby=title&order=asc&posts_per_page=-1');
+
+	$stage_info = array();
+
+	while ($apts->have_posts()) {
+
+		$apts->the_post();
+
+		// Get stage
+		$stage = get_post_meta($post->ID, 'apartment-stage', true);
+		$stage = (!$stage || empty($stage)) ? 1 : $stage;
+
+		$deposit = intval(get_post_meta($post->ID, 'apartment-deposit', true));
+		$size = intval(get_post_meta($post->ID, 'apartment-size', true));
+		$rooms = get_post_meta($post->ID, 'apartment-rooms', true);
+		$floor = intval(get_post_meta($post->ID, 'apartment-floor', true));
+
+		$stage_info[$stage]['deposit'][] = $deposit;
+		$stage_info[$stage]['size'][] = $size;
+		$stage_info[$stage]['rooms'][] = $rooms;
+		$stage_info[$stage]['floor'][] = $floor;
+
+	}
+
+	for ($i=1; $i<=$stages; $i++) {
+
+		$stage_info[$i]['rooms'] = array_unique($stage_info[$i]['rooms']);
+
+		sort($stage_info[$i]['deposit']);
+		sort($stage_info[$i]['size']);
+		sort($stage_info[$i]['floor']);
+		sort($stage_info[$i]['rooms']);
+
+	}
+
+	?>
+	<div class="wrap">
+
+		<div id="icon-options-general" class="icon32"></div>
+
+		<h2>Inställningar lägenhetslista</h2>
+
+		<?php if (isset($_GET['settings-updated'])): ?>
+			<div id="message" class="updated"><p><strong>Uppgifterna sparades!</strong></p></div>
+		<?php endif; ?>
+
+		<form method="post" action="options.php">
+
+			<?php settings_fields( 'project-apartment-list' ); ?>
+
+			<h3>Lägenhetsurval</h3>
+
+			<?php for ($i=0; $i<$stages; $i++): ?>
+				<p>
+				<?php if ($stages>1): ?><h4 style="margin:0 0 .5em 0;">Etapp <?php echo ($i+1); ?></h4><?php endif; ?>
+				<select name="general-apt-show-list[]" id="general-apt-show-list">
+					<option value="all"<?php if ($fact_show_list[$i] == 'all'): ?> selected="selected"<?php endif; ?>>Visa alla</option>
+					<option value="free-booked"<?php if ($fact_show_list[$i] == 'free-booked'): ?> selected="selected"<?php endif; ?>>Visa lediga och bokade</option>
+				</select>
+				</p>
+			<?php endfor; ?>
+
+			<br>
+
+			<?php if ($stages==1): ?><h3>Filtrering</h3><?php endif; ?>
+
+			<div class="grid">
+
+				<?php for ($i=1; $i<=$stages; $i++): ?>
+				<div class="stage">
+
+					<?php if ($stages>1): ?>
+						<h3>Filtrering etapp  <?php echo $i; ?></h3>
+					<?php endif; ?>
+
+					<p>
+						<b>Status</b><br>
+						<select name="apt-list-status[<?php echo $i; ?>][]" multiple size="3">
+							<option<?php if (is_array($apt_list_status[($i)]) && in_array('Ledig', $apt_list_status[($i)])): ?> selected<?php endif; ?>>Ledig</option>
+							<option<?php if (is_array($apt_list_status[($i)]) && in_array('Bokad', $apt_list_status[($i)])): ?> selected<?php endif; ?>>Bokad</option>
+							<option<?php if (is_array($apt_list_status[($i)]) && in_array('Såld', $apt_list_status[($i)])): ?> selected<?php endif; ?>>Såld</option>
+						</select>
+					</p>
+
+					<p>
+						<b>Antal rum</b><br>
+						<select name="apt-list-rooms[<?php echo $i; ?>][]" multiple size="<?php echo sizeof($stage_info[$i]['rooms']); ?>">
+							<?php foreach ($stage_info[$i]['rooms'] as $room): ?>
+								<option<?php if (is_array($apt_list_rooms[($i)]) && in_array($room, $apt_list_rooms[($i)])): ?> selected<?php endif; ?>><?php echo $room; ?></option>
+							<?php endforeach; ?>
+						</select>
+					</p>
+
+					<p>
+						<b>Insats</b><br>
+						<input type="number" name="apt-list-deposit-min[<?php echo $i; ?>]" min="<?php echo reset($stage_info[$i]['deposit']); ?>" max="<?php echo end($stage_info[$i]['deposit']); ?>" placeholder="<?php echo reset($stage_info[$i]['deposit']); ?>" class="input-nr"<?php if (isset($apt_list_deposit_min[$i]) && !empty($apt_list_deposit_min[$i])): ?> value="<?php echo $apt_list_deposit_min[$i]; ?>"<?php endif; ?>>
+						–
+						<input type="number" name="apt-list-deposit-max[<?php echo $i; ?>]" min="<?php echo reset($stage_info[$i]['deposit']); ?>" max="<?php echo end($stage_info[$i]['deposit']); ?>" placeholder="<?php echo end($stage_info[$i]['deposit']); ?>" class="input-nr"<?php if (isset($apt_list_deposit_max[$i]) && !empty($apt_list_deposit_max[$i])): ?> value="<?php echo $apt_list_deposit_max[$i]; ?>"<?php endif; ?>>
+					</p>
+
+					<p>
+						<b>Storlek</b><br>
+						<input type="number" name="apt-list-size-min[<?php echo $i; ?>]" min="<?php echo reset($stage_info[$i]['size']); ?>" max="<?php echo end($stage_info[$i]['size']); ?>" placeholder="<?php echo reset($stage_info[$i]['size']); ?>" class="input-nr"<?php if (isset($apt_list_size_min[$i]) && !empty($apt_list_size_min[$i])): ?> value="<?php echo $apt_list_size_min[$i]; ?>"<?php endif; ?>>
+						–
+						<input type="number" name="apt-list-size-max[<?php echo $i; ?>]" min="<?php echo reset($stage_info[$i]['size']); ?>" max="<?php echo end($stage_info[$i]['size']); ?>" placeholder="<?php echo end($stage_info[$i]['size']); ?>" class="input-nr"<?php if (isset($apt_list_size_max[$i]) && !empty($apt_list_size_max[$i])): ?> value="<?php echo $apt_list_size_max[$i]; ?>"<?php endif; ?>>
+					</p>
+
+					<p>
+						<b>Våning</b><br>
+						<input type="number" name="apt-list-floor-min[<?php echo $i; ?>]" min="<?php echo reset($stage_info[$i]['floor']); ?>" max="<?php echo end($stage_info[$i]['floor']); ?>" placeholder="<?php echo reset($stage_info[$i]['floor']); ?>" class="input-nr"<?php if (isset($apt_list_floor_min[$i]) && !empty($apt_list_floor_min[$i])): ?> value="<?php echo $apt_list_floor_min[$i]; ?>"<?php endif; ?>>
+						–
+						<input type="number" name="apt-list-floor-max[<?php echo $i; ?>]" min="<?php echo reset($stage_info[$i]['floor']); ?>" max="<?php echo end($stage_info[$i]['floor']); ?>" placeholder="<?php echo end($stage_info[$i]['floor']); ?>" class="input-nr"<?php if (isset($apt_list_floor_max[$i]) && !empty($apt_list_floor_max[$i])): ?> value="<?php echo $apt_list_floor_max[$i]; ?>"<?php endif; ?>>
+					</p>
+
+					<br>
+
+				</div>
+				<?php endfor; ?>
+
+			</div>
+
+			<p>
+				<input type="submit" value="Spara" class="button-primary" />
+			</p>
+
+		</form>
+
+	</div>
+	<style>
+		.grid {
+			display: flex;
+			flex-flow: row wrap;
+		}
+
+		.grid .stage {
+			width: 275px;
+		}
+
+		select {
+			width: 215px;
+		}
+
+		.input-nr {
+			width: 100px;
+		}
+	</style>
 	<?php
 
 }
@@ -394,7 +558,7 @@ function project_options_saleslog() {
 
 	$sales = array();
 	foreach ($results as $row)
-		$sales[current(explode(' ', $row->timestamp))][] = $row;
+		$sales[reset(explode(' ', $row->timestamp))][] = $row;
 
 	$search = array('Ledig', 'Bokad', 'Såld');
 	$replace = array(
@@ -1467,6 +1631,7 @@ function options_page() {
 		if (current_user_can('manage_options')) {
 			add_menu_page( $title, $title, 'manage_categories', 'hb-project-general', 'project_options_general' );
 			add_submenu_page( 'hb-project-general', 'Allmänt', 'Allmänt', 'manage_options', 'hb-project-general', 'project_options_general' );
+			add_submenu_page( 'hb-project-general', 'Lägenhetslista', 'Lägenhetslista', 'manage_options', 'hb-project-aptlist', 'project_options_aptlist' );
 			add_submenu_page( 'hb-project-general', 'Nedräkning', 'Nedräkning', 'manage_options', 'hb-project-countdown', 'project_options_countdown' );
 			add_submenu_page( 'hb-project-general', 'Försäljningslogg', 'Försäljningslogg', 'manage_categories', 'hb-project-saleslog', 'project_options_saleslog' );
 			add_submenu_page( 'hb-project-general', 'Importera lägenheter', 'Importera lägenheter', 'manage_options', 'hb-project-import', 'project_options_import' );
@@ -1487,15 +1652,19 @@ function options_page() {
 
 function register_project_info() {
 
-	register_setting( 'project-general', 'general-footer-text' );
-	register_setting( 'project-general', 'general-interest-email' );
-	register_setting( 'project-general', 'general-google-map' );
-	register_setting( 'project-general', 'general-project-status' );
 	register_setting( 'project-general', 'general-google-analytics' );
 	register_setting( 'project-general', 'general-background-color' );
-	register_setting( 'project-general', 'general-apt-show-status' );
 	register_setting( 'project-general', 'general-stages' );
-	register_setting( 'project-general', 'general-apt-show-list' );
+
+	register_setting( 'project-apartment-list', 'general-apt-show-list' );
+	register_setting( 'project-apartment-list', 'apt-list-status' );
+	register_setting( 'project-apartment-list', 'apt-list-rooms' );
+	register_setting( 'project-apartment-list', 'apt-list-deposit-min' );
+	register_setting( 'project-apartment-list', 'apt-list-deposit-max' );
+	register_setting( 'project-apartment-list', 'apt-list-size-min' );
+	register_setting( 'project-apartment-list', 'apt-list-size-max' );
+	register_setting( 'project-apartment-list', 'apt-list-floor-min' );
+	register_setting( 'project-apartment-list', 'apt-list-floor-max' );
 
 	register_setting( 'project-countdown', 'countdown-year' );
 	register_setting( 'project-countdown', 'countdown-month' );
