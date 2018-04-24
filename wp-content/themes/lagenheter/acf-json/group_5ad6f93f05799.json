@@ -1,0 +1,51 @@
+{
+    "key": "group_5ad6f93f05799",
+    "title": "Utvalda lägenheter",
+    "location": [
+        [
+            {
+                "param": "page_type",
+                "operator": "==",
+                "value": "front_page"
+            }
+        ]
+    ],
+    "menu_order": 0,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "hide_on_screen": "",
+    "active": 1,
+    "description": "",
+    "modified": 1524561150,
+    "fields": [
+        {
+            "key": "field_5ad6f970ddacc",
+            "label": "Lägenheter",
+            "name": "apartments",
+            "type": "relationship",
+            "instructions": "Välj de lägenheter du vill visa överst på lägenhetssidan",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "post_type": [
+                "lagenhet"
+            ],
+            "taxonomy": [],
+            "filters": [
+                "search",
+                "post_type",
+                "taxonomy"
+            ],
+            "elements": "",
+            "min": "",
+            "max": "",
+            "return_format": "object"
+        }
+    ]
+}
