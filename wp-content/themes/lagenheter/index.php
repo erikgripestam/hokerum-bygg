@@ -232,6 +232,90 @@ get_header(); ?>
 	<section class="page-content">
 	
 		<?php the_post(); the_content(); ?>
+
+		<?php if (have_rows('apartments')): ?>
+
+			<div class="featured-apartments">
+
+				<h2>Utvalda lägenheter</h2>
+
+				<div class="pure-g pure-g__gutters apartment-grid">
+
+					<?php while (have_rows('apartments')):
+
+						$apt_id = the_row();
+
+						$images = get_field('images', $apt_id);
+						$featured_image = false;
+						if ($images) {
+							foreach ($images as $image) {
+								if ($image['name'] == 'Planlösning') {
+									$featured_image = $image['image']['url'];
+									$image_type = 'layout';
+								}
+
+								if ($image['featured_image']) {
+									$featured_image = $image['image']['url'];
+									$image_type = 'other';
+									break;
+								}
+							}
+						}
+						$featured_image = getRealImagePath($featured_image);
+						?>
+
+						<div class="pure-u-1-1 pure-u-sm-1-1 pure-u-lg-1-3 pure__box--wrap">
+							<div class="pure__box--card">
+
+								<div class="apt">
+
+									<div class="apt-header">
+										<h3 class="apt-title">Lägenhet <?php echo get_the_title($apt_id); ?></h3>
+										<p class="apt-size"><?php echo get_post_meta($apt_id, 'apartment-rooms', true); ?> rum & kök - <?php echo get_post_meta($apt_id, 'apartment-size', true); ?> m²</p>
+										<span class="apt-status status-<?php echo strtolower(str_replace('å', 'a', get_post_meta($apt_id, 'apartment-status', true))); ?>">• <?php echo get_post_meta($apt_id, 'apartment-status', true); ?></span>
+									</div><!-- .apt-header -->
+
+									<?php if (sizeof($images)): ?>
+									<div class="apt-image">
+										<?php if ($image_type == 'layout'): ?>
+											<img src="/assets/lagenheter/images/thumb.php?w=600&h=300&zc=2&src=<?php echo $featured_image; ?>" alt="Lägenhet <?php echo get_the_title($apt_id); ?>" />
+										<?php else: ?>
+											<img src="/assets/lagenheter/images/thumb.php?w=600&h=300&zc=1&src=<?php echo $featured_image; ?>" alt="Lägenhet <?php echo get_the_title($apt_id); ?>" />
+										<?php endif; ?>
+									</div><!-- .apt-image -->
+									<?php endif; ?>
+
+									<div class="apt-footer">
+										<div class="left">
+											Hus: <?php echo get_post_meta($apt_id, 'apartment-house', true); ?><br />
+											Våning: <?php echo get_post_meta($apt_id, 'apartment-floor', true); ?>
+										</div><!-- .left -->
+										<div class="right">
+											Balkong: <?php echo get_post_meta($apt_id, 'apartment-balcony', true); ?> m²
+											<?php if ($stages>1): ?>
+											<br />
+											Etapp: <?php $stage = get_post_meta($post->ID, 'apartment-stage', true); $stage = !$stage ? 1 : $stage; echo $stage; ?>
+											<?php endif; ?>
+										</div><!-- .right -->
+										<p>
+											Månadsavgift: <?php echo number_format(intval(get_post_meta($apt_id, 'apartment-fee', true)), 0, ',', ' '); ?> kr<br />
+											Insats: <?php echo number_format(intval(get_post_meta($apt_id, 'apartment-deposit', true)), 0, ',', ' '); ?> kr
+										</p>
+									</div><!-- .apt-footer -->
+
+								</div><!-- .apt -->
+
+
+							</div><!-- .pure__box--air -->
+						</div><!-- .pure-u -->
+
+					<?php endwhile; ?>
+
+				</div><!-- .pure-g -->
+
+			</div><!-- .featured-apartments -->
+
+		<?php endif; ?>
 		
 		<?php for ($i=1; $i<=$stages; $i++): if ($totalAptCount[$i-1] > 0): ?>
 		
@@ -255,29 +339,51 @@ get_header(); ?>
 
 				<h5>Filtrera</h5>
 
-				<div class="status-filter button-filter filter-status" data-value="status" data-type="buttons">
-					<p><b>Status</b></p>
-					<ul>
-						<li class="btn" data-value="Ledig">Ledig</li>
-						<li class="btn" data-value="Bokad">Bokad</li>
-						<li class="btn" data-value="Såld">Såld</li>
-					</ul>
-				</div>
-
 				<div class="size-filter button-filter filter-rooms" data-value="rooms" data-type="buttons">
 					<p><b>Antal rum</b></p>
 					<ul>
 						<?php foreach ($roomVariants[$i] as $rooms): ?>
-						<li class="btn" data-value="<?php echo $rooms; ?>"><?php echo $rooms; ?> rok</li>
+							<li class="btn" data-value="<?php echo $rooms; ?>"><?php echo $rooms; ?> rok</li>
 						<?php endforeach; ?>
 					</ul>
 				</div>
+				
+				<div class="pure-g pure-g__gutters">
+					<div class="pure-u-1-1 pure-u-sm-1-1 pure-u-lg-1-3">
+						<div class="pure__box--air">
+							
+							<div class="status-filter button-filter" data-value="status">
+								<h6>Status</h6>
+								<ul>
+									<li class="btn" data-value="Ledig">Ledig</li>
+									<li class="btn" data-value="Bokad">Bokad</li>
+									<li class="btn" data-value="Såld">Såld</li>
+								</ul>
+							</div>
+							
+						</div><!-- .pure__box--air -->
+					</div><!-- .pure-u -->
 
-				<div class="range filter-deposit" data-type="range" data-title="Pris" data-value="deposit" data-step="10000" data-min="<?php echo $stagesInfo[$i]['min-deposit']; ?>" data-max="<?php echo $stagesInfo[$i]['max-deposit']; ?>" data-replace="\B(?=(\d{3})+(?!\d))" data-replace-with=" " data-suffix=" kr"></div>
+					<div class="pure-u-1-1 pure-u-sm-1-1 pure-u-lg-2-3">
+						<div class="pure__box--air">
+							<div class="range filter-deposit" data-type="range" data-title="Pris" data-value="deposit" data-step="10000" data-min="<?php echo $stagesInfo[$i]['min-deposit']; ?>" data-max="<?php echo $stagesInfo[$i]['max-deposit']; ?>" data-replace="\B(?=(\d{3})+(?!\d))" data-replace-with=" " data-suffix=" kr"></div>
+						</div><!-- .pure__box--air -->
+					</div><!-- .pure-u -->
+				</div><!-- .pure-g -->
+				
+				<div class="pure-g pure-g__gutters">
+					<div class="pure-u-1-1 pure-u-sm-1-1 pure-u-lg-1-2">
+						<div class="pure__box--air">
+							<div class="range filter-size" data-type="range" data-title="Storlek" data-value="size" data-step="1" data-min="<?php echo $stagesInfo[$i]['min-size']; ?>" data-max="<?php echo $stagesInfo[$i]['max-size']; ?>" data-suffix=" m²"></div>
+						</div><!-- .pure__box--air -->
+					</div><!-- .pure-u -->
 
-				<div class="range filter-size" data-type="range" data-title="Storlek" data-value="size" data-step="1" data-min="<?php echo $stagesInfo[$i]['min-size']; ?>" data-max="<?php echo $stagesInfo[$i]['max-size']; ?>" data-suffix=" m²"></div>
-
-				<div class="range filter-floor" data-type="range" data-title="Våning" data-value="floor" data-step="1" data-min="<?php echo $stagesInfo[$i]['min-floor']; ?>" data-max="<?php echo $stagesInfo[$i]['max-floor']; ?>"></div>
+					<div class="pure-u-1-1 pure-u-sm-1-1 pure-u-lg-1-2">
+						<div class="pure__box--air">
+							<div class="range filter-floor" data-type="range" data-title="Våning" data-value="floor" data-step="1" data-min="<?php echo $stagesInfo[$i]['min-floor']; ?>" data-max="<?php echo $stagesInfo[$i]['max-floor']; ?>"></div>
+						</div><!-- .pure__box--air -->
+					</div><!-- .pure-u -->
+				</div><!-- .pure-g -->
 
 			</div>
 			

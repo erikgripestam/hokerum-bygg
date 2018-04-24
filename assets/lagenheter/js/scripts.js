@@ -785,7 +785,7 @@ $(function() {
 	if ($('.apartment-list').length > 0) {
 		
 		// If user clicks table row it takes them to that apartment
-		$('.apartment-list tbody tr').click(function(e) {
+		$('.apartment-list').on('click', 'tbody tr', function(e) {
 		
 			var url = $(this).data('url');
 			
