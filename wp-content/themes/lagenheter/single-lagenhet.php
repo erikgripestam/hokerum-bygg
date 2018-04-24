@@ -1,6 +1,4 @@
 <?php
-
-$old_image_setting = false;
 $images = get_field('images');
 
 $aptStatus = get_post_meta($post->ID, 'apartment-status', true);
@@ -22,15 +20,9 @@ get_header(); the_post(); ?>
 					<section class="images">
 						<nav class="clearfix gallery-nav">
 							<ul>
-								<?php if ($old_image_setting): ?>
-									<?php foreach ($aptInfo as $key => $info): if ($key != 'Beskrivning'): ?>
-									<li><?php echo $key; ?></li>
-									<?php endif; endforeach; ?>
-								<?php else: ?>
-									<?php foreach ($images as $image): ?>
-									<li><?php echo $image['name']; ?></li>
-									<?php endforeach; ?>
-								<?php endif; ?>
+								<?php foreach ($images as $image): ?>
+								<li><?php echo $image['name']; ?></li>
+								<?php endforeach; ?>
 							</ul>
 						</nav>
 					</section>
@@ -39,25 +31,11 @@ get_header(); the_post(); ?>
 
 			    		<div class="swiper-wrapper">
 
-							<?php if ($old_image_setting): ?>
-				    			<?php foreach ($aptInfo as $key => $info): ?>
-
-									<?php if ($key != 'Beskrivning'): ?>
-
-									<div class="swiper-slide gallery-slide">
-										<img src="/assets/lagenheter/images/thumb.php?src=<?php echo getRealImagePath($info); ?>&w=688&h=400&zc=2" alt="<?php echo $key; ?>" data-name="<?php echo $key; ?>" />
-									</div>
-
-									<?php endif; ?>
-
-								<?php endforeach; ?>
-							<?php else: ?>
-								<?php foreach ($images as $image): ?>
-								<div class="swiper-slide gallery-slide">
-									<img src="/assets/lagenheter/images/thumb.php?src=<?php echo getRealImagePath($image['image']['url']); ?>&w=688&h=400&zc=2" alt="<?php echo $image['name']; ?>" data-name="<?php echo $image['name']; ?>">
-								</div>
-								<?php endforeach; ?>
-							<?php endif; ?>
+							<?php foreach ($images as $image): ?>
+							<div class="swiper-slide gallery-slide">
+								<img src="/assets/lagenheter/images/thumb.php?src=<?php echo getRealImagePath($image['image']['url']); ?>&w=688&h=400&zc=<?php if ($image['name'] == 'Planlösning'): ?>2<?php else: ?>1<?php endif; ?>" alt="<?php echo $image['name']; ?>" data-name="<?php echo $image['name']; ?>">
+							</div>
+							<?php endforeach; ?>
 
 			    		</div>
 
@@ -73,45 +51,15 @@ get_header(); the_post(); ?>
 
 				<section class="images">
 
-					<?php if ($old_image_setting): ?>
-						<?php foreach ($aptInfo as $key => $info): ?>
-
-							<?php if ($key != 'Beskrivning'): ?>
-
-							<div class="image">
-								<a href="<?php echo getRealImagePath($info); ?>" target="_blank">
-									<img src="/assets/lagenheter/images/thumb.php?src=<?php echo getRealImagePath($info); ?>&w=688&h=400&zc=2" alt="<?php echo $key; ?>" data-name="<?php echo $key; ?>" />
-								</a>
-							</div>
-
-							<?php endif; ?>
-
-						<?php endforeach; ?>
-
-						<?php if (sizeof($images['Bildgalleri']) > 0): ?>
-
-							<?php foreach ($images['Bildgalleri'] as $img): ?>
-
-							<div class="image">
-								<a href="<?php echo getRealImagePath($img['guid']); ?>" target="_blank">
-									<img src="/assets/lagenheter/images/thumb.php?src=<?php echo getRealImagePath($img['guid']); ?>&w=688&h=400&zc=2" alt="<?php echo $img['desc']; ?>" data-name="<?php echo $img['desc']; ?>" />
-								</a>
-							</div>
-
-							<?php endforeach; ?>
-
-						<?php endif; ?>
-					<?php else: ?>
 						<?php foreach ($images as $image): ?>
 
 						<div class="image" data-src="<?php echo $image['image']['url']; ?>">
 							<a href="<?php echo $image['image']['url']; ?>" class="href" target="_blank">
-								<img src="/assets/lagenheter/images/thumb.php?src=<?php echo getRealImagePath($image['image']['url']); ?>&w=1200&h=698&zc=2" alt="<?php echo $image['name']; ?>" data-name="<?php echo $image['name']; ?>">
+								<img src="/assets/lagenheter/images/thumb.php?src=<?php echo getRealImagePath($image['image']['url']); ?>&w=1200&h=698&zc=<?php if ($image['name'] == 'Planlösning'): ?>2<?php else: ?>1<?php endif; ?>&cc=ffffff&ct=0" alt="<?php echo $image['name']; ?>" data-name="<?php echo $image['name']; ?>">
 							</a>
 						</div>
 
 						<?php endforeach; ?>
-					<?php endif; ?>
 
 				</section>
 
@@ -154,12 +102,6 @@ get_header(); the_post(); ?>
 
 						<?php the_content(); ?>
 
-					<?php endif; ?>
-
-					<?php if (isset($aptInfo['Beskrivning'])): ?>
-					<p>
-						<?php echo $aptInfo['Beskrivning']; ?>
-					</p>
 					<?php endif; ?>
 
 					<?php if ($aptStatus != 'Såld'): ?>
