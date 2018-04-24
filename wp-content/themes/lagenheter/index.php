@@ -207,6 +207,135 @@ get_header(); ?>
 	
 		<?php the_post(); the_content(); ?>
 		
+		
+		
+		
+		<div class="featured-apartments">
+			<h2>Utvalda lägenheter</h2>
+			<div class="pure-g pure-g__gutters apartment-grid">
+				<div class="pure-u-1-1 pure-u-sm-1-1 pure-u-lg-1-3 pure__box--wrap">
+					<div class="pure__box--card">
+						
+						
+						<div class="apt">
+							
+							<div class="apt-header">
+								<h3 class="apt-title">Lägenhet 666</h3>
+								<p class="apt-size">3 rum & kök - 71 m²</p>
+								<span class="apt-status status-ledig">• Ledig</span>
+							</div><!-- .apt-header -->
+							
+							<div class="apt-image">
+								<img src="https://www.hokerumbygg.se/wp-content/blogs.dir/42/files/2018/04/planlosning-16.png" alt ="" />
+							</div><!-- .apt-image -->
+							
+							<div class="apt-footer">
+								<div class="left">
+									Hus: 1<br />
+									Våning: 2
+								</div><!-- .left -->
+								<div class="right">
+									Balkong: 11 m²<br />
+									Etapp: 1
+								</div><!-- .right -->
+								<p>
+									Månadsavgift: 4 540 kr<br />
+									Insats: 2 780 000 kr
+								</p>
+							</div><!-- .apt-footer -->
+							
+						</div><!-- .apt -->
+						
+						
+					</div><!-- .pure__box--air -->
+				</div><!-- .pure-u -->
+				
+				<div class="pure-u-1-1 pure-u-sm-1-1 pure-u-lg-1-3 pure__box--wrap">
+					<div class="pure__box--card">
+						
+						
+						<div class="apt">
+							
+							<div class="apt-header">
+								<h3 class="apt-title">Lägenhet 667</h3>
+								<p class="apt-size">12 rum & kök - 66 m²</p>
+								<span class="apt-status status-ledig">• Ledig</span>
+							</div><!-- .apt-header -->
+							
+							<div class="apt-image">
+								<img src="https://www.hokerumbygg.se/wp-content/blogs.dir/42/files/2018/04/planlosning-21.png" alt ="" />
+							</div><!-- .apt-image -->
+							
+							<div class="apt-footer">
+								<div class="left">
+									Hus: 1<br />
+									Våning: 2
+								</div><!-- .left -->
+								<div class="right">
+									Balkong: 41 m²<br />
+									Etapp: 1
+								</div><!-- .right -->
+								<p>
+									Månadsavgift: 4 540 kr<br />
+									Insats: 2 780 000 kr
+								</p>
+							</div><!-- .apt-footer -->
+							
+						</div><!-- .apt -->
+						
+						
+					</div><!-- .pure__box--air -->
+				</div><!-- .pure-u -->
+				
+				<div class="pure-u-1-1 pure-u-sm-1-1 pure-u-lg-1-3 pure__box--wrap">
+					<div class="pure__box--card">
+						
+						
+						<div class="apt">
+							
+							<div class="apt-header">
+								<h3 class="apt-title">Lägenhet 667</h3>
+								<p class="apt-size">12 rum & kök - 66 m²</p>
+								<span class="apt-status status-ledig">• Ledig</span>
+							</div><!-- .apt-header -->
+							
+							<div class="apt-image">
+								<img src="http://www.sodertuvan.se/wp-content/blogs.dir/31/files/2015/02/Lgh-551-1_S%C3%B6dertuvan.png" alt ="" />
+							</div><!-- .apt-image -->
+							
+							<div class="apt-footer">
+								<div class="left">
+									Hus: 1<br />
+									Våning: 2
+								</div><!-- .left -->
+								<div class="right">
+									Balkong: 41 m²<br />
+									Etapp: 1
+								</div><!-- .right -->
+								<p>
+									Månadsavgift: 4 540 kr<br />
+									Insats: 2 780 000 kr
+								</p>
+							</div><!-- .apt-footer -->
+							
+						</div><!-- .apt -->
+						
+						
+					</div><!-- .pure__box--air -->
+				</div><!-- .pure-u -->
+			</div><!-- .pure-g -->
+				
+		</div><!-- .featured-apartments -->
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
 		<?php for ($i=1; $i<=$stages; $i++): if ($totalAptCount[$i-1] > 0): ?>
 		
 		<section class="apartment-list stage-<?php echo $i; ?>">
@@ -227,31 +356,58 @@ get_header(); ?>
 
 			<div class="filter">
 
-				<h5>Filtrera</h5>
-
-				<div class="status-filter button-filter" data-value="status">
-					<p><b>Status</b></p>
-					<ul>
-						<li class="btn" data-value="Ledig">Ledig</li>
-						<li class="btn" data-value="Bokad">Bokad</li>
-						<li class="btn" data-value="Såld">Såld</li>
-					</ul>
-				</div>
-
+				<h4>Filtrera</h4>
+				
+				
+				
 				<div class="size-filter button-filter" data-value="rooms">
-					<p><b>Antal rum</b></p>
+					<h6>Antal rum</h6>
 					<ul>
 						<?php foreach ($roomVariants[$i] as $rooms): ?>
 						<li class="btn" data-value="<?php echo $rooms; ?>"><?php echo $rooms; ?> rok</li>
 						<?php endforeach; ?>
 					</ul>
 				</div>
+				
+				
+				<div class="pure-g pure-g__gutters">
+					<div class="pure-u-1-1 pure-u-sm-1-1 pure-u-lg-1-3">
+						<div class="pure__box--air">
+							
+							<div class="status-filter button-filter" data-value="status">
+								<h6>Status</h6>
+								<ul>
+									<li class="btn" data-value="Ledig">Ledig</li>
+									<li class="btn" data-value="Bokad">Bokad</li>
+									<li class="btn" data-value="Såld">Såld</li>
+								</ul>
+							</div>
+							
+						</div><!-- .pure__box--air -->
+					</div><!-- .pure-u -->
 
-				<div class="range" data-title="Pris" data-value="deposit" data-step="10000" data-min="<?php echo $stagesInfo[$i]['min-deposit']; ?>" data-max="<?php echo $stagesInfo[$i]['max-deposit']; ?>" data-replace="\B(?=(\d{3})+(?!\d))" data-replace-with=" " data-suffix=" kr"></div>
+					<div class="pure-u-1-1 pure-u-sm-1-1 pure-u-lg-2-3">
+						<div class="pure__box--air">
+							<div class="range" data-title="Pris" data-value="deposit" data-step="10000" data-min="<?php echo $stagesInfo[$i]['min-deposit']; ?>" data-max="<?php echo $stagesInfo[$i]['max-deposit']; ?>" data-replace="\B(?=(\d{3})+(?!\d))" data-replace-with=" " data-suffix=" kr"></div>
+						</div><!-- .pure__box--air -->
+					</div><!-- .pure-u -->
+				</div><!-- .pure-g -->
+				
+				
+				
+				<div class="pure-g pure-g__gutters">
+					<div class="pure-u-1-1 pure-u-sm-1-1 pure-u-lg-1-2">
+						<div class="pure__box--air">
+							<div class="range" data-title="Storlek" data-value="size" data-step="1" data-min="<?php echo $stagesInfo[$i]['min-size']; ?>" data-max="<?php echo $stagesInfo[$i]['max-size']; ?>" data-suffix=" m²"></div>
+						</div><!-- .pure__box--air -->
+					</div><!-- .pure-u -->
 
-				<div class="range" data-title="Storlek" data-value="size" data-step="1" data-min="<?php echo $stagesInfo[$i]['min-size']; ?>" data-max="<?php echo $stagesInfo[$i]['max-size']; ?>" data-suffix=" m²"></div>
-
-				<div class="range" data-title="Våning" data-value="floor" data-step="1" data-min="<?php echo $stagesInfo[$i]['min-floor']; ?>" data-max="<?php echo $stagesInfo[$i]['max-floor']; ?>"></div>
+					<div class="pure-u-1-1 pure-u-sm-1-1 pure-u-lg-1-2">
+						<div class="pure__box--air">
+							<div class="range" data-title="Våning" data-value="floor" data-step="1" data-min="<?php echo $stagesInfo[$i]['min-floor']; ?>" data-max="<?php echo $stagesInfo[$i]['max-floor']; ?>"></div>
+						</div><!-- .pure__box--air -->
+					</div><!-- .pure-u -->
+				</div><!-- .pure-g -->
 
 			</div>
 			
