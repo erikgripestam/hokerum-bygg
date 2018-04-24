@@ -303,6 +303,26 @@
 		"oAP": "\/images\/timthumb-config.php",
 		"oF": 0
 		},
+	"\/js\/libs\/datatables-1.10.16.js": {
+		"ft": 64,
+		"ma": 0,
+		"mi": 1,
+		"oA": 1,
+		"oAP": "\/js\/libs\/min\/datatables-1.10.16-min.js",
+		"oF": 1,
+		"sC": 0,
+		"tS": 0
+		},
+	"\/js\/libs\/handlebars-v4.0.11.js": {
+		"ft": 64,
+		"ma": 0,
+		"mi": 1,
+		"oA": 1,
+		"oAP": "\/js\/libs\/min\/handlebars-v4.0.11-min.js",
+		"oF": 1,
+		"sC": 0,
+		"tS": 0
+		},
 	"\/js\/libs\/jquery-3.3.1.min.js": {
 		"ft": 64,
 		"ma": 0,
@@ -313,14 +333,34 @@
 		"sC": 0,
 		"tS": 0
 		},
-	"\/js\/libs\/jquery-ui.js": {
+	"\/js\/libs\/jquery-ui-1.12.1.js": {
 		"ft": 64,
 		"ma": 0,
 		"mi": 1,
 		"oA": 1,
-		"oAP": "\/js\/libs\/min\/jquery-ui-min.js",
+		"oAP": "\/js\/libs\/min\/jquery-ui-1.12.1-min.js",
 		"oF": 1,
 		"sC": 0,
+		"tS": 0
+		},
+	"\/js\/libs\/lightgallery-1.6.7.js": {
+		"ft": 64,
+		"ma": 0,
+		"mi": 1,
+		"oA": 1,
+		"oAP": "\/js\/libs\/min\/lightgallery-1.6.7-min.js",
+		"oF": 0,
+		"sC": 1,
+		"tS": 0
+		},
+	"\/js\/libs\/swiper-2.6.1.js": {
+		"ft": 64,
+		"ma": 0,
+		"mi": 1,
+		"oA": 1,
+		"oAP": "\/js\/libs\/min\/swiper-2.6.1-min.js",
+		"oF": 0,
+		"sC": 1,
 		"tS": 0
 		},
 	"\/js\/min\/scripts.min.js": {
@@ -353,6 +393,19 @@
 		"sC": 0,
 		"tS": 0
 		},
+	"\/scss\/_apartment-grid.scss": {
+		"aP": 0,
+		"bl": 0,
+		"dP": 10,
+		"dS": 0,
+		"ft": 4,
+		"ma": 0,
+		"oA": 1,
+		"oAP": "\/css\/_apartment-grid.css",
+		"oF": 0,
+		"oS": 0,
+		"uL": 1
+		},
 	"\/scss\/_datatables.scss": {
 		"aP": 0,
 		"bl": 0,
@@ -362,6 +415,32 @@
 		"ma": 0,
 		"oA": 1,
 		"oAP": "\/css\/_datatables.css",
+		"oF": 0,
+		"oS": 0,
+		"uL": 1
+		},
+	"\/scss\/_filters.scss": {
+		"aP": 0,
+		"bl": 0,
+		"dP": 10,
+		"dS": 0,
+		"ft": 4,
+		"ma": 0,
+		"oA": 1,
+		"oAP": "\/css\/_filters.css",
+		"oF": 0,
+		"oS": 0,
+		"uL": 1
+		},
+	"\/scss\/_grid.scss": {
+		"aP": 0,
+		"bl": 0,
+		"dP": 10,
+		"dS": 0,
+		"ft": 4,
+		"ma": 0,
+		"oA": 1,
+		"oAP": "\/css\/_grid.css",
 		"oF": 0,
 		"oS": 0,
 		"uL": 1
@@ -672,14 +751,38 @@
 	"\/js\/scripts.js": [
 		{
 			"followForSyntaxChecking": 1,
-			"linkedFileAbbreviatedPath": "\/js\/plugins.js",
+			"linkedFileAbbreviatedPath": "\/js\/libs\/handlebars-v4.0.11.js",
 			"position": 0,
 			"type": 0
 			},
 		{
 			"followForSyntaxChecking": 1,
-			"linkedFileAbbreviatedPath": "\/js\/libs\/jquery-ui.js",
+			"linkedFileAbbreviatedPath": "\/js\/libs\/datatables-1.10.16.js",
 			"position": 1,
+			"type": 0
+			},
+		{
+			"followForSyntaxChecking": 1,
+			"linkedFileAbbreviatedPath": "\/js\/libs\/jquery-ui-1.12.1.js",
+			"position": 2,
+			"type": 0
+			},
+		{
+			"followForSyntaxChecking": 1,
+			"linkedFileAbbreviatedPath": "\/js\/libs\/swiper-2.6.1.js",
+			"position": 3,
+			"type": 0
+			},
+		{
+			"followForSyntaxChecking": 1,
+			"linkedFileAbbreviatedPath": "\/js\/libs\/lightgallery-1.6.7.js",
+			"position": 4,
+			"type": 0
+			},
+		{
+			"followForSyntaxChecking": 1,
+			"linkedFileAbbreviatedPath": "\/js\/plugins.js",
+			"position": 5,
 			"type": 0
 			}
 		]

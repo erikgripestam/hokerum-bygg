@@ -112,13 +112,14 @@ if (!Date.now) {
 
 (function($) {
 
-	$.fn.filterApartments = function() {
+	$.fn.apartmentList = function() {
 
 		var containers = this;
 
 		var filters,
 			hashTimer,
-			loadedSettings;
+			loadedSettings,
+			gridTmpl;
 
 		if (containers.length)
 			init();
@@ -136,8 +137,26 @@ if (!Date.now) {
 
 			// Methods
 			createDataTables();
+			createGridView();
 			createFilters();
 			readSettings();
+
+		}
+
+		function createGridView() {
+
+			var tmplSource = document.getElementById('product-grid-template').innerHTML;
+
+			gridTmpl = Handlebars.compile(tmplSource);
+
+			containers.each(function(index, el) {
+
+				var container = $(this).find('.grid-view');
+				var html = gridTmpl(apartments[index]);
+
+				container.html(html);
+
+			});
 
 		}
 
@@ -377,7 +396,7 @@ if (!Date.now) {
 					startMaxVal += suffix;
 				}
 
-				var html = '<p><b>' + el.data('title') + ':</b> <span class="min">'+startMinVal+'</span> – <span class="max">'+startMaxVal+'</span></p>';
+				var html = '<h6>' + el.data('title') + ': <span class="min">'+startMinVal+'</span> – <span class="max">'+startMaxVal+'</span></h6>';
 				var parent = el.wrap('<div class="range-wrapper"></div>').parent().prepend(html);
 
 				var min = parent.find('.min');
@@ -440,7 +459,7 @@ if (!Date.now) {
 
 	}
 
-	$('.apartment-list').filterApartments();
+	$('.apartment-list').apartmentList();
 
 })(jQuery);
 
