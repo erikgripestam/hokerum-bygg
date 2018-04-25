@@ -9,12 +9,35 @@
 	],
 "creatorBuild": "26680",
 "files": {
+	"\/-merge-fel-index.php": {
+		"cB": 0,
+		"ft": 8192,
+		"oA": 0,
+		"oAP": "\/-merge-fel-index.php",
+		"oF": 0
+		},
 	"\/404.php": {
 		"cB": 0,
 		"ft": 8192,
 		"oA": 0,
 		"oAP": "\/404.php",
 		"oF": 0
+		},
+	"\/acf-json\/group_5a79e8ffdf5ed.json": {
+		"ft": 524288,
+		"oA": 1,
+		"oAP": "\/acf-json\/group_5a79e8ffdf5ed-min.json",
+		"oF": 0,
+		"oO": 0,
+		"oS": 1
+		},
+	"\/acf-json\/group_5ad6f93f05799.json": {
+		"ft": 524288,
+		"oA": 1,
+		"oAP": "\/acf-json\/group_5ad6f93f05799-min.json",
+		"oF": 0,
+		"oO": 0,
+		"oS": 1
 		},
 	"\/composer.json": {
 		"ft": 524288,
@@ -170,16 +193,6 @@
 		"oF": 0,
 		"oS": 3,
 		"uL": 1
-		},
-	"\/plugins.js": {
-		"ft": 64,
-		"ma": 0,
-		"mi": 1,
-		"oA": 0,
-		"oAP": "\/min\/plugins-min.js",
-		"oF": 0,
-		"sC": 1,
-		"tS": 0
 		},
 	"\/single-lagenhet.php": {
 		"cB": 0,
