@@ -238,6 +238,7 @@ get_header(); ?>
 			<div class="featured-apartments">
 
 				<h2>Utvalda lägenheter</h2>
+				<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed sem dolor, tempus at faucibus dictum, gravida et est. Nam metus nulla, efficitur ac efficitur a, congue eget elit.</p>
 
 				<div class="pure-g pure-g__gutters apartment-grid">
 
@@ -337,10 +338,10 @@ get_header(); ?>
 
 			<div class="filter">
 
-				<h5>Filtrera</h5>
+				<!--<h5>Filtrera</h5>-->
 
 				<div class="size-filter button-filter filter-rooms" data-value="rooms" data-type="buttons">
-					<p><b>Antal rum</b></p>
+					<h6>Antal rum</h6>
 					<ul>
 						<?php foreach ($roomVariants[$i] as $rooms): ?>
 							<li class="btn" data-value="<?php echo $rooms; ?>"><?php echo $rooms; ?> rok</li>

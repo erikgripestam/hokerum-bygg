@@ -8,11 +8,11 @@
 			
 			.apt-title {
 				font-size: 1.2rem;
-				font-weight: 300;
+				font-weight: 600;
 				margin: 0;
 			}
 			.apt-size {
-				color: #888;
+				color: #aaa;
 				font-size: .8rem;
 				margin: 0;
 			}
@@ -45,10 +45,26 @@
 			padding: 1rem;
 			
 			.left, .right {
-				color: #888;
+				color: #aaa;
 				float: left;
 				margin-bottom: 1rem;
 				width: 50%;
+			}
+			p {
+				clear: both;
+			}
+		}
+		
+		&.image-with-bg {
+			
+			.apt-image {
+				border-bottom: none;
+				border-top: none;
+				
+				img {
+					max-width: 100%;
+					max-height: none;
+				}
 			}
 		}
 	}
