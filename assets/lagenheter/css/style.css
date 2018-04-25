@@ -6703,12 +6703,6 @@ body {
   font-family: -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Oxygen-Sans,Ubuntu,Cantarell,"Helvetica Neue",sans-serif;
   text-align: center; }
 
-h6 {
-  color: #222;
-  font-size: .8rem;
-  margin: 0 0 .5rem;
-  text-transform: uppercase; }
-
 .regular-page #container,
 .page-template-page-boka #container {
   max-width: 600px; }
@@ -7208,41 +7202,6 @@ section.breaker {
   margin: 3px 0;
   width: 100%; }
 
-section.page-header {
-  background: #888;
-  float: left;
-  height: 52px;
-  margin-bottom: 5px;
-  width: 690px; }
-
-section.page-content h1 {
-  color: #666;
-  font-size: 2.75em;
-  line-height: 1.15em;
-  margin: 0em 0 .5em 0; }
-
-section.page-content h2 {
-  color: #666;
-  font-size: 2em;
-  line-height: 1.35em;
-  margin: 1.25em 0 .5em 0; }
-
-section.page-content h3 {
-  color: #666;
-  font-size: 1.5em;
-  margin: 1em 0 .5em 0; }
-
-section.page-content h4 {
-  color: #888;
-  font-size: 1.8em;
-  line-height: 1.15em;
-  margin: 0em 0 .4em 0; }
-
-section.page-content h5 {
-  color: #888;
-  font-size: 1.25em;
-  margin: .4em 0 .5em 0; }
-
 section.page-content a {
   color: #444;
   font-weight: bold; }
@@ -7285,6 +7244,9 @@ img.aligncenter {
     display: inline-block;
     margin-right: .5em; }
 
+.featured-apartments {
+  margin-top: 2rem; }
+
 .btn {
   border: 1px solid #ddd;
   cursor: pointer;
@@ -7296,16 +7258,57 @@ img.aligncenter {
     background: #222;
     color: #fff; }
 
+section.page-header {
+  background: #888;
+  float: left;
+  height: 52px;
+  margin-bottom: 5px;
+  width: 690px; }
+
+section.page-content h1 {
+  color: #666;
+  font-size: 2.75em;
+  line-height: 1.15em;
+  margin: 0em 0 .5em 0; }
+
+section.page-content h2 {
+  color: #666;
+  font-size: 2em;
+  line-height: 1.35em;
+  margin: 0 0 .5rem; }
+
+section.page-content h3 {
+  color: #666;
+  font-size: 1.5em;
+  margin: 1em 0 .5em 0; }
+
+section.page-content h4 {
+  color: #888;
+  font-size: 1.8em;
+  line-height: 1.15em;
+  margin: 0em 0 .4em 0; }
+
+section.page-content h5 {
+  color: #888;
+  font-size: 1.25em;
+  margin: .4em 0 .5em 0; }
+
+h6 {
+  color: #222;
+  font-size: .8rem;
+  margin: 0 0 .5rem;
+  text-transform: uppercase; }
+
 .apartment-grid .apt {
   position: relative; }
   .apartment-grid .apt .apt-header {
     margin: 1rem 1rem .5rem; }
     .apartment-grid .apt .apt-header .apt-title {
       font-size: 1.2rem;
-      font-weight: 300;
+      font-weight: 600;
       margin: 0; }
     .apartment-grid .apt .apt-header .apt-size {
-      color: #888;
+      color: #aaa;
       font-size: .8rem;
       margin: 0; }
     .apartment-grid .apt .apt-header .apt-status {
@@ -7331,10 +7334,18 @@ img.aligncenter {
     font-size: .8rem;
     padding: 1rem; }
     .apartment-grid .apt .apt-footer .left, .apartment-grid .apt .apt-footer .right {
-      color: #888;
+      color: #aaa;
       float: left;
       margin-bottom: 1rem;
       width: 50%; }
+    .apartment-grid .apt .apt-footer p {
+      clear: both; }
+  .apartment-grid .apt.image-with-bg .apt-image {
+    border-bottom: none;
+    border-top: none; }
+    .apartment-grid .apt.image-with-bg .apt-image img {
+      max-width: 100%;
+      max-height: none; }
 
 /* Resets */
 .ui-corner-all, .ui-corner-top, .ui-corner-left, .ui-corner-tl {
@@ -7376,8 +7387,12 @@ img.aligncenter {
   margin: 0 .5em;
   margin-bottom: 2em; }
 
+.range-wrapper h6 {
+  margin-bottom: 1rem; }
+
 .range-wrapper span.min, .range-wrapper span.max {
-  font-size: .8rem; }
+  font-size: .8rem;
+  font-weight: 400; }
 
 section.main nav.submenu li.menu-item-52 {
   display: none; }

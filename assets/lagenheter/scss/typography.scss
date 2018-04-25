@@ -1,0 +1,47 @@
+section.page-header {
+	background: #888;
+	float: left;
+	height: 52px;
+	margin-bottom: 5px;
+	width: 690px;
+}
+
+section.page-content h1 { 
+	color: #666;
+	font-size: 2.75em;
+	line-height: 1.15em; 
+	margin: 0em 0 .5em 0;
+}
+
+section.page-content h2 {
+	color: #666;
+	font-size: 2em;
+	line-height: 1.35em;
+	margin: 0 0 .5rem;//margin: 1.25em 0 .5em 0;
+}
+
+section.page-content h3 {
+	color: #666;
+	font-size: 1.5em;
+	margin: 1em 0 .5em 0;
+}
+
+section.page-content h4 {
+	color: #888;
+	font-size: 1.8em;
+	line-height: 1.15em; 
+	margin: 0em 0 .4em 0;
+}
+
+section.page-content h5 {
+	color: #888;
+	font-size: 1.25em;
+	margin: .4em 0 .5em 0;
+}
+
+h6 {
+	color: #222;
+	font-size: .8rem;
+	margin: 0 0 .5rem;
+	text-transform: uppercase;
+}
