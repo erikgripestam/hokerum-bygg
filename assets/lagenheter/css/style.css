@@ -7244,6 +7244,9 @@ img.aligncenter {
     display: inline-block;
     margin-right: .5em; }
 
+.featured-apartments {
+  margin-top: 2rem; }
+
 .btn {
   border: 1px solid #ddd;
   cursor: pointer;
@@ -7384,8 +7387,12 @@ h6 {
   margin: 0 .5em;
   margin-bottom: 2em; }
 
+.range-wrapper h6 {
+  margin-bottom: 1rem; }
+
 .range-wrapper span.min, .range-wrapper span.max {
-  font-size: .8rem; }
+  font-size: .8rem;
+  font-weight: 400; }
 
 section.main nav.submenu li.menu-item-52 {
   display: none; }
