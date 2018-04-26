@@ -6978,63 +6978,6 @@ section.apartment-plan th.right,
 section.apartment-plan td.right {
   text-align: right; }
 
-section.apartment .images {
-  margin-bottom: 30px; }
-
-section.images nav {
-  width: 100%; }
-
-section.images nav li {
-  background: #e8e8e8;
-  color: #444;
-  cursor: pointer;
-  float: left;
-  font-size: .8em;
-  font-weight: bold;
-  margin-right: 5px;
-  padding: 10px 12px;
-  text-transform: uppercase; }
-
-section.images nav li.active {
-  background: #ddd; }
-
-section.apartment .images .image {
-  border: 1px solid #ddd;
-  margin-bottom: 10px; }
-
-section.apartment .images .image img {
-  height: auto;
-  width: 100%; }
-
-section.apartment .images.with-nav .image {
-  margin-bottom: 0; }
-
-section.apartment .fact-box, section.apartment section.info {
-  display: table-cell;
-  float: none; }
-
-section.apartment section.info {
-  padding-left: 2em; }
-
-section.apartment section.info p {
-  width: 100% !important; }
-
-section.apartment .fact-box {
-  border: 1px solid #ddd;
-  display: inline;
-  float: left;
-  padding: 15px;
-  width: 200px; }
-
-section.apartment .fact-box h3 {
-  color: #444;
-  font-size: 1.25em;
-  margin: 0 0 .5em 0; }
-
-section.apartment .fact-box p {
-  margin: 0;
-  width: 100%; }
-
 section.apply-interest form {
   margin-top: 20px; }
 
@@ -7347,6 +7290,86 @@ h6 {
       max-width: 100%;
       max-height: none; }
 
+section.apartment {
+  margin-bottom: 5rem; }
+
+section.apartment .images {
+  margin-bottom: 30px; }
+  section.apartment .images nav {
+    width: 100%; }
+    section.apartment .images nav li {
+      background: #e8e8e8;
+      color: #444;
+      cursor: pointer;
+      float: left;
+      font-size: .8em;
+      font-weight: bold;
+      margin-right: 5px;
+      padding: 10px 12px;
+      text-transform: uppercase; }
+      section.apartment .images nav li.active {
+        background: #ddd; }
+  section.apartment .images .image {
+    border: 1px solid #ddd;
+    margin-bottom: 10px; }
+    section.apartment .images .image img {
+      height: auto;
+      width: 100%; }
+  section.apartment .images.with-nav .image {
+    margin-bottom: 0; }
+
+table.fact {
+  width: 100%; }
+  table.fact tr td {
+    padding: .5rem 1rem; }
+    @media screen and (min-width: 64em) {
+      table.fact tr td:first-of-type {
+        width: 20%; } }
+  table.fact tr:nth-of-type(odd) td {
+    background: #f6f6f6; }
+
+.asterisk {
+  background: #fff !important;
+  font-size: .8rem;
+  padding-top: .75rem; }
+
+.strikethrough {
+  color: #aaa;
+  text-decoration: line-through; }
+
+/*section.apartment .fact-box, 
+section.apartment section.info {
+	display: table-cell;
+	float: none;
+}
+
+
+section.apartment section.info {
+	padding-left: 2em;
+	
+	p {
+		width: 100% !important;
+	}
+}
+*/
+/*section.apartment .fact-box {
+	border: 1px solid #ddd;
+	display: inline;
+	float: left;
+	padding: 15px;
+	width: 200px;
+	
+	h3 {
+		color: #444;
+		font-size: 1.25em;
+		margin: 0 0 .5em 0;
+	}
+	
+	p {
+		margin: 0;
+		width: 100%;
+	}
+}*/
 /* Resets */
 .ui-corner-all, .ui-corner-top, .ui-corner-left, .ui-corner-tl {
   border-radius: 0; }
