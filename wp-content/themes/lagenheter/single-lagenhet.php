@@ -186,6 +186,8 @@ get_header(); the_post(); ?>
 
 		</section>
 
+		<?php require 'includes/apartment-list.php'; ?>
+
 	</section>
 
 <?php get_footer(); ?>
