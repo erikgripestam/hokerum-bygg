@@ -66,7 +66,7 @@ get_header(); the_post(); ?>
 			</div>
 
 			<section class="apartment-info">
-
+				<?php /*
 				<aside class="fact-box">
 					<h3>Lägenhetsfakta</h3>
 
@@ -111,6 +111,76 @@ get_header(); the_post(); ?>
 					<?php endif; ?>
 
 				</section>
+				
+				*/ ?>
+					
+					
+					
+					<h1>Lägenhet <?php the_title(); ?></h1>
+					
+					<?php $content = get_the_content(); if (!empty($content)): ?>
+
+						<?php the_content(); ?>
+
+					<?php endif; ?>
+
+					
+					<h5>Lägenhetsfakta</h5>
+					<table class="fact">
+						<tr><td><strong>Hus:</strong></td><td><?php echo get_post_meta($post->ID, 'apartment-house', true); ?></td></tr>
+						<tr><td><strong>Etapp:</strong></td><td><?php $stage = get_post_meta($post->ID, 'apartment-stage', true); $stage = !$stage ? 1 : $stage; echo $stage; ?></td></tr>
+						<tr><td><strong>Våning:</strong></td><td><?php echo get_post_meta($post->ID, 'apartment-floor', true); ?></td></tr>
+						<tr><td><strong>Rum:</strong></td><td><?php echo get_post_meta($post->ID, 'apartment-rooms', true); ?> RoK</td></tr>
+						<tr><td><strong>Storlek:</strong></td><td><?php echo get_post_meta($post->ID, 'apartment-size', true); ?> m<sup>2</sup></td></tr>
+						
+						<?php if ($aptStatus != 'Såld'): ?>
+							<tr><td><strong>Insats:</strong></td>
+								<td>
+									<?php 
+										$sale = number_format(intval(get_post_meta($post->ID, 'apartment-deposit-sale', true)), 0, ',', ' ');
+										$deposit = number_format(intval(get_post_meta($post->ID, 'apartment-deposit', true)), 0, ',', ' ');
+										if (!empty($sale)) :
+										
+										echo $sale . ' kr<br />';
+										echo '<span class="strikethrough">' . $deposit . ' kr</span>';
+										
+										else : 
+											echo $deposit . ' kr';
+										endif; 
+									?>
+								</td>
+							</tr>
+						<?php endif; ?>
+						
+						
+						<tr><td><strong>Månadsavgift:</strong></td><td><?php echo number_format(intval(get_post_meta($post->ID, 'apartment-fee', true)), 0, ',', ' '); ?> kr</td></tr>
+						
+						<?php if ($livingfee = get_post_meta($post->ID, 'apartment-livingfee', true)): ?>
+							<tr><td><strong>Bokostnad *:</strong></td><td><?php echo number_format(intval($livingfee)); ?> kr</td></tr>
+						<?php endif; ?>
+						
+						<?php if ($balcony = get_post_meta($post->ID, 'apartment-balcony', true)): ?>
+							<tr><td><strong>Balkong:</strong></td><td><?php echo $balcony; ?> m<sup>2</sup></td></tr>
+						<?php else: ?>
+						
+						<tr><td><strong>Balkong:</strong></td><td>Nej</td></tr>
+						<?php endif; ?>
+						
+						<tr><td><strong>Status:</strong></td><td><span class="status-<?php echo mb_strtolower($aptStatus); ?>"><?php echo $aptStatus; ?></span></td></tr>
+						
+						<?php if ($livingfee): ?>
+						<tr><td colspan="2" class="asterisk">* = 4% ränta, amorteringsfritt, 15% kontantinsats</td></tr>
+						<?php endif; ?>
+					</table>
+				
+					
+					<?php if ($aptStatus != 'Såld'): ?>
+						<br />
+						<p>
+							<a href="<?php bloginfo('wpurl'); ?>/intresseanmalan/?aid=<?php echo $post->ID; ?>">Gör en intresseanmälan på denna lägenhet &raquo;</a>
+						</p>
+					<?php endif; ?>
+				
 
 			</section>
 

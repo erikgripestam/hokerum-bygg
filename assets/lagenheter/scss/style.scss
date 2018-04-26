@@ -389,80 +389,10 @@ section.main {
 					text-align: right;
 				}
 	
-	section.apartment {
-		
-	}
 	
-		section.apartment .images {
-			margin-bottom: 30px;
-		}
-		
-			section.images nav {
-				width: 100%;
-			}
-			
-				section.images nav li {
-					background: #e8e8e8;
-					color: #444;
-					cursor: pointer;
-					float: left;
-					font-size: .8em;
-					font-weight: bold;
-					margin-right: 5px;
-					padding: 10px 12px;
-					text-transform: uppercase;
-				}
+	
+	
 				
-				section.images nav li.active {
-					background: #ddd;
-				}
-		
-			section.apartment .images .image {
-				border: 1px solid #ddd;
-				margin-bottom: 10px;
-			}
-
-				section.apartment .images .image img {
-					height: auto;
-					width: 100%;
-				}
-			
-			section.apartment .images.with-nav .image {
-				margin-bottom: 0;
-			}
-
-		section.apartment .fact-box, section.apartment section.info {
-			display: table-cell;
-			float: none;
-		}
-
-		section.apartment section.info {
-			padding-left: 2em;
-		}
-
-			section.apartment section.info p {
-				width: 100% !important;
-			}
-	
-		section.apartment .fact-box {
-			border: 1px solid #ddd;
-			display: inline;
-			float: left;
-			padding: 15px;
-			width: 200px;
-		}
-		
-			section.apartment .fact-box h3 {
-				color: #444;
-				font-size: 1.25em;
-				margin: 0 0 .5em 0;
-			}
-		
-			section.apartment .fact-box p {
-				margin: 0;
-				width: 100%;
-			}
-			
 	section.apply-interest {
 		
 	}
@@ -767,5 +697,6 @@ img.aligncenter {
 
 @import 'typography';
 @import 'apartment-grid';
+@import 'single-apartment';
 @import 'filters';
 @import 'mediaqueries';
