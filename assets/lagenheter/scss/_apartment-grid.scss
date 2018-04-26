@@ -1,5 +1,9 @@
 .apartment-grid {
-
+	
+	.apt-wrap {
+		margin-bottom: 2rem;
+	}
+	
 	a {
 		text-decoration: none;
 		&:hover {
@@ -8,6 +12,7 @@
 	}
 
 	.apt {
+		cursor: pointer;
 		position: relative;
 		
 		.apt-header {

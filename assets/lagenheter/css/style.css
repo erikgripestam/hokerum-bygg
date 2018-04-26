@@ -392,6 +392,9 @@ td {
   top: .0;
   z-index: -1; }
 
+.pure__box--card:hover:after {
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25); }
+
 .pure-u-1,
 .pure-u-1-1 {
   width: 100%; }
@@ -7204,30 +7207,25 @@ section.page-header {
   width: 690px; }
 
 section.page-content h1 {
-  color: #666;
   font-size: 2.75em;
-  line-height: 1.15em;
-  margin: 0em 0 .5em 0; }
+  line-height: 1.2em;
+  margin: 0 0 .25em 0; }
 
 section.page-content h2 {
-  color: #666;
   font-size: 2em;
   line-height: 1.35em;
   margin: 0 0 .5rem; }
 
 section.page-content h3 {
-  color: #666;
   font-size: 1.5em;
   margin: 1em 0 .5em 0; }
 
 section.page-content h4 {
-  color: #888;
   font-size: 1.8em;
   line-height: 1.15em;
   margin: 0em 0 .4em 0; }
 
 section.page-content h5 {
-  color: #888;
   font-size: 1.25em;
   margin: .4em 0 .5em 0; }
 
@@ -7237,12 +7235,16 @@ h6 {
   margin: 0 0 .5rem;
   text-transform: uppercase; }
 
+.apartment-grid .apt-wrap {
+  margin-bottom: 2rem; }
+
 .apartment-grid a {
   text-decoration: none; }
   .apartment-grid a:hover {
     text-decoration: none; }
 
 .apartment-grid .apt {
+  cursor: pointer;
   position: relative; }
   .apartment-grid .apt .apt-header {
     margin: 1rem 1rem .5rem; }
@@ -7298,8 +7300,7 @@ section.apartment .images {
   section.apartment .images nav {
     width: 100%; }
     section.apartment .images nav li {
-      background: #e8e8e8;
-      color: #444;
+      background: #f6f6f6;
       cursor: pointer;
       float: left;
       font-size: .8em;

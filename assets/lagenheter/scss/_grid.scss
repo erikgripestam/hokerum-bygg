@@ -129,6 +129,9 @@
 	z-index: -1;
 }
 
+.pure__box--card:hover:after {
+	box-shadow: 0 1px 3px rgba(0,0,0,0.25);
+}
 
 
 
