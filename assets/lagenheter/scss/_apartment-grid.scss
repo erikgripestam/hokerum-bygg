@@ -2,10 +2,17 @@
 	
 	.apt-wrap {
 		margin-bottom: 2rem;
+		
+		&:active {
+			@media screen and (min-width:64em) {
+				top: 2px;
+			}
+		}
 	}
 	
 	a {
 		text-decoration: none;
+		
 		&:hover {
 			text-decoration: none;
 		}
@@ -76,6 +83,7 @@
 				img {
 					max-width: 100%;
 					max-height: none;
+					width: 100%;
 				}
 			}
 		}

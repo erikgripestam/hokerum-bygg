@@ -390,7 +390,8 @@ td {
   margin: .5rem;
   right: 0;
   top: .0;
-  z-index: -1; }
+  z-index: -1;
+  transition: all .3s ease-in-out; }
 
 .pure__box--card:hover:after {
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25); }
@@ -7237,6 +7238,9 @@ h6 {
 
 .apartment-grid .apt-wrap {
   margin-bottom: 2rem; }
+  @media screen and (min-width: 64em) {
+    .apartment-grid .apt-wrap:active {
+      top: 2px; } }
 
 .apartment-grid a {
   text-decoration: none; }
@@ -7290,7 +7294,8 @@ h6 {
     border-top: none; }
     .apartment-grid .apt.image-with-bg .apt-image img {
       max-width: 100%;
-      max-height: none; }
+      max-height: none;
+      width: 100%; }
 
 section.apartment {
   margin-bottom: 5rem; }
@@ -7435,8 +7440,9 @@ section.main nav.submenu li.menu-item-52 {
   #container {
     max-width: 800px;
     width: auto; }
-  .page-wrapper {
-    padding: 20px; }
+  /*.page-wrapper {
+		padding: 20px;
+	}*/
   /* Apartment list */
   .apt-layouts {
     overflow: hidden; }
@@ -7503,8 +7509,9 @@ section.main nav.submenu li.menu-item-52 {
   html, body {
     overflow-x: hidden; }
   /* General */
-  .page-wrapper {
-    padding: 0 10px 20px 10px; }
+  /*.page-wrapper {
+		padding: 0 10px 20px 10px;
+	}*/
   .hb-project {
     font-size: .9em;
     margin: -1em 0 1em 0; }
