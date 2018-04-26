@@ -228,7 +228,7 @@ foreach ($list_settings as $stage => $settings) {
 <script type="text/javascript">
 	var apartments = [];
 </script>
-<?php for ($i=1; $i<=$stages; $i++): ?>
+<?php for ($i=1; $i<=$stages; $i++): if (!isset($current_stage) || $current_stage == $i): ?>
 
 	<?php if ($totalAptCount[$i-1] > 0): ?>
 
@@ -464,7 +464,7 @@ foreach ($list_settings as $stage => $settings) {
 
 	<?php endif; ?>
 
-<?php endfor; ?>
+<?php endif; endfor; ?>
 
 <script id="product-grid-template" type="text/x-handlebars-template">
 	<div class="pure-g pure-g__gutters apartment-grid">

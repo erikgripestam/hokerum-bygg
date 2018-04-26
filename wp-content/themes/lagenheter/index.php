@@ -53,7 +53,8 @@ get_header(); ?>
 						$featured_image = getRealImagePath($featured_image);
 
 						switch (count($highlighted_apartments)) {
-
+							
+							case 1:
 							case 2:
 							case 4:
 								$grid_classes = 'pure-u-1-1 pure-u-sm-1-2 pure-u-lg-1-2';

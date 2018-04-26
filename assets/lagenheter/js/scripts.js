@@ -138,6 +138,7 @@ if (!Date.now) {
 			containers.on('apt-filtered', updateList);
 			containers.on('click', '.button-filter .btn', filterSelect);
 			containers.on('click', '.select-view i', selectView);
+			//$(window).on('hashchange', readSettings);
 
 			// Methods
 			createDataTables();
@@ -440,21 +441,21 @@ if (!Date.now) {
 
 			for (var stage in filter_list) {
 
-				table = aptLists.eq(stage-1).find('table');
+				table = aptLists.filter('.stage-'+stage).find('table');
 
 				for (var i=0; i<filter_list[stage].length; i++) {
 
 					filter = filter_list[stage][i];
 
-					aptLists.eq(stage-1).data(filter[0], filter[1]);
+					aptLists.filter('.stage-'+stage).data(filter[0], filter[1]);
 					table.data(filter[0], filter[1]);
 
-					var filterEl = aptLists.eq(stage-1).find('.filter-'+filter[0]);
+					var filterEl = aptLists.filter('.stage-'+stage).find('.filter-'+filter[0]);
 					setFilterElementState(filterEl, filter[1]);
 
 				}
 
-				aptLists.eq(stage-1).trigger('apt-filtered');
+				aptLists.filter('.stage-'+stage).trigger('apt-filtered');
 
 			}
 

@@ -1,9 +1,27 @@
 <?php
 $images = get_field('images');
 
+/*
+if (!$images) {
+	$images = [
+		[
+			'name' => 'Ingen bild',
+			'type' => 'no-image',
+			'image' => [
+				'url' => 'http://placehold.it/1200x600'
+			]
+		]
+	];
+}
+*/
+
 $aptStatus = get_post_meta($post->ID, 'apartment-status', true);
 
-get_header(); the_post(); ?>
+get_header(); the_post();
+
+$current_stage = intval(get_post_meta($post->ID, 'apartment-stage', true));
+$current_stage = (!$current_stage || empty($current_stage)) ? 1 : $current_stage;
+?>
 
 	<section class="page-content">
 
@@ -13,6 +31,7 @@ get_header(); the_post(); ?>
 
 		<section class="apartment">
 
+			<?php if ($images): ?>
 			<div class="device-phone">
 
 				<section class="image-gallery apartment-gallery">
@@ -64,58 +83,10 @@ get_header(); the_post(); ?>
 				</section>
 
 			</div>
+			<?php endif; ?>
 
 			<section class="apartment-info">
-				<?php /*
-				<aside class="fact-box">
-					<h3>Lägenhetsfakta</h3>
 
-					<p>
-						<strong>Hus: </strong> <?php echo get_post_meta($post->ID, 'apartment-house', true); ?><br />
-						<strong>Etapp: </strong> <?php $stage = get_post_meta($post->ID, 'apartment-stage', true); $stage = !$stage ? 1 : $stage; echo $stage; ?><br />
-						<strong>Våning: </strong> <?php echo get_post_meta($post->ID, 'apartment-floor', true); ?><br />
-						<strong>Rum: </strong> <?php echo get_post_meta($post->ID, 'apartment-rooms', true); ?> RoK<br />
-						<strong>Storlek: </strong> <?php echo get_post_meta($post->ID, 'apartment-size', true); ?> m<sup>2</sup><br />
-						<?php if ($aptStatus != 'Såld'): ?><strong>Insats: </strong> <?php echo number_format(intval(get_post_meta($post->ID, 'apartment-deposit', true)), 0, ',', ' '); ?> kr<br /><?php endif; ?>
-						<strong>Månadsavgift: </strong> <?php echo number_format(intval(get_post_meta($post->ID, 'apartment-fee', true)), 0, ',', ' '); ?> kr<br />
-						<?php if ($livingfee = get_post_meta($post->ID, 'apartment-livingfee', true)): ?>
-						<strong>Bokostnad*: </strong> <?php echo number_format(intval($livingfee)); ?> kr<br />
-						<?php endif; ?>
-						<?php if ($balcony = get_post_meta($post->ID, 'apartment-balcony', true)): ?>
-						<strong>Balkong: </strong> <?php echo $balcony; ?> m<sup>2</sup><br />
-						<?php else: ?>
-						<strong>Balkong: </strong> Nej<br />
-						<?php endif; ?>
-						<strong>Status: </strong> <?php echo $aptStatus; ?>
-						<?php if ($livingfee): ?>
-						<br /><br />
-						<small>* = 4% ränta, amorteringsfritt, 15% kontantinsats</small>
-						<?php endif; ?>
-					</p>
-				</aside>
-
-				<section class="info">
-
-					<h1>Lägenhet <?php the_title(); ?></h1>
-
-					<?php $content = get_the_content(); if (!empty($content)): ?>
-
-						<?php the_content(); ?>
-
-					<?php endif; ?>
-
-					<?php if ($aptStatus != 'Såld'): ?>
-					<p>
-						<a href="<?php bloginfo('wpurl'); ?>/intresseanmalan/?aid=<?php echo $post->ID; ?>">Gör en intresseanmälan på denna lägenhet &raquo;</a>
-					</p>
-					<?php endif; ?>
-
-				</section>
-				
-				*/ ?>
-					
-					
-					
 					<h1>Lägenhet <?php the_title(); ?></h1>
 					
 					<?php $content = get_the_content(); if (!empty($content)): ?>
@@ -128,7 +99,7 @@ get_header(); the_post(); ?>
 					<h5>Lägenhetsfakta</h5>
 					<table class="fact">
 						<tr><td><strong>Hus:</strong></td><td><?php echo get_post_meta($post->ID, 'apartment-house', true); ?></td></tr>
-						<tr><td><strong>Etapp:</strong></td><td><?php $stage = get_post_meta($post->ID, 'apartment-stage', true); $stage = !$stage ? 1 : $stage; echo $stage; ?></td></tr>
+						<tr><td><strong>Etapp:</strong></td><td><?php echo $current_stage; ?></td></tr>
 						<tr><td><strong>Våning:</strong></td><td><?php echo get_post_meta($post->ID, 'apartment-floor', true); ?></td></tr>
 						<tr><td><strong>Rum:</strong></td><td><?php echo get_post_meta($post->ID, 'apartment-rooms', true); ?> RoK</td></tr>
 						<tr><td><strong>Storlek:</strong></td><td><?php echo get_post_meta($post->ID, 'apartment-size', true); ?> m<sup>2</sup></td></tr>
