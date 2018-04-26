@@ -357,7 +357,7 @@ get_header(); ?>
 								<div class="pure-u-1-1 pure-u-sm-1-1 pure-u-lg-1-3">
 									<div class="pure__box--air">
 
-										<div class="status-filter button-filter" data-value="status">
+										<div class="status-filter button-filter filter-status" data-value="status" data-type="buttons">
 											<h6>Status</h6>
 											<ul>
 												<li class="btn" data-value="Ledig">Ledig</li>
@@ -397,7 +397,7 @@ get_header(); ?>
 							<i class="icon active fal fa-bars"></i>
 						</div>
 
-						<table>
+						<table class="list-view">
 
 							<thead>
 								<tr>
@@ -480,7 +480,7 @@ get_header(); ?>
 
 						</table>
 
-						<div class="featured-apartments grid-view">
+						<div class="featured-apartments grid-view" style="display:none;">
 
 							<?php
 							$data = [];
@@ -562,6 +562,7 @@ get_header(); ?>
 <div class="pure-g pure-g__gutters apartment-grid">
 
 	{{#each apartments}}
+	{{#unless hidden}}
 	<div class="pure-u-1-1 pure-u-sm-1-1 pure-u-lg-1-3 pure__box--wrap">
 		<div class="pure__box--card">
 
@@ -569,7 +570,7 @@ get_header(); ?>
 
 				<div class="apt-header">
 					<h3 class="apt-title">Lägenhet {{name}}</h3>
-					<p class="apt-size">{{size}} rum & kök - {{size}} m²</p>
+					<p class="apt-size">{{size}} rum & kök - {{balcony}} m²</p>
 					<span class="apt-status status-{{status_lowercase}}">• {{status}}</span>
 				</div><!-- .apt-header -->
 
@@ -598,6 +599,7 @@ get_header(); ?>
 
 		</div><!-- .pure__box--air -->
 	</div><!-- .pure-u -->
+	{{/unless}}
 	{{/each}}
 
 </div><!-- .pure-g -->
