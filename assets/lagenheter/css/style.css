@@ -6777,6 +6777,7 @@ section.page-content {
 
 section.apartment-list .select-view {
   margin-bottom: .5rem;
+  margin-top: 1rem;
   text-align: right; }
   section.apartment-list .select-view .icon {
     color: #bbb;
@@ -7417,7 +7418,7 @@ section.apartment section.info {
   margin-bottom: 2em; }
 
 .range-wrapper h6 {
-  margin-bottom: 1rem; }
+  margin-bottom: 1.5rem; }
 
 .range-wrapper span.min, .range-wrapper span.max {
   font-size: .8rem;
