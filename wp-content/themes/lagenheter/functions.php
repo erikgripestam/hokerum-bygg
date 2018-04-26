@@ -272,6 +272,7 @@ function project_options_aptlist() {
 
 	// Get data
 	$fact_show_list = get_option('general-apt-show-list');
+	$apt_list_view = get_option('apt-list-view');
 	$apt_list_status = get_option('apt-list-status');
 	$apt_list_rooms = get_option('apt-list-rooms');
 	$apt_list_deposit_min = get_option('apt-list-deposit-min');
@@ -356,6 +357,14 @@ function project_options_aptlist() {
 					<?php if ($stages>1): ?>
 						<h3>Filtrering etapp  <?php echo $i; ?></h3>
 					<?php endif; ?>
+
+					<p>
+						<b>Standardvy</b><br>
+						<select name="apt-list-view[<?php echo $i; ?>]">
+							<option value="list"<?php if (is_array($apt_list_view) && $apt_list_view[$i] == 'list'): ?> selected<?php endif; ?>>Listvy</option>
+							<option value="grid"<?php if (is_array($apt_list_view) && $apt_list_view[$i] == 'grid'): ?> selected<?php endif; ?>>Bildvy</option>
+						</select>
+					</p>
 
 					<p>
 						<b>Status</b><br>
@@ -1657,6 +1666,7 @@ function register_project_info() {
 	register_setting( 'project-general', 'general-stages' );
 
 	register_setting( 'project-apartment-list', 'general-apt-show-list' );
+	register_setting( 'project-apartment-list', 'apt-list-view' );
 	register_setting( 'project-apartment-list', 'apt-list-status' );
 	register_setting( 'project-apartment-list', 'apt-list-rooms' );
 	register_setting( 'project-apartment-list', 'apt-list-deposit-min' );

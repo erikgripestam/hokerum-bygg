@@ -120,6 +120,7 @@ while ($apts->have_posts()) {
 }
 
 // Apartment list settings
+$apt_list_view = get_option('apt-list-view');
 $apt_list_status = get_option('apt-list-status');
 $apt_list_rooms = get_option('apt-list-rooms');
 $apt_list_deposit_min = get_option('apt-list-deposit-min');
@@ -131,6 +132,12 @@ $apt_list_floor_max = get_option('apt-list-floor-max');
 
 // Build settings
 $list_settings = [];
+
+if (is_array($apt_list_view)) {
+	foreach ($apt_list_view as $stage => $status) {
+		$list_settings[$stage][] = 'view=' . $status;
+	}
+}
 
 if (is_array($apt_list_status)) {
 	foreach ($apt_list_status as $stage => $status) {
@@ -272,46 +279,50 @@ get_header(); ?>
 						<div class="pure-u-1-1 pure-u-sm-1-1 pure-u-lg-1-3 pure__box--wrap">
 							<div class="pure__box--card">
 
-								<div class="apt">
+								<a href="<?php the_permalink(); ?>">
 
-									<div class="apt-header">
-										<h3 class="apt-title">Lägenhet <?php echo get_the_title($apt_id); ?></h3>
-										<p class="apt-size"><?php echo get_post_meta($apt_id, 'apartment-rooms', true); ?> rum & kök - <?php echo get_post_meta($apt_id, 'apartment-size', true); ?> m²</p>
-										<span class="apt-status status-<?php echo strtolower(str_replace('å', 'a', get_post_meta($apt_id, 'apartment-status', true))); ?>">• <?php echo get_post_meta($apt_id, 'apartment-status', true); ?></span>
-									</div><!-- .apt-header -->
+									<div class="apt<?php if ($image_type == 'other'): ?> image-with-bg<?php endif; ?>">
 
-									<?php if (sizeof($images)): ?>
-									<div class="apt-image">
-										<?php if ($image_type == 'layout'): ?>
-											<img src="/assets/lagenheter/images/thumb.php?w=600&h=300&zc=2&src=<?php echo $featured_image; ?>" alt="Lägenhet <?php echo get_the_title($apt_id); ?>" />
-										<?php else: ?>
-											<img src="/assets/lagenheter/images/thumb.php?w=600&h=300&zc=1&src=<?php echo $featured_image; ?>" alt="Lägenhet <?php echo get_the_title($apt_id); ?>" />
-										<?php endif; ?>
-									</div><!-- .apt-image -->
-									<?php endif; ?>
+										<div class="apt-header">
+											<h3 class="apt-title">Lägenhet <?php echo get_the_title($apt_id); ?></h3>
+											<p class="apt-size"><?php echo get_post_meta($apt_id, 'apartment-rooms', true); ?> rum & kök - <?php echo get_post_meta($apt_id, 'apartment-size', true); ?> m²</p>
+											<span class="apt-status status-<?php echo strtolower(str_replace('å', 'a', get_post_meta($apt_id, 'apartment-status', true))); ?>">• <?php echo get_post_meta($apt_id, 'apartment-status', true); ?></span>
+										</div><!-- .apt-header -->
 
-									<div class="apt-footer">
-										<div class="left">
-											Hus: <?php echo get_post_meta($apt_id, 'apartment-house', true); ?><br />
-											Våning: <?php echo get_post_meta($apt_id, 'apartment-floor', true); ?>
-										</div><!-- .left -->
-										<div class="right">
-											Balkong: <?php echo get_post_meta($apt_id, 'apartment-balcony', true); ?> m²
-											<?php if ($stages>1): ?>
-											<br />
-											Etapp: <?php $stage = get_post_meta($post->ID, 'apartment-stage', true); $stage = !$stage ? 1 : $stage; echo $stage; ?>
+										<?php if (sizeof($images)): ?>
+										<div class="apt-image">
+											<?php if ($image_type == 'layout'): ?>
+												<img src="/assets/lagenheter/images/thumb.php?w=600&h=300&zc=2&src=<?php echo $featured_image; ?>" alt="Lägenhet <?php echo get_the_title($apt_id); ?>" />
+											<?php else: ?>
+												<img src="/assets/lagenheter/images/thumb.php?w=600&h=300&zc=1&src=<?php echo $featured_image; ?>" alt="Lägenhet <?php echo get_the_title($apt_id); ?>" />
 											<?php endif; ?>
-										</div><!-- .right -->
-										<p>
-											Månadsavgift: <?php echo number_format(intval(get_post_meta($apt_id, 'apartment-fee', true)), 0, ',', ' '); ?> kr<br />
-											Insats: <?php echo number_format(intval(get_post_meta($apt_id, 'apartment-deposit', true)), 0, ',', ' '); ?> kr
-										</p>
-									</div><!-- .apt-footer -->
+										</div><!-- .apt-image -->
+										<?php endif; ?>
 
-								</div><!-- .apt -->
+										<div class="apt-footer">
+											<div class="left">
+												Hus: <?php echo get_post_meta($apt_id, 'apartment-house', true); ?><br />
+												Våning: <?php echo get_post_meta($apt_id, 'apartment-floor', true); ?>
+											</div><!-- .left -->
+											<div class="right">
+												Balkong: <?php echo get_post_meta($apt_id, 'apartment-balcony', true); ?> m²
+												<?php if ($stages>1): ?>
+												<br />
+												Etapp: <?php $stage = get_post_meta($post->ID, 'apartment-stage', true); $stage = !$stage ? 1 : $stage; echo $stage; ?>
+												<?php endif; ?>
+											</div><!-- .right -->
+											<p>
+												Månadsavgift: <?php echo number_format(intval(get_post_meta($apt_id, 'apartment-fee', true)), 0, ',', ' '); ?> kr<br />
+												Insats: <?php echo number_format(intval(get_post_meta($apt_id, 'apartment-deposit', true)), 0, ',', ' '); ?> kr
+											</p>
+										</div><!-- .apt-footer -->
 
+									</div><!-- .apt -->
+
+								</a>
 
 							</div><!-- .pure__box--air -->
+
 						</div><!-- .pure-u -->
 
 					<?php endwhile; ?>
@@ -462,7 +473,7 @@ get_header(); ?>
 									$rooms = get_post_meta($post->ID, 'apartment-rooms', true);
 									$aptDeposit = number_format(intval(get_post_meta($post->ID, 'apartment-deposit', true)), 0, ',', ' ');
 									?>
-									<tr class="<?php if ($odd): ?>odd<?php else: ?>even<?php endif; ?> rooms-<?php echo str_replace('.', '-', $rooms); ?> status-<?php echo mb_strtolower($aptStatus); ?>" data-url="<?php echo get_permalink(); ?>">
+									<tr class="<?php if ($odd): ?>odd<?php else: ?>even<?php endif; ?> rooms-<?php echo str_replace('.', '-', $rooms); ?>" data-url="<?php echo get_permalink(); ?>">
 										<td><?php the_title(); ?></td>
 										<td><?php echo get_post_meta($post->ID, 'apartment-house', true); ?></td>
 										<td><?php echo get_post_meta($post->ID, 'apartment-floor', true); ?></td>
@@ -480,10 +491,11 @@ get_header(); ?>
 
 						</table>
 
-						<div class="featured-apartments grid-view" style="display:none;">
+						<div class="grid-view" style="display:none;">
 
 							<?php
 							$data = [];
+							$data['stages'] = ($stages > 1) ? true : false;
 
 							while ($apts->have_posts()):
 
@@ -522,19 +534,22 @@ get_header(); ?>
 									if ($images) {
 										foreach ($images as $image) {
 											if ($image['name'] == 'Planlösning') {
-												$featured_image = '/assets/lagenheter/images/thumb.php?w=600&h=300&zc=2&src=' . getRealImagePath($image['image']['url']);
-												$image_type = 'layout';
+												$apartment->image = $featured_image = '/assets/lagenheter/images/thumb.php?w=600&h=300&zc=2&src=' . getRealImagePath($image['image']['url']);
+												$apartment->image_fullwidth = false;
 											}
 
 											if ($image['featured_image']) {
-												$featured_image = '/assets/lagenheter/images/thumb.php?w=600&h=300&zc=1&src=' . getRealImagePath($image['image']['url']);
-												$image_type = 'other';
+												$apartment->image = $featured_image = '/assets/lagenheter/images/thumb.php?w=600&h=300&zc=1&src=' . getRealImagePath($image['image']['url']);
+												$apartment->image_fullwidth = true;
 												break;
 											}
 										}
 									}
 
-									$apartment->image = ($featured_image) ? $featured_image : '//placehold.it/600x300';
+									if (!$featured_image) {
+										$apartment->image = '//placehold.it/600x300';
+										$apartment->image_fullwidth = true;
+									}
 
 									$data['apartments'][] = $apartment;
 
@@ -566,7 +581,7 @@ get_header(); ?>
 	<div class="pure-u-1-1 pure-u-sm-1-1 pure-u-lg-1-3 pure__box--wrap">
 		<div class="pure__box--card">
 
-			<div class="apt">
+			<div class="apt{{#if image_fullwidth}} image-with-bg{{/if}}">
 
 				<div class="apt-header">
 					<h3 class="apt-title">Lägenhet {{name}}</h3>
@@ -585,8 +600,10 @@ get_header(); ?>
 					</div><!-- .left -->
 					<div class="right">
 						Balkong: {{balcony}} m²
+						{{#if ../stages }}
 						<br>
 						Etapp: {{stage}}
+						{{/if}}
 					</div><!-- .right -->
 					<p>
 						Månadsavgift: {{fee_parsed}} kr<br />

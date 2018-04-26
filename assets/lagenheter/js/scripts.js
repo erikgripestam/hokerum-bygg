@@ -119,7 +119,8 @@ if (!Date.now) {
 		var filters,
 			hashTimer,
 			loadedSettings,
-			gridTmpl;
+			gridTmpl,
+			view;
 
 		if (containers.length)
 			init();
@@ -130,6 +131,8 @@ if (!Date.now) {
 			hashTimer = false;
 			loadedSettings = false;
 			filters = [];
+			view = [];
+			containers.each(function(index) { view[(index+1)] = 'list' });
 
 			// Events
 			containers.on('apt-filtered', updateList);
@@ -153,22 +156,57 @@ if (!Date.now) {
 			if (el.hasClass('active'))
 				return false;
 
-			el.siblings().removeClass('active')
-			el.addClass('active');
-
 			switch (index) {
 
 				case 0:
-					aptList.find('.dataTables_wrapper').hide();
-					aptList.find('.grid-view').show();
+					aptList.data('view', 'grid');
+
+					setView(aptList, 'list');
 
 					break;
 
 				case 1:
-					aptList.find('.dataTables_wrapper').show();
-					aptList.find('.grid-view').hide();
+					aptList.data('view', 'list');
+
+					setView(aptList, 'grid');
 
 					break;
+
+			}
+
+			aptList.trigger('apt-filtered');
+
+		}
+
+		function setView(aptList, newView) {
+
+			var stage = aptList.data('stage');
+			var viewButtons = aptList.find('.select-view i');
+
+			if (newView != view[stage]) {
+
+				view[stage] = newView;
+				viewButtons.removeClass('active');
+
+				switch (newView) {
+
+					case 'list':
+						viewButtons.eq(1).addClass('active');
+
+						aptList.find('.dataTables_wrapper').show();
+						aptList.find('.grid-view').hide();
+
+						break;
+
+					case 'grid':
+						viewButtons.eq(0).addClass('active');
+
+						aptList.find('.dataTables_wrapper').hide();
+						aptList.find('.grid-view').show();
+
+						break;
+
+				}
 
 			}
 
@@ -305,6 +343,10 @@ if (!Date.now) {
 			var aptList = $(this);
 			var stage = aptList.data('stage');
 			var dataTable = aptList.data('datatable');
+			var view = aptList.data('view');
+
+			if (!view)
+				view = 'list';
 
 			var data = aptList.data();
 
@@ -319,8 +361,17 @@ if (!Date.now) {
 
 			}
 
-			dataTable.draw();
-			updateGridView(stage, aptList);
+			if (view == 'list') {
+				dataTable.draw();
+
+				setView(aptList, 'list');
+			}
+
+			if (view == 'grid') {
+				updateGridView(stage, aptList);
+
+				setView(aptList, 'grid');
+			}
 
 			buildHash();
 
