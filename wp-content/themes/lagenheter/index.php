@@ -21,7 +21,7 @@ get_header(); ?>
 	
 		<?php the_post(); the_content(); ?>
 
-		<?php if (have_rows('apartments')): ?>
+		<?php if ($highlighted_apartments = get_field('apartments')): ?>
 
 			<div class="featured-apartments">
 
@@ -51,9 +51,27 @@ get_header(); ?>
 							}
 						}
 						$featured_image = getRealImagePath($featured_image);
+
+						switch (count($highlighted_apartments)) {
+
+							case 2:
+							case 4:
+								$grid_classes = 'pure-u-1-1 pure-u-sm-1-2 pure-u-lg-1-2';
+								break;
+
+							case 3:
+							case 6:
+								$grid_classes = 'pure-u-1-1 pure-u-sm-1-2 pure-u-lg-1-3';
+								break;
+
+							case 5:
+								$grid_classes = 'pure-u-1-1 pure-u-sm-1-2 pure-u-lg-1-3';
+								break;
+
+						}
 						?>
 
-						<div class="pure-u-1-1 pure-u-sm-1-1 pure-u-lg-1-3 pure__box--wrap apt-wrap">
+						<div class="<?php echo $grid_classes; ?> pure__box--wrap apt-wrap">
 							<div class="pure__box--card">
 
 								<a href="<?php echo get_permalink($apt_id); ?>">
