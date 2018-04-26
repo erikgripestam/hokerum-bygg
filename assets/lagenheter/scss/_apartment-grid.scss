@@ -1,5 +1,12 @@
 .apartment-grid {
-	
+
+	a {
+		text-decoration: none;
+		&:hover {
+			text-decoration: none;
+		}
+	}
+
 	.apt {
 		position: relative;
 		

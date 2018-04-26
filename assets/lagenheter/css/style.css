@@ -39,8 +39,7 @@ body {
   text-shadow: none; }
 
 a {
-  color: #000;
-  text-decoration: none; }
+  color: #000; }
 
 a:hover {
   color: #000; }
@@ -7146,11 +7145,7 @@ section.breaker {
   width: 100%; }
 
 section.page-content a {
-  color: #444;
-  font-weight: bold; }
-
-section.page-content a:hover {
-  text-decoration: underline; }
+  color: #444; }
 
 section.page-content p {
   color: #444;
@@ -7241,6 +7236,11 @@ h6 {
   font-size: .8rem;
   margin: 0 0 .5rem;
   text-transform: uppercase; }
+
+.apartment-grid a {
+  text-decoration: none; }
+  .apartment-grid a:hover {
+    text-decoration: none; }
 
 .apartment-grid .apt {
   position: relative; }

@@ -577,46 +577,45 @@ get_header(); ?>
 <div class="pure-g pure-g__gutters apartment-grid">
 
 	{{#each apartments}}
-	{{#unless hidden}}
-	<div class="pure-u-1-1 pure-u-sm-1-1 pure-u-lg-1-3 pure__box--wrap">
-		<div class="pure__box--card">
+		{{#unless hidden}}
+			<div class="pure-u-1-1 pure-u-sm-1-1 pure-u-lg-1-3 pure__box--wrap">
+				<div class="pure__box--card">
+					<a href="{{link}}">
+						<div class="apt{{#if image_fullwidth}} image-with-bg{{/if}}">
 
-			<div class="apt{{#if image_fullwidth}} image-with-bg{{/if}}">
+							<div class="apt-header">
+								<h3 class="apt-title">Lägenhet {{name}}</h3>
+								<p class="apt-size">{{size}} rum & kök - {{balcony}} m²</p>
+								<span class="apt-status status-{{status_lowercase}}">• {{status}}</span>
+							</div><!-- .apt-header -->
 
-				<div class="apt-header">
-					<h3 class="apt-title">Lägenhet {{name}}</h3>
-					<p class="apt-size">{{size}} rum & kök - {{balcony}} m²</p>
-					<span class="apt-status status-{{status_lowercase}}">• {{status}}</span>
-				</div><!-- .apt-header -->
+							<div class="apt-image">
+								<img src="{{image}}" alt="Lägenhet {{name}}">
+							</div><!-- .apt-image -->
 
-				<div class="apt-image">
-					<img src="{{image}}" alt="Lägenhet {{name}}">
-				</div><!-- .apt-image -->
+							<div class="apt-footer">
+								<div class="left">
+									Hus: {{house}}<br />
+									Våning: {{floor}}
+								</div><!-- .left -->
+								<div class="right">
+									Balkong: {{balcony}} m²
+									{{#if ../stages }}
+									<br>
+									Etapp: {{stage}}
+									{{/if}}
+								</div><!-- .right -->
+								<p>
+									Månadsavgift: {{fee_parsed}} kr<br />
+									Insats: {{deposit_parsed}} kr
+								</p>
+							</div><!-- .apt-footer -->
 
-				<div class="apt-footer">
-					<div class="left">
-						Hus: {{house}}<br />
-						Våning: {{floor}}
-					</div><!-- .left -->
-					<div class="right">
-						Balkong: {{balcony}} m²
-						{{#if ../stages }}
-						<br>
-						Etapp: {{stage}}
-						{{/if}}
-					</div><!-- .right -->
-					<p>
-						Månadsavgift: {{fee_parsed}} kr<br />
-						Insats: {{deposit_parsed}} kr
-					</p>
-				</div><!-- .apt-footer -->
-
-			</div><!-- .apt -->
-
-
-		</div><!-- .pure__box--air -->
-	</div><!-- .pure-u -->
-	{{/unless}}
+						</div><!-- .apt -->
+					</a>
+				</div><!-- .pure__box--air -->
+			</div><!-- .pure-u -->
+		{{/unless}}
 	{{/each}}
 
 </div><!-- .pure-g -->
