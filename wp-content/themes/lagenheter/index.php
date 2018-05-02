@@ -34,6 +34,12 @@ get_header(); ?>
 
 						$apt_id = the_row();
 
+						$deposit = number_format(intval(get_post_meta($apt_id, 'apartment-deposit', true)), 0, ',', ' ');
+						$deposit_sale = get_post_meta($apt_id, 'apartment-deposit-sale', true);
+
+						if ($deposit_sale)
+							$deposit_sale = number_format(intval($deposit_sale), 0, ',', ' ');
+
 						$images = get_field('images', $apt_id);
 						$featured_image = false;
 						if ($images) {
@@ -109,7 +115,7 @@ get_header(); ?>
 											</div><!-- .right -->
 											<p>
 												Månadsavgift: <?php echo number_format(intval(get_post_meta($apt_id, 'apartment-fee', true)), 0, ',', ' '); ?> kr<br />
-												Insats: <?php echo number_format(intval(get_post_meta($apt_id, 'apartment-deposit', true)), 0, ',', ' '); ?> kr
+												Insats: <?php if ($deposit_sale): ?><?php echo $deposit_sale; ?> kr <span class="strikethrough"><?php echo $deposit; ?> kr</span><?php else: ?><?php echo $deposit; ?> kr<?php endif; ?>
 											</p>
 										</div><!-- .apt-footer -->
 

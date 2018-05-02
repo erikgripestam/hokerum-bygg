@@ -398,6 +398,7 @@ if (!Date.now) {
 			hashTimer = setTimeout(function() {
 
 				window.location.hash = hash.join(':::');
+				$.cookie('apartment-filter', decodeURI(hash.join(':::')), { domain: cookie_domain, path: cookie_path, expires: 31 });
 
 			}, 500);
 
@@ -407,6 +408,10 @@ if (!Date.now) {
 
 			var hash = [];
 			var local_filters = {};
+			var cookie_filter = $.cookie('apartment-filter');
+
+			if (typeof cookie_filter != 'undefined')
+				list_settings = cookie_filter;
 
 			if (window.location.hash.length || typeof list_settings != 'undefined') {
 

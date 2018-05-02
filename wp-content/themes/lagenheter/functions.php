@@ -1884,9 +1884,12 @@ function custom_apartments_form_tag_handler( $tag ) {
 				$rooms = get_post_meta($post->ID, 'apartment-rooms', true);
 				$size = get_post_meta($post->ID, 'apartment-size', true);
 				$deposit = get_post_meta($post->ID, 'apartment-deposit', true);
+				$deposit_sale = get_post_meta($post->ID, 'apartment-deposit-sale', true);
 				$floor = get_post_meta($post->ID, 'apartment-floor', true);
+
+				$deposit = ($deposit_sale) ? number_format($deposit_sale, 0, ' ', ' ') : number_format($deposit, 0, ' ', ' ');
 				?>
-				<option value="<?php the_title(); ?>"<?php if ($post->ID == $aid): ?> selected="selected"<?php endif; ?>><?php the_title(); ?> (<?php echo $rooms; ?>:a, vån. <?php echo $floor; ?>, <?php echo $size; ?> kvm, <?php echo number_format($deposit, 0, ' ', ' '); ?> kr)</option>
+				<option value="<?php the_title(); ?>"<?php if ($post->ID == $aid): ?> selected="selected"<?php endif; ?>><?php the_title(); ?> (<?php echo $rooms; ?>:a, vån. <?php echo $floor; ?>, <?php echo $size; ?> kvm, <?php echo $deposit; ?> kr)</option>
 			<?php endif; endwhile; ?>
 	</select>
 	<?php

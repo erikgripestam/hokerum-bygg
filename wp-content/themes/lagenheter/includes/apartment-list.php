@@ -218,6 +218,9 @@ foreach ($list_settings as $stage => $settings) {
 	$settings_string[] = $stage . '==' . implode(',', $settings);
 }
 
+$url = get_bloginfo('home');
+$domain = parse_url($url, PHP_URL_HOST);
+$path = parse_url($url, PHP_URL_PATH);
 ?>
 <?php if (!empty($settings_string)) :?>
 	<script type="text/javascript">
@@ -227,12 +230,14 @@ foreach ($list_settings as $stage => $settings) {
 
 <script type="text/javascript">
 	var apartments = [];
+	var cookie_domain = '<?php echo $domain; ?>';
+	var cookie_path = '<?php echo $path; ?>';
 </script>
-<?php for ($i=1; $i<=$stages; $i++): if (!isset($current_stage) || $current_stage == $i): ?>
+<?php for ($i=1; $i<=$stages; $i++): if (true): //if (!isset($current_stage) || $current_stage == $i): ?>
 
 	<?php if ($totalAptCount[$i-1] > 0): ?>
 
-		<section class="apartment-list stage-<?php echo $i; ?>" data-stage="<?php echo $i; ?>">
+		<section class="apartment-list stage-<?php echo $i; ?>" data-stage="<?php echo $i; ?>"<?php if (isset($current_stage) && $current_stage != $i): ?> style="display:none;"<?php endif; ?>>
 
 			<?php if ($stages > 1): // If more than one stage ?>
 				<?php if ($apt_list_setting[$i-1] == 'all'): ?>
@@ -514,7 +519,7 @@ foreach ($list_settings as $stage => $settings) {
 
 						<div class="apt-header">
 							<h3 class="apt-title">Lägenhet {{name}}</h3>
-							<p class="apt-size">{{rooms}} rum & kök - {{balcony}} m²</p>
+							<p class="apt-size">{{rooms}} rum & kök - {{size}} m²</p>
 							<span class="apt-status status-{{status_lowercase}}">• {{status}}</span>
 						</div><!-- .apt-header -->
 
