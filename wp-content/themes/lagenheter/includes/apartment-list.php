@@ -363,10 +363,15 @@ foreach ($list_settings as $stage => $settings) {
 						$stage = intval(get_post_meta($post->ID, 'apartment-stage', true));
 						$stage = (!$stage || empty($stage)) ? 1 : $stage;
 
+						$deposit = get_post_meta($post->ID, 'apartment-deposit', true);
+						$deposit_sale = get_post_meta($post->ID, 'apartment-deposit-sale', true);
+
 						if ($stage == $i):
 
 							$rooms = get_post_meta($post->ID, 'apartment-rooms', true);
-							$aptDeposit = number_format(intval(get_post_meta($post->ID, 'apartment-deposit', true)), 0, ',', ' ');
+							$apt_deposit = number_format(intval($deposit), 0, ',', ' ');
+							if ($deposit_sale)
+								$apt_deposit_sale = number_format(intval($deposit_sale), 0, ',', ' ');
 							?>
 							<tr class="<?php if ($odd): ?>odd<?php else: ?>even<?php endif; ?> rooms-<?php echo str_replace('.', '-', $rooms); ?>" data-url="<?php echo get_permalink(); ?>">
 								<td><?php the_title(); ?></td>
@@ -374,7 +379,33 @@ foreach ($list_settings as $stage => $settings) {
 								<td><?php echo get_post_meta($post->ID, 'apartment-floor', true); ?></td>
 								<td><?php echo $rooms; ?></td>
 								<td><?php echo get_post_meta($post->ID, 'apartment-size', true); ?></td>
-								<td class="align-right"><?php if ($aptStatus == 'Såld'): ?><span title="0"></span><?php else: ?><span title="<?php echo get_post_meta($post->ID, 'apartment-deposit', true); ?>"></span><div class="device-tablet device-desktop"><?php echo $aptDeposit; ?> kr</div><div class="device-phone"><?php echo substr($aptDeposit, 0, -4); ?> tkr</div><?php endif; ?></td>
+								<td class="align-right">
+									<?php if ($aptStatus == 'Såld'): ?>
+										<span title="0"></span>
+									<?php else: ?>
+										<?php if ($deposit_sale): ?>
+											<span title="<?php echo $deposit_sale; ?>"></span>
+										<?php else: ?>
+											<span title="<?php echo $deposit; ?>"></span>
+										<?php endif; ?>
+										<div class="device-tablet device-desktop">
+											<?php if ($deposit_sale): ?>
+												<?php echo $apt_deposit_sale; ?> kr<br>
+												<span class="strikethrough"><?php echo $apt_deposit; ?> kr</span>
+											<?php else: ?>
+												<?php echo $apt_deposit; ?> kr
+											<?php endif; ?>
+										</div>
+										<div class="device-phone">
+											<?php if ($deposit_sale): ?>
+												<?php echo substr($apt_deposit_sale, 0, -4); ?> tkr<br>
+												<span class="strikethrough"><?php echo substr($apt_deposit, 0, -4); ?> tkr</span>
+											<?php else: ?>
+												<?php echo substr($apt_deposit, 0, -4); ?> tkr
+											<?php endif; ?>
+										</div>
+									<?php endif; ?>
+								</td>
 								<td class="align-right"><span title="<?php echo get_post_meta($post->ID, 'apartment-fee', true); ?>"></span><?php echo number_format(intval(get_post_meta($post->ID, 'apartment-fee', true)), 0, ',', ' '); ?> kr</td>
 								<td><?php echo get_post_meta($post->ID, 'apartment-balcony', true); ?></td>
 								<td class="status-<?php echo mb_strtolower($aptStatus); ?>"><?php echo $aptStatus; ?></td>
@@ -422,6 +453,11 @@ foreach ($list_settings as $stage => $settings) {
 							$apartment->fee = get_post_meta($post->ID, 'apartment-fee', true);
 							$apartment->fee_parsed = number_format(intval(get_post_meta($post->ID, 'apartment-fee', true)), 0, ',', ' ');
 							$apartment->stage = $stage;
+
+							if ($deposit_sale = get_post_meta($post->ID, 'apartment-deposit-sale', true)) {
+								$apartment->deposit_sale = $deposit_sale;
+								$apartment->deposit_sale_parsed = number_format(intval($deposit_sale), 0, ',', ' ');
+							}
 
 							$images = get_field('images', $post->ID);
 							$featured_image = false;
@@ -478,7 +514,7 @@ foreach ($list_settings as $stage => $settings) {
 
 						<div class="apt-header">
 							<h3 class="apt-title">Lägenhet {{name}}</h3>
-							<p class="apt-size">{{size}} rum & kök - {{balcony}} m²</p>
+							<p class="apt-size">{{rooms}} rum & kök - {{balcony}} m²</p>
 							<span class="apt-status status-{{status_lowercase}}">• {{status}}</span>
 						</div><!-- .apt-header -->
 
@@ -500,7 +536,7 @@ foreach ($list_settings as $stage => $settings) {
 							</div><!-- .right -->
 							<p>
 								Månadsavgift: {{fee_parsed}} kr<br />
-								Insats: {{deposit_parsed}} kr
+								Insats: {{#unless deposit_sale}}{{deposit_parsed}} kr{{else}}{{deposit_sale_parsed}} kr <span class="strikethrough">{{deposit_parsed}} kr</span>{{/unless}}
 							</p>
 						</div><!-- .apt-footer -->
 

@@ -104,21 +104,26 @@ $current_stage = (!$current_stage || empty($current_stage)) ? 1 : $current_stage
 						<tr><td><strong>Rum:</strong></td><td><?php echo get_post_meta($post->ID, 'apartment-rooms', true); ?> RoK</td></tr>
 						<tr><td><strong>Storlek:</strong></td><td><?php echo get_post_meta($post->ID, 'apartment-size', true); ?> m<sup>2</sup></td></tr>
 						
-						<?php if ($aptStatus != 'Såld'): ?>
-							<tr><td><strong>Insats:</strong></td>
+						<?php
+						if ($aptStatus != 'Såld'):
+
+							$sale = number_format(intval(get_post_meta($post->ID, 'apartment-deposit-sale', true)), 0, ',', ' ');
+							$deposit = number_format(intval(get_post_meta($post->ID, 'apartment-deposit', true)), 0, ',', ' ');
+							?>
+							<tr>
 								<td>
-									<?php 
-										$sale = number_format(intval(get_post_meta($post->ID, 'apartment-deposit-sale', true)), 0, ',', ' ');
-										$deposit = number_format(intval(get_post_meta($post->ID, 'apartment-deposit', true)), 0, ',', ' ');
-										if (!empty($sale)) :
-										
-										echo $sale . ' kr<br />';
-										echo '<span class="strikethrough">' . $deposit . ' kr</span>';
-										
-										else : 
-											echo $deposit . ' kr';
-										endif; 
-									?>
+									<?php if ($sale): ?>
+										<strong>Ny insats:</strong><br>
+									<?php endif; ?>
+									<strong>Insats:</strong>
+								</td>
+								<td>
+									<?php if (!empty($sale)): ?>
+										<?php echo $sale; ?> kr<br />
+										<span class="strikethrough"><?php echo $deposit; ?> kr</span>
+									<?php else: ?>
+										<?php echo $deposit; ?> kr
+									<?php endif; ?>
 								</td>
 							</tr>
 						<?php endif; ?>

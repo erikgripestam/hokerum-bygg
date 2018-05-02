@@ -117,7 +117,7 @@ function apartment_box_html() {
 		</div>
 
 		<div class="form-field">
-			<label for="apartment-deposit-sale">Rabatterad insats</label>
+			<label for="apartment-deposit-sale">Ny insats</label>
 			<input type="text" name="apartment-deposit-sale" id="apartment-deposit-sale" value="<?php echo $meta[10]; ?>" />
 		</div>
 		
