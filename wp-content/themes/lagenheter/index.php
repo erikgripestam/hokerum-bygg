@@ -28,7 +28,7 @@ get_header(); ?>
 				<h2>Utvalda lägenheter</h2>
 				<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed sem dolor, tempus at faucibus dictum, gravida et est. Nam metus nulla, efficitur ac efficitur a, congue eget elit.</p>
 
-				<div class="pure-g pure-g__gutters apartment-grid">
+				<div class="pure-g pure-g__gutters--card apartment-grid">
 
 					<?php while (have_rows('apartments')):
 
