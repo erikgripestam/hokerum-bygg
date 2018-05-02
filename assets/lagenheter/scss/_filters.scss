@@ -1,3 +1,16 @@
+.filter {
+	border: 1px solid #dadada;
+	margin-bottom: 3rem;
+	padding: 1rem;
+	
+	@media screen and (min-width: 48em) {
+		padding: 2rem;
+	}
+}
+
+
+
+
 /* Resets */
 .ui-corner-all, .ui-corner-top, .ui-corner-left, .ui-corner-tl {
 	border-radius: 0;

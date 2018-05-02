@@ -299,8 +299,8 @@ foreach ($list_settings as $stage => $settings) {
 				</div><!-- .filter -->
 
 				<div class="select-view">
-					<i class="icon fal fa-th-large"></i>
-					<i class="icon active fal fa-bars"></i>
+					<i class="icon fas fa-th-large"></i>
+					<i class="icon active far fa-bars"></i>
 				</div>
 
 				<table class="list-view">

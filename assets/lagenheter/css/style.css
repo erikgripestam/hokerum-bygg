@@ -319,6 +319,8 @@ td {
   .pure-g__gutters--no-y-margin {
     margin-bottom: -1rem;
     margin-top: -1rem; }
+  .pure-g__gutters--card {
+    margin: 0 -.5rem; }
 
 .pure-g__gutters-x2 {
   margin: 0 -2rem; }
@@ -7195,7 +7197,7 @@ img.aligncenter {
   cursor: pointer;
   font-size: .8rem;
   padding: .5em 1em;
-  min-width: 2.5rem;
+  min-width: 2.8rem;
   margin-bottom: .2rem;
   text-align: center; }
   .btn:hover {
@@ -7388,6 +7390,14 @@ section.apartment section.info {
 		width: 100%;
 	}
 }*/
+.filter {
+  border: 1px solid #dadada;
+  margin-bottom: 3rem;
+  padding: 1rem; }
+  @media screen and (min-width: 48em) {
+    .filter {
+      padding: 2rem; } }
+
 /* Resets */
 .ui-corner-all, .ui-corner-top, .ui-corner-left, .ui-corner-tl {
   border-radius: 0; }
