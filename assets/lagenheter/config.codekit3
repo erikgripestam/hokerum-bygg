@@ -343,6 +343,16 @@
 		"sC": 0,
 		"tS": 0
 		},
+	"\/js\/libs\/jquery.cookie.js": {
+		"ft": 64,
+		"ma": 0,
+		"mi": 1,
+		"oA": 1,
+		"oAP": "\/js\/libs\/min\/jquery.cookie-min.js",
+		"oF": 0,
+		"sC": 1,
+		"tS": 0
+		},
 	"\/js\/libs\/lightgallery-1.6.7.js": {
 		"ft": 64,
 		"ma": 0,
@@ -789,26 +799,32 @@
 			},
 		{
 			"followForSyntaxChecking": 1,
-			"linkedFileAbbreviatedPath": "\/js\/libs\/handlebars-v4.0.11.js",
+			"linkedFileAbbreviatedPath": "\/js\/libs\/jquery.cookie.js",
 			"position": 2,
 			"type": 0
 			},
 		{
 			"followForSyntaxChecking": 1,
-			"linkedFileAbbreviatedPath": "\/js\/libs\/datatables-1.10.16.js",
+			"linkedFileAbbreviatedPath": "\/js\/libs\/handlebars-v4.0.11.js",
 			"position": 3,
 			"type": 0
 			},
 		{
 			"followForSyntaxChecking": 1,
-			"linkedFileAbbreviatedPath": "\/js\/libs\/lightgallery-1.6.7.js",
+			"linkedFileAbbreviatedPath": "\/js\/libs\/datatables-1.10.16.js",
 			"position": 4,
 			"type": 0
 			},
 		{
 			"followForSyntaxChecking": 1,
-			"linkedFileAbbreviatedPath": "\/js\/libs\/swiper-2.6.1.js",
+			"linkedFileAbbreviatedPath": "\/js\/libs\/lightgallery-1.6.7.js",
 			"position": 5,
+			"type": 0
+			},
+		{
+			"followForSyntaxChecking": 1,
+			"linkedFileAbbreviatedPath": "\/js\/libs\/swiper-2.6.1.js",
+			"position": 6,
 			"type": 0
 			}
 		]
