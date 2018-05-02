@@ -7194,12 +7194,23 @@ img.aligncenter {
   border: 1px solid #ddd;
   cursor: pointer;
   font-size: .8rem;
-  padding: .5em 1em; }
+  padding: .5em 1em;
+  min-width: 2.5rem;
+  margin-bottom: .2rem;
+  text-align: center; }
   .btn:hover {
     border: 1px solid #222; }
   .btn.active {
     background: #222;
     color: #fff; }
+
+.btn--primary {
+  background: #222;
+  border: 0;
+  border-radius: 0;
+  color: #fff;
+  padding: .5em .75em;
+  text-transform: uppercase; }
 
 section.page-header {
   background: #888;

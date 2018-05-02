@@ -680,6 +680,9 @@ img.aligncenter {
 	cursor: pointer;
 	font-size: .8rem;
 	padding: .5em 1em;
+	min-width: 2.5rem;
+    margin-bottom: .2rem;
+    text-align: center;
 
 	&:hover {
 		border: 1px solid #222;
@@ -690,6 +693,17 @@ img.aligncenter {
 		color: #fff;
 	}
 }
+
+//.wpcf7 .wpcf7-submit {}
+.btn--primary {
+    background: #222;
+    border: 0;
+    border-radius: 0;
+    color: #fff;
+    padding: .5em .75em;
+    text-transform: uppercase;
+}
+
 
 @import 'typography';
 @import 'apartment-grid';
