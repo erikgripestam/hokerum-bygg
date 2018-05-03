@@ -6796,7 +6796,7 @@ section.apartment-list {
   margin: 1rem 0 2rem; }
   @media screen and (min-width: 64em) {
     section.apartment-list {
-      margin: 3rem 0 5rem; } }
+      margin: 2rem 0 5rem; } }
 
 section.apartment-list span.filter {
   padding-right: 10px; }
