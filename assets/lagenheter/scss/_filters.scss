@@ -13,18 +13,11 @@
 	}
 	
 	.reset-filter {
+		cursor: pointer;
 		font-size: .8rem;
 		font-weight: normal;
 		margin-left: .5rem;
-		//position: absolute;
-		//right: 1rem;
     	text-decoration: underline;
-    	//top: 0;
-    	
-    	/*@media screen and (min-width: 48em) {
-			top: 2rem;
-			right: 2rem;
-		}*/
     }
     
     .btn {

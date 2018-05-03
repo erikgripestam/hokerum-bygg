@@ -7429,14 +7429,11 @@ section.apartment section.info {
   .filter .title {
     margin: 0; }
   .filter .reset-filter {
+    cursor: pointer;
     font-size: .8rem;
     font-weight: normal;
     margin-left: .5rem;
-    text-decoration: underline;
-    /*@media screen and (min-width: 48em) {
-			top: 2rem;
-			right: 2rem;
-		}*/ }
+    text-decoration: underline; }
   .filter .btn {
     margin-bottom: .5rem; }
     @media screen and (min-width: 48em) {
