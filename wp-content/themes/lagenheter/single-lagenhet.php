@@ -1,19 +1,7 @@
 <?php
-$images = get_field('images');
+global $post;
 
-/*
-if (!$images) {
-	$images = [
-		[
-			'name' => 'Ingen bild',
-			'type' => 'no-image',
-			'image' => [
-				'url' => 'http://placehold.it/1200x600'
-			]
-		]
-	];
-}
-*/
+$images = get_field('images');
 
 $aptStatus = get_post_meta($post->ID, 'apartment-status', true);
 
@@ -21,6 +9,8 @@ get_header(); the_post();
 
 $current_stage = intval(get_post_meta($post->ID, 'apartment-stage', true));
 $current_stage = (!$current_stage || empty($current_stage)) ? 1 : $current_stage;
+
+$current_apt_id = $post->ID;
 ?>
 
 	<section class="page-content">

@@ -296,6 +296,9 @@ function project_options_aptlist() {
 		$stage = (!$stage || empty($stage)) ? 1 : $stage;
 
 		$deposit = intval(get_post_meta($post->ID, 'apartment-deposit', true));
+		if ($deposit_sale = get_post_meta($post->ID, 'apartment-deposit-sale', true)) {
+			$deposit = intval($deposit_sale);
+		}
 		$size = intval(get_post_meta($post->ID, 'apartment-size', true));
 		$rooms = get_post_meta($post->ID, 'apartment-rooms', true);
 		$floor = intval(get_post_meta($post->ID, 'apartment-floor', true));

@@ -221,6 +221,10 @@ section.main {
 				background: #dadada;
 				cursor: pointer;
 			}
+
+			section.apartment-list tr.highlight td {
+				background: #fff799;
+			}
 			
 			.status-ledig { 
 				color: #24A724;

@@ -73,6 +73,9 @@ while ($apts->have_posts()) {
 
 	// Update stage info
 	$deposit = intval(get_post_meta($post->ID, 'apartment-deposit', true));
+	if ($deposit_sale = get_post_meta($post->ID, 'apartment-deposit-sale', true)) {
+		$deposit = intval($deposit_sale);
+	}
 	$size = intval(get_post_meta($post->ID, 'apartment-size', true));
 	$floor = intval(get_post_meta($post->ID, 'apartment-floor', true));
 	if ($deposit < $stagesInfo[$stage]['min-deposit'])
@@ -380,7 +383,7 @@ $path = parse_url($url, PHP_URL_PATH);
 							if ($deposit_sale)
 								$apt_deposit_sale = number_format(intval($deposit_sale), 0, ',', ' ');
 							?>
-							<tr class="<?php if ($odd): ?>odd<?php else: ?>even<?php endif; ?> rooms-<?php echo str_replace('.', '-', $rooms); ?>" data-url="<?php echo get_permalink(); ?>">
+							<tr class="<?php if ($odd): ?>odd<?php else: ?>even<?php endif; ?><?php if (isset($current_apt_id) && $post->ID == $current_apt_id): ?> highlight<?php endif; ?>" data-url="<?php echo get_permalink(); ?>">
 								<td><?php the_title(); ?></td>
 								<td><?php echo get_post_meta($post->ID, 'apartment-house', true); ?></td>
 								<td><?php echo get_post_meta($post->ID, 'apartment-floor', true); ?></td>
@@ -446,6 +449,7 @@ $path = parse_url($url, PHP_URL_PATH);
 
 							$apartment = new stdClass();
 
+							$apartmnet->id = get_the_ID();
 							$apartment->name = get_the_title();
 							$apartment->link = get_permalink();
 							$apartment->status = $aptStatus;
@@ -465,6 +469,9 @@ $path = parse_url($url, PHP_URL_PATH);
 								$apartment->deposit_sale = $deposit_sale;
 								$apartment->deposit_sale_parsed = number_format(intval($deposit_sale), 0, ',', ' ');
 							}
+
+							if ((isset($current_apt_id) && $post->ID == $current_apt_id))
+								$apartment->highlight = true;
 
 							$images = get_field('images', $post->ID);
 							$featured_image = false;
@@ -514,7 +521,7 @@ $path = parse_url($url, PHP_URL_PATH);
 
 		{{#each apartments}}
 		{{#unless hidden}}
-		<div class="pure-u-1-1 pure-u-sm-1-1 pure-u-lg-1-3 pure__box--wrap apt-wrap">
+		<div class="pure-u-1-1 pure-u-sm-1-1 pure-u-lg-1-3 pure__box--wrap apt-wrap{{#if highlight}} highlight{{/if}}">
 			<div class="pure__box--card">
 				<a href="{{link}}">
 					<div class="apt{{#if image_fullwidth}} image-with-bg{{/if}}">

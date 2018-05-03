@@ -6847,6 +6847,9 @@ section.apartment-list tr:hover td {
   background: #dadada;
   cursor: pointer; }
 
+section.apartment-list tr.highlight td {
+  background: #fff799; }
+
 .status-ledig {
   color: #24A724; }
 
@@ -7267,6 +7270,8 @@ h6 {
   @media screen and (min-width: 64em) {
     .apartment-grid .apt-wrap:active {
       top: 2px; } }
+  .apartment-grid .apt-wrap.highlight {
+    opacity: .3; }
 
 .apartment-grid a {
   text-decoration: none; }
