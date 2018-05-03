@@ -6793,7 +6793,10 @@ section.apartment-list .select-view {
       margin-right: 0; }
 
 section.apartment-list {
-  margin: 50px 0 25px 0; }
+  margin: 1rem 0 2rem; }
+  @media screen and (min-width: 64em) {
+    section.apartment-list {
+      margin: 3rem 0 5rem; } }
 
 section.apartment-list span.filter {
   padding-right: 10px; }
@@ -7215,7 +7218,7 @@ img.aligncenter {
   border: 1px solid transparent;
   border-radius: 0;
   color: #fff;
-  font-size: 1rem;
+  font-size: .8rem;
   padding: .75em 2em .6rem;
   line-height: 1;
   letter-spacing: .5px;
@@ -7228,6 +7231,10 @@ img.aligncenter {
   .btn--primary:active,
   .wpcf7 .wpcf7-submit:active {
     background: #000; }
+  @media screen and (min-width: 48em) {
+    .btn--primary,
+    .wpcf7 .wpcf7-submit {
+      font-size: 1rem; } }
 
 section.page-header {
   background: #888;
@@ -7408,12 +7415,29 @@ section.apartment section.info {
 	}
 }*/
 .filter {
-  border: 1px solid #dadada;
-  margin-bottom: 3rem;
-  padding: 1rem; }
+  padding: 1rem 0;
+  position: relative; }
   @media screen and (min-width: 48em) {
     .filter {
+      border: 1px solid #dadada;
+      margin-bottom: 3rem;
       padding: 2rem; } }
+  .filter .title {
+    margin: 0 0 1rem; }
+  .filter .reset-filter {
+    font-size: .8rem;
+    font-weight: normal;
+    margin-left: .5rem;
+    text-decoration: underline;
+    /*@media screen and (min-width: 48em) {
+			top: 2rem;
+			right: 2rem;
+		}*/ }
+  .filter .btn {
+    margin-bottom: .5rem; }
+    @media screen and (min-width: 48em) {
+      .filter .btn {
+        margin-bottom: .2rem; } }
 
 /* Resets */
 .ui-corner-all, .ui-corner-top, .ui-corner-left, .ui-corner-tl {

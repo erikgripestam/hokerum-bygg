@@ -259,18 +259,27 @@ $path = parse_url($url, PHP_URL_PATH);
 			<?php else: // Otherwise show apartments ?>
 
 				<div class="filter">
-
-					<div class="size-filter button-filter filter-rooms" data-value="rooms" data-type="buttons">
-						<h6>Antal rum</h6>
-						<ul>
-							<?php foreach ($roomVariants[$i] as $rooms): ?>
-								<li class="btn" data-value="<?php echo $rooms; ?>"><?php echo $rooms; ?> rok</li>
-							<?php endforeach; ?>
-						</ul>
-					</div>
-
+					
+					<h2 class="title">Filtrera<span class="reset-filter">(nollställ)</span></h2>
+					
+					
 					<div class="pure-g pure-g__gutters">
-						<div class="pure-u-1-1 pure-u-sm-1-1 pure-u-lg-1-3">
+						<div class="pure-u-1-1 pure-u-sm-1-1 pure-u-md-1-2 pure-u-lg-2-3">
+							<div class="pure__box--air">
+								<div class="size-filter button-filter filter-rooms" data-value="rooms" data-type="buttons">
+									<h6>Antal rum</h6>
+									<ul>
+										<?php foreach ($roomVariants[$i] as $rooms): ?>
+											<li class="btn" data-value="<?php echo $rooms; ?>"><?php echo $rooms; ?> rok</li>
+										<?php endforeach; ?>
+									</ul>
+								</div>
+								
+							</div><!-- .pure__box--air -->
+						</div><!-- .pure-u -->
+
+					<!--<div class="pure-g pure-g__gutters">-->
+						<div class="pure-u-1-1 pure-u-sm-1-1 pure-u-md-1-2 pure-u-lg-1-3">
 							<div class="pure__box--air">
 
 								<div class="status-filter button-filter filter-status" data-value="status" data-type="buttons">
@@ -285,21 +294,20 @@ $path = parse_url($url, PHP_URL_PATH);
 							</div><!-- .pure__box--air -->
 						</div><!-- .pure-u -->
 
-						<div class="pure-u-1-1 pure-u-sm-1-1 pure-u-lg-2-3">
+						<div class="pure-u-1-1 pure-u-sm-1-1 pure-u-lg-10-24">
 							<div class="pure__box--air">
 								<div class="range filter-deposit" data-type="range" data-title="Pris" data-value="deposit" data-step="10000" data-min="<?php echo $stagesInfo[$i]['min-deposit']; ?>" data-max="<?php echo $stagesInfo[$i]['max-deposit']; ?>" data-replace="\B(?=(\d{3})+(?!\d))" data-replace-with=" " data-suffix=" kr"></div>
 							</div><!-- .pure__box--air -->
 						</div><!-- .pure-u -->
-					</div><!-- .pure-g -->
-
-					<div class="pure-g pure-g__gutters">
-						<div class="pure-u-1-1 pure-u-sm-1-1 pure-u-lg-1-2">
+					
+					
+						<div class="pure-u-1-1 pure-u-sm-1-2 pure-u-lg-8-24">
 							<div class="pure__box--air">
 								<div class="range filter-size" data-type="range" data-title="Storlek" data-value="size" data-step="1" data-min="<?php echo $stagesInfo[$i]['min-size']; ?>" data-max="<?php echo $stagesInfo[$i]['max-size']; ?>" data-suffix=" m²"></div>
 							</div><!-- .pure__box--air -->
 						</div><!-- .pure-u -->
 
-						<div class="pure-u-1-1 pure-u-sm-1-1 pure-u-lg-1-2">
+						<div class="pure-u-1-1 pure-u-sm-1-2 pure-u-lg-6-24">
 							<div class="pure__box--air">
 								<div class="range filter-floor" data-type="range" data-title="Våning" data-value="floor" data-step="1" data-min="<?php echo $stagesInfo[$i]['min-floor']; ?>" data-max="<?php echo $stagesInfo[$i]['max-floor']; ?>"></div>
 							</div><!-- .pure__box--air -->
