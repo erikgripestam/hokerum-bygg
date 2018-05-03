@@ -7425,6 +7425,7 @@ section.apartment section.info {
   .filter .title {
     margin: 0 0 1rem; }
   .filter .reset-filter {
+    cursor: pointer;
     font-size: .8rem;
     font-weight: normal;
     margin-left: .5rem;

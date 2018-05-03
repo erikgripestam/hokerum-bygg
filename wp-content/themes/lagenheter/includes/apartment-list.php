@@ -227,7 +227,7 @@ $path = parse_url($url, PHP_URL_PATH);
 ?>
 <?php if (!empty($settings_string)) :?>
 	<script type="text/javascript">
-		var list_settings = '<?php echo implode(':::', $settings_string); ?>';
+		var default_list_settings = '<?php echo implode(':::', $settings_string); ?>';
 	</script>
 <?php endif; ?>
 

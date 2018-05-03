@@ -138,12 +138,60 @@ if (!Date.now) {
 			containers.on('apt-filtered', updateList);
 			containers.on('click', '.button-filter .btn', filterSelect);
 			containers.on('click', '.select-view i', selectView);
+			containers.on('click', '.reset-filter', resetFilter);
 			//$(window).on('hashchange', readSettings);
 
 			// Methods
 			createDataTables();
 			createGridView();
 			createFilters();
+			readSettings();
+
+		}
+
+		function resetFilter(e) {
+
+			e.preventDefault();
+
+			var link = $(this);
+			var aptList = link.closest('.apartment-list');
+			var table = aptList.find('table.list-view');
+			var stage = aptList.data('stage');
+			var sliders = aptList.find('div.range');
+			var button_filters = aptList.find('.button-filter');
+			var data = aptList.data();
+
+			var safe_attributes = ['datatable', 'stage', 'view'];
+
+			for (var attr in data) {
+
+				if (safe_attributes.indexOf(attr) < 0) {
+					aptList.removeData(attr);
+					table.removeData(attr)
+				}
+
+			}
+
+			sliders.each(function() {
+
+				var slider = $(this);
+				var options = slider.slider('option');
+				var values = [options.min, options.max];
+
+				slider.slider('values', values);
+				slider.slider('option', 'update').call(slider, values);
+
+
+			});
+
+			button_filters.find('.btn').removeClass('active');
+
+			$.removeCookie('apartment-filter', { domain: cookie_domain, path: cookie_path });
+
+			window.location.hash = '/';
+
+			filters[stage] = [];
+
 			readSettings();
 
 		}
@@ -406,16 +454,20 @@ if (!Date.now) {
 
 		function readSettings() {
 
+			var list_settings;
 			var hash = [];
 			var local_filters = {};
 			var cookie_filter = $.cookie('apartment-filter');
 
+			if (typeof default_list_settings != 'undefined')
+				list_settings = default_list_settings;
+
 			if (typeof cookie_filter != 'undefined')
 				list_settings = cookie_filter;
 
-			if (window.location.hash.length || typeof list_settings != 'undefined') {
+			if (window.location.hash.length > 2 || list_settings.length) {
 
-				if (window.location.hash.length)
+				if (window.location.hash.length > 2)
 					hash = decodeURI(window.location.hash).substr(1).split(':::');
 				else
 					hash = list_settings.split(':::');
@@ -445,6 +497,7 @@ if (!Date.now) {
 			var aptLists = $('.apartment-list');
 
 			for (var stage in filter_list) {
+
 
 				table = aptLists.filter('.stage-'+stage).find('table');
 
