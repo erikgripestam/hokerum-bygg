@@ -241,11 +241,13 @@ $path = parse_url($url, PHP_URL_PATH);
 
 			<?php if ($stages > 1): // If more than one stage ?>
 				<?php if ($apt_list_setting[$i-1] == 'all'): ?>
-					<h3>Lägenheter i etapp <?php echo $i; ?></h3>
+					<h4>Lägenheter i etapp <?php echo $i; ?></h4>
 				<?php else: ?>
-					<h3>Lediga och bokade lägenheter i etapp <?php echo $i; ?></h3>
+					<h4>Lediga och bokade lägenheter i etapp <?php echo $i; ?></h4>
 				<?php endif; ?>
 			<?php endif; // If more than one stage ?>
+
+
 
 			<?php if ($stagesInfo[$i]['free'] < 0): // If no apartments free ?>
 
@@ -508,7 +510,7 @@ $path = parse_url($url, PHP_URL_PATH);
 <?php endif; endfor; ?>
 
 <script id="product-grid-template" type="text/x-handlebars-template">
-	<div class="pure-g pure-g__gutters apartment-grid">
+	<div class="pure-g pure-g__gutters--card apartment-grid">
 
 		{{#each apartments}}
 		{{#unless hidden}}

@@ -7007,14 +7007,14 @@ section.apply-interest label {
 .wpcf7 .wpcf7-checkbox .wpcf7-list-item-label {
   font-size: .8em; }
 
-.wpcf7 .wpcf7-submit {
-  background: #444;
-  border: 0;
-  border-radius: 0;
-  color: #fff;
-  padding: .5em .75em;
-  text-transform: uppercase; }
-
+/*.wpcf7 .wpcf7-submit {
+			background: #444;
+			border: 0;
+			border-radius: 0;
+			color: #fff;
+			padding: .5em .75em;
+			text-transform: uppercase;
+		}*/
 .wpcf7 .wpcf7-text:focus, .wpcf7 .wpcf7-textarea:focus {
   background: #fff; }
 
@@ -7151,16 +7151,12 @@ section.breaker {
   margin: 3px 0;
   width: 100%; }
 
-section.page-content a {
-  color: #444; }
-
 section.page-content p {
-  color: #444;
   font-size: 1em;
   line-height: 1.5em;
   margin: 0 0 1em 0; }
 
-section.page-content hr {
+hr {
   margin: 25px 0; }
 
 img.alignleft {
@@ -7192,7 +7188,8 @@ img.aligncenter {
 .featured-apartments {
   margin-top: 2rem; }
 
-.btn {
+.btn,
+.wpcf7 .wpcf7-submit {
   border: 1px solid #ddd;
   cursor: pointer;
   font-size: .8rem;
@@ -7200,19 +7197,34 @@ img.aligncenter {
   min-width: 2.8rem;
   margin-bottom: .2rem;
   text-align: center; }
-  .btn:hover {
+  .btn:hover,
+  .wpcf7 .wpcf7-submit:hover {
     border: 1px solid #222; }
-  .btn.active {
+  .btn:active, .btn.active,
+  .wpcf7 .wpcf7-submit:active,
+  .wpcf7 .wpcf7-submit.active {
     background: #222;
     color: #fff; }
 
-.btn--primary {
+.btn--primary,
+.wpcf7 .wpcf7-submit {
   background: #222;
-  border: 0;
+  border: 1px solid transparent;
   border-radius: 0;
   color: #fff;
-  padding: .5em .75em;
+  font-size: 1rem;
+  padding: .75em 2em .6rem;
+  line-height: 1;
+  letter-spacing: .5px;
+  text-decoration: none;
   text-transform: uppercase; }
+  .btn--primary:hover,
+  .wpcf7 .wpcf7-submit:hover {
+    background: #444;
+    color: #fff; }
+  .btn--primary:active,
+  .wpcf7 .wpcf7-submit:active {
+    background: #000; }
 
 section.page-header {
   background: #888;
@@ -7444,6 +7456,38 @@ section.apartment section.info {
 .range-wrapper span.min, .range-wrapper span.max {
   font-size: .8rem;
   font-weight: 400; }
+
+.calculator .label, .calculator .sum {
+  display: inline-block;
+  font-size: .8rem;
+  margin-bottom: .5rem; }
+
+.calculator .label {
+  font-weight: bold;
+  width: 60%; }
+  .calculator .label .edit {
+    margin-left: .5rem;
+    color: #bbb;
+    cursor: pointer;
+    font-weight: 400; }
+    .calculator .label .edit:hover {
+      color: #222; }
+    .calculator .label .edit i {
+      margin-right: 5px; }
+
+.calculator .sum {
+  text-align: right;
+  width: 40%; }
+
+.calculator .total {
+  font-size: 1rem; }
+
+.calculator hr {
+  margin: .5rem 0 1rem; }
+
+.calculator .description {
+  font-size: .8rem;
+  margin-top: 2rem; }
 
 section.main nav.submenu li.menu-item-52 {
   display: none; }

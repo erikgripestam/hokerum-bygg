@@ -426,14 +426,14 @@ section.main {
 			font-size: .8em;
 		}
 
-		.wpcf7 .wpcf7-submit {
+		/*.wpcf7 .wpcf7-submit {
 			background: #444;
 			border: 0;
 			border-radius: 0;
 			color: #fff;
 			padding: .5em .75em;
 			text-transform: uppercase;
-		}
+		}*/
 		
 		.wpcf7 .wpcf7-text:focus, .wpcf7 .wpcf7-textarea:focus {
 			background: #fff;
@@ -603,18 +603,14 @@ section.breaker {
 
 
 
-section.page-content a {
-    color: #444;
-}
 
 section.page-content p {
-	color: #444;
 	font-size: 1em;
 	line-height: 1.5em;
 	margin: 0 0 1em 0;
 }
 
-section.page-content hr {
+hr {
 	margin: 25px 0;
 }
 
@@ -675,7 +671,8 @@ img.aligncenter {
 
 
 
-.btn {
+.btn,
+.wpcf7 .wpcf7-submit {
 	border: 1px solid #ddd;
 	cursor: pointer;
 	font-size: .8rem;
@@ -687,7 +684,8 @@ img.aligncenter {
 	&:hover {
 		border: 1px solid #222;
 	}
-
+	
+	&:active,
 	&.active {
 		background: #222;
 		color: #fff;
@@ -695,13 +693,26 @@ img.aligncenter {
 }
 
 //.wpcf7 .wpcf7-submit {}
-.btn--primary {
+.btn--primary,
+.wpcf7 .wpcf7-submit {
     background: #222;
-    border: 0;
+    border: 1px solid transparent;
     border-radius: 0;
     color: #fff;
-    padding: .5em .75em;
+    font-size: 1rem;
+    padding: .75em 2em .6rem;
+    line-height: 1;
+    letter-spacing: .5px;
+    text-decoration: none;
     text-transform: uppercase;
+    
+    &:hover {
+		background: #444;
+		color: #fff;
+	}
+	&:active {
+		background: #000;
+	}
 }
 
 
@@ -709,4 +720,5 @@ img.aligncenter {
 @import 'apartment-grid';
 @import 'single-apartment';
 @import 'filters';
+@import 'calculator';
 @import 'mediaqueries';
