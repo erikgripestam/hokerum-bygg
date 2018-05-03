@@ -525,6 +525,9 @@ $path = parse_url($url, PHP_URL_PATH);
 <?php endif; endfor; ?>
 
 <script id="product-grid-template" type="text/x-handlebars-template">
+	{{#if no_records}}
+	<p style="text-align:center;">Din filtrering matchade inga lägenheter</p>
+	{{/if}}
 	<div class="pure-g pure-g__gutters--card apartment-grid">
 
 		{{#each apartments}}
