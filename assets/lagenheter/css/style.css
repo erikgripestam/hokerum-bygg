@@ -6796,7 +6796,7 @@ section.apartment-list {
   margin: 1rem 0 2rem; }
   @media screen and (min-width: 64em) {
     section.apartment-list {
-      margin: 3rem 0 5rem; } }
+      margin: 2rem 0 5rem; } }
 
 section.apartment-list span.filter {
   padding-right: 10px; }
@@ -6851,7 +6851,7 @@ section.apartment-list tr:hover td {
   cursor: pointer; }
 
 section.apartment-list tr.highlight td {
-  background: #fff799; }
+  background: #dadada; }
 
 .status-ledig {
   color: #24A724; }
@@ -7218,7 +7218,7 @@ img.aligncenter {
   border: 1px solid transparent;
   border-radius: 0;
   color: #fff;
-  font-size: .8rem;
+  font-size: .65rem;
   padding: .75em 2em .6rem;
   line-height: 1;
   letter-spacing: .5px;
@@ -7231,6 +7231,10 @@ img.aligncenter {
   .btn--primary:active,
   .wpcf7 .wpcf7-submit:active {
     background: #000; }
+  @media screen and (min-width: 32.5em) {
+    .btn--primary,
+    .wpcf7 .wpcf7-submit {
+      font-size: .8rem; } }
   @media screen and (min-width: 48em) {
     .btn--primary,
     .wpcf7 .wpcf7-submit {
@@ -7420,20 +7424,16 @@ section.apartment section.info {
   @media screen and (min-width: 48em) {
     .filter {
       border: 1px solid #dadada;
-      margin-bottom: 3rem;
-      padding: 2rem; } }
+      margin-bottom: 1.75rem;
+      padding: 1.5rem 1.5rem 1rem; } }
   .filter .title {
-    margin: 0 0 1rem; }
+    margin: 0; }
   .filter .reset-filter {
     cursor: pointer;
     font-size: .8rem;
     font-weight: normal;
     margin-left: .5rem;
-    text-decoration: underline;
-    /*@media screen and (min-width: 48em) {
-			top: 2rem;
-			right: 2rem;
-		}*/ }
+    text-decoration: underline; }
   .filter .btn {
     margin-bottom: .5rem; }
     @media screen and (min-width: 48em) {
@@ -7494,16 +7494,21 @@ section.apartment section.info {
 
 .calculator .label {
   font-weight: bold;
-  width: 60%; }
-  .calculator .label .edit {
-    margin-left: .5rem;
-    color: #bbb;
-    cursor: pointer;
-    font-weight: 400; }
-    .calculator .label .edit:hover {
-      color: #222; }
-    .calculator .label .edit i {
-      margin-right: 5px; }
+  width: 60%;
+  /*.edit {
+			margin-left: .5rem;
+			color: #bbb;
+			cursor: pointer;
+    		font-weight: 400;
+    		
+    		&:hover {
+	    		color: #222;
+    		}
+    		
+    		i {
+	    		margin-right: 5px;
+    		}
+		}*/ }
 
 .calculator .sum {
   text-align: right;

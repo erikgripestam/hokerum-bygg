@@ -152,7 +152,7 @@ $current_apt_id = $post->ID;
 							<h5>Boendekostnad</h5>
 							<div class="calculator">
 								<span class="label">2 rum, 55 kvm</span><span class="sum">1 475 000 kr</span>
-								<span class="label">Kontantinsats (15 %) <span class="edit"><i class="fas fa-pencil"></i>ändra</span></span><span class="sum">221 250 kr</span>
+								<span class="label">Kontantinsats (15 %) <!--<span class="edit"><i class="fas fa-pencil"></i>ändra</span>--></span><span class="sum">221 250 kr</span>
 								<span class="label">Lån (85 %)</span><span class="sum">1 253 750 kr</span>
 								<span class="label">Ränta efter skatteavdrag/mån</span><span class="sum">1 560 kr</span>
 								<span class="label">Månadsavgift till föreningen</span><span class="sum">3 093 kr</span>
@@ -176,7 +176,7 @@ $current_apt_id = $post->ID;
 					<?php if ($aptStatus != 'Såld'): ?>
 						<br /><br />
 						<p>
-							<a class="btn btn--primary" href="<?php bloginfo('wpurl'); ?>/intresseanmalan/?aid=<?php echo $post->ID; ?>">Gör en intresseanmälan på lägenhet <?php echo get_the_title(); ?> &raquo;</a>
+							<a class="btn btn--primary" href="<?php bloginfo('wpurl'); ?>/intresseanmalan/?aid=<?php echo $post->ID; ?>">Anmäl intresse på lgh <?php echo get_the_title(); ?> &raquo;</a>
 						</p>
 					<?php endif; ?>
 				

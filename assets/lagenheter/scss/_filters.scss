@@ -1,16 +1,15 @@
 .filter {
-	
 	padding: 1rem 0;
 	position: relative;
 	
 	@media screen and (min-width: 48em) {
 		border: 1px solid #dadada;
-		margin-bottom: 3rem;
-		padding: 2rem;
+		margin-bottom: 1.75rem;
+		padding: 1.5rem 1.5rem 1rem;
 	}
 	
 	.title {
-		    margin: 0 0 1rem;
+		margin: 0;
 	}
 	
 	.reset-filter {
@@ -18,15 +17,7 @@
 		font-size: .8rem;
 		font-weight: normal;
 		margin-left: .5rem;
-		//position: absolute;
-		//right: 1rem;
     	text-decoration: underline;
-    	//top: 0;
-    	
-    	/*@media screen and (min-width: 48em) {
-			top: 2rem;
-			right: 2rem;
-		}*/
     }
     
     .btn {
