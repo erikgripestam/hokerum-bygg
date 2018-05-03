@@ -260,7 +260,7 @@ $path = parse_url($url, PHP_URL_PATH);
 
 				<div class="filter">
 					
-					<h2 class="title">Filtrera<span class="reset-filter">(nollställ)</span></h2>
+					<h2 class="title">Filtrera<span class="reset-filter">(Rensa alla val)</span></h2>
 					
 					
 					<div class="pure-g pure-g__gutters">

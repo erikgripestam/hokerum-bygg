@@ -7424,10 +7424,10 @@ section.apartment section.info {
   @media screen and (min-width: 48em) {
     .filter {
       border: 1px solid #dadada;
-      margin-bottom: 3rem;
-      padding: 2rem; } }
+      margin-bottom: 1.75rem;
+      padding: 1.5rem 1.5rem 1rem; } }
   .filter .title {
-    margin: 0 0 1rem; }
+    margin: 0; }
   .filter .reset-filter {
     font-size: .8rem;
     font-weight: normal;
@@ -7497,16 +7497,21 @@ section.apartment section.info {
 
 .calculator .label {
   font-weight: bold;
-  width: 60%; }
-  .calculator .label .edit {
-    margin-left: .5rem;
-    color: #bbb;
-    cursor: pointer;
-    font-weight: 400; }
-    .calculator .label .edit:hover {
-      color: #222; }
-    .calculator .label .edit i {
-      margin-right: 5px; }
+  width: 60%;
+  /*.edit {
+			margin-left: .5rem;
+			color: #bbb;
+			cursor: pointer;
+    		font-weight: 400;
+    		
+    		&:hover {
+	    		color: #222;
+    		}
+    		
+    		i {
+	    		margin-right: 5px;
+    		}
+		}*/ }
 
 .calculator .sum {
   text-align: right;
