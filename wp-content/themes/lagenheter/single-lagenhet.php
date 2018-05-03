@@ -186,7 +186,7 @@ $current_stage = (!$current_stage || empty($current_stage)) ? 1 : $current_stage
 					<?php if ($aptStatus != 'Såld'): ?>
 						<br /><br />
 						<p>
-							<a class="btn btn--primary" href="<?php bloginfo('wpurl'); ?>/intresseanmalan/?aid=<?php echo $post->ID; ?>">Gör en intresseanmälan på denna lägenhet &raquo;</a>
+							<a class="btn btn--primary" href="<?php bloginfo('wpurl'); ?>/intresseanmalan/?aid=<?php echo $post->ID; ?>">Gör en intresseanmälan på lägenhet <?php echo get_the_title(); ?> &raquo;</a>
 						</p>
 					<?php endif; ?>
 				

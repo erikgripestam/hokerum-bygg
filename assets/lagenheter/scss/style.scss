@@ -137,7 +137,12 @@ section.main {
 	}
 		
 	section.apartment-list {
-		margin: 50px 0 25px 0;
+		//margin: 50px 0 25px 0;
+		margin: 1rem 0 2rem;
+		
+		@media screen and (min-width: 64em) {
+			margin: 3rem 0 5rem;
+		}
 	}
 	
 		section.apartment-list span.filter {
@@ -699,7 +704,7 @@ img.aligncenter {
     border: 1px solid transparent;
     border-radius: 0;
     color: #fff;
-    font-size: 1rem;
+    font-size: .8rem;
     padding: .75em 2em .6rem;
     line-height: 1;
     letter-spacing: .5px;
@@ -712,6 +717,9 @@ img.aligncenter {
 	}
 	&:active {
 		background: #000;
+	}
+	@media screen and (min-width: 48em) {
+		font-size: 1rem;
 	}
 }
 

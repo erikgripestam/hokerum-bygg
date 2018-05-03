@@ -25,8 +25,14 @@ get_header(); ?>
 
 			<div class="featured-apartments">
 
-				<h2>Utvalda lägenheter</h2>
-				<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed sem dolor, tempus at faucibus dictum, gravida et est. Nam metus nulla, efficitur ac efficitur a, congue eget elit.</p>
+				<?php 
+					$title = trim(get_field('featured_title')); 
+					$desc = get_field('featured_desc');
+					
+					if ( $title ) : echo '<h2>' . $title . '</h2>'; endif;
+					
+					if ( $desc ) : echo $desc; endif;
+				?>
 
 				<div class="pure-g pure-g__gutters--card apartment-grid">
 
