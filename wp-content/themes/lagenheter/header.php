@@ -40,7 +40,12 @@ $bgColor = get_option('general-background-color');
 	<script type="text/javascript">
 		window.iFrameResizer = {
 			readyCallback: function() {
-				parentIFrame.sendMessage(location.pathname + location.search);
+				parentIFrame.sendMessage({ type: 'url', path: location.pathname + location.search + location.hash });
+				parentIFrame.sendMessage({ type: 'new_page' });
+
+				window.onhashchange = function() {
+					parentIFrame.sendMessage({ type: 'url', path: location.pathname + location.search + location.hash });
+				}
 			}
 		};
 	</script>
