@@ -13,11 +13,14 @@
 	}
 	
 	.reset-filter {
-		cursor: pointer;
 		font-size: .8rem;
 		font-weight: normal;
 		margin-left: .5rem;
-    	text-decoration: underline;
+    	
+    	span {
+	    	cursor: pointer;
+	    	text-decoration: underline;
+    	}
     }
     
     .btn {
@@ -76,7 +79,12 @@
 
 
 .range-wrapper {
-
+	/*padding: 0 1rem;
+	
+	@media screen and (min-width: 48em) {
+		padding: 0;
+	}
+	*/
 	.range {
 		margin: 0 .5em;
 		margin-bottom: 2em;

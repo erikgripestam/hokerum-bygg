@@ -7218,7 +7218,7 @@ img.aligncenter {
   border: 1px solid transparent;
   border-radius: 0;
   color: #fff;
-  font-size: .65rem;
+  font-size: .8rem;
   padding: .75em 2em .6rem;
   line-height: 1;
   letter-spacing: .5px;
@@ -7231,10 +7231,6 @@ img.aligncenter {
   .btn--primary:active,
   .wpcf7 .wpcf7-submit:active {
     background: #000; }
-  @media screen and (min-width: 32.5em) {
-    .btn--primary,
-    .wpcf7 .wpcf7-submit {
-      font-size: .8rem; } }
   @media screen and (min-width: 48em) {
     .btn--primary,
     .wpcf7 .wpcf7-submit {
@@ -7429,11 +7425,12 @@ section.apartment section.info {
   .filter .title {
     margin: 0; }
   .filter .reset-filter {
-    cursor: pointer;
     font-size: .8rem;
     font-weight: normal;
-    margin-left: .5rem;
-    text-decoration: underline; }
+    margin-left: .5rem; }
+    .filter .reset-filter span {
+      cursor: pointer;
+      text-decoration: underline; }
   .filter .btn {
     margin-bottom: .5rem; }
     @media screen and (min-width: 48em) {
@@ -7476,16 +7473,21 @@ section.apartment section.info {
     cursor: -moz-grabbing;
     cursor: -webkit-grabbing; }
 
-.range-wrapper .range {
-  margin: 0 .5em;
-  margin-bottom: 2em; }
-
-.range-wrapper h6 {
-  margin-bottom: 1.5rem; }
-
-.range-wrapper span.min, .range-wrapper span.max {
-  font-size: .8rem;
-  font-weight: 400; }
+.range-wrapper {
+  /*padding: 0 1rem;
+	
+	@media screen and (min-width: 48em) {
+		padding: 0;
+	}
+	*/ }
+  .range-wrapper .range {
+    margin: 0 .5em;
+    margin-bottom: 2em; }
+  .range-wrapper h6 {
+    margin-bottom: 1.5rem; }
+  .range-wrapper span.min, .range-wrapper span.max {
+    font-size: .8rem;
+    font-weight: 400; }
 
 .calculator .label, .calculator .sum {
   display: inline-block;
