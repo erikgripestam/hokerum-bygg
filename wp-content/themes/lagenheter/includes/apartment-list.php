@@ -473,6 +473,9 @@ $path = parse_url($url, PHP_URL_PATH);
 							$apartment->fee_parsed = number_format(intval(get_post_meta($post->ID, 'apartment-fee', true)), 0, ',', ' ');
 							$apartment->stage = $stage;
 
+							if ($aptStatus == 'Såld')
+								$apartment->sold = true;
+
 							if ($deposit_sale = get_post_meta($post->ID, 'apartment-deposit-sale', true)) {
 								$apartment->deposit_sale = $deposit_sale;
 								$apartment->deposit_sale_parsed = number_format(intval($deposit_sale), 0, ',', ' ');
@@ -561,7 +564,9 @@ $path = parse_url($url, PHP_URL_PATH);
 							</div><!-- .right -->
 							<p>
 								Månadsavgift: {{fee_parsed}} kr<br />
+								{{#unless sold}}
 								Insats: {{#unless deposit_sale}}{{deposit_parsed}} kr{{else}}{{deposit_sale_parsed}} kr <span class="strikethrough">{{deposit_parsed}} kr</span>{{/unless}}
+								{{/unless}}
 							</p>
 						</div><!-- .apt-footer -->
 

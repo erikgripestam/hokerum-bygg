@@ -40,6 +40,8 @@ get_header(); ?>
 
 						$apt_id = the_row();
 
+						$apt_status = get_post_meta($apt_id, 'apartment-status', true);
+
 						$deposit = number_format(intval(get_post_meta($apt_id, 'apartment-deposit', true)), 0, ',', ' ');
 						$deposit_sale = get_post_meta($apt_id, 'apartment-deposit-sale', true);
 
@@ -94,7 +96,7 @@ get_header(); ?>
 										<div class="apt-header">
 											<h3 class="apt-title">Lägenhet <?php echo get_the_title($apt_id); ?></h3>
 											<p class="apt-size"><?php echo get_post_meta($apt_id, 'apartment-rooms', true); ?> rum & kök - <?php echo get_post_meta($apt_id, 'apartment-size', true); ?> m²</p>
-											<span class="apt-status status-<?php echo strtolower(str_replace('å', 'a', get_post_meta($apt_id, 'apartment-status', true))); ?>">• <?php echo get_post_meta($apt_id, 'apartment-status', true); ?></span>
+											<span class="apt-status status-<?php echo strtolower(str_replace('å', 'a', $apt_status)); ?>">• <?php echo get_post_meta($apt_id, 'apartment-status', true); ?></span>
 										</div><!-- .apt-header -->
 
 										<?php if (sizeof($images)): ?>
@@ -121,7 +123,9 @@ get_header(); ?>
 											</div><!-- .right -->
 											<p>
 												Månadsavgift: <?php echo number_format(intval(get_post_meta($apt_id, 'apartment-fee', true)), 0, ',', ' '); ?> kr<br />
+												<?php if ($apt_status != 'Såld'): ?>
 												Insats: <?php if ($deposit_sale): ?><?php echo $deposit_sale; ?> kr <span class="strikethrough"><?php echo $deposit; ?> kr</span><?php else: ?><?php echo $deposit; ?> kr<?php endif; ?>
+												<?php endif; ?>
 											</p>
 										</div><!-- .apt-footer -->
 
