@@ -158,7 +158,7 @@ function save_meta_box($post_id) {
     	if ( !wp_verify_nonce( $_POST['apartment_wpnonce'], 'apartment-info' ) )  
  			return $post_id;  
    
-    	if ( !current_user_can( 'edit_apartment', $post_id ) )  
+    	if ( !current_user_can( 'edit_posts', $post_id ) )
     		return $post_id;
 
 	    if (isset($_POST['apartment-status'])) {
