@@ -210,36 +210,7 @@ function project_options_general() {
 
 		$stages = sizeof($stages);
 	}
-
-	$interest_rate_qty = get_option('general-interest-rate-qty');
-	$interest_rate_values = get_option('general-interest-rate-values');
-	
 	?>
-	<script>
-	(function($) {
-
-		$(function() {
-
-			$('.wrap').on('blur', 'input.percentage', correctDecimals);
-
-			function correctDecimals() {
-
-				var input = $(this);
-				var val = input.val();
-
-				if (!val.length)
-					val = '0';
-
-				val = parseFloat(val.replace(',', '.'));
-
-				input.val(val);
-
-			}
-
-		});
-
-	})(jQuery);
-	</script>
 	<div class="wrap">
 	
 		<div id="icon-options-general" class="icon32"></div>
@@ -272,30 +243,6 @@ function project_options_general() {
 					<?php endfor; ?>
 				</select>
 			</p>
-
-			<br>
-
-			<h3>Räntesatser</h3>
-
-			<p>
-				<strong>Antal</strong><br>
-				<select name="general-interest-rate-qty">
-					<option value="0">- Välj antal -</option>
-					<?php for ($i=1; $i<=10; $i++): ?>
-					<option<?php if ($interest_rate_qty == $i): ?> selected<?php endif; ?>><?php echo $i; ?></option>
-					<?php endfor; ?>
-				</select>
-			</p>
-
-			<?php if ($interest_rate_qty): ?>
-			<p>
-				<strong>Satser</strong><br>
-
-				<?php for ($i=0; $i<$interest_rate_qty; $i++): ?>
-				<input class="percentage" type="text" name="general-interest-rate-values[]" size="3" style="text-align:right;"<?php if (is_array($interest_rate_values) && !empty($interest_rate_values[$i])): ?> value="<?php echo $interest_rate_values[$i]; ?>"<?php endif; ?>> %<br>
-				<?php endfor; ?>
-			</p>
-			<?php endif; ?>
 			
 			<p>
 				<input type="submit" value="Spara" class="button-primary" />
@@ -303,6 +250,88 @@ function project_options_general() {
 		
 		</form>
 		
+	</div>
+	<?php
+
+}
+
+function project_options_interest_calculator() {
+
+	$interest_rate_qty = get_option('interest-rate-qty');
+	$interest_rate_values = get_option('interest-rate-values');
+	$interest_rate_desc = get_option('interest-rate-desc');
+
+	?>
+	<script>
+		(function($) {
+
+			$(function() {
+
+				$('.wrap').on('blur', 'input.percentage', correctDecimals);
+
+				function correctDecimals() {
+
+					var input = $(this);
+					var val = input.val();
+
+					if (!val.length)
+						val = '0';
+
+					val = parseFloat(val.replace(',', '.'));
+
+					input.val(val);
+
+				}
+
+			});
+
+		})(jQuery);
+	</script>
+	<div class="wrap">
+
+		<div id="icon-options-general" class="icon32"></div>
+
+		<h2>Räntekalkylator</h2>
+
+		<?php if (isset($_GET['settings-updated'])): ?>
+			<div id="message" class="updated"><p><strong>Uppgifterna sparades!</strong></p></div>
+		<?php endif; ?>
+
+		<form method="post" action="options.php">
+
+			<?php settings_fields( 'project-interest-calculator' ); ?>
+
+			<p>
+				<strong>Antal</strong><br>
+				<select name="interest-rate-qty">
+					<option value="0">- Välj antal -</option>
+					<?php for ($i=1; $i<=10; $i++): ?>
+						<option<?php if ($interest_rate_qty == $i): ?> selected<?php endif; ?>><?php echo $i; ?></option>
+					<?php endfor; ?>
+				</select>
+			</p>
+
+			<?php if ($interest_rate_qty): ?>
+				<p>
+					<strong>Satser</strong><br>
+
+					<?php for ($i=0; $i<$interest_rate_qty; $i++): ?>
+						<input class="percentage" type="text" name="interest-rate-values[]" placeholder="0" size="3" style="text-align:right;"<?php if (is_array($interest_rate_values) && !empty($interest_rate_values[$i])): ?> value="<?php echo $interest_rate_values[$i]; ?>"<?php endif; ?>> %<br>
+					<?php endfor; ?>
+				</p>
+			<?php endif; ?>
+
+			<p>
+				<strong>Beskrivande text</strong><br>
+				<textarea name="interest-rate-desc" cols="100" rows="15"><?php echo $interest_rate_desc; ?></textarea>
+			</p>
+
+			<p>
+				<input type="submit" value="Spara" class="button-primary" />
+			</p>
+
+		</form>
+
 	</div>
 	<?php
 
@@ -1696,6 +1725,7 @@ function options_page() {
 			add_menu_page( $title, $title, 'manage_categories', 'hb-project-general', 'project_options_general' );
 			add_submenu_page( 'hb-project-general', 'Allmänt', 'Allmänt', 'manage_options', 'hb-project-general', 'project_options_general' );
 			add_submenu_page( 'hb-project-general', 'Lägenhetslista', 'Lägenhetslista', 'manage_options', 'hb-project-aptlist', 'project_options_aptlist' );
+			add_submenu_page( 'hb-project-general', 'Räntekalkylator', 'Räntekalkylator', 'manage_options', 'hb-project-interest-calculator', 'project_options_interest_calculator' );
 			add_submenu_page( 'hb-project-general', 'Nedräkning', 'Nedräkning', 'manage_options', 'hb-project-countdown', 'project_options_countdown' );
 			add_submenu_page( 'hb-project-general', 'Försäljningslogg', 'Försäljningslogg', 'manage_categories', 'hb-project-saleslog', 'project_options_saleslog' );
 			add_submenu_page( 'hb-project-general', 'Importera lägenheter', 'Importera lägenheter', 'manage_options', 'hb-project-import', 'project_options_import' );
@@ -1719,8 +1749,10 @@ function register_project_info() {
 	register_setting( 'project-general', 'general-google-analytics' );
 	register_setting( 'project-general', 'general-background-color' );
 	register_setting( 'project-general', 'general-stages' );
-	register_setting( 'project-general', 'general-interest-rate-qty' );
-	register_setting( 'project-general', 'general-interest-rate-values' );
+
+	register_setting( 'project-interest-calculator', 'interest-rate-qty' );
+	register_setting( 'project-interest-calculator', 'interest-rate-values' );
+	register_setting( 'project-interest-calculator', 'interest-rate-desc' );
 
 	register_setting( 'project-apartment-list', 'general-apt-show-list' );
 	register_setting( 'project-apartment-list', 'apt-list-view' );

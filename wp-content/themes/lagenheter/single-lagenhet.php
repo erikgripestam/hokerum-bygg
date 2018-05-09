@@ -15,11 +15,12 @@ $aptStatus = get_post_meta($post->ID, 'apartment-status', true);
 $sale = intval(get_post_meta($post->ID, 'apartment-deposit-sale', true));
 $deposit = intval(get_post_meta($post->ID, 'apartment-deposit', true));
 
-$interest_rate_qty = get_option('general-interest-rate-qty');
+$interest_rate_qty = get_option('interest-rate-qty');
 
 if ($interest_rate_qty) {
 
-	$interest_rate_values = get_option('general-interest-rate-values');
+	$interest_rate_desc = get_option('interest-rate-desc');
+	$interest_rate_values = get_option('interest-rate-values');
 
 	$loan_sum = ($sale) ? ($sale * 0.85) : ($deposit * 0.85);
 	$downpayment = ($sale) ? ($sale * 0.15) : ($deposit * 0.15);
@@ -180,11 +181,9 @@ $fee = number_format(intval(get_post_meta($post->ID, 'apartment-fee', true)), 0,
 								<span class="label total">Boendekostnad per månad*</span><span class="sum total"><?php echo number_format( $month_pay+intval(str_replace(' ', '', $fee)), 0, ',', ' '); ?> kr</span>
 								
 								<div class="description">
-									<p>I månadsavgiften ingår värme, vatten, sophämtning, ekonomisk förvaltning och fastighetsförsäkring. Kostnad för hushållsel, tv, telefoni, bredband och amortering tillkommer.</p>
-
-<p>Lånet är uppdelat i tre lika stora delar med 3-månadersränta på 2,05 %, 2-årsränta på 2,05 % och 5-årsränta på 2,30 %, per 2017-07-04.</p>
-
-<p>Vill du räkna med andra räntor eller uppdelningar, besök din egen banks hemsida.</p>
+									<p>
+										<?php echo nl2br($interest_rate_desc); ?>
+									</p>
 								</div>
 							</div><!-- .calculator -->
 						</div><!-- .pure-box--air -->
