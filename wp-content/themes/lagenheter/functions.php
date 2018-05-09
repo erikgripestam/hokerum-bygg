@@ -210,8 +210,36 @@ function project_options_general() {
 
 		$stages = sizeof($stages);
 	}
+
+	$interest_rate_qty = get_option('general-interest-rate-qty');
+	$interest_rate_values = get_option('general-interest-rate-values');
 	
 	?>
+	<script>
+	(function($) {
+
+		$(function() {
+
+			$('.wrap').on('blur', 'input.percentage', correctDecimals);
+
+			function correctDecimals() {
+
+				var input = $(this);
+				var val = input.val();
+
+				if (!val.length)
+					val = '0';
+
+				val = parseFloat(val.replace(',', '.'));
+
+				input.val(val);
+
+			}
+
+		});
+
+	})(jQuery);
+	</script>
 	<div class="wrap">
 	
 		<div id="icon-options-general" class="icon32"></div>
@@ -244,6 +272,30 @@ function project_options_general() {
 					<?php endfor; ?>
 				</select>
 			</p>
+
+			<br>
+
+			<h3>Räntesatser</h3>
+
+			<p>
+				<strong>Antal</strong><br>
+				<select name="general-interest-rate-qty">
+					<option value="0">- Välj antal -</option>
+					<?php for ($i=1; $i<=10; $i++): ?>
+					<option<?php if ($interest_rate_qty == $i): ?> selected<?php endif; ?>><?php echo $i; ?></option>
+					<?php endfor; ?>
+				</select>
+			</p>
+
+			<?php if ($interest_rate_qty): ?>
+			<p>
+				<strong>Satser</strong><br>
+
+				<?php for ($i=0; $i<$interest_rate_qty; $i++): ?>
+				<input class="percentage" type="text" name="general-interest-rate-values[]" size="3" style="text-align:right;"<?php if (is_array($interest_rate_values) && !empty($interest_rate_values[$i])): ?> value="<?php echo $interest_rate_values[$i]; ?>"<?php endif; ?>> %<br>
+				<?php endfor; ?>
+			</p>
+			<?php endif; ?>
 			
 			<p>
 				<input type="submit" value="Spara" class="button-primary" />
@@ -1667,6 +1719,8 @@ function register_project_info() {
 	register_setting( 'project-general', 'general-google-analytics' );
 	register_setting( 'project-general', 'general-background-color' );
 	register_setting( 'project-general', 'general-stages' );
+	register_setting( 'project-general', 'general-interest-rate-qty' );
+	register_setting( 'project-general', 'general-interest-rate-values' );
 
 	register_setting( 'project-apartment-list', 'general-apt-show-list' );
 	register_setting( 'project-apartment-list', 'apt-list-view' );

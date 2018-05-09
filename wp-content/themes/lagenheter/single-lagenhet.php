@@ -1,16 +1,42 @@
 <?php
 global $post;
 
-$images = get_field('images');
-
-$aptStatus = get_post_meta($post->ID, 'apartment-status', true);
-
 get_header(); the_post();
 
 $current_stage = intval(get_post_meta($post->ID, 'apartment-stage', true));
 $current_stage = (!$current_stage || empty($current_stage)) ? 1 : $current_stage;
 
 $current_apt_id = $post->ID;
+
+$images = get_field('images');
+
+$aptStatus = get_post_meta($post->ID, 'apartment-status', true);
+
+$sale = intval(get_post_meta($post->ID, 'apartment-deposit-sale', true));
+$deposit = intval(get_post_meta($post->ID, 'apartment-deposit', true));
+
+$interest_rate_qty = get_option('general-interest-rate-qty');
+
+if ($interest_rate_qty) {
+
+	$interest_rate_values = get_option('general-interest-rate-values');
+
+	$loan_sum = ($sale) ? ($sale * 0.85) : ($deposit * 0.85);
+	$downpayment = ($sale) ? ($sale * 0.15) : ($deposit * 0.15);
+
+	$month_pay = 0;
+	$loan_parts = $loan_sum/$interest_rate_qty;
+	for ($i=0; $i<$interest_rate_qty; $i++) {
+		$month_pay += ($loan_parts * ( (floatval($interest_rate_values[$i]) / 100) * 0.7 ) );
+	}
+
+	$month_pay = round($month_pay/12);
+
+}
+
+$sale = number_format($sale, 0, ',', ' ');
+$deposit = number_format($deposit, 0, ',', ' ');
+$fee = number_format(intval(get_post_meta($post->ID, 'apartment-fee', true)), 0, ',', ' ');
 ?>
 
 	<section class="page-content">
@@ -100,9 +126,6 @@ $current_apt_id = $post->ID;
 								
 								<?php
 								if ($aptStatus != 'Såld'):
-		
-									$sale = number_format(intval(get_post_meta($post->ID, 'apartment-deposit-sale', true)), 0, ',', ' ');
-									$deposit = number_format(intval(get_post_meta($post->ID, 'apartment-deposit', true)), 0, ',', ' ');
 									?>
 									<tr>
 										<td>
@@ -123,11 +146,7 @@ $current_apt_id = $post->ID;
 								<?php endif; ?>
 								
 								
-								<tr><td><strong>Månadsavgift:</strong></td><td><?php echo number_format(intval(get_post_meta($post->ID, 'apartment-fee', true)), 0, ',', ' '); ?> kr</td></tr>
-								
-								<?php if ($livingfee = get_post_meta($post->ID, 'apartment-livingfee', true)): ?>
-									<tr><td><strong>Bokostnad *:</strong></td><td><?php echo number_format(intval($livingfee)); ?> kr</td></tr>
-								<?php endif; ?>
+								<tr><td><strong>Månadsavgift:</strong></td><td><?php echo $fee; ?> kr</td></tr>
 								
 								<?php if ($balcony = get_post_meta($post->ID, 'apartment-balcony', true)): ?>
 									<tr><td><strong>Balkong:</strong></td><td><?php echo $balcony; ?> m<sup>2</sup></td></tr>
@@ -145,28 +164,32 @@ $current_apt_id = $post->ID;
 				
 						</div><!-- .pure-box--air -->
 					</div><!-- .pure-u -->
-					
+
+					<?php if ($interest_rate_qty && $aptStatus != 'Såld'): ?>
 					<div class="pure-u-1-1 pure-u-sm-1-1 pure-u-md-1-2">
 						<div class="pure__box--air">
 							
 							<h5>Boendekostnad</h5>
 							<div class="calculator">
-								<span class="label">2 rum, 55 kvm</span><span class="sum">1 475 000 kr</span>
-								<span class="label">Kontantinsats (15 %) <!--<span class="edit"><i class="fas fa-pencil"></i>ändra</span>--></span><span class="sum">221 250 kr</span>
-								<span class="label">Lån (85 %)</span><span class="sum">1 253 750 kr</span>
-								<span class="label">Ränta efter skatteavdrag/mån</span><span class="sum">1 560 kr</span>
-								<span class="label">Månadsavgift till föreningen</span><span class="sum">3 093 kr</span>
+								<span class="label"><?php echo get_post_meta($post->ID, 'apartment-rooms', true); ?> rum, <?php echo get_post_meta($post->ID, 'apartment-size', true); ?> m<sup>2</sup> </span><span class="sum"><?php if ($sale): ?><?php echo $sale; ?><?php else: ?><?php echo $deposit; ?><?php endif; ?>kr</span>
+								<span class="label">Kontantinsats (15 %) <!--<span class="edit"><i class="fas fa-pencil"></i>ändra</span>--></span><span class="sum"><?php echo number_format($downpayment, 0, ',', ' '); ?> kr</span>
+								<span class="label">Lån (85 %)</span><span class="sum"><?php echo number_format($loan_sum, 0, ',', ' '); ?> kr</span>
+								<span class="label">Ränta efter skatteavdrag/mån</span><span class="sum"><?php echo number_format($month_pay, 0, ',', ' '); ?> kr</span>
+								<span class="label">Månadsavgift till föreningen</span><span class="sum"><?php echo $fee; ?> kr</span>
 								<hr />
-								<span class="label total">Boendekostnad per månad*</span><span class="sum total">4 653 kr</span>
+								<span class="label total">Boendekostnad per månad*</span><span class="sum total"><?php echo number_format( $month_pay+intval(str_replace(' ', '', $fee)), 0, ',', ' '); ?> kr</span>
 								
-								<div class="description"><p>I månadsavgiften ingår värme, vatten, sophämtning, ekonomisk förvaltning och fastighetsförsäkring. Kostnad för hushållsel, tv, telefoni, bredband och amortering tillkommer.</p>
+								<div class="description">
+									<p>I månadsavgiften ingår värme, vatten, sophämtning, ekonomisk förvaltning och fastighetsförsäkring. Kostnad för hushållsel, tv, telefoni, bredband och amortering tillkommer.</p>
 
 <p>Lånet är uppdelat i tre lika stora delar med 3-månadersränta på 2,05 %, 2-årsränta på 2,05 % och 5-årsränta på 2,30 %, per 2017-07-04.</p>
 
-<p>Vill du räkna med andra räntor eller uppdelningar, besök din egen banks hemsida.</p></div>
+<p>Vill du räkna med andra räntor eller uppdelningar, besök din egen banks hemsida.</p>
+								</div>
 							</div><!-- .calculator -->
 						</div><!-- .pure-box--air -->
 					</div><!-- .pure-u -->
+					<?php endif; ?>
 					
 				</div><!-- .pure-g -->
 					
