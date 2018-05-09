@@ -49,6 +49,16 @@ $bgColor = get_option('general-background-color');
 			}
 		};
 	</script>
+	<style>
+	@media screen and (max-width: 1024px) {
+	html,body {
+		height: 100% !important;
+		width: 100% !important;
+		overflow: scroll !important;
+		overflow-x: hidden !important;
+	}
+	}
+	</style>
 </head>
 <body <?php body_class(); ?>>
 
