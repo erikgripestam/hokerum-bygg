@@ -457,7 +457,7 @@ $path = parse_url($url, PHP_URL_PATH);
 
 							$apartment = new stdClass();
 
-							$apartmnet->id = get_the_ID();
+							$apartment->id = get_the_ID();
 							$apartment->name = get_the_title();
 							$apartment->link = get_permalink();
 							$apartment->status = $aptStatus;

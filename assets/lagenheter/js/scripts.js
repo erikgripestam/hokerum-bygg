@@ -464,7 +464,7 @@ if (!Date.now) {
 
 		function readSettings() {
 
-			var list_settings;
+			var list_settings = '';
 			var hash = [];
 			var local_filters = {};
 			var cookie_filter = $.cookie('apartment-filter');
