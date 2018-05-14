@@ -1,5 +1,19 @@
 section.apartment {
 	margin-bottom: 5rem;
+
+	nav.apartment-objects {
+		margin-top: 3rem;
+		overflow: auto;
+
+		.prev {
+			float: left;
+		}
+
+		.next {
+			float: right;
+		}
+	}
+
 }
 section.apartment .images {
 	margin-bottom: 30px;

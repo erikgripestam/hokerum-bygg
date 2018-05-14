@@ -46,7 +46,7 @@ $fee = number_format(intval(get_post_meta($post->ID, 'apartment-fee', true)), 0,
 			<a href="<?php echo get_bloginfo('home'); ?>">&laquo; Tillbaka till lägenhetslistan</a>
 		</p>
 
-		<section class="apartment">
+		<section class="apartment" data-stage="<?php echo $current_stage; ?>">
 
 			<?php if ($images): ?>
 			<div class="device-phone">
@@ -192,16 +192,20 @@ $fee = number_format(intval(get_post_meta($post->ID, 'apartment-fee', true)), 0,
 					
 				</div><!-- .pure-g -->
 					
-					
-					
-					
-					<?php if ($aptStatus != 'Såld'): ?>
-						<br /><br />
-						<p>
-							<a class="btn btn--primary" href="<?php bloginfo('wpurl'); ?>/intresseanmalan/?aid=<?php echo $post->ID; ?>">Anmäl intresse på lgh <?php echo get_the_title(); ?> &raquo;</a>
-						</p>
-					<?php endif; ?>
-				
+				<?php if ($aptStatus != 'Såld'): ?>
+					<br /><br />
+					<p>
+						<a class="btn btn--primary" href="<?php bloginfo('wpurl'); ?>/intresseanmalan/?aid=<?php echo $post->ID; ?>">Anmäl intresse på lgh <?php echo get_the_title(); ?> &raquo;</a>
+					</p>
+				<?php endif; ?>
+
+				<nav class="apartment-objects">
+
+					<a href="#" class="prev">&laquo; Föregående lägenhet</a>
+
+					<a href="#" class="next">Nästa lägenhet &raquo;</a>
+
+				</nav>
 
 			</section>
 

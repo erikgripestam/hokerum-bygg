@@ -238,7 +238,7 @@ if (empty($path))
 	var cookie_domain = '<?php echo $domain; ?>';
 	var cookie_path = '<?php echo $path; ?>';
 </script>
-<?php for ($i=1; $i<=$stages; $i++): if (true): //if (!isset($current_stage) || $current_stage == $i): ?>
+<?php for ($i=1; $i<=$stages; $i++): ?>
 
 	<?php if ($totalAptCount[$i-1] > 0): ?>
 
@@ -251,8 +251,6 @@ if (empty($path))
 					<h4>Lediga och bokade lägenheter i etapp <?php echo $i; ?></h4>
 				<?php endif; ?>
 			<?php endif; // If more than one stage ?>
-
-
 
 			<?php if ($stagesInfo[$i]['free'] < 0): // If no apartments free ?>
 
@@ -527,7 +525,7 @@ if (empty($path))
 
 	<?php endif; ?>
 
-<?php endif; endfor; ?>
+<?php endfor; ?>
 
 <script id="product-grid-template" type="text/x-handlebars-template">
 	{{#if no_records}}

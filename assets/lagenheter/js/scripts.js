@@ -120,7 +120,9 @@ if (!Date.now) {
 			hashTimer,
 			loadedSettings,
 			gridTmpl,
-			view;
+			view,
+			adjacents,
+			current_stage;
 
 		if (containers.length)
 			init();
@@ -133,6 +135,7 @@ if (!Date.now) {
 			filters = [];
 			view = [];
 			containers.each(function(index) { view[(index+1)] = 'list' });
+			adjacents = false;
 
 			// Events
 			containers.on('apt-filtered', updateList);
@@ -145,6 +148,113 @@ if (!Date.now) {
 			createGridView();
 			createFilters();
 			readSettings();
+			setAdjacentLinks();
+
+		}
+
+		function setAdjacentLinks() {
+
+			var highlight;
+
+			if (!adjacents) {
+				if ($('nav.apartment-objects').length) {
+
+					current_stage = $('.apartment').data('stage');;
+
+					var links = $('nav.apartment-objects').find('a');
+
+					adjacents = {
+						prev: links.eq(0),
+						next: links.eq(1)
+					};
+
+					$('.apartment-list.stage-'+current_stage).find('.list-view').on('order.dt', setAdjacentLinks);
+
+				}
+			}
+
+			switch (view[current_stage]) {
+
+				case 'list':
+					highlight = $('.list-view tr.highlight');
+
+					if (highlight.length) {
+
+						if (highlight.prev().length) {
+							adjacents.prev.attr('href', highlight.prev().data('url'));
+							adjacents.prev.show();
+						} else {
+							adjacents.prev.hide();
+						}
+
+						if (highlight.next().length) {
+							adjacents.next.attr('href', highlight.next().data('url'));
+							adjacents.next.show();
+						} else {
+							adjacents.next.hide();
+						}
+
+					} else {
+
+						var apts = $('.apartment-list.stage-'+current_stage).find('.list-view tbody tr');
+
+						if (apts.find('.dataTables_empty').length) {
+							adjacents.prev.hide();
+							adjacents.next.hide();
+
+							return;
+						}
+
+						adjacents.prev.hide();
+
+						adjacents.next.attr('href', apts.eq(0).data('url'));
+						adjacents.next.show();
+
+					}
+
+
+					break;
+
+				case 'grid':
+					highlight = $('.apt-wrap.highlight');
+
+					if (highlight.length) {
+
+						if (highlight.prev().length) {
+							adjacents.prev.attr('href', highlight.prev().find('a').attr('href'));
+							adjacents.prev.show();
+						} else {
+							adjacents.prev.hide();
+						}
+
+						if (highlight.next().length) {
+							adjacents.next.attr('href', highlight.next().find('a').attr('href'));
+							adjacents.next.show();
+						} else {
+							adjacents.next.hide();
+						}
+
+					} else {
+
+						var apts = $('.apartment-list.stage-'+current_stage).find('.grid-view .apt-wrap');
+
+						if (!apts.length) {
+							adjacents.prev.hide();
+							adjacents.next.hide();
+
+							return;
+						}
+
+						adjacents.prev.hide();
+
+						adjacents.next.attr('href', apts.eq(0).find('a').attr('href'));
+						adjacents.next.show();
+
+					}
+
+					break;
+
+			}
 
 		}
 
@@ -431,6 +541,9 @@ if (!Date.now) {
 
 				setView(aptList, 'grid');
 			}
+
+			if (adjacents)
+				setAdjacentLinks();
 
 			buildHash();
 

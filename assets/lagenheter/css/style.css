@@ -7341,6 +7341,13 @@ h6 {
 
 section.apartment {
   margin-bottom: 5rem; }
+  section.apartment nav.apartment-objects {
+    margin-top: 3rem;
+    overflow: auto; }
+    section.apartment nav.apartment-objects .prev {
+      float: left; }
+    section.apartment nav.apartment-objects .next {
+      float: right; }
 
 section.apartment .images {
   margin-bottom: 30px; }
