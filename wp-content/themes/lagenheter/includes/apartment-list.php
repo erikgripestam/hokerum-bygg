@@ -224,6 +224,8 @@ foreach ($list_settings as $stage => $settings) {
 $url = get_bloginfo('home');
 $domain = parse_url($url, PHP_URL_HOST);
 $path = parse_url($url, PHP_URL_PATH);
+if (empty($path))
+	$path = '/';
 ?>
 <?php if (!empty($settings_string)) :?>
 	<script type="text/javascript">
