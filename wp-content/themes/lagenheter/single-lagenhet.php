@@ -19,6 +19,19 @@ $interest_rate_qty = get_option('interest-rate-qty');
 
 if ($interest_rate_qty) {
 
+	$interest_rate_values = get_option('interest-rate-values');
+
+	for ($i=0; $i<$interest_rate_qty; $i++) {
+		if (empty($interest_rate_values[$i])) {
+			$interest_rate_qty = false;
+			break;
+		}
+	}
+
+}
+
+if ($interest_rate_qty) {
+
 	$interest_rate_desc = get_option('interest-rate-desc');
 	$interest_rate_values = get_option('interest-rate-values');
 

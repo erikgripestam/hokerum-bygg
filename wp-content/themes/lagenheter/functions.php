@@ -279,6 +279,9 @@ function project_options_interest_calculator() {
 
 					val = parseFloat(val.replace(',', '.'));
 
+					if (isNaN(val))
+						val = '';
+
 					input.val(val);
 
 				}
