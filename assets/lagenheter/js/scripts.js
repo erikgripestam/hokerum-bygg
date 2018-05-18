@@ -7,6 +7,63 @@ if (!Date.now) {
 
 (function($) {
 
+	$.fn.calculatorReadMore = function() {
+
+		var container = this;
+
+		var desc,
+			collapseHeight;
+
+		if (container.length)
+			init();
+
+		function init() {
+
+			// Vars
+			collapseHeight = 150;
+			desc = container.find('.description');
+
+			// Methods
+			adaptHeight();
+
+			// Events
+			container.on('click', '.read-more a', expandDesc);
+
+		}
+
+		function expandDesc(e) {
+
+			e.preventDefault();
+
+			desc.find('.read-more').remove();
+
+			desc.css('height', 'auto');
+
+		}
+
+		function adaptHeight() {
+
+			if (desc.height() > collapseHeight) {
+
+				desc.css({
+					'height': collapseHeight + 'px',
+					'overflow': 'hidden'
+				});
+
+				desc.append('<div class="read-more"><a href="#">Läs mer</a></div>');
+
+			}
+
+		}
+
+	}
+
+	$('.apartment .calculator').calculatorReadMore();
+
+})(jQuery);
+
+(function($) {
+
 	$.fn.dataTable.ext.search.push(
 		function( settings, data, dataIndex ) {
 
