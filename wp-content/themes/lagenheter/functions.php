@@ -249,11 +249,72 @@ function project_options_general() {
 			</p>
 		
 		</form>
+
+		<br>
+
+		<h2>Bilder</h2>
+
+		<form action="admin-ajax.php" method="post">
+			<input type="submit" class="button-secondary" value="Ladda hem lägenhetsbilder" >
+			<input type="hidden" name="action" value="hb_download_apt_images">
+		</form>
 		
 	</div>
 	<?php
 
 }
+
+
+function download_apt_images() {
+
+	$args = [
+		'post_type' => 'lagenhet',
+		'posts_per_page' => -1
+	];
+	$query = new WP_Query($args);
+
+	$images = [];
+	while ($query->have_posts()) {
+
+		$query->the_post();
+
+		$apt_images = get_field('images');
+
+		if (sizeof($apt_images) > 0) {
+
+			foreach ($apt_images as $image) {
+
+				$images[] = get_attached_file($image['image']['id']);
+
+			}
+
+		}
+
+
+	}
+
+	$images = array_unique($images);
+
+	$zip = new ZipArchive();
+
+	$filename = '/tmp/apt_images_' . uniqid() . '.zip';
+	$zip->open($filename, ZipArchive::CREATE);
+
+	foreach ($images as $image)
+		$zip->addFile($image, basename($image));
+
+	$zip->close();
+
+	header("Content-Type: application/zip");
+	header("Content-Disposition: attachment; filename=bilder.zip");
+	header("Content-Length: " . filesize($filename));
+
+	readfile($filename);
+
+	exit;
+
+}
+add_action( 'wp_ajax_hb_download_apt_images', 'download_apt_images' );
 
 function project_options_interest_calculator() {
 
