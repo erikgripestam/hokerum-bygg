@@ -4,7 +4,11 @@ section.main nav.submenu li.menu-item-52 { display: none; }
 @media screen and (min-width: 1024px) {
 	
 	.device-desktop {
-		display: initial;
+		display: block;
+	}
+
+	span.device-desktop {
+		display: inline;
 	}
 	
 	section.main .feature {
@@ -120,7 +124,11 @@ section.main nav.submenu li.menu-item-52 { display: none; }
 	.desktop-only { display: none !important; }
 	
 	.device-tablet {
-		display: initial;
+		display: block;
+	}
+
+	span.device-tablet {
+		display: inline;
 	}
 
 }
@@ -281,7 +289,8 @@ section.main nav.submenu li.menu-item-52 { display: none; }
 		}
 		.image-gallery .pagination .swiper-pagination-switch.swiper-active-switch { background: #444; }
 	
-	.device-phone { display: initial; }
+	.device-phone { display: block; }
+	span.device-phone { display: inline; }
 	.device-tablet { display: none; }
 
 }

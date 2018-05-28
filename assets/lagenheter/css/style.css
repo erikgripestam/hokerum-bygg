@@ -7568,7 +7568,9 @@ section.main nav.submenu li.menu-item-52 {
 
 @media screen and (min-width: 1024px) {
   .device-desktop {
-    display: initial; }
+    display: block; }
+  span.device-desktop {
+    display: inline; }
   section.main .feature {
     height: 327px !important; } }
 
@@ -7639,7 +7641,9 @@ section.main nav.submenu li.menu-item-52 {
   .desktop-only {
     display: none !important; }
   .device-tablet {
-    display: initial; } }
+    display: block; }
+  span.device-tablet {
+    display: inline; } }
 
 /* Phones */
 @media screen and (max-width: 600px) {
@@ -7759,7 +7763,9 @@ section.main nav.submenu li.menu-item-52 {
   .image-gallery .pagination .swiper-pagination-switch.swiper-active-switch {
     background: #444; }
   .device-phone {
-    display: initial; }
+    display: block; }
+  span.device-phone {
+    display: inline; }
   .device-tablet {
     display: none; } }
 
