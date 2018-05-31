@@ -90,7 +90,7 @@ $fee = number_format(intval(get_post_meta($post->ID, 'apartment-fee', true)), 0,
 
 							<?php foreach ($images as $image): ?>
 							<div class="swiper-slide gallery-slide">
-								<img src="/assets/lagenheter/images/thumb.php?src=<?php echo getRealImagePath($image['image']['url']); ?>&w=688&h=400&zc=<?php if ($image['name'] == 'Planlösning'): ?>2<?php else: ?>1<?php endif; ?>" alt="<?php echo $image['name']; ?>" data-name="<?php echo $image['name']; ?>">
+								<a href="<?php echo getRealImagePath($image['image']['url']); ?>"><img src="/assets/lagenheter/images/thumb.php?src=<?php echo getRealImagePath($image['image']['url']); ?>&w=688&h=400&zc=<?php if ($image['name'] == 'Planlösning'): ?>2<?php else: ?>1<?php endif; ?>" alt="<?php echo $image['name']; ?>" data-name="<?php echo $image['name']; ?>"></a>
 							</div>
 							<?php endforeach; ?>
 
@@ -111,7 +111,7 @@ $fee = number_format(intval(get_post_meta($post->ID, 'apartment-fee', true)), 0,
 						<?php foreach ($images as $image): ?>
 
 						<div class="image" data-src="<?php echo $image['image']['url']; ?>">
-							<a href="<?php echo $image['image']['url']; ?>" class="href" target="_blank">
+							<a href="<?php echo $image['image']['url']; ?>" class="href">
 								<img src="/assets/lagenheter/images/thumb.php?src=<?php echo getRealImagePath($image['image']['url']); ?>&w=1200&h=698&zc=<?php if ($image['name'] == 'Planlösning'): ?>2<?php else: ?>1<?php endif; ?>&cc=ffffff&ct=0" alt="<?php echo $image['name']; ?>" data-name="<?php echo $image['name']; ?>">
 							</a>
 						</div>
