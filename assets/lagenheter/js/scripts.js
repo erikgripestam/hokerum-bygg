@@ -909,7 +909,7 @@ if (!Date.now) {
 
 		function init() {
 
-			container.lightGallery();
+			//container.lightGallery();
 
 		}
 
