@@ -909,7 +909,16 @@ if (!Date.now) {
 
 		function init() {
 
+			container.on('click', 'a', openImage);
 			//container.lightGallery();
+
+		}
+
+		function openImage(e) {
+
+			e.preventDefault();
+
+			parentIFrame.sendMessage({ type: 'image', url: $(this).attr('href') });
 
 		}
 

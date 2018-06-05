@@ -90,7 +90,7 @@ $fee = number_format(intval(get_post_meta($post->ID, 'apartment-fee', true)), 0,
 
 							<?php foreach ($images as $image): ?>
 							<div class="swiper-slide gallery-slide">
-								<a target="_parent" href="<?php echo getRealImagePath($image['image']['url']); ?>"><img src="/assets/lagenheter/images/thumb.php?src=<?php echo getRealImagePath($image['image']['url']); ?>&w=688&h=400&zc=<?php if ($image['name'] == 'Planlösning'): ?>2<?php else: ?>1<?php endif; ?>" alt="<?php echo $image['name']; ?>" data-name="<?php echo $image['name']; ?>"></a>
+								<img src="/assets/lagenheter/images/thumb.php?src=<?php echo getRealImagePath($image['image']['url']); ?>&w=688&h=400&zc=<?php if ($image['name'] == 'Planlösning'): ?>2<?php else: ?>1<?php endif; ?>" alt="<?php echo $image['name']; ?>" data-name="<?php echo $image['name']; ?>">
 							</div>
 							<?php endforeach; ?>
 
