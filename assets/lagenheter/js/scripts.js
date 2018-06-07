@@ -918,7 +918,30 @@ if (!Date.now) {
 
 			e.preventDefault();
 
-			parentIFrame.sendMessage({ type: 'image', url: $(this).attr('href') });
+			var link = $(this)
+			var siblings = link.parent().siblings().not('nav');
+
+			var data = [{
+				'src': link.attr('href'),
+				'subHtml': '<h4>'+ link.attr('title') +'</h4>'
+			}]
+
+			if (siblings.length) {
+
+				siblings.each(function() {
+
+					var link = $(this).find('a');
+
+					data.push({
+						'src': link.attr('href'),
+						'subHtml': '<h4>'+ link.attr('title') +'</h4>'
+					});
+
+				});
+
+			}
+
+			parentIFrame.sendMessage({ type: 'image', data: data });
 
 		}
 
