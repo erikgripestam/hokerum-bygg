@@ -353,6 +353,16 @@
 		"sC": 1,
 		"tS": 0
 		},
+	"\/js\/libs\/jquery.ui.touch-punch.min-0.2.3.js": {
+		"ft": 64,
+		"ma": 0,
+		"mi": 1,
+		"oA": 1,
+		"oAP": "\/js\/libs\/min\/jquery.ui.touch-punch.min-0.2.3-min.js",
+		"oF": 1,
+		"sC": 1,
+		"tS": 0
+		},
 	"\/js\/libs\/lightgallery-1.6.7.js": {
 		"ft": 64,
 		"ma": 0,
@@ -396,7 +406,7 @@
 	"\/js\/scripts.js": {
 		"ft": 64,
 		"ma": 0,
-		"mi": 0,
+		"mi": 1,
 		"oA": 0,
 		"oAP": "\/js\/min\/scripts.min.js",
 		"oF": 3,
@@ -425,6 +435,19 @@
 		"ma": 0,
 		"oA": 1,
 		"oAP": "\/css\/_calculator.css",
+		"oF": 0,
+		"oS": 0,
+		"uL": 1
+		},
+	"\/scss\/_contact-form-7.scss": {
+		"aP": 0,
+		"bl": 0,
+		"dP": 10,
+		"dS": 0,
+		"ft": 4,
+		"ma": 0,
+		"oA": 1,
+		"oAP": "\/css\/_contact-form-7.css",
 		"oF": 0,
 		"oS": 0,
 		"uL": 1
@@ -812,7 +835,7 @@
 			},
 		{
 			"followForSyntaxChecking": 1,
-			"linkedFileAbbreviatedPath": "\/js\/libs\/jquery.cookie.js",
+			"linkedFileAbbreviatedPath": "\/js\/libs\/jquery.ui.touch-punch.min-0.2.3.js",
 			"position": 2,
 			"type": 0
 			},
@@ -839,6 +862,12 @@
 			"linkedFileAbbreviatedPath": "\/js\/libs\/swiper-2.6.1.js",
 			"position": 6,
 			"type": 0
+			},
+		{
+			"followForSyntaxChecking": 1,
+			"linkedFileAbbreviatedPath": "\/js\/libs\/jquery.cookie.js",
+			"position": 7,
+			"type": 0
 			}
 		]
 	},
@@ -851,7 +880,7 @@
 	},
 "projectSettings": {
 	"abortBuildOnError": 1,
-	"alwaysUseExternalServer": 0,
+	"alwaysUseExternalServer": 1,
 	"animateCSSInjections": 1,
 	"autoBuildNewItems": 1,
 	"autoprefixerBrowserString": "> 1%, last 2 versions, Firefox ESR, Opera 12.1",
@@ -2242,7 +2271,7 @@
 			}
 		},
 	"esLintSourceType": 0,
-	"externalServerAddress": "http:\/\/localhost:8888",
+	"externalServerAddress": "http:\/\/www.projektsajt.se",
 	"gitIgnoreBuildFolder": 1,
 	"hideConfigFile": 0,
 	"jsCheckerReservedNamesString": "",

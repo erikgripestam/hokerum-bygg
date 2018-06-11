@@ -18,6 +18,17 @@ if (isset($_GET['test-countdown']))
 
 get_header(); ?>
 
+	<style>
+		@media screen and (max-width: 1024px) {
+			html,body {
+				height: 100% !important;
+				width: 100% !important;
+				overflow: hidden !important;
+				overflow-x: hidden !important;
+			}
+		}
+	</style>
+
 	<div class="booking-link">
 
 		<?php if ($timeLeft <= 0): ?>
