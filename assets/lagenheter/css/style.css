@@ -7177,33 +7177,25 @@ img.aligncenter {
 .wpcf7 .wpcf7-checkbox .wpcf7-list-item-label {
   font-size: .8em; }
 
-/*.wpcf7 .wpcf7-submit {
-	background: #444;
-	border: 0;
-	border-radius: 0;
-	color: #fff;
-	padding: .5em .75em;
-	text-transform: uppercase;
-}*/
 .wpcf7 .wpcf7-text:focus, .wpcf7 .wpcf7-textarea:focus {
   background: #fff; }
 
 .wpcf7 label {
   font-weight: bold; }
 
-.wpcf7-form-control-wrap .wpcf7-not-valid-tip {
+.wpcf7 .wpcf7-form-control-wrap .wpcf7-not-valid-tip {
   color: #8a1f11;
   display: block;
   font-weight: normal;
   margin: .5em 0; }
 
-.wpcf7-form-control-wrap .wpcf7-not-valid,
-.wpcf7-form-control-wrap .wpcf7-not-valid:focus {
+.wpcf7 .wpcf7-form-control-wrap .wpcf7-not-valid,
+.wpcf7 .wpcf7-form-control-wrap .wpcf7-not-valid:focus {
   background: #fbe3e4;
   border-color: #fbc2c4;
   color: #8a1f11; }
 
-.wpcf7-validation-errors {
+.wpcf7 .wpcf7-validation-errors {
   background: #fbe3e4;
   border: 1px solid #fbc2c4;
   color: #8a1f11;
@@ -7212,7 +7204,7 @@ img.aligncenter {
   padding: .75em;
   text-align: center; }
 
-.wpcf7-mail-sent-ng {
+.wpcf7 .wpcf7-mail-sent-ng {
   background: #e6efc2;
   border: 1px solid #c6d880;
   color: #264409;
@@ -7221,7 +7213,7 @@ img.aligncenter {
   padding: .75em;
   text-align: center; }
 
-.wpcf7-mail-sent-ok {
+.wpcf7 .wpcf7-mail-sent-ok {
   background: #e6efc2;
   border: 1px solid #c6d880;
   color: #264409;
@@ -7240,10 +7232,17 @@ img.aligncenter {
   padding: 0;
   border: 0; }
 
-.wpcf7-acceptance-missing {
+.wpcf7 .wpcf7-acceptance-missing {
   display: block;
   color: red;
   margin-bottom: 1rem; }
+
+.wpcf7 .wpcf7-submit:disabled {
+  background: #bbb;
+  color: #ddd; }
+
+.wpcf7 .consent span.wpcf7-list-item {
+  margin: 0; }
 
 section.page-header {
   background: #888;

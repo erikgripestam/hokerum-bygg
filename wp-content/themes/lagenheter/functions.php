@@ -2072,6 +2072,7 @@ function add_hb_styles() {
 function hb_insert_scripts() {
 
 	wp_deregister_script('jquery');
+	wp_register_script('jquery', 'https://ajax.googleapis.com/ajax/libs/jquery/3.3.1/jquery.min.js', null, '3.3.1', true);
 
 }
 
@@ -2089,7 +2090,6 @@ add_action( 'wp_ajax_crop_process_image', 'hb_crop_process_image' );
 add_action( 'wp_ajax_connect_apt_images', 'hb_connect_apt_images' );
 add_action( 'admin_post_crop_pdf_images', 'hb_crop_pdf_images' );
 
-add_action( 'wpcf7_enqueue_styles', function() { wp_deregister_style( 'contact-form-7' ); } );
 add_action( 'wp_footer', function() { wp_deregister_script( 'wp-embed' ); } );
 
 add_filter( 'wp_title', 'change_wp_title' );

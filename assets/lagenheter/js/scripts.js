@@ -910,7 +910,6 @@ if (!Date.now) {
 		function init() {
 
 			container.on('click', 'a', openImage);
-			//container.lightGallery();
 
 		}
 
@@ -980,50 +979,6 @@ if (!Date.now) {
 	$(function() {
 
 		$('.decode-email').decodeMail();
-
-	});
-
-})(jQuery);
-
-(function() {
-
-	$.fn.postBooking = function() {
-
-		var form = this;
-
-		var subBtn,
-			posting;
-
-		if (form.length)
-			init();
-
-		function init() {
-
-			// Vars
-			subBtn = form.find('input:submit');
-
-			// Events
-			form.submit(send);
-
-		}
-
-		function send(e) {
-
-			if (posting) {
-				e.preventDefault();
-				return false;
-			}
-
-			posting = true;
-			subBtn.css('visibility', 'hidden');
-
-		};
-
-	}
-
-	$(function() {
-
-		$('.wpcf7 form').postBooking();
 
 	});
 
