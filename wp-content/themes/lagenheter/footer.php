@@ -27,5 +27,7 @@ if ($analytics_code):
 	</script>
 <?php endif; ?>
 
+<?php wp_footer(); ?>
+
 </body>
 </html>

@@ -59,6 +59,7 @@ $bgColor = get_option('general-background-color');
 	}
 	}
 	</style>
+	<?php wp_head(); ?>
 </head>
 <body <?php body_class(); ?>>
 

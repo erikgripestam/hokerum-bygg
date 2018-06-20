@@ -2069,10 +2069,17 @@ function add_hb_styles() {
 
 }
 
+function hb_insert_scripts() {
+
+	wp_deregister_script('jquery');
+
+}
+
 add_action( 'init', 'receive_form_posts' );
 add_action( 'init', 'register_my_menus' );
 add_action( 'init', 'register_post_types' );
-add_action( 'init', 'add_hb_styles' );
+add_action( 'wp_enqueue_scripts', 'hb_insert_scripts', 11);
+add_action( 'admin_init', 'add_hb_styles' );
 add_action( 'admin_menu', 'options_page' );
 add_action( 'save_post', 'save_meta_box' );
 add_action( 'admin_post_hb_generate_aptstatus_excel', 'hb_generate_aptstatus_excel' );
@@ -2082,7 +2089,19 @@ add_action( 'wp_ajax_crop_process_image', 'hb_crop_process_image' );
 add_action( 'wp_ajax_connect_apt_images', 'hb_connect_apt_images' );
 add_action( 'admin_post_crop_pdf_images', 'hb_crop_pdf_images' );
 
+add_action( 'wpcf7_enqueue_styles', function() { wp_deregister_style( 'contact-form-7' ); } );
+add_action( 'wp_footer', function() { wp_deregister_script( 'wp-embed' ); } );
 
 add_filter( 'wp_title', 'change_wp_title' );
 add_filter( 'cmspo_post_types', 'change_order_post_types' );
 add_filter( 'cmspo_page_label', 'change_order_title' );
+
+remove_action( 'wp_head', 'print_emoji_detection_script', 7 );
+remove_action( 'admin_print_scripts', 'print_emoji_detection_script' );
+remove_action( 'wp_print_styles', 'print_emoji_styles' );
+remove_action( 'admin_print_styles', 'print_emoji_styles' );
+remove_action( 'wp_head', 'rsd_link' );
+remove_action( 'wp_head', 'wlwmanifest_link' );
+remove_action( 'wp_head', 'wp_generator' );
+remove_action( 'wp_head', 'wp_oembed_add_discovery_links' );
+remove_action( 'wp_head', 'rest_output_link_wp_head' );
