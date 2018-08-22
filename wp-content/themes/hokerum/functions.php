@@ -858,14 +858,26 @@ function hb_options_stats() {
 	foreach ($results as $r) {
 	
 		$project_ids[] = $r->blog_id;
-		
-		$sql = "SELECT p.post_name namn, pm.meta_value status, pm2.meta_value insats, pm3.meta_value stage
+
+		$sql = "SELECT p.post_name namn, pm.meta_value status, pm2.meta_value insats, pm3.meta_value stage,
+					(SELECT meta_value FROM wp_{$r->blog_id}_postmeta WHERE post_ID = p.ID AND meta_key = 'apartment-deposit-sale') ny_insats
 				FROM wp_{$r->blog_id}_posts p
 				JOIN wp_{$r->blog_id}_postmeta pm ON p.ID = pm.post_ID
 				JOIN wp_{$r->blog_id}_postmeta pm2 ON p.ID = pm2.post_ID
 				JOIN wp_{$r->blog_id}_postmeta pm3 ON p.ID = pm3.post_ID
 				WHERE p.post_type = 'lagenhet' AND (p.post_status = 'publish' OR p.post_status = 'draft')
 					  AND pm.meta_key = 'apartment-status' AND pm2.meta_key = 'apartment-deposit' AND pm3.meta_key = 'apartment-stage'";
+
+		if ($r->blog_id != 48) {
+			$sql = "SELECT p.post_name namn, pm.meta_value status, pm2.meta_value insats, pm3.meta_value stage
+				FROM wp_{$r->blog_id}_posts p
+				JOIN wp_{$r->blog_id}_postmeta pm ON p.ID = pm.post_ID
+				JOIN wp_{$r->blog_id}_postmeta pm2 ON p.ID = pm2.post_ID
+				JOIN wp_{$r->blog_id}_postmeta pm3 ON p.ID = pm3.post_ID
+				WHERE p.post_type = 'lagenhet' AND (p.post_status = 'publish' OR p.post_status = 'draft')
+					  AND pm.meta_key = 'apartment-status' AND pm2.meta_key = 'apartment-deposit' AND pm3.meta_key = 'apartment-stage'";
+		}
+
 		$apts = $wpdb->get_results($sql);
 		
 		$apartments[$r->blog_id]['apts'] = $apts;
@@ -923,6 +935,9 @@ function hb_options_stats() {
         $domain = get_domain_mapped_url($blog_details->blog_id);
 
 		foreach ($apt['apts'] as $a) {
+
+			if ($a->ny_insats)
+				$a->insats = $a->ny_insats;
 		
 			$stage = (empty($a->stage) || !$a->stage) ? 1 : $a->stage;
 			
@@ -938,8 +953,9 @@ function hb_options_stats() {
 					$free[$stage-1]++;
 					break;
 			}
-			
-			$totalFee[$stage-1] = $totalFee[$stage-1] + $a->insats;
+
+			if (is_numeric($a->insats))
+				$totalFee[$stage-1] = $totalFee[$stage-1] + $a->insats;
 			
 			$aptcount[$stage-1]++;
 			
