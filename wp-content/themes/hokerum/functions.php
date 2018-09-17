@@ -1029,7 +1029,7 @@ function hb_options_stats() {
 				<?php $counter=1; foreach ($apartments as $project_id => $project): $found = false; ?>
 					<?php for ($i=0; $i<$project_stages[$project_id]; $i++): if (!in_array($project_id.':'.($i+1), $hide_stats)): ?>
 					<tr class="<?php if ($counter%2 == 0): ?>even<?php else: ?>odd<?php endif; ?>">
-						<td><?php echo $project_nrs[$project_id]; ?></td>
+						<td align="center"><?php if (isset($project_nrs[$project_id])): ?><?php echo $project_nrs[$project_id]; ?><?php else: ?>-<?php endif; ?></td>
 						<td> <a href="<?php echo $project['site']['url']; ?>/lagenheter" target="_blank"><?php echo $project['name']; ?><?php if ($project_stages[$project_id] > 1): ?>, etapp <?php echo ($i+1); ?><?php endif; ?></a></td>
 						<td align="center"><?php echo $project['info']['aptcount'][$i]; ?></td>
 						<td align="center"><?php echo $project['info']['sold'][$i]; ?></td>
