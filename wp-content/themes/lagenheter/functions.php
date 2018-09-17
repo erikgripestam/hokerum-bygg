@@ -224,6 +224,11 @@ function project_options_general() {
 		<form method="post" action="options.php">
 		
 			<?php settings_fields( 'project-general' ); ?>
+
+			<p>
+				<strong>Projetnummer</strong><br />
+				<input type="text" name="general-project-nr" id="general-project-nr" value="<?php echo get_option('general-project-nr'); ?>" />
+			</p>
 			
 			<p>
 				<strong>Google Analytics-kod</strong><br />
@@ -1810,6 +1815,7 @@ function options_page() {
 
 function register_project_info() {
 
+	register_setting( 'project-general', 'general-project-nr' );
 	register_setting( 'project-general', 'general-google-analytics' );
 	register_setting( 'project-general', 'general-background-color' );
 	register_setting( 'project-general', 'general-stages' );

@@ -855,6 +855,7 @@ function hb_options_stats() {
 	// Get apartments for above projects
 	$apartments = array();
 	$project_ids = array();
+	$project_nrs = array();
 	foreach ($results as $r) {
 	
 		$project_ids[] = $r->blog_id;
@@ -886,6 +887,14 @@ function hb_options_stats() {
 				FROM wp_{$r->blog_id}_options
 				WHERE option_name = 'blogname'";
 		$apartments[$r->blog_id]['name'] = $wpdb->get_var($sql);
+
+		$sql = "SELECT option_value
+				FROM wp_{$r->blog_id}_options
+				WHERE option_name = 'general-project-nr'";
+		$nr = $wpdb->get_var($sql);
+
+		if ($nr)
+			$project_nrs[$r->blog_id] = $nr;
 		
 	}
 	
@@ -1000,6 +1009,7 @@ function hb_options_stats() {
 		
 			<thead>
 				<tr>
+					<th>Nr</th>
 					<th>Projekt</th>
 					<th>Antal lgh</th>
 					<th>Sålda</th>
@@ -1019,6 +1029,7 @@ function hb_options_stats() {
 				<?php $counter=1; foreach ($apartments as $project_id => $project): $found = false; ?>
 					<?php for ($i=0; $i<$project_stages[$project_id]; $i++): if (!in_array($project_id.':'.($i+1), $hide_stats)): ?>
 					<tr class="<?php if ($counter%2 == 0): ?>even<?php else: ?>odd<?php endif; ?>">
+						<td><?php echo $project_nrs[$project_id]; ?></td>
 						<td> <a href="<?php echo $project['site']['url']; ?>/lagenheter" target="_blank"><?php echo $project['name']; ?><?php if ($project_stages[$project_id] > 1): ?>, etapp <?php echo ($i+1); ?><?php endif; ?></a></td>
 						<td align="center"><?php echo $project['info']['aptcount'][$i]; ?></td>
 						<td align="center"><?php echo $project['info']['sold'][$i]; ?></td>
