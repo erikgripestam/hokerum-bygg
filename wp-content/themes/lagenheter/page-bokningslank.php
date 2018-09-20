@@ -29,6 +29,38 @@ get_header(); ?>
 		}
 	</style>
 
+	<?php if (isset($_GET['fullscreen'])): ?>
+	<style>
+	#container {
+		padding: auto;
+		width: auto;
+	}
+
+	section.main {
+		position: fixed;
+		top: 0;
+		left: 0;
+		bottom: 0;
+		right: 0;
+	}
+
+	.booking-link {
+		padding: 1rem;
+		position: absolute;
+		left: 50%;
+		top: 50%;
+		transform: translate(-50%, -50%);
+		white-space: nowrap;
+	}
+
+	@media screen and (max-width: 400px) {
+	.booking-link a {
+		font-size: 1.1rem;
+	}
+	}
+	</style>
+	<?php endif; ?>
+
 	<div class="booking-link">
 
 		<?php if ($timeLeft <= 0): ?>

@@ -14,7 +14,11 @@ $nowTS = time();
 $timeLeft = $countdownTS - $nowTS;
 
 get_header(); ?>
-	
+	<style>
+	html, body {
+		overflow: hidden !important;
+	}
+	</style>	
 	<section class="page-content">
 
 		<?php if ($timeLeft <= 0 || is_user_logged_in()): ?>
