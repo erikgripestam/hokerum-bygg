@@ -65,7 +65,6 @@ section.main {
 				color: #fff;
 				float: left;
 				line-height: 1;
-				margin-left: 1em;
 				padding: .6em;
 				text-align: center;
 			}
@@ -76,8 +75,7 @@ section.main {
 			}
 
 			.countdown-wrapper .countdown .counter {
-				margin-left: 0;
-				margin-right: 1em;
+				margin: 0 .3em;
 			}
 
 				section.highlights .countdown .counter .value,

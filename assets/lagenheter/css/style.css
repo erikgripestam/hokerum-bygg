@@ -6741,7 +6741,6 @@ section.highlights .countdown .counter,
   color: #fff;
   float: left;
   line-height: 1;
-  margin-left: 1em;
   padding: .6em;
   text-align: center; }
 
@@ -6750,8 +6749,7 @@ section.highlights .countdown .counter,
   display: inline-block; }
 
 .countdown-wrapper .countdown .counter {
-  margin-left: 0;
-  margin-right: 1em; }
+  margin: 0 .3em; }
 
 section.highlights .countdown .counter .value,
 section.highlights .countdown .counter .title,
