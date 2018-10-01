@@ -55,15 +55,13 @@ $fee = number_format(intval(get_post_meta($post->ID, 'apartment-fee', true)), 0,
 
 	<section class="page-content">
 
-		<p>
-			<a href="<?php echo get_bloginfo('home'); ?>">&laquo; Tillbaka till lägenhetslistan</a>
-		</p>
-
 		<section class="apartment" data-stage="<?php echo $current_stage; ?>">
 
 			<nav class="apartment-objects">
 
 				<a href="#" class="prev">&laquo; Föregående lägenhet</a>
+				
+				<a href="<?php echo get_bloginfo('home'); ?>" class="back">Tillbaka till lägenhetslistan</a>
 
 				<a href="#" class="next">Nästa lägenhet &raquo;</a>
 

@@ -4,13 +4,35 @@ section.apartment {
 	nav.apartment-objects {
 		margin: 2rem 0 1rem 0;
 		overflow: auto;
-
-		.prev {
-			float: left;
+		
+		@media screen and (min-width:32.5em) {
+			margin: 3rem 0 2.5rem 0;
 		}
-
+		
+		.prev, .back, .next {
+			display: inline-block;
+			font-size: .8rem;
+			padding: .3rem 0;
+			text-align: center;
+			width: 100%;
+			
+			@media screen and (min-width:32.5em) {
+				float: left;
+				padding: .5rem 0;
+				width: 33.33333333%;
+			}
+		}
+		
+		.prev {
+			@media screen and (min-width:32.5em) {
+				text-align: left;
+			}
+		}
+		
 		.next {
-			float: right;
+			@media screen and (min-width:32.5em) {
+				text-align: right;
+			}
 		}
 	}
 
