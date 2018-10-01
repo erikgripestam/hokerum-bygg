@@ -547,7 +547,7 @@ if (empty($path))
 						</div><!-- .apt-header -->
 
 						<div class="apt-image">
-							<img src="{{image}}" alt="Lägenhet {{name}}">
+							<img class="lazyload" data-src="{{image}}" alt="Lägenhet {{name}}">
 						</div><!-- .apt-image -->
 
 						<div class="apt-footer">

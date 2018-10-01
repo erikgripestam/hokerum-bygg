@@ -206,6 +206,7 @@ if (!Date.now) {
 			createFilters();
 			readSettings();
 			setAdjacentLinks();
+			lazyload();
 
 		}
 

@@ -10,7 +10,8 @@
 	<?php wp_footer(); ?>
 
 	<script>window.jQuery || document.write('<script src="/asset/lagenheter/js/libs/jquery-3.3.1.min.js"><\/script>')</script>
-	
+
+	<script src="/assets/lagenheter/js/libs/lazyload.js?v=1.0"></script>
 	<script src="/assets/lagenheter/js/min/scripts.min.js?v=2.7"></script>
 
 <?php
