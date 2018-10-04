@@ -294,22 +294,3 @@ section.main nav.submenu li.menu-item-52 { display: none; }
 	.device-tablet { display: none; }
 
 }
-
-/* Special adjustments for countdown on mobile */
-@media screen and (max-width: 420px) {
-
-	.countdown-wrapper .countdown .counter {
-		margin-right: 0em;
-		padding: .3em;
-	}
-
-	.countdown-wrapper .countdown .counter .value {
-		font-size: 1.5em;
-	}
-
-	.countdown-wrapper .countdown .counter .title {
-		font-size: .5em;
-		margin-top: .25em;
-	}
-
-}

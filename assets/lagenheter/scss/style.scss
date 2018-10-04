@@ -40,9 +40,25 @@ body {
 	background: #fff;
 }
 
-.booking-link a {
-	font-size: 1.5em;
-	text-transform: uppercase;
+.booking-link {
+
+	padding: 1rem;
+	position: absolute;
+	left: 50%;
+	top: 50%;
+	transform: translate(-50%, -50%);
+	white-space: nowrap;
+
+	a {
+		font-size: 1.5em;
+		text-transform: uppercase;
+	}
+}
+
+@media screen and (max-width: 400px) {
+	.booking-link a {
+		font-size: 1.1rem;
+	}
 }
 
 .align-right {
@@ -54,56 +70,6 @@ body {
 
 section.main {
 }
-
-		.countdown-wrapper .countdown {
-			text-align: center;
-		}
-
-			section.highlights .countdown .counter,
-			.countdown-wrapper .countdown .counter {
-				background: black;
-				color: #fff;
-				float: left;
-				line-height: 1;
-				padding: .6em;
-				text-align: center;
-			}
-
-			.countdown-wrapper .countdown .counter {
-				float: none;
-				display: inline-block;
-			}
-
-			.countdown-wrapper .countdown .counter {
-				margin: 0 .3em;
-			}
-
-				section.highlights .countdown .counter .value,
-				section.highlights .countdown .counter .title,
-				.countdown-wrapper .countdown .counter .value,
-				.countdown-wrapper .countdown .counter .title {
-					display: block;
-				}
-
-				section.highlights .countdown .counter .value,
-				.countdown-wrapper .countdown .counter .value {
-					font-size: 3em;
-					font-weight: bold;
-				}
-
-				section.highlights .countdown .counter .value {
-					font-size: 1.5em;
-				}
-
-				section.highlights .countdown .counter .title,
-				.countdown-wrapper .countdown .counter .title {
-					font-size: .6em;
-					text-transform: uppercase;
-				}
-
-		.countdown-wrapper .hidden-data {
-			display: none;
-		}
 		
 	section.page-content {
 		width: 100%;
@@ -648,4 +614,5 @@ img.aligncenter {
 @import 'single-apartment';
 @import 'filters';
 @import 'calculator';
+@import 'countdown';
 @import 'mediaqueries';

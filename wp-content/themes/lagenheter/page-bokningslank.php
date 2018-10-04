@@ -43,21 +43,6 @@ get_header(); ?>
 		bottom: 0;
 		right: 0;
 	}
-
-	.booking-link {
-		padding: 1rem;
-		position: absolute;
-		left: 50%;
-		top: 50%;
-		transform: translate(-50%, -50%);
-		white-space: nowrap;
-	}
-
-	@media screen and (max-width: 400px) {
-	.booking-link a {
-		font-size: 1.1rem;
-	}
-	}
 	</style>
 	<?php endif; ?>
 
@@ -69,7 +54,7 @@ get_header(); ?>
 
 		<?php else: ?>
 
-			<div class="countdown-wrapper">
+			<div class="countdown-wrapper<?php if (isset($_GET['fullscreen'])): ?> inverted<?php endif; ?>">
 
 				<div class="countdown" data-time="<?php echo $timeLeft; ?>">
 					<div class="counter countdown-days">

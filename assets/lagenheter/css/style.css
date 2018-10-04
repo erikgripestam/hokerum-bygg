@@ -6722,56 +6722,26 @@ body {
 .page-wrapper {
   background: #fff; }
 
-.booking-link a {
-  font-size: 1.5em;
-  text-transform: uppercase; }
+.booking-link {
+  padding: 1rem;
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  white-space: nowrap; }
+  .booking-link a {
+    font-size: 1.5em;
+    text-transform: uppercase; }
+
+@media screen and (max-width: 400px) {
+  .booking-link a {
+    font-size: 1.1rem; } }
 
 .align-right {
   text-align: right; }
 
 .align-center {
   text-align: center; }
-
-.countdown-wrapper .countdown {
-  text-align: center; }
-
-section.highlights .countdown .counter,
-.countdown-wrapper .countdown .counter {
-  background: black;
-  color: #fff;
-  float: left;
-  line-height: 1;
-  padding: .6em;
-  text-align: center; }
-
-.countdown-wrapper .countdown .counter {
-  float: none;
-  display: inline-block; }
-
-.countdown-wrapper .countdown .counter {
-  margin: 0 .3em; }
-
-section.highlights .countdown .counter .value,
-section.highlights .countdown .counter .title,
-.countdown-wrapper .countdown .counter .value,
-.countdown-wrapper .countdown .counter .title {
-  display: block; }
-
-section.highlights .countdown .counter .value,
-.countdown-wrapper .countdown .counter .value {
-  font-size: 3em;
-  font-weight: bold; }
-
-section.highlights .countdown .counter .value {
-  font-size: 1.5em; }
-
-section.highlights .countdown .counter .title,
-.countdown-wrapper .countdown .counter .title {
-  font-size: .6em;
-  text-transform: uppercase; }
-
-.countdown-wrapper .hidden-data {
-  display: none; }
 
 section.page-content {
   width: 100%; }
@@ -7573,6 +7543,46 @@ section.apartment section.info {
       position: absolute;
       text-align: center; }
 
+.countdown-wrapper .countdown {
+  text-align: center; }
+  .countdown-wrapper .countdown .counter {
+    background: black;
+    color: #fff;
+    display: inline-block;
+    line-height: 1;
+    margin: 0 .3em;
+    padding: .6em;
+    text-align: center; }
+    .countdown-wrapper .countdown .counter .value,
+    .countdown-wrapper .countdown .counter .title {
+      display: block; }
+    .countdown-wrapper .countdown .counter .value {
+      font-size: 3em;
+      font-weight: bold; }
+    .countdown-wrapper .countdown .counter .title {
+      font-size: .6em;
+      text-transform: uppercase; }
+  @media screen and (max-width: 420px) {
+    .countdown-wrapper .countdown .counter {
+      margin: 0;
+      padding: .3em 0em; }
+      .countdown-wrapper .countdown .counter .value {
+        font-size: 1.5em; }
+      .countdown-wrapper .countdown .counter .title {
+        font-size: .5em;
+        margin-top: .25em; } }
+
+.countdown-wrapper.inverted {
+  border: 1px solid #000;
+  padding: .5rem 1rem; }
+  .countdown-wrapper.inverted .counter {
+    background: #fff;
+    color: #000;
+    width: 58px; }
+
+.countdown-wrapper .hidden-data {
+  display: none; }
+
 section.main nav.submenu li.menu-item-52 {
   display: none; }
 
@@ -7781,14 +7791,3 @@ section.main nav.submenu li.menu-item-52 {
     display: inline; }
   .device-tablet {
     display: none; } }
-
-/* Special adjustments for countdown on mobile */
-@media screen and (max-width: 420px) {
-  .countdown-wrapper .countdown .counter {
-    margin-right: 0em;
-    padding: .3em; }
-  .countdown-wrapper .countdown .counter .value {
-    font-size: 1.5em; }
-  .countdown-wrapper .countdown .counter .title {
-    font-size: .5em;
-    margin-top: .25em; } }
