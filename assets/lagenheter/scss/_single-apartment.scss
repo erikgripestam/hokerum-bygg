@@ -21,6 +21,11 @@ section.apartment {
 				padding: .5rem 0;
 				width: 33.33333333%;
 			}
+
+			&.inactive {
+				color: #ccc;
+				pointer-events: none;
+			}
 		}
 		
 		.prev {

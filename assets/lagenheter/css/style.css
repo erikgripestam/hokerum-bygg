@@ -6706,6 +6706,7 @@ body {
   background: #fff;
   color: #222;
   font-family: -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Oxygen-Sans,Ubuntu,Cantarell,"Helvetica Neue",sans-serif;
+  font-family: 'Raleway', sans-serif;
   text-align: center; }
 
 .regular-page #container,
@@ -7330,6 +7331,9 @@ section.apartment {
           float: left;
           padding: .5rem 0;
           width: 33.33333333%; } }
+      section.apartment nav.apartment-objects .prev.inactive, section.apartment nav.apartment-objects .back.inactive, section.apartment nav.apartment-objects .next.inactive {
+        color: #ccc;
+        pointer-events: none; }
     @media screen and (min-width: 32.5em) {
       section.apartment nav.apartment-objects .prev {
         text-align: left; } }

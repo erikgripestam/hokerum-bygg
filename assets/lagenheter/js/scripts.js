@@ -223,7 +223,7 @@ if (!Date.now) {
 
 					adjacents = {
 						prev: links.eq(0),
-						next: links.eq(1)
+						next: links.eq(2)
 					};
 
 					$('.apartment-list.stage-'+current_stage).find('.list-view').on('order.dt', setAdjacentLinks);
@@ -240,16 +240,16 @@ if (!Date.now) {
 
 						if (highlight.prev().length) {
 							adjacents.prev.attr('href', highlight.prev().data('url'));
-							adjacents.prev.show();
+							adjacents.prev.removeClass('inactive');
 						} else {
-							adjacents.prev.hide();
+							adjacents.prev.addClass('inactive');
 						}
 
 						if (highlight.next().length) {
 							adjacents.next.attr('href', highlight.next().data('url'));
-							adjacents.next.show();
+							adjacents.next.removeClass('ianctive');
 						} else {
-							adjacents.next.hide();
+							adjacents.next.addClass('ianctive');
 						}
 
 					} else {
@@ -257,16 +257,16 @@ if (!Date.now) {
 						var apts = $('.apartment-list.stage-'+current_stage).find('.list-view tbody tr');
 
 						if (apts.find('.dataTables_empty').length) {
-							adjacents.prev.hide();
-							adjacents.next.hide();
+							adjacents.prev.addClass('ianctive');
+							adjacents.next.addClass('ianctive');
 
 							return;
 						}
 
-						adjacents.prev.hide();
+						adjacents.prev.addClass('ianctive');
 
 						adjacents.next.attr('href', apts.eq(0).data('url'));
-						adjacents.next.show();
+						adjacents.next.removeClass('ianctive');
 
 					}
 
@@ -280,16 +280,16 @@ if (!Date.now) {
 
 						if (highlight.prev().length) {
 							adjacents.prev.attr('href', highlight.prev().find('a').attr('href'));
-							adjacents.prev.show();
+							adjacents.prev.removeClass('inactive');
 						} else {
-							adjacents.prev.hide();
+							adjacents.prev.addClass('inactive');
 						}
 
 						if (highlight.next().length) {
 							adjacents.next.attr('href', highlight.next().find('a').attr('href'));
-							adjacents.next.show();
+							adjacents.next.removeClass('inactive');
 						} else {
-							adjacents.next.hide();
+							adjacents.next.addClass('inactive');
 						}
 
 					} else {
@@ -297,16 +297,16 @@ if (!Date.now) {
 						var apts = $('.apartment-list.stage-'+current_stage).find('.grid-view .apt-wrap');
 
 						if (!apts.length) {
-							adjacents.prev.hide();
-							adjacents.next.hide();
+							adjacents.prev.addClass('inactive');
+							adjacents.next.addClass('inactive');
 
 							return;
 						}
 
-						adjacents.prev.hide();
+						adjacents.prev.addClass('inactive');
 
 						adjacents.next.attr('href', apts.eq(0).find('a').attr('href'));
-						adjacents.next.show();
+						adjacents.next.removeClass('inactive');
 
 					}
 
