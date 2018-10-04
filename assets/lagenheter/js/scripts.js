@@ -247,9 +247,9 @@ if (!Date.now) {
 
 						if (highlight.next().length) {
 							adjacents.next.attr('href', highlight.next().data('url'));
-							adjacents.next.removeClass('ianctive');
+							adjacents.next.removeClass('inactive');
 						} else {
-							adjacents.next.addClass('ianctive');
+							adjacents.next.addClass('inactive');
 						}
 
 					} else {
@@ -257,16 +257,16 @@ if (!Date.now) {
 						var apts = $('.apartment-list.stage-'+current_stage).find('.list-view tbody tr');
 
 						if (apts.find('.dataTables_empty').length) {
-							adjacents.prev.addClass('ianctive');
-							adjacents.next.addClass('ianctive');
+							adjacents.prev.addClass('inactive');
+							adjacents.next.addClass('inactive');
 
 							return;
 						}
 
-						adjacents.prev.addClass('ianctive');
+						adjacents.prev.addClass('inactive');
 
 						adjacents.next.attr('href', apts.eq(0).data('url'));
-						adjacents.next.removeClass('ianctive');
+						adjacents.next.removeClass('inactive');
 
 					}
 
