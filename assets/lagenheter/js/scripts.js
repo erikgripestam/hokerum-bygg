@@ -179,7 +179,8 @@ if (!Date.now) {
 			gridTmpl,
 			view,
 			adjacents,
-			current_stage;
+			current_stage,
+			lazyload;
 
 		if (containers.length)
 			init();
@@ -193,6 +194,7 @@ if (!Date.now) {
 			view = [];
 			containers.each(function(index) { view[(index+1)] = 'list' });
 			adjacents = false;
+			lazyload = false;
 
 			// Events
 			containers.on('apt-filtered', updateList);
@@ -419,7 +421,11 @@ if (!Date.now) {
 						aptList.find('.dataTables_wrapper').hide();
 						aptList.find('.grid-view').show();
 
-						lazyload();
+						if (!lazyload) {
+							lazyload = new LazyLoad({
+								elements_selector: ".lazyload"
+							});
+						}
 
 						break;
 
