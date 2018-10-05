@@ -206,7 +206,6 @@ if (!Date.now) {
 			createFilters();
 			readSettings();
 			setAdjacentLinks();
-			lazyload();
 
 		}
 
@@ -419,6 +418,8 @@ if (!Date.now) {
 
 						aptList.find('.dataTables_wrapper').hide();
 						aptList.find('.grid-view').show();
+
+						lazyload();
 
 						break;
 
