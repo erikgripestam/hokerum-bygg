@@ -421,11 +421,9 @@ if (!Date.now) {
 						aptList.find('.dataTables_wrapper').hide();
 						aptList.find('.grid-view').show();
 
-						if (!lazyload) {
-							lazyload = new LazyLoad({
-								elements_selector: ".lazyload"
-							});
-						}
+						lazyload = new LazyLoad({
+							elements_selector: ".lazyload"
+						});
 
 						break;
 
