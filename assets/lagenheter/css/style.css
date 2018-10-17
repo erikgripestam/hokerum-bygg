@@ -7253,7 +7253,9 @@ section.apartment-list tr.highlight td {
   section.apartment-list table tr td:nth-of-type(3),
   section.apartment-list table tr th:nth-of-type(8),
   section.apartment-list table tr td:nth-of-type(8) {
-    display: none; } }
+    display: none; }
+  .apartment-list .device-tablet {
+    display: none !important; } }
 
 .disable-iOS {
   display: none; }
