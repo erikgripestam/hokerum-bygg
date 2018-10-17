@@ -180,7 +180,8 @@ if (!Date.now) {
 			view,
 			adjacents,
 			current_stage,
-			lazyload;
+			lazyload,
+			iOS;
 
 		if (containers.length)
 			init();
@@ -195,6 +196,7 @@ if (!Date.now) {
 			containers.each(function(index) { view[(index+1)] = 'list' });
 			adjacents = false;
 			lazyload = false;
+			iOS = !!navigator.platform && /iPad|iPhone|iPod/.test(navigator.platform);
 
 			// Events
 			containers.on('apt-filtered', updateList);
@@ -208,6 +210,17 @@ if (!Date.now) {
 			createFilters();
 			readSettings();
 			setAdjacentLinks();
+			disableRangeSliders();
+
+		}
+
+		function disableRangeSliders() {
+
+			if (iOS) {
+
+				$('.slider-setting').addClass('disable-iOS');
+
+			}
 
 		}
 

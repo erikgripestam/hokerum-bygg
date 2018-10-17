@@ -294,20 +294,20 @@ if (empty($path))
 							</div><!-- .pure__box--air -->
 						</div><!-- .pure-u -->
 
-						<div class="pure-u-1-1 pure-u-sm-1-1 pure-u-lg-10-24">
+						<div class="pure-u-1-1 pure-u-sm-1-1 pure-u-lg-10-24 slider-setting">
 							<div class="pure__box--air">
 								<div class="range filter-deposit" data-type="range" data-title="Pris" data-value="deposit" data-step="10000" data-min="<?php echo $stagesInfo[$i]['min-deposit']; ?>" data-max="<?php echo $stagesInfo[$i]['max-deposit']; ?>" data-replace="\B(?=(\d{3})+(?!\d))" data-replace-with=" " data-suffix=" kr"></div>
 							</div><!-- .pure__box--air -->
 						</div><!-- .pure-u -->
 					
 					
-						<div class="pure-u-1-1 pure-u-sm-1-2 pure-u-lg-8-24">
+						<div class="pure-u-1-1 pure-u-sm-1-2 pure-u-lg-8-24 slider-setting">
 							<div class="pure__box--air">
 								<div class="range filter-size" data-type="range" data-title="Storlek" data-value="size" data-step="1" data-min="<?php echo $stagesInfo[$i]['min-size']; ?>" data-max="<?php echo $stagesInfo[$i]['max-size']; ?>" data-suffix=" m²"></div>
 							</div><!-- .pure__box--air -->
 						</div><!-- .pure-u -->
 
-						<div class="pure-u-1-1 pure-u-sm-1-2 pure-u-lg-6-24">
+						<div class="pure-u-1-1 pure-u-sm-1-2 pure-u-lg-6-24 slider-setting">
 							<div class="pure__box--air">
 								<div class="range filter-floor" data-type="range" data-title="Våning" data-value="floor" data-step="1" data-min="<?php echo $stagesInfo[$i]['min-floor']; ?>" data-max="<?php echo $stagesInfo[$i]['max-floor']; ?>"></div>
 							</div><!-- .pure__box--air -->

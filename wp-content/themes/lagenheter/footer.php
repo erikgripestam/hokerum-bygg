@@ -12,7 +12,7 @@
 	<script>window.jQuery || document.write('<script src="/asset/lagenheter/js/libs/jquery-3.3.1.min.js"><\/script>')</script>
 
 	<script src="/assets/lagenheter/js/libs/lazyload.js?v=8.6"></script>
-	<script src="/assets/lagenheter/js/min/scripts.min.js?v=4.0"></script>
+	<script src="/assets/lagenheter/js/min/scripts.min.js?v=4.1"></script>
 
 <?php
 $analytics_code = get_option('general-google-analytics');
