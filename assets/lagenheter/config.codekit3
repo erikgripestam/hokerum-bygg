@@ -7,7 +7,7 @@
 		"uuidString": "54444C71-0CE3-4F5D-B4F4-D57FDD4B94C5"
 		}
 	],
-"creatorBuild": "28841",
+"creatorBuild": "28905",
 "files": {
 	"/css": {
 		"ft": 65536,
@@ -436,6 +436,19 @@
 		"oS": 0,
 		"uL": 1
 		},
+	"/scss/_apartment-list.scss": {
+		"aP": 0,
+		"bl": 0,
+		"dP": 10,
+		"dS": 0,
+		"ft": 4,
+		"ma": 0,
+		"oA": 1,
+		"oAP": "/css/_apartment-list.css",
+		"oF": 0,
+		"oS": 0,
+		"uL": 1
+		},
 	"/scss/_calculator.scss": {
 		"aP": 0,
 		"bl": 0,
@@ -458,6 +471,19 @@
 		"ma": 0,
 		"oA": 1,
 		"oAP": "/css/_contact-form-7.css",
+		"oF": 0,
+		"oS": 0,
+		"uL": 1
+		},
+	"/scss/_countdown.scss": {
+		"aP": 0,
+		"bl": 0,
+		"dP": 10,
+		"dS": 0,
+		"ft": 4,
+		"ma": 0,
+		"oA": 1,
+		"oAP": "/css/_countdown.css",
 		"oF": 0,
 		"oS": 0,
 		"uL": 1
@@ -2291,7 +2317,7 @@
 			}
 		},
 	"esLintSourceType": 0,
-	"externalServerAddress": "http://www.projektsajt.se",
+	"externalServerAddress": "http://local.mareldprolighting.com",
 	"gitIgnoreBuildFolder": 1,
 	"hideConfigFile": 0,
 	"jsCheckerReservedNamesString": "",

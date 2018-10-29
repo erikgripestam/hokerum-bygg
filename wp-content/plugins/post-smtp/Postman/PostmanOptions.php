@@ -87,6 +87,7 @@ if ( ! class_exists( 'PostmanOptions' ) ) {
 		const SENDGRID_API_KEY = 'sendgrid_api_key';
 		const MAILGUN_API_KEY = 'mailgun_api_key';
 		const MAILGUN_DOMAIN_NAME = 'mailgun_domain_name';
+		const MAILGUN_REGION = 'mailgun_region';
 		const PREVENT_MESSAGE_SENDER_NAME_OVERRIDE = 'prevent_sender_name_override';
 		const PREVENT_MESSAGE_SENDER_EMAIL_OVERRIDE = 'prevent_sender_email_override';
 		const CONNECTION_TIMEOUT = 'connection_timeout';
@@ -104,6 +105,10 @@ if ( ! class_exists( 'PostmanOptions' ) ) {
 		const TRANSCRIPT_SIZE = 'transcript_size';
 		const TEMPORARY_DIRECTORY = 'tmp_dir';
 		const DISABLE_EMAIL_VALIDAITON = 'disable_email_validation';
+		const NOTIFICATION_SERVICE = 'notification_service';
+		const PUSHOVER_USER = 'pushover_user';
+		const PUSHOVER_TOKEN = 'pushover_token';
+		const SLACK_TOKEN = 'slack_token';
 
 		// defaults
 		const DEFAULT_TRANSCRIPT_SIZE = 128;
@@ -112,6 +117,7 @@ if ( ! class_exists( 'PostmanOptions' ) ) {
 		const DEFAULT_MAIL_LOG_ENABLED = self::MAIL_LOG_ENABLED_OPTION_YES;
 		const DEFAULT_MAIL_LOG_ENTRIES = 250;
 		const DEFAULT_LOG_LEVEL = PostmanLogger::ERROR_INT;
+		const DEFAULT_NOTIFICATION_SERVICE = 'default';
 		const DEFAULT_TRANSPORT_TYPE = 'smtp'; // must match what's in PostmanSmtpModuleTransport
 		const DEFAULT_TCP_READ_TIMEOUT = 60;
 		const DEFAULT_TCP_CONNECTION_TIMEOUT = 10;
@@ -173,6 +179,10 @@ if ( ! class_exists( 'PostmanOptions' ) ) {
 			} else { 				return self::DEFAULT_MAIL_LOG_ENABLED; }
 		}
 		public function getRunMode() {
+			if ( defined( 'POST_SMTP_RUN_MODE' ) ) {
+				return POST_SMTP_RUN_MODE;
+			}
+			
 			if ( isset( $this->options [ self::RUN_MODE ] ) ) {
 				return $this->options [ self::RUN_MODE ];
 			} else { 				return self::DEFAULT_RUN_MODE; }
@@ -187,11 +197,21 @@ if ( ! class_exists( 'PostmanOptions' ) ) {
 				return $this->options [ PostmanOptions::TRANSCRIPT_SIZE ];
 			} else { 				return self::DEFAULT_TRANSCRIPT_SIZE; }
 		}
+
 		public function getLogLevel() {
 			if ( isset( $this->options [ PostmanOptions::LOG_LEVEL ] ) ) {
 				return $this->options [ PostmanOptions::LOG_LEVEL ];
 			} else { 				return self::DEFAULT_LOG_LEVEL; }
 		}
+
+		public function getNotificationService() {
+			if ( isset( $this->options [ PostmanOptions::NOTIFICATION_SERVICE ] ) ) {
+				return $this->options [ PostmanOptions::NOTIFICATION_SERVICE ];
+			} else {
+				return self::DEFAULT_NOTIFICATION_SERVICE;
+			}
+		}
+
 		public function getForcedToRecipients() {
 			if ( isset( $this->options [ self::FORCED_TO_RECIPIENTS ] ) ) {
 				return $this->options [ self::FORCED_TO_RECIPIENTS ]; }
@@ -246,25 +266,49 @@ if ( ! class_exists( 'PostmanOptions' ) ) {
 		}
 		public function getEncryptionType() {
 			if ( isset( $this->options [ PostmanOptions::SECURITY_TYPE ] ) ) {
-				return $this->options [ PostmanOptions::SECURITY_TYPE ]; }
+				return $this->options [ PostmanOptions::SECURITY_TYPE ];
+			}
 		}
+
 		public function getUsername() {
+            if ( defined( 'POST_SMTP_AUTH_USERNAME' ) ) {
+                return POST_SMTP_AUTH_USERNAME;
+            }
+
 			if ( isset( $this->options [ PostmanOptions::BASIC_AUTH_USERNAME ] ) ) {
-				return $this->options [ PostmanOptions::BASIC_AUTH_USERNAME ]; }
+				return $this->options [ PostmanOptions::BASIC_AUTH_USERNAME ];
+			}
 		}
 		public function getPassword() {
+			if ( defined( 'POST_SMTP_AUTH_PASSWORD' ) ) {
+				return POST_SMTP_AUTH_PASSWORD;
+			}
+
 			if ( isset( $this->options [ PostmanOptions::BASIC_AUTH_PASSWORD ] ) ) {
-				return base64_decode( $this->options [ PostmanOptions::BASIC_AUTH_PASSWORD ] ); }
+				return base64_decode( $this->options [ PostmanOptions::BASIC_AUTH_PASSWORD ] );
+			}
 		}
 		public function getMandrillApiKey() {
+			if ( defined( 'POST_SMTP_API_KEY' ) ) {
+				return POST_SMTP_API_KEY;
+			}
+			
 			if ( isset( $this->options [ PostmanOptions::MANDRILL_API_KEY ] ) ) {
 				return base64_decode( $this->options [ PostmanOptions::MANDRILL_API_KEY ] ); }
 		}
 		public function getSendGridApiKey() {
+			if ( defined( 'POST_SMTP_API_KEY' ) ) {
+				return POST_SMTP_API_KEY;
+			}
+
 			if ( isset( $this->options [ PostmanOptions::SENDGRID_API_KEY ] ) ) {
 				return base64_decode( $this->options [ PostmanOptions::SENDGRID_API_KEY ] ); }
 		}
 		public function getMailgunApiKey() {
+			if ( defined( 'POST_SMTP_API_KEY' ) ) {
+				return POST_SMTP_API_KEY;
+			}
+
 			if ( isset( $this->options [ PostmanOptions::MAILGUN_API_KEY ] ) ) {
 				return base64_decode( $this->options [ PostmanOptions::MAILGUN_API_KEY ] ); }
 		}
@@ -273,6 +317,31 @@ if ( ! class_exists( 'PostmanOptions' ) ) {
 				return $this->options [ PostmanOptions::MAILGUN_DOMAIN_NAME ];
 			}
 		}
+
+		public function getMailgunRegion() {
+			if ( isset( $this->options [ PostmanOptions::MAILGUN_REGION ] ) ) {
+				return $this->options [ PostmanOptions::MAILGUN_REGION ];
+			}
+		}
+
+		public function getPushoverUser() {
+			if ( isset( $this->options [ PostmanOptions::PUSHOVER_USER ] ) ) {
+				return base64_decode( $this->options [ PostmanOptions::PUSHOVER_USER ] );
+			}
+		}
+
+		public function getPushoverToken() {
+			if ( isset( $this->options [ PostmanOptions::PUSHOVER_TOKEN ] ) ) {
+				return base64_decode( $this->options [ PostmanOptions::PUSHOVER_TOKEN ] );
+			}
+		}
+
+		public function getSlackToken() {
+			if ( isset( $this->options [ PostmanOptions::SLACK_TOKEN ] ) ) {
+				return base64_decode( $this->options [ PostmanOptions::SLACK_TOKEN ] );
+			}
+		}
+		
 		public function getReplyTo() {
 			if ( isset( $this->options [ PostmanOptions::REPLY_TO ] ) ) {
 				return $this->options [ PostmanOptions::REPLY_TO ]; }

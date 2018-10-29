@@ -227,6 +227,13 @@ class PostmanUtils {
 			}
 		}
 	}
+
+	static function lockFileExists() {
+		$path = PostmanUtils::calculateTemporaryLockPath( null );
+
+		return file_exists($path);
+	}
+
 	static function deleteLockFile( $tempDirectory = null ) {
 		$path = PostmanUtils::calculateTemporaryLockPath( $tempDirectory );
 		$success = @unlink( $path );
@@ -236,6 +243,9 @@ class PostmanUtils {
 		return $success;
 	}
 	static function createLockFile( $tempDirectory = null ) {
+		if ( self::lockFileExists() ) {
+			self::deleteLockFile();
+		}
 		$path = PostmanUtils::calculateTemporaryLockPath( $tempDirectory );
 		$success = @fopen( $path, 'xb' );
 		if ( PostmanUtils::$logger->isTrace() ) {
@@ -441,6 +451,29 @@ class PostmanUtils {
         } elseif (php_uname('n') !== false) {
             $result = php_uname('n');
         }
+
+		if ( $result !== 'localhost.localdomain' ) {
+			// get the current result ip
+			$ip = gethostbyname($result);
+
+			// dns query failed
+			if ( $ip == $result ) {
+				return $result;
+			}
+
+			// get the current ip hostname - reverse dns
+			$host = gethostbyaddr($ip);
+
+			// dns query failed
+			if ( $host == $ip ) {
+				return $result;
+			}
+
+			// if hostname is not equal to the result set the ptr
+			if ( $result !== $host ) {
+				$result = $host;
+			}
+		}
 
         return $result;
 	}
