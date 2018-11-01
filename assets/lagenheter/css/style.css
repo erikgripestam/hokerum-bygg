@@ -42,7 +42,7 @@ a {
   color: #000; }
 
 a:hover {
-  color: #000; }
+  color: #555; }
 
 a:focus {
   outline: thin dotted; }
@@ -6984,6 +6984,8 @@ section.page-content p {
   font-size: 1em;
   line-height: 1.5em;
   margin: 0 0 1em 0; }
+  section.page-content p.small {
+    font-size: .8rem; }
 
 hr {
   margin: 25px 0; }
@@ -7799,3 +7801,33 @@ section.main nav.submenu li.menu-item-52 {
     display: inline; }
   .device-tablet {
     display: none; } }
+
+ul.events-list {
+  margin: 0 0 1rem;
+  padding: 0;
+  list-style: none; }
+  ul.events-list li {
+    margin-bottom: 2rem; }
+
+.event span.event-date-time {
+  display: block; }
+
+.event span.event-time {
+  margin-left: 1rem; }
+
+.event span.event-address {
+  display: block;
+  margin: .25rem 0 1rem; }
+
+.event .icon {
+  margin-right: 6px;
+  vertical-align: baseline;
+  width: 12px; }
+  .event .icon.map-marker {
+    width: 10px; }
+
+.event .event-title {
+  font-size: 1.2rem;
+  margin-bottom: .25rem; }
+  .event .event-title a:hover {
+    color: #666; }

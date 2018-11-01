@@ -1,0 +1,45 @@
+{
+    "key": "group_5bd9bcdbdf04c",
+    "title": "Antal events",
+    "fields": [
+        {
+            "key": "field_5bd9bcfa5e330",
+            "label": "Antal events att visa i listan",
+            "name": "no_of_events",
+            "type": "number",
+            "instructions": "Lämna blankt för att visa alla",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "20",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "placeholder": "",
+            "prepend": "",
+            "append": "",
+            "min": "",
+            "max": "",
+            "step": ""
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "page_template",
+                "operator": "==",
+                "value": "page-visningar.php"
+            }
+        ]
+    ],
+    "menu_order": 0,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "hide_on_screen": "",
+    "active": 1,
+    "description": "",
+    "modified": 1540996467
+}

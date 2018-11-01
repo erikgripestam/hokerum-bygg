@@ -1,0 +1,51 @@
+ul.events-list {
+	margin: 0 0 1rem;
+    padding: 0;
+    list-style: none;
+    
+    li {
+	    margin-bottom: 2rem;
+    }
+    
+    
+    	
+}
+
+.event {
+	span.event-date-time {
+		display: block;
+	}
+	span.event-time {
+		margin-left: 1rem;
+	}
+	span.event-address {
+		display: block;
+		margin: .25rem 0 1rem;
+	}
+	
+	.icon {
+		margin-right: 6px;
+		vertical-align: baseline;
+		width: 12px;
+		
+		&.map-marker {
+			width: 10px;
+		}
+	}
+	
+	.event-title {
+    	font-size: 1.2rem;
+    	margin-bottom: .25rem;
+    	
+    	a {
+	    	//text-decoration: none;
+	    	
+	    	&:hover {
+		    	color: #666;
+	    	}
+    	}
+	}
+}
+
+
+//section.page-content .event 
