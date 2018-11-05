@@ -43,7 +43,7 @@ $date_time->setTime(date('H', $start_timestamp), date('i', $start_timestamp));
 $date_time->setTimezone($tz_GMT);
 $gcal_start_time = date('Ymd\THis\Z', $date_time->getTimestamp());
 
-if (!empty($end_date)) {
+if (!empty(get_field('end_date'))) {
 	$end_timestamp = strtotime(get_field('end_date'));
 
 	$date_time->setTimezone($tz_stockholm);
@@ -54,7 +54,14 @@ if (!empty($end_date)) {
 	$gcal_end_time = date('Ymd\THis\Z', $date_time->getTimestamp());
 } else {
 
-	$gcal_end_time = date('Ymd\THis\Z', $start_timestamp+3600);
+	$end_timestamp = $start_timestamp+3600;
+
+	$date_time->setTimezone($tz_stockholm);
+	$date_time->setDate(date('Y', $end_timestamp), date('m', $end_timestamp), date('d', $end_timestamp));
+	$date_time->setTime(date('H', $end_timestamp), date('i', $end_timestamp));
+	$date_time->setTimezone($tz_GMT);
+
+	$gcal_end_time = date('Ymd\THis\Z', $date_time->getTimestamp());
 
 }
 
