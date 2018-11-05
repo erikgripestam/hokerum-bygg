@@ -2016,10 +2016,41 @@ function hb_after_countdown() {
 
 }
 
-
-
 function custom_add_form_tag_apartments() {
-	wpcf7_add_form_tag( 'apartments', 'custom_apartments_form_tag_handler' ); // "clock" is the type of the form-tag
+	wpcf7_add_form_tag( 'event', 'custom_event_form_tag_handler' );
+	wpcf7_add_form_tag( 'apartments', 'custom_apartments_form_tag_handler' );
+}
+
+function custom_event_form_tag_handler( $tag ) {
+
+	global $post;
+
+	$args = [
+		'post_type' => 'event',
+		'p' => $post->ID
+	];
+	$event = new WP_Query($args);
+
+	if ($event->post_count) {
+
+		$event->the_post();
+
+		$date = date('j/n', strtotime(get_field('start_date')));
+		
+		ob_start();
+		
+		?>
+		<input type="hidden" name="<?php echo $tag->options[0]; ?>" value="<?php echo $date; ?> - <?php echo get_the_title(); ?>">
+		<?php
+		
+		$html = ob_get_clean();
+		
+		return $html;
+
+	}
+
+	return false;
+
 }
 
 function custom_apartments_form_tag_handler( $tag ) {
@@ -2079,6 +2110,99 @@ function hb_insert_scripts() {
 
 	wp_deregister_script('jquery');
 	wp_register_script('jquery', 'https://ajax.googleapis.com/ajax/libs/jquery/3.3.1/jquery.min.js', null, '3.3.1', true);
+
+}
+
+//add_action( 'wp_ajax_hb_event_ics', 'hb_download_event_ics' );
+//add_action( 'wp_ajax_nopriv_hb_event_ics', 'hb_download_event_ics' );
+
+add_action('wp_ajax_hb_event_ics', 'hb_download_event_ics');
+add_action('wp_ajax_nopriv_hb_event_ics', 'hb_download_event_ics');
+
+function hb_download_event_ics() {
+
+	if (!isset($_REQUEST['cid']))
+		die();
+
+	$args = [
+		'post_type' => 'event',
+		'p' => intval($_REQUEST['cid'])
+	];
+	$event = new WP_Query($args);
+
+	if (!$event->post_count)
+		exit;
+
+	$event->the_post();
+
+	if (get_post_type() != 'event')
+		die();
+
+	$id = get_the_ID();
+	$title = get_the_title();
+
+	$address = [];
+
+	if ($part = get_field('street_address'))
+		$address[] = $part;
+
+	if ($part = get_field('postal_code'))
+		$address[] = $part;
+
+	if ($part = get_field('city'))
+		$address[] = $part;
+
+	$address = implode('\, ', $address);
+
+	$dtstamp = date('Ymd\THis\Z');
+
+	$start_date = get_field('start_date');
+	$end_date = get_field('end_date');
+
+	$start_timestamp = date('Ymd\THis', strtotime($start_date));
+	$end_timestamp = ($end_date) ? date('Ymd\THis', strtotime($end_date)) : date('Ymd\THis', strtotime($start_date)+3600);
+
+	$content = <<<CAL
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:Hökerum Bygg
+X-WR-CALNAME:Hökerum Bygg
+CALSCALE:GREGORIAN
+BEGIN:VTIMEZONE
+TZID:Europe/Stockholm
+TZURL:http://tzurl.org/zoneinfo-outlook/Europe/Stockholm
+X-LIC-LOCATION:Europe/Stockholm
+BEGIN:DAYLIGHT
+TZOFFSETFROM:+0100
+TZOFFSETTO:+0200
+TZNAME:CEST
+DTSTART:19700329T020000
+RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=-1SU
+END:DAYLIGHT
+BEGIN:STANDARD
+TZOFFSETFROM:+0200
+TZOFFSETTO:+0100
+TZNAME:CET
+DTSTART:19701025T030000
+RRULE:FREQ=YEARLY;BYMONTH=10;BYDAY=-1SU
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+DTSTAMP:{$dtstamp}
+UID:{$dtstamp}-{$id}@hokerumbygg.se
+DTSTART;TZID="Europe/Stockholm":{$start_timestamp}
+DTEND;TZID="Europe/Stockholm":{$end_timestamp}
+SUMMARY:{$title}
+LOCATION:{$address}
+END:VEVENT
+END:VCALENDAR
+CAL;
+
+	header("Content-Type: text/calendar");
+	header("Content-Disposition: attachment;filename=hokerum-event.ics");
+	echo $content;
+
+	exit;
 
 }
 

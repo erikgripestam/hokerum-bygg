@@ -7802,6 +7802,9 @@ section.main nav.submenu li.menu-item-52 {
   .device-tablet {
     display: none; } }
 
+body.page-template-page-visningar #container {
+  max-width: 900px; }
+
 ul.events-list {
   margin: 0 0 1rem;
   padding: 0;
@@ -7831,3 +7834,16 @@ ul.events-list {
   margin-bottom: .25rem; }
   .event .event-title a:hover {
     color: #666; }
+
+.event img {
+  height: auto;
+  max-width: 100%; }
+
+.next-event {
+  text-align: center; }
+  .next-event h2 {
+    margin-bottom: .45em; }
+  .next-event .info img {
+    height: 12px; }
+  .next-event .info .map-marker {
+    margin-left: .5rem; }

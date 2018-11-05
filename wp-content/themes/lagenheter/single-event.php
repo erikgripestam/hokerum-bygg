@@ -17,11 +17,47 @@ else :
 endif;
 
 
-$street = get_field('street_address');
-$postal_code = get_field('postal_code');
-$city = get_field('city');
+// Address
+$address = [];
 
-$encoded_address = urlencode($street . ', ' . $postal_code . ', ' . $city);
+if ($part = get_field('street_address'))
+	$address[] = $part;
+
+if ($part = get_field('postal_code'))
+	$address[] = $part;
+
+if ($part = get_field('city'))
+	$address[] = $part;
+
+$address = implode(', ', $address);
+$encoded_address = urlencode($address);
+
+// Google Calendar
+$start_timestamp = strtotime(get_field('start_date'));
+$tz_stockholm = new DateTimeZone('Europe/Stockholm');
+$tz_GMT = new DateTimeZone('GMT');
+$date_time = new DateTime();
+$date_time->setTimezone($tz_stockholm);
+$date_time->setDate(date('Y', $start_timestamp), date('m', $start_timestamp), date('d', $start_timestamp));
+$date_time->setTime(date('H', $start_timestamp), date('i', $start_timestamp));
+$date_time->setTimezone($tz_GMT);
+$gcal_start_time = date('Ymd\THis\Z', $date_time->getTimestamp());
+
+if (!empty($end_date)) {
+	$end_timestamp = strtotime(get_field('end_date'));
+
+	$date_time->setTimezone($tz_stockholm);
+	$date_time->setDate(date('Y', $end_timestamp), date('m', $end_timestamp), date('d', $end_timestamp));
+	$date_time->setTime(date('H', $end_timestamp), date('i', $end_timestamp));
+	$date_time->setTimezone($tz_GMT);
+
+	$gcal_end_time = date('Ymd\THis\Z', $date_time->getTimestamp());
+} else {
+
+	$gcal_end_time = date('Ymd\THis\Z', $start_timestamp+3600);
+
+}
+
 
 ?>
 
@@ -47,20 +83,24 @@ $encoded_address = urlencode($street . ', ' . $postal_code . ', ' . $city);
 		<?php endif; ?>
 		
 		
-		<?php if ( $street && $postal_code && $city ) : ?>
-			<span class="event-address"><img class="icon map-marker" src="/assets/lagenheter/images/icons/map-marker.svg" alt=""><?php echo $street . ', '; ?><?php echo $postal_code . ', '; ?><?php echo $city . ' '; ?> (<a href="<?php echo 'https://www.google.com/maps/dir/?api=1&destination=' . $encoded_address; ?>">vägbeskrivning</a>)</span>
-		<?php elseif ($city) : ?>
-			<span class="event-address city-only"><img class="icon map-marker" src="/assets/lagenheter/images/icons/map-marker.svg" alt=""><?php echo $city; ?></span>
+		<?php if ( !empty($address) ) : ?>
+			<span class="event-address"><img class="icon map-marker" src="/assets/lagenheter/images/icons/map-marker.svg" alt=""><?php echo $address; ?> (<a href="<?php echo 'https://www.google.com/maps/dir/?api=1&destination=' . $encoded_address; ?>">vägbeskrivning</a>)</span>
 		<?php endif; ?>
+
+
+		<div class="event-links">
+			<p class="small">
+				<a class="link" href="<?php echo get_bloginfo('home'); ?>/wp-admin/admin-ajax.php?action=hb_event_ics&cid=<?php echo get_the_id(); ?>" title="Lägg till i din kalender (.ics)">Lägg till i din kalender (.ics)</a>
+				–
+				<a class="link" href="http://www.google.com/calendar/event?action=TEMPLATE&text=<?php echo urlencode(get_the_title()); ?>&dates=<?php echo $gcal_start_time; ?>/<?php echo $gcal_end_time; ?>&location=<?php echo $encoded_address; ?>&ctz=Europe/Stockholm" title="Lägg till i Google Calendar">Google Calendar</a>
+			</p>
+		</div><!-- .event-links -->
+
 	</div><!-- .event-meta -->
 						
 	<div class="event-desc">
 		<?php the_content(); ?>
 	</div><!-- .event-desc -->
-	
-	<div class="event-links">
-		<p class="small"><a class="link" href="#" title="Lägg till i din kalender (.ics)">Lägg till i din kalender (.ics)</a></p>
-	</div><!-- .event-links -->
 
 		
 </section>
