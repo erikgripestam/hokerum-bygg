@@ -7802,8 +7802,9 @@ section.main nav.submenu li.menu-item-52 {
   .device-tablet {
     display: none; } }
 
-body.page-template-page-visningar #container {
-  max-width: 900px; }
+body.page-template-page-visningar #container,
+body.single-event #container {
+  max-width: 700px; }
 
 ul.events-list {
   margin: 0 0 1rem;
@@ -7820,7 +7821,11 @@ ul.events-list {
 
 .event span.event-address {
   display: block;
-  margin: .25rem 0 1rem; }
+  margin: .25rem 0; }
+
+.event span.event-links {
+  display: block;
+  margin-bottom: 1.5rem; }
 
 .event .icon {
   margin-right: 6px;
@@ -7834,6 +7839,9 @@ ul.events-list {
   margin-bottom: .25rem; }
   .event .event-title a:hover {
     color: #666; }
+
+.event .wpcf7 {
+  margin-top: 2rem; }
 
 .event img {
   height: auto;

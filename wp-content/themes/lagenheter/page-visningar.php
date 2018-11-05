@@ -60,13 +60,21 @@ get_header(); the_post(); ?>
 					$end_date = $start_date;
 					unset($end_time);
 				endif;
-				
-				
-				$street = get_field('street_address');
-				$postal_code = get_field('postal_code');
-				$city = get_field('city');
-				
-				$encoded_address = urlencode($street . ', ' . $postal_code . ', ' . $city);
+
+				// Address
+				$address = [];
+
+				if ($part = get_field('street_address'))
+					$address[] = $part;
+
+				if ($part = get_field('postal_code'))
+					$address[] = $part;
+
+				if ($part = get_field('city'))
+					$address[] = $part;
+
+				$address = implode(', ', $address);
+				$encoded_address = urlencode($address);
 				
 				?>
 				
@@ -92,20 +100,11 @@ get_header(); the_post(); ?>
 							<?php endif; ?>
 							
 							
-							<?php if ( $street && $postal_code && $city ) : ?>
-								<span class="event-address"><img class="icon map-marker" src="/assets/lagenheter/images/icons/map-marker.svg" alt=""><?php echo $street . ', '; ?><?php echo $postal_code . ', '; ?><?php echo $city . ' '; ?> (<a href="<?php echo 'https://www.google.com/maps/dir/?api=1&destination=' . $encoded_address; ?>">vägbeskrivning</a>)</span>
-							<?php elseif ($city) : ?>
-								<span class="event-address city-only"><img class="icon map-marker" src="/assets/lagenheter/images/icons/map-marker.svg" alt=""><?php echo $city; ?></span>
+							<?php if ( sizeof($address) ) : ?>
+								<span class="event-address"><img class="icon map-marker" src="/assets/lagenheter/images/icons/map-marker.svg" alt=""><?php echo $address; ?> (<a href="<?php echo 'https://www.google.com/maps/dir/?api=1&destination=' . $encoded_address; ?>">vägbeskrivning</a>)</span>
 							<?php endif; ?>
 						</div><!-- .event-meta -->
-						
-						<div class="event-desc">
-							<?php the_content(); ?>
-						</div><!-- .event-desc -->
-						
-						<div class="event-links">
-							<p class="small"><a class="link" href="#" title="Lägg till i din kalender (.ics)">Lägg till i din kalender (.ics)</a></p>
-						</div><!-- .event-links -->
+
 					</li>
 				
 				<?php
