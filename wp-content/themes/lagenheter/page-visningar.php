@@ -2,15 +2,6 @@
 /*
  *	Template Name: Visningar
  */
-	
-add_filter( 'body_class','my_body_classes' );
-function my_body_classes( $classes ) {
-
-	$classes[] = 'regular-page';
-
-	return $classes;
-
-}
 
 get_header(); the_post(); ?>
 
@@ -19,8 +10,7 @@ get_header(); the_post(); ?>
 		<h1><?php the_title(); ?></h1>
 		
 		<?php the_content(); ?>
-		
-		
+
 		<?php
 		$no_of_events = trim(get_field('no_of_events'));
 		

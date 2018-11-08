@@ -7813,6 +7813,9 @@ ul.events-list {
   ul.events-list li {
     margin-bottom: 2rem; }
 
+.event-separator {
+  margin: 3em 0; }
+
 .event span.event-date-time {
   display: block; }
 
