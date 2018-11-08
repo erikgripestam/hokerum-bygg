@@ -16,7 +16,7 @@ get_header(); the_post(); ?>
 
 	<section class="page-content">
 		
-		<h1>Visningar</h1>
+		<h1><?php the_title(); ?></h1>
 		
 		<?php the_content(); ?>
 		

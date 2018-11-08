@@ -92,23 +92,6 @@
             "prepend": "",
             "append": "",
             "maxlength": ""
-        },
-        {
-            "key": "field_5bd9c2a5c0aba",
-            "label": "Test",
-            "name": "test",
-            "type": "date_time_picker",
-            "instructions": "",
-            "required": 0,
-            "conditional_logic": 0,
-            "wrapper": {
-                "width": "",
-                "class": "",
-                "id": ""
-            },
-            "display_format": "Ymd H.i.s",
-            "return_format": "Ymd H.i.s",
-            "first_day": 1
         }
     ],
     "location": [
@@ -128,5 +111,5 @@
     "hide_on_screen": "",
     "active": 1,
     "description": "",
-    "modified": 1540999538
+    "modified": 1541439182
 }

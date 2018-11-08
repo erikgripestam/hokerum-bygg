@@ -50,7 +50,7 @@ if ($part = get_field('city'))
 
 		<?php if ($event->post_count): ?>
 
-			<h2><?php echo strftime('%a', strtotime($start_date)); ?> <?php echo date('j/n', strtotime($start_date)); ?> - <?php the_title(); ?></h2>
+			<h2><?php the_title(); ?> - <?php echo strftime('%a', strtotime($start_date)); ?> <?php echo date('j/n', strtotime($start_date)); ?></h2>
 
 			<span class="info">
 				<img class="icon" src="/assets/lagenheter/images/icons/time.svg" alt=""> <?php echo date('H:i', strtotime($start_date)); ?> – <?php echo $end_time; ?>
