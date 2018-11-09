@@ -3,8 +3,7 @@ global $post;
 
 get_header(); the_post();
 
-$id = get_the_ID();
-
+$event_id = get_the_ID();
 
 $start_date = date('Y-m-d', strtotime(get_field('start_date')));
 $start_time = date('H.i', strtotime(get_field('start_date')));
@@ -111,12 +110,26 @@ if (!empty(get_field('end_date'))) {
 		<?php the_content(); ?>
 	</div><!-- .event-desc -->
 
+	<br>
+
+	<p>
+		<a class="btn btn--primary btn--small" href="<?php echo get_bloginfo('home'); ?>/visningar/">Tillbaka</a>
+	</p>
+
 		
 </section>
 
 <?php
 
+$event_page = new WP_Query([
+	'pagename' => 'visningar'
+]);
+
+if ($event_page->post_count)
+	$event_page->the_post();
+
 $no_of_events = trim(get_field('no_of_events'));
+$title = trim(get_field('other_events_title'));
 
 if ( empty($no_of_events) ) :
 	$no_of_events = -1;
@@ -131,7 +144,7 @@ $args = array(
 	'orderby' => 'meta_value',
 	'order' => 'ASC',
 	'meta_type' => 'DATETIME',
-	'post__not_in' => [$id]
+	'post__not_in' => [$event_id]
 );
 
 
@@ -140,6 +153,10 @@ $the_query = new WP_Query( $args );
 if ( $the_query->have_posts() ) : ?>
 
 	<hr class="event-separator">
+
+	<?php if (!empty($title)): ?>
+		<h2><?php echo $title; ?></h2>
+	<?php endif; ?>
 
 	<ul class="events-list">
 

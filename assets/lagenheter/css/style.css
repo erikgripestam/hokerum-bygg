@@ -7044,6 +7044,10 @@ img.aligncenter {
     .wpcf7 .wpcf7-submit {
       font-size: 1rem; } }
 
+.btn--small {
+  font-size: .7rem;
+  padding: .35rem 1rem .3rem; }
+
 .wpcf7 .wpcf7-text, .wpcf7 .wpcf7-textarea, .wpcf7 .wpcf7-select {
   background: #f5f5f5;
   border: 1px solid #bbb;
@@ -7814,7 +7818,7 @@ ul.events-list {
     margin-bottom: 2rem; }
 
 .event-separator {
-  margin: 3em 0; }
+  margin: 3em 0 1em 0; }
 
 .event span.event-date-time {
   display: block; }
