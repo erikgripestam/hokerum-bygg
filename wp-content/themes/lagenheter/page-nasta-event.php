@@ -5,6 +5,11 @@
 
 get_header();
 
+the_post();
+
+$no_events_text = get_field('no_events_text');
+$center_text = get_field('center_text');
+
 $args = array(
 	'post_type' => 'event',
 	'meta_key'     => 'start_date',
@@ -46,11 +51,11 @@ if ($part = get_field('city'))
 	$address[] = $part;
 ?>
 
-	<div class="next-event">
+	<div class="next-event<?php if ($center_text): ?> center-text<?php endif; ?>">
 
 		<?php if ($event->post_count): ?>
 
-			<h2><?php the_title(); ?> - <?php echo strftime('%a', strtotime($start_date)); ?> <?php echo date('j/n', strtotime($start_date)); ?></h2>
+			<h2><?php the_title(); ?> - <?php echo strtolower(strftime('%A %e %B', strtotime($start_date))); ?></h2>
 
 			<span class="info">
 				<img class="icon" src="/assets/lagenheter/images/icons/time.svg" alt=""> <?php echo date('H:i', strtotime($start_date)); ?> – <?php echo $end_time; ?>
@@ -59,7 +64,17 @@ if ($part = get_field('city'))
 
 		<?php else: ?>
 
-			<h2>Inga kommande visningar</h2>
+			<?php if (!empty($no_events_text)): ?>
+				<h2><?php echo $no_events_text; ?></h2>
+			<?php else: ?>
+			<script type="text/javascript">
+				window.iFrameResizer = {
+					readyCallback: function() {
+						parentIFrame.sendMessage({ type: 'hide_next_event' });
+					}
+				};
+			</script>
+			<?php endif; ?>
 
 		<?php endif; ?>
 

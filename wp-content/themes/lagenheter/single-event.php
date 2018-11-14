@@ -1,6 +1,8 @@
 <?php
 global $post;
 
+setlocale(LC_TIME, 'sv_SE.UTF-8');
+
 get_header(); the_post();
 
 $event_id = get_the_ID();
@@ -71,7 +73,10 @@ if (!empty(get_field('end_date'))) {
 
 <section class="page-content single-event-wrapper event">
 	
-	<h1 class="single-event-title"><?php the_title(); ?></h1>
+	<h1 class="single-event-title">
+		<?php the_title(); ?>
+		<small><?php echo strtolower(strftime('%A %e %B', $start_timestamp)); ?></small>
+	</h1>
 	
 	<div class="event-meta">
 		<?php if ( $start_date == $end_date ) : ?>
@@ -109,12 +114,6 @@ if (!empty(get_field('end_date'))) {
 	<div class="event-desc">
 		<?php the_content(); ?>
 	</div><!-- .event-desc -->
-
-	<br>
-
-	<p>
-		<a class="btn btn--primary btn--small" href="<?php echo get_bloginfo('home'); ?>/visningar/">Tillbaka</a>
-	</p>
 
 		
 </section>

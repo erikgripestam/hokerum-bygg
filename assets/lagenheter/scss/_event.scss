@@ -48,6 +48,21 @@ ul.events-list {
 			width: 10px;
 		}
 	}
+
+	.single-event-title {
+
+		small {
+			display: block;
+			font-size: .6em;
+			position: relative;
+			top: -.35em;
+
+			&:before {
+				content: '- '
+			}
+		}
+
+	}
 	
 	.event-title {
     	font-size: 1.2rem;
@@ -74,7 +89,11 @@ ul.events-list {
 
 .next-event {
 
-	text-align: center;
+	text-align: left;
+
+	&.center-text {
+		text-align: center;
+	}
 
 	h2 {
 		margin-bottom: .45em;
