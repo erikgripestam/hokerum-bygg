@@ -1263,10 +1263,15 @@ function receive_form_posts() {
 		$mail_settings_2 = 'YTo5OntzOjY6ImFjdGl2ZSI7YjowO3M6Nzoic3ViamVjdCI7czoyNToiVGVzdHdlYmIgIlt5b3VyLXN1YmplY3RdIiI7czo2OiJzZW5kZXIiO3M6Mzc6IlRlc3R3ZWJiIDx3b3JkcHJlc3NAbGdoLnRlc3R3ZWJiLmNvbT4iO3M6OToicmVjaXBpZW50IjtzOjEyOiJbeW91ci1lbWFpbF0iO3M6NDoiYm9keSI7czoxMjY6Ik1lZGRlbGFuZGU6Clt5b3VyLW1lc3NhZ2VdCgotLSAKRXBvc3QtbWVkZGVsYW5kZXQgc2tpY2thZGVzIGZyw6VuIGV0dCBrb250YWt0Zm9ybXVsw6RyIHDDpSBUZXN0d2ViYiAoaHR0cHM6Ly9sZ2gudGVzdHdlYmIuY29tKSI7czoxODoiYWRkaXRpb25hbF9oZWFkZXJzIjtzOjM0OiJSZXBseS1UbzogbWljaGFlbEBpcG11bHJpY2VoYW1uLnNlIjtzOjExOiJhdHRhY2htZW50cyI7czowOiIiO3M6ODoidXNlX2h0bWwiO2I6MDtzOjEzOiJleGNsdWRlX2JsYW5rIjtiOjA7fQ==';
 		$mail2_settings = 'YTo5OntzOjY6ImFjdGl2ZSI7YjoxO3M6Nzoic3ViamVjdCI7czoxMjoiTGluZMO2cG9ydGVuIjtzOjY6InNlbmRlciI7czozNzoiTGluZMO2cG9ydGVuIDxub3JlcGx5QGxpbmRvcG9ydGVuLnNlPiI7czo5OiJyZWNpcGllbnQiO3M6MjE6ImxvdHRlbkBob2tlcnVtYnlnZy5zZSI7czo0OiJib2R5IjtzOjIwNDoiTmFtbjogW3lvdXItbmFtZV08YnIgLz4KVGVsZWZvbjogW3lvdXItcGhvbmVdPGJyIC8+CkUtcG9zdDogW3lvdXItZW1haWxdPGJyIC8+CkFsdC4gMTogW3lvdXItb3B0aW9uMV08YnIgLz4KQWx0LiAyOiBbeW91ci1vcHRpb24yXTxiciAvPgpBbHQuIDM6IFt5b3VyLW9wdGlvbjNdPGJyIC8+CjxiciAvPgpNZWRkZWxhbmRlPGJyIC8+Clt5b3VyLW1lc3NhZ2VdIjtzOjE4OiJhZGRpdGlvbmFsX2hlYWRlcnMiO3M6MjI6IlJlcGx5LVRvOiBbeW91ci1lbWFpbF0iO3M6MTE6ImF0dGFjaG1lbnRzIjtzOjA6IiI7czo4OiJ1c2VfaHRtbCI7YjoxO3M6MTM6ImV4Y2x1ZGVfYmxhbmsiO2I6MDt9';
 		$mail2_settings_2 = 'YTo5OntzOjY6ImFjdGl2ZSI7YjoxO3M6Nzoic3ViamVjdCI7czoxMjoiTGluZMO2cG9ydGVuIjtzOjY6InNlbmRlciI7czozNzoiTGluZMO2cG9ydGVuIDxub3JlcGx5QGxpbmRvcG9ydGVuLnNlPiI7czo5OiJyZWNpcGllbnQiO3M6MjY6Ilt5b3VyLW5hbWVdIDxbeW91ci1lbWFpbF0+IjtzOjQ6ImJvZHkiO3M6NTM1OiJIZWogb2NoIHRhY2sgZsO2ciBkaW4gYW5tw6RsYW4hPGJyIC8+CjxiciAvPgpWaSBrb21tZXIgYXR0IHJpbmdhIHJ1bnQgaSB0dXJvcmRuaW5nIG1lZCBzdGFydCBrbCBYWDpYWCBbdmVja29kYWddIGRlbiBYWCA8bcOlbmFkPiBmw7ZyIGF0dCBib2thIHRpZCBmw7ZyIGF2dGFsc3Nrcml2bmluZy4gRGV0IMOkciB2aWt0aWd0IGF0dCBkdSDDpHIgdGlsbGfDpG5nbGlnIHDDpSBkZXQgdGVsZWZvbm51bXJldCBzb20gZHUgYW5nZXR0IHZpZCBhbm3DpGxhbi4gVmkga29tbWVyIGF0dCBmw7Zyc8O2a2EgbsOlIGRpZyB0dsOlIGfDpW5nZXIgaW5uYW4gdmkgZ8OlciB2aWRhcmUgaSB0dXJvcmRuaW5nZW4uIE9tIGludHJlc3NldCDDpHIgc3RvcnQga2FuIGRldCBpbm5lYsOkcmEgYXR0IHZpIGludGUgaGlubmVyIHJpbmdhIGFsbGEgdW5kZXIgdG9yc2RhZ2VuIHV0YW4gZm9ydHPDpHR0ZXIgYXR0IHJpbmdhIHZpZGFyZSBlZnRlciBoZWxnZW4uPGJyIC8+CjxiciAvPjxiciAvPgpNZWQgdsOkbmxpZyBow6Rsc25pbmc8YnIgLz4KPEF2c8OkbmRhcmU+IjtzOjE4OiJhZGRpdGlvbmFsX2hlYWRlcnMiO3M6MzE6IlJlcGx5LVRvOiBsb3R0ZW5AaG9rZXJ1bWJ5Z2cuc2UiO3M6MTE6ImF0dGFjaG1lbnRzIjtzOjA6IiI7czo4OiJ1c2VfaHRtbCI7YjoxO3M6MTM6ImV4Y2x1ZGVfYmxhbmsiO2I6MDt9';
+		$mail3_settings = 'YTo5OntzOjY6ImFjdGl2ZSI7YjoxO3M6Nzoic3ViamVjdCI7czoyNToiVGVzdHNhanQgaW50cmVzc2Vhbm3DpGxhbiI7czo2OiJzZW5kZXIiO3M6MzM6IlRlc3RzYWp0IDxub3JlcGx5QGhva2VydW1ieWdnLnNlPiI7czo5OiJyZWNpcGllbnQiO3M6MjQ6Im1pY2hhZWxAaXBtdWxyaWNlaGFtbi5zZSI7czo0OiJib2R5IjtzOjM2NToiPGgxPkludHJlc3NlYW5tw6RsYW48L2gxPgo8cD5Gw7ZsamFuZGUgcGVyc29uIGhhciB2aXNhdCBpbnRyZXNzZSBmw7ZyIGV0dCBldmVudCBpIHByb2pla3RldCA8c3Ryb25nPlRlc3RzYWp0PC9zdHJvbmc+LjwvcD4KPHA+Cgk8c3Ryb25nPk5hbW46PC9zdHJvbmc+IFt5b3VyLW5hbWVdPGJyIC8+Cgk8c3Ryb25nPlRlbGVmb246PC9zdHJvbmc+IFt5b3VyLXBob25lXTxiciAvPgoJPHN0cm9uZz5FLXBvc3Q6PC9zdHJvbmc+IFt5b3VyLWVtYWlsXTxiciAvPgoJPHN0cm9uZz5FdmVudDo8L3N0cm9uZz4gW3lvdXItZXZlbnRdCjwvcD4KCjxwPltjb25zZW50XTwvcD4KCjxoMj7DlnZyaWdhIGtvbW1lbnRhcmVyPC9oMj4KW3lvdXItbWVzc2FnZV0iO3M6MTg6ImFkZGl0aW9uYWxfaGVhZGVycyI7czoyMjoiUmVwbHktVG86IFt5b3VyLWVtYWlsXSI7czoxMToiYXR0YWNobWVudHMiO3M6MDoiIjtzOjg6InVzZV9odG1sIjtiOjE7czoxMzoiZXhjbHVkZV9ibGFuayI7YjowO30=';
+		$mail3_settings_2 = 'YTo5OntzOjY6ImFjdGl2ZSI7YjowO3M6Nzoic3ViamVjdCI7czoyNzoiVGVzdHNhanRlbiAiW3lvdXItc3ViamVjdF0iIjtzOjY6InNlbmRlciI7czozNzoiVGVzdHNhanRlbiA8d29yZHByZXNzQGhva2VydW1ieWdnLnNlPiI7czo5OiJyZWNpcGllbnQiO3M6MTI6Ilt5b3VyLWVtYWlsXSI7czo0OiJib2R5IjtzOjE0MDoiTWVkZGVsYW5kZToKW3lvdXItbWVzc2FnZV0KCi0tIApFcG9zdC1tZWRkZWxhbmRldCBza2lja2FkZXMgZnLDpW4gZXR0IGtvbnRha3Rmb3JtdWzDpHIgcMOlIFRlc3RzYWp0ZW4gKGh0dHA6Ly93d3cuaG9rZXJ1bWJ5Z2cuc2UvdGVzdHNhanRlbikiO3M6MTg6ImFkZGl0aW9uYWxfaGVhZGVycyI7czozMzoiUmVwbHktVG86IGxvdHRlbkBpcG11bHJpY2VoYW1uLnNlIjtzOjExOiJhdHRhY2htZW50cyI7czowOiIiO3M6ODoidXNlX2h0bWwiO2I6MDtzOjEzOiJleGNsdWRlX2JsYW5rIjtiOjA7fQ==';
+
 		$mail_settings = unserialize(base64_decode($mail_settings));
 		$mail_settings_2 = unserialize(base64_decode($mail_settings_2));
 		$mail2_settings = unserialize(base64_decode($mail2_settings));
 		$mail2_settings_2 = unserialize(base64_decode($mail2_settings_2));
+		$mail3_settings = unserialize(base64_decode($mail3_settings));
+		$mail3_settings_2 = unserialize(base64_decode($mail3_settings_2));
 
 		$mail_settings['subject'] = "{$blogname} intresseanmälan";
 		$mail_settings['sender'] = "{$blogname} <noreply@{$host}>";
@@ -1284,10 +1289,21 @@ function receive_form_posts() {
 		$mail2_settings_2['subject'] = $blogname;
 		$mail2_settings_2['sender'] = "{$blogname} <noreply@{$host}>";
 
+		$mail3_settings['subject'] = "{$blogname} anmälan";
+		$mail3_settings['sender'] = "{$blogname} <noreply@{$host}>";
+		$mail3_settings['body'] = str_replace('Testsajt', $blogname, $mail3_settings['body']);
+
+		$mail3_settings_2['subject'] = "{$blogname} anmälan";
+		$mail3_settings_2['sender'] = "{$blogname} <noreply@{$host}>";
+		$mail3_settings_2['body'] = str_replace('Testsajten', $blogname, $mail3_settings_2['body']);
+		$mail3_settings_2['body'] = str_replace('http://www.hokerumbygg.se/testsajten', $domain, $mail3_settings_2['body']);
+
 		$mail_settings = serialize($mail_settings);
 		$mail_settings_2 = serialize($mail_settings_2);
 		$mail2_settings = serialize($mail2_settings);
 		$mail2_settings_2 = serialize($mail2_settings_2);
+		$mail3_settings = serialize($mail3_settings);
+		$mail3_settings_2 = serialize($mail3_settings_2);
 
 		// Remove all comments
 		$sql = "DELETE FROM wp_{$blogID}_commentmeta";
@@ -1477,7 +1493,12 @@ function receive_form_posts() {
 					(12, 1, '2017-11-30 17:24:39', '2017-11-30 16:24:39', '<h1>Anmäl ditt intresse</h1>\r\nI de tomma fälten nedan fyller du i dina kontaktuppgifter och önskemål om vilken lägenhet du helst vill boka. Från och med kl 11.00 torsdagen den 16 november kommer mäklarna kontakta er för att boka in tid för avtalsskrivning. Viktigt att ha telefonen nära till hands så de kan få tag på er. Om ni inte svarar efter två försök så ringer de vidare till den som står som nästa i turordningen.\r\n<h3>Anmäl ditt intresse</h3>\r\n[contact-form-7 id=\"11\" title=\"Bokningsformulär\"]\r\n\r\n* = Måste fyllas i', 'Bokningssida', '', 'publish', 'closed', 'closed', '', 'bokningssida', '', '', '2017-11-30 17:24:39', '2017-11-30 16:24:39', '', 0, '{$domain}/?page_id=12', 0, 'page', '', 0),
 					(13, 1, '2017-11-30 17:24:39', '2017-11-30 16:24:39', '<h1>Anmäl ditt intresse</h1>\r\nI de tomma fälten nedan fyller du i dina kontaktuppgifter och önskemål om vilken lägenhet du helst vill boka. Från och med kl 11.00 torsdagen den 16 november kommer mäklarna kontakta er för att boka in tid för avtalsskrivning. Viktigt att ha telefonen nära till hands så de kan få tag på er. Om ni inte svarar efter två försök så ringer de vidare till den som står som nästa i turordningen.\r\n<h3>Anmäl ditt intresse</h3>\r\n[contact-form-7 id=\"11\" title=\"Bokningsformulär\"]\r\n\r\n* = Måste fyllas i', 'Bokningssida', '', 'inherit', 'closed', 'closed', '', '12-revision-v1', '', '', '2017-11-30 17:24:39', '2017-11-30 16:24:39', '', 12, '{$domain}/2017/11/30/12-revision-v1/', 0, 'revision', '', 0),
 					(14, 1, '2017-11-30 17:25:08', '2017-11-30 16:25:08', '<h1>Intresseanmälan</h1>\r\nLåter det intressant? Fyll i dina uppgifter så kontaktar vi dig!\r\n\r\n[contact-form-7 id=\"10\" title=\"Intresseanmälan\"]', 'Intresseanmälan', '', 'publish', 'closed', 'closed', '', 'intresseanmalan', '', '', '2017-11-30 17:25:08', '2017-11-30 16:25:08', '', 0, '{$domain}/?page_id=14', 0, 'page', '', 0),
-					(15, 1, '2017-11-30 17:25:08', '2017-11-30 16:25:08', '<h1>Intresseanmälan</h1>\r\nLåter det intressant? Fyll i dina uppgifter så kontaktar vi dig!\r\n\r\n[contact-form-7 id=\"10\" title=\"Intresseanmälan\"]', 'Intresseanmälan', '', 'inherit', 'closed', 'closed', '', '14-revision-v1', '', '', '2017-11-30 17:25:08', '2017-11-30 16:25:08', '', 14, '{$domain}/2017/11/30/14-revision-v1/', 0, 'revision', '', 0);";
+					(15, 1, '2017-11-30 17:25:08', '2017-11-30 16:25:08', '<h1>Intresseanmälan</h1>\r\nLåter det intressant? Fyll i dina uppgifter så kontaktar vi dig!\r\n\r\n[contact-form-7 id=\"10\" title=\"Intresseanmälan\"]', 'Intresseanmälan', '', 'inherit', 'closed', 'closed', '', '14-revision-v1', '', '', '2017-11-30 17:25:08', '2017-11-30 16:25:08', '', 14, '{$domain}/2017/11/30/14-revision-v1/', 0, 'revision', '', 0),
+					(16, 1, '2018-11-19 14:50:14', '2018-11-19 13:50:14', '', 'Visningar', '', 'publish', 'closed', 'closed', '', 'visningar', '', '', '2018-11-19 14:50:14', '2018-11-19 13:50:14', '', 0, '{$domain}/?page_id=16', 0, 'page', '', 0),
+					(17, 1, '2018-11-19 14:50:14', '2018-11-19 13:50:14', '', 'Visningar', '', 'inherit', 'closed', 'closed', '', '16-revision-v1', '', '', '2018-11-19 14:50:14', '2018-11-19 13:50:14', '', 16, '{$domain}/2018/11/19/16-revision-v1/', 0, 'revision', '', 0),
+					(18, 1, '2018-11-19 14:50:40', '2018-11-19 13:50:40', '', 'Nästa visning', '', 'publish', 'closed', 'closed', '', 'nasta-visning', '', '', '2018-11-19 14:50:40', '2018-11-19 13:50:40', '', 0, '{$domain}/testsajten/?page_id=18', 0, 'page', '', 0),
+					(19, 1, '2018-11-19 14:50:40', '2018-11-19 13:50:40', '', 'Nästa visning', '', 'inherit', 'closed', 'closed', '', '18-revision-v1', '', '', '2018-11-19 14:50:40', '2018-11-19 13:50:40', '', 18, '{$domain}/testsajten/2018/11/19/18-revision-v1/', 0, 'revision', '', 0),
+					(20, 1, '2018-11-19 14:53:52', '2018-11-19 13:53:52', '<h2>Anmälan</h2>\r\n\r\n[response]\r\n\r\n<label>Namn*\r\n    [text* your-name] </label>\r\n\r\n<label>Telefonnummer\r\n    [text your-phone] </label>\r\n\r\n<label>E-postadress*\r\n    [email* your-email] </label>\r\n\r\n<label>Övrigt\r\n    [textarea your-message] </label>\r\n\r\n[event your-event]\r\n\r\n[acceptance consent] Jag samtycker till att Hökerum Bygg och mäklare för detta projekt sparar mina uppgifter för framtida uppföljning. För avregistrering kontakta <a href=\"mailto:personuppgift@hokerumbygg.se\">personuppgift@hokerumbygg.se</a>. Läs mer om hur vi hanterar personuppgifter här <a href=\"https://www.hokerumbygg.se/personuppgifter\">www.hokerumbygg.se/personuppgifter</a>[/acceptance]\r\n\r\n[submit Skicka in]\n1\n{$blogname} anmälan\n{$blogname} <noreply@hokerumbygg.se>\nlotten@ipmulricehamn.se\n<h1>anmälan</h1>\r\n<p>Följande person har visat intresse för lägenhet i projekt <strong>{$blogname}</strong>.</p>\r\n<p>\r\n	<strong>Namn:</strong> [your-name]<br />\r\n	<strong>Telefon:</strong> [your-phone]<br />\r\n	<strong>E-post:</strong> [your-email]<br />\r\n	<strong>Event:</strong> [your-event]\r\n</p>\r\n\r\n<p>[consent]</p>\r\n\r\n<h2>Övriga kommentarer</h2>\r\n[your-message]\nReply-To: [your-email]\n\n1\n\n\nTestsajten \"[your-subject]\"\n{$blogname} <wordpress@hokerumbygg.se>\n[your-email]\nMeddelande:\r\n[your-message]\r\n\r\n-- \r\nEpost-meddelandet skickades från ett kontaktformulär på {$blogname} (http://www.hokerumbygg.se/testsajten)\nReply-To: lotten@ipmulricehamn.se\n\n\n\nTack för din anmälan!\nTack för din anmälan!\nVänligen fyll i alla obligatoriska fält.\nEtt fel inträffade när meddelandet skulle skickas. Var god försök senare.\nDu måste godkänna villkoren innan du skickar meddelandet.\nFältet är obligatoriskt.\nFältet är för långt.\nFältet är för kort.\nDatum-formatet är fel.\nDatumet är före den tidigaste tillåtna.\nDatumet är efter det senast tillåtna.\nDet var ett okänt fel när filen skulle laddas upp.\nDu saknar behörighet att ladda upp filer av denna typ.\nFilen är för stor.\nEtt fel inträffade när filen skulle laddas upp.\nTalformatet är ogiltigt.\nTalet är mindre än minsta tillåtna.\nTalet är större än det högsta tillåtna.\nSvaret på quizen är fel.\nKoden du angav är felaktig.\nE-postadressen är ogiltig.\nURL:en är ogiltig.\nTelefonnumret är ogiltigt.', 'Anmälan till event', '', 'publish', 'closed', 'closed', '', 'anmalan-till-event', '', '', '2018-11-19 14:55:19', '2018-11-19 13:55:19', '', 0, '{$domain}/?post_type=wpcf7_contact_form&#038;p=20', 0, 'wpcf7_contact_form', '', 0);";
 		$result = $wpdb->query($sql);
 		$sql = "INSERT INTO `wp_{$blogID}_postmeta` (`meta_id`, `post_id`, `meta_key`, `meta_value`)
 				VALUES
@@ -1506,7 +1527,35 @@ function receive_form_posts() {
 					(33, 14, '_edit_last', '1'),
 					(34, 14, '_wp_page_template', 'default'),
 					(49, 11, '_config_errors', 'a:2:{s:11:\"mail.sender\";a:1:{i:0;a:2:{s:4:\"code\";i:103;s:4:\"args\";a:3:{s:7:\"message\";s:0:\"\";s:6:\"params\";a:0:{}s:4:\"link\";s:70:\"https://contactform7.com/configuration-errors/email-not-in-site-domain\";}}}s:13:\"mail_2.sender\";a:1:{i:0;a:2:{s:4:\"code\";i:103;s:4:\"args\";a:3:{s:7:\"message\";s:0:\"\";s:6:\"params\";a:0:{}s:4:\"link\";s:70:\"https://contactform7.com/configuration-errors/email-not-in-site-domain\";}}}}'),
-					(50, 10, '_config_errors', 'a:1:{s:11:\"mail.sender\";a:1:{i:0;a:2:{s:4:\"code\";i:103;s:4:\"args\";a:3:{s:7:\"message\";s:0:\"\";s:6:\"params\";a:0:{}s:4:\"link\";s:70:\"https://contactform7.com/configuration-errors/email-not-in-site-domain\";}}}}')";
+					(50, 10, '_config_errors', 'a:1:{s:11:\"mail.sender\";a:1:{i:0;a:2:{s:4:\"code\";i:103;s:4:\"args\";a:3:{s:7:\"message\";s:0:\"\";s:6:\"params\";a:0:{}s:4:\"link\";s:70:\"https://contactform7.com/configuration-errors/email-not-in-site-domain\";}}}}'),
+					(51, 16, '_edit_lock', '1542635275:1'),
+					(52, 16, '_edit_last', '1'),
+					(53, 16, '_wp_page_template', 'page-visningar.php'),
+					(54, 16, 'no_of_events', ''),
+					(55, 16, '_no_of_events', 'field_5bd9bcfa5e330'),
+					(56, 16, 'other_events_title', 'Fler visningar'),
+					(57, 16, '_other_events_title', 'field_5be5587791081'),
+					(58, 17, 'no_of_events', ''),
+					(59, 17, '_no_of_events', 'field_5bd9bcfa5e330'),
+					(60, 17, 'other_events_title', 'Fler visningar'),
+					(61, 17, '_other_events_title', 'field_5be5587791081'),
+					(62, 18, '_edit_lock', '1542635306:1'),
+					(63, 18, '_edit_last', '1'),
+					(64, 18, '_wp_page_template', 'page-nasta-event.php'),
+					(65, 18, 'no_events_text', 'Inga kommande visningar'),
+					(66, 18, '_no_events_text', 'field_5bec487773d0d'),
+					(67, 18, 'center_text', '0'),
+					(68, 18, '_center_text', 'field_5bec48a373d0e'),
+					(69, 19, 'no_events_text', 'Inga kommande visningar'),
+					(70, 19, '_no_events_text', 'field_5bec487773d0d'),
+					(71, 19, 'center_text', '0'),
+					(72, 19, '_center_text', 'field_5bec48a373d0e'),
+					(73, 20, '_form', '<h2>Anmälan</h2>\n\n[response]\n\n<label>Namn*\n    [text* your-name] </label>\n\n<label>Telefonnummer\n    [text your-phone] </label>\n\n<label>E-postadress*\n    [email* your-email] </label>\n\n<label>Övrigt\n    [textarea your-message] </label>\n\n[event your-event]\n\n[acceptance consent] Jag samtycker till att Hökerum Bygg och mäklare för detta projekt sparar mina uppgifter för framtida uppföljning. För avregistrering kontakta <a href=\"mailto:personuppgift@hokerumbygg.se\">personuppgift@hokerumbygg.se</a>. Läs mer om hur vi hanterar personuppgifter här <a href=\"https://www.hokerumbygg.se/personuppgifter\">www.hokerumbygg.se/personuppgifter</a>[/acceptance]\n\n[submit Skicka in]'),
+					(74, 20, '_mail', '{$mail3_settings}'),
+					(75, 20, '_mail_2', '{$mail3_settings_2}'),
+					(76, 20, '_messages', 'a:23:{s:12:\"mail_sent_ok\";s:23:\"Tack för din anmälan!\";s:12:\"mail_sent_ng\";s:23:\"Tack för din anmälan!\";s:16:\"validation_error\";s:42:\"Vänligen fyll i alla obligatoriska fält.\";s:4:\"spam\";s:77:\"Ett fel inträffade när meddelandet skulle skickas. Var god försök senare.\";s:12:\"accept_terms\";s:59:\"Du måste godkänna villkoren innan du skickar meddelandet.\";s:16:\"invalid_required\";s:26:\"Fältet är obligatoriskt.\";s:16:\"invalid_too_long\";s:24:\"Fältet är för långt.\";s:17:\"invalid_too_short\";s:22:\"Fältet är för kort.\";s:12:\"invalid_date\";s:23:\"Datum-formatet är fel.\";s:14:\"date_too_early\";s:42:\"Datumet är före den tidigaste tillåtna.\";s:13:\"date_too_late\";s:39:\"Datumet är efter det senast tillåtna.\";s:13:\"upload_failed\";s:52:\"Det var ett okänt fel när filen skulle laddas upp.\";s:24:\"upload_file_type_invalid\";s:55:\"Du saknar behörighet att ladda upp filer av denna typ.\";s:21:\"upload_file_too_large\";s:20:\"Filen är för stor.\";s:23:\"upload_failed_php_error\";s:49:\"Ett fel inträffade när filen skulle laddas upp.\";s:14:\"invalid_number\";s:25:\"Talformatet är ogiltigt.\";s:16:\"number_too_small\";s:38:\"Talet är mindre än minsta tillåtna.\";s:16:\"number_too_large\";s:44:\"Talet är större än det högsta tillåtna.\";s:23:\"quiz_answer_not_correct\";s:26:\"Svaret på quizen är fel.\";s:17:\"captcha_not_match\";s:28:\"Koden du angav är felaktig.\";s:13:\"invalid_email\";s:27:\"E-postadressen är ogiltig.\";s:11:\"invalid_url\";s:19:\"URL:en är ogiltig.\";s:11:\"invalid_tel\";s:27:\"Telefonnumret är ogiltigt.\";}'),
+					(77, 20, '_additional_settings', ''),
+					(78, 20, '_locale', 'sv_SE')";
 		$result = $wpdb->query($sql);
 		
 		// Add that installation has been done
