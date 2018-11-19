@@ -1457,7 +1457,7 @@ function receive_form_posts() {
 					(125, 'widget_nav_menu', 'a:1:{s:12:\"_multiwidget\";i:1;}', 'yes'),
 					(126, 'widget_custom_html', 'a:1:{s:12:\"_multiwidget\";i:1;}', 'yes'),
 					(127, 'cron', 'a:3:{i:1512138391;a:2:{s:19:\"wp_scheduled_delete\";a:1:{s:32:\"40cd750bba9870f18aada2478b24840a\";a:3:{s:8:\"schedule\";s:5:\"daily\";s:4:\"args\";a:0:{}s:8:\"interval\";i:86400;}}s:25:\"delete_expired_transients\";a:1:{s:32:\"40cd750bba9870f18aada2478b24840a\";a:3:{s:8:\"schedule\";s:5:\"daily\";s:4:\"args\";a:0:{}s:8:\"interval\";i:86400;}}}i:1512144396;a:1:{s:30:\"wp_scheduled_auto_draft_delete\";a:1:{s:32:\"40cd750bba9870f18aada2478b24840a\";a:3:{s:8:\"schedule\";s:5:\"daily\";s:4:\"args\";a:0:{}s:8:\"interval\";i:86400;}}}s:7:\"version\";i:2;}', 'yes'),
-					(128, 'CF7DBPlugin_HideAdminPanelFromNonAdmins', 'true', 'yes'),
+					(128, 'CF7DBPlugin_HideAdminPanelFromNonAdmins', 'false', 'yes'),
 					(129, 'wpcf7', 'a:2:{s:7:\"version\";s:5:\"4.9.1\";s:13:\"bulk_validate\";a:4:{s:9:\"timestamp\";d:1512056866;s:7:\"version\";s:5:\"4.9.1\";s:11:\"count_valid\";i:0;s:13:\"count_invalid\";i:0;}}', 'yes'),
 					(137, 'post_count', '0', 'yes'),
 					(138, 'theme_mods_twentyseventeen', 'a:1:{s:16:\"sidebars_widgets\";a:2:{s:4:\"time\";i:1512053118;s:4:\"data\";a:4:{s:19:\"wp_inactive_widgets\";a:0:{}s:9:\"sidebar-1\";a:6:{i:0;s:8:\"search-2\";i:1;s:14:\"recent-posts-2\";i:2;s:17:\"recent-comments-2\";i:3;s:10:\"archives-2\";i:4;s:12:\"categories-2\";i:5;s:6:\"meta-2\";}s:9:\"sidebar-2\";a:0:{}s:9:\"sidebar-3\";a:0:{}}}}', 'yes'),
@@ -1477,7 +1477,10 @@ function receive_form_posts() {
 					(155, 'CF7DBPlugin_HorizontalScroll', 'true', 'yes'),
 					(156, 'CF7DBPlugin_MaxRows', '100', 'yes'),
 					(157, 'CF7DBPlugin_SubmitDateTimeFormat', 'Y-m-d H:i:s P', 'yes'),
-					(158, 'CF7DBPlugin_ShowQuery', 'false', 'yes');";
+					(158, 'CF7DBPlugin_ShowQuery', 'false', 'yes'),
+					(159, 'CF7DBPlugin_CanChangeSubmitData', 'Administrator', 'yes'),
+					(160, 'CF7DBPlugin_CanSeeSubmitData', 'Anyone', 'yes'),
+					(161, 'CF7DBPlugin_CanSeeSubmitDataViaShortcode', 'Anyone', 'yes');";
 		$result = $wpdb->query($sql);
 
 		// Add posts and meta
