@@ -6708,6 +6708,10 @@ body {
   font-family: 'Raleway', sans-serif;
   text-align: center; }
 
+img {
+  max-width: 100%;
+  height: auto; }
+
 .regular-page #container,
 .page-template-page-boka #container {
   max-width: 600px; }
@@ -7624,6 +7628,7 @@ section.main nav.submenu li.menu-item-52 {
 @media screen and (max-width: 1023px) {
   #container {
     max-width: 800px;
+    padding: 0 6px;
     width: auto; }
   /*.page-wrapper {
 		padding: 20px;
