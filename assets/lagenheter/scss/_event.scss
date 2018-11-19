@@ -15,6 +15,11 @@ ul.events-list {
     li {
 	    margin-bottom: 2rem;
     }
+    
+    .event {
+		box-shadow: 0 1px 3px rgba(0, 0, 0, 0.15);
+		padding: 1rem 1.5rem;
+    }
     	
 }
 
@@ -66,11 +71,9 @@ ul.events-list {
 	
 	.event-title {
     	font-size: 1.2rem;
-    	margin-bottom: .25rem;
+    	margin: 0 0 .25rem;
     	
     	a {
-	    	//text-decoration: none;
-	    	
 	    	&:hover {
 		    	color: #666;
 	    	}
@@ -86,6 +89,20 @@ ul.events-list {
 		max-width: 100%;
 	}
 }
+
+
+.single-event-wrapper {
+	.event-meta {
+		box-shadow: 0 1px 3px rgba(0, 0, 0, 0.15);
+		margin: 0 0 1rem;
+		padding: 1rem 1.5rem;
+				
+		span.event-links {
+			margin-bottom: 0;
+		}
+	}
+}
+
 
 .next-event {
 

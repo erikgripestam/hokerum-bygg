@@ -101,12 +101,10 @@ if (!empty(get_field('end_date'))) {
 		<?php endif; ?>
 
 
-		<span class="event-links">
-			<p class="small">
+		<span class="event-links small">
 				<a class="link" href="<?php echo get_bloginfo('home'); ?>/wp-admin/admin-ajax.php?action=hb_event_ics&cid=<?php echo get_the_id(); ?>" title="Lägg till i din kalender (.ics)">Lägg till i din kalender (.ics)</a>
 				–
 				<a class="link" href="http://www.google.com/calendar/event?action=TEMPLATE&text=<?php echo urlencode(get_the_title()); ?>&dates=<?php echo $gcal_start_time; ?>/<?php echo $gcal_end_time; ?>&location=<?php echo $encoded_address; ?>&ctz=Europe/Stockholm" title="Lägg till i Google Calendar">Google Calendar</a>
-			</p>
 		</span><!-- .event-links -->
 
 	</div><!-- .event-meta -->

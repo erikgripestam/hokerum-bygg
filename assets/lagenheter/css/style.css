@@ -6984,8 +6984,9 @@ section.page-content p {
   font-size: 1em;
   line-height: 1.5em;
   margin: 0 0 1em 0; }
-  section.page-content p.small {
-    font-size: .8rem; }
+
+p.small, span.small {
+  font-size: .8rem; }
 
 hr {
   margin: 25px 0; }
@@ -7816,6 +7817,9 @@ ul.events-list {
   list-style: none; }
   ul.events-list li {
     margin-bottom: 2rem; }
+  ul.events-list .event {
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.15);
+    padding: 1rem 1.5rem; }
 
 .event-separator {
   margin: 3em 0 1em 0; }
@@ -7851,7 +7855,7 @@ ul.events-list {
 
 .event .event-title {
   font-size: 1.2rem;
-  margin-bottom: .25rem; }
+  margin: 0 0 .25rem; }
   .event .event-title a:hover {
     color: #666; }
 
@@ -7861,6 +7865,13 @@ ul.events-list {
 .event img {
   height: auto;
   max-width: 100%; }
+
+.single-event-wrapper .event-meta {
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.15);
+  margin: 0 0 1rem;
+  padding: 1rem 1.5rem; }
+  .single-event-wrapper .event-meta span.event-links {
+    margin-bottom: 0; }
 
 .next-event {
   text-align: left; }
