@@ -1480,7 +1480,8 @@ function receive_form_posts() {
 					(158, 'CF7DBPlugin_ShowQuery', 'false', 'yes'),
 					(159, 'CF7DBPlugin_CanChangeSubmitData', 'Administrator', 'yes'),
 					(160, 'CF7DBPlugin_CanSeeSubmitData', 'Anyone', 'yes'),
-					(161, 'CF7DBPlugin_CanSeeSubmitDataViaShortcode', 'Anyone', 'yes');";
+					(161, 'CF7DBPlugin_CanSeeSubmitDataViaShortcode', 'Anyone', 'yes'),
+					(162, 'duplicate_post_types_enabled', 'a:3:{i:0;s:4:\"post\";i:1;s:4:\"page\";i:2;s:5:\"event\";}', 'yes');";
 		$result = $wpdb->query($sql);
 
 		// Add posts and meta
