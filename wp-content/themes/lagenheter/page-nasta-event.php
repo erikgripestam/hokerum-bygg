@@ -50,6 +50,11 @@ if ($part = get_field('postal_code'))
 if ($part = get_field('city'))
 	$address[] = $part;
 ?>
+	<style>
+	html,body {
+                overflow: hidden !important;
+        }
+	</style>
 
 	<div class="next-event<?php if ($center_text): ?> center-text<?php endif; ?>">
 
