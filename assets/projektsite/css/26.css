@@ -20,9 +20,22 @@ section.highlights .highlight.fact-box {
 	border: 1px solid #ACA900;
 }
 
+/* Inforutor etappbytare (Version 2) */			
+section.highlights .highlight.fact-box .fact-stage-select a {
+    background: #fff;
+    border: 1px solid #ACA900444;
+    color: #ACA900;
+}
+
+section.highlights .highlight.fact-box .fact-stage-select a.active {
+    background: #ACA900; 
+    color: #fff;
+}
+
 /* Snabba fakta-rubrik */
 section.highlights .highlight .fact-box h3 {
 	color: #ACA900;
+	font-size: 17px;
 }
 
 /* Underrubriker Snabba fakta */
@@ -186,6 +199,20 @@ section.project-status .phase.active h4 {
 /* Rubriker projektsida */
 section.page-content h4 {
 	color: #868689;
+}
+
+/* Underrubriker etappinformation lägenhetslista (lediga lägenheter etc) (Version 2) */
+section.page-content h3 {
+	color: #868689;
+	font-size: 1em;
+	margin: 1em 0 0.5em 0;
+}
+
+/* Underrubriker projektstatus och snabba fakta, samt etapprubriker lägenhetslista (Version 2) */
+section.page-content h5 {
+	color: #868689;
+	font-size: 1.25em;
+	margin: .4em 0 .5em 0;
 }
 
 /* Projektfakta fetstilt */

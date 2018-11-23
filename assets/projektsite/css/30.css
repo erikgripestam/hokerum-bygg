@@ -20,6 +20,18 @@ section.main nav.mainmenu a {
 	text-transform: uppercase;
 }
 
+/* Inforutor etappbytare (Version 2) */			
+section.highlights .highlight.fact-box .fact-stage-select a {
+    background: #fff;
+    border: 1px solid #004884;
+    color: #000000;
+}
+
+section.highlights .highlight.fact-box .fact-stage-select a.active {
+    background: #004884; 
+    color: #fff;
+}
+
 /* Huvudmeny mus över länk Leva & bo, Lägenheterna, Om projektet, Bildgalleri, Tryggt byggt, Bostadsrättsskolan  */
 section.main nav.mainmenu a:hover { background: #022A4A; }
 
@@ -207,6 +219,20 @@ section.page-content h4 {
 	color: #000000;
 	font-family: CA Geheimagent;
 	text-transform: uppercase;
+}
+
+/* Underrubriker etappinformation lägenhetslista (lediga lägenheter etc) (Version 2) */
+section.page-content h3 {
+	color: #000000;
+	font-size: 1em;
+	margin: 1em 0 0.5em 0;
+}
+
+/* Underrubriker projektstatus och snabba fakta, samt etapprubriker lägenhetslista (Version 2) */
+section.page-content h5 {
+	color: #000000;
+	font-size: 1.25em;
+	margin: .4em 0 .5em 0;
 }
 
 /* Projektfakta fetstilt */

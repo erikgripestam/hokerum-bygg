@@ -33,11 +33,23 @@ section.highlights .highlight.fact-box {
 	border: 1px solid #008FB2;
 }
 
+/* Inforutor etappbytare (Version 2) */			
+section.highlights .highlight.fact-box .fact-stage-select a {
+    background: #fff;
+    border: 1px solid #008FB2;
+    color: #008FB2;
+}
+
+section.highlights .highlight.fact-box .fact-stage-select a.active {
+    background: #008FB2; 
+    color: #fff;
+}
+
 /* Snabba fakta-rubrik */
 section.highlights .highlight .fact-box h3 {
 	color: #008FB2;
 	font-family: Chaparral Pro;
-	font-size: 20px
+	font-size: 18px
 }
 
 /* Underrubriker Snabba fakta */
@@ -206,6 +218,22 @@ section.project-status .phase.active h4 {
 section.page-content h4 {
 	color: #008FB2;
 	font-family: Chaparral Pro
+}
+
+/* Underrubriker etappinformation lägenhetslista (lediga lägenheter etc) (Version 2) */
+section.page-content h3 {
+	color: #444;
+	font-size: 1em;
+	margin: 1em 0 0.5em 0;
+}
+
+/* Underrubriker projektstatus och snabba fakta, samt etapprubriker lägenhetslista (Version 2) */
+section.page-content h5 {
+	color: #008FB2;
+	font-size: 1.25em;
+	margin: .4em 0 .5em 0;
+	font-family: Chaparral Pro;
+
 }
 
 /* Projektfakta fetstilt */
