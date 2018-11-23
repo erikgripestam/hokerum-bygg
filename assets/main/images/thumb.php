@@ -22,7 +22,7 @@
 */
 define ('VERSION', '2.8.10');																		// Version of this script  
 
-define ('LOCAL_FILE_BASE_DIRECTORY', '/storage/content/31/106531/www/');
+define ('LOCAL_FILE_BASE_DIRECTORY', '/home/hokerumb/public_html/');
 
 //Load a config file if it exists. Otherwise, use the values below
 if( file_exists(dirname(__FILE__) . '/timthumb-config.php'))	require_once('timthumb-config.php');
