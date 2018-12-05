@@ -91,7 +91,7 @@ get_header(); the_post(); ?>
 							
 							
 							<?php if ( sizeof($address) ) : ?>
-								<span class="event-address"><img class="icon map-marker" src="/assets/lagenheter/images/icons/map-marker.svg" alt=""><?php echo $address; ?> (<a href="<?php echo 'https://www.google.com/maps/dir/?api=1&destination=' . $encoded_address; ?>">vägbeskrivning</a>)</span>
+								<span class="event-address"><img class="icon map-marker" src="/assets/lagenheter/images/icons/map-marker.svg" alt=""><?php echo $address; ?> (<a target="_blank" href="<?php echo 'https://www.google.com/maps/dir/?api=1&destination=' . $encoded_address; ?>">vägbeskrivning</a>)</span>
 							<?php endif; ?>
 						</div><!-- .event-meta -->
 

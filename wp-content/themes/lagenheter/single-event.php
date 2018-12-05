@@ -97,14 +97,14 @@ if (!empty(get_field('end_date'))) {
 		
 		
 		<?php if ( !empty($address) ) : ?>
-			<span class="event-address"><img class="icon map-marker" src="/assets/lagenheter/images/icons/map-marker.svg" alt=""><?php echo $address; ?> (<a href="<?php echo 'https://www.google.com/maps/dir/?api=1&destination=' . $encoded_address; ?>">vägbeskrivning</a>)</span>
+			<span class="event-address"><img class="icon map-marker" src="/assets/lagenheter/images/icons/map-marker.svg" alt=""><?php echo $address; ?> (<a target="_blank" href="<?php echo 'https://www.google.com/maps/dir/?api=1&destination=' . $encoded_address; ?>">vägbeskrivning</a>)</span>
 		<?php endif; ?>
 
 
 		<span class="event-links small">
 				<a class="link" href="<?php echo get_bloginfo('home'); ?>/wp-admin/admin-ajax.php?action=hb_event_ics&cid=<?php echo get_the_id(); ?>" title="Lägg till i din kalender (.ics)">Lägg till i din kalender (.ics)</a>
 				–
-				<a class="link" href="http://www.google.com/calendar/event?action=TEMPLATE&text=<?php echo urlencode(get_the_title()); ?>&dates=<?php echo $gcal_start_time; ?>/<?php echo $gcal_end_time; ?>&location=<?php echo $encoded_address; ?>&ctz=Europe/Stockholm" title="Lägg till i Google Calendar">Google Calendar</a>
+				<a class="link" target="_blank" href="http://www.google.com/calendar/event?action=TEMPLATE&text=<?php echo urlencode(get_the_title()); ?>&dates=<?php echo $gcal_start_time; ?>/<?php echo $gcal_end_time; ?>&location=<?php echo $encoded_address; ?>&ctz=Europe/Stockholm" title="Lägg till i Google Calendar">Google Calendar</a>
 		</span><!-- .event-links -->
 
 	</div><!-- .event-meta -->
