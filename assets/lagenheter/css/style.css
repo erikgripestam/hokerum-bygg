@@ -7886,6 +7886,7 @@ ul.events-list {
   .next-event.center-text {
     text-align: center; }
   .next-event h2 {
+    font-size: 1.25em;
     margin-bottom: .45em; }
   .next-event .info img {
     height: 12px; }

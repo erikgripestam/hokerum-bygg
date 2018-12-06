@@ -72,14 +72,22 @@ if ($part = get_field('city'))
 			<?php if (!empty($no_events_text)): ?>
 				<h2><?php echo $no_events_text; ?></h2>
 			<?php else: ?>
+				<script type="text/javascript">
+					window.iFrameResizer = {
+						readyCallback: function() {
+							parentIFrame.sendMessage({ type: 'hide_next_event_iframe' });
+						}
+					};
+				</script>
+			<?php endif; ?>
+
 			<script type="text/javascript">
 				window.iFrameResizer = {
 					readyCallback: function() {
-						parentIFrame.sendMessage({ type: 'hide_next_event' });
+						parentIFrame.sendMessage({ type: 'hide_next_event_button' });
 					}
 				};
 			</script>
-			<?php endif; ?>
 
 		<?php endif; ?>
 
