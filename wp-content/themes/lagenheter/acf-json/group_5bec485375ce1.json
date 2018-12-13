@@ -35,7 +35,7 @@
                 "id": ""
             },
             "message": "",
-            "default_value": 0,
+            "default_value": 1,
             "ui": 0,
             "ui_on_text": "",
             "ui_off_text": ""
@@ -61,5 +61,5 @@
     ],
     "active": 1,
     "description": "",
-    "modified": 1542211840
+    "modified": 1544696733
 }

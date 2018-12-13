@@ -1548,7 +1548,7 @@ function receive_form_posts() {
 					(64, 18, '_wp_page_template', 'page-nasta-event.php'),
 					(65, 18, 'no_events_text', 'Inga kommande visningar'),
 					(66, 18, '_no_events_text', 'field_5bec487773d0d'),
-					(67, 18, 'center_text', '0'),
+					(67, 18, 'center_text', '1'),
 					(68, 18, '_center_text', 'field_5bec48a373d0e'),
 					(69, 19, 'no_events_text', 'Inga kommande visningar'),
 					(70, 19, '_no_events_text', 'field_5bec487773d0d'),
