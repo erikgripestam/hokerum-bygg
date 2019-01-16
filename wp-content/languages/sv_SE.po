@@ -2,7 +2,7 @@
 # This file is distributed under the same license as the WordPress - 5.0.x - Development package.
 msgid ""
 msgstr ""
-"PO-Revision-Date: 2018-12-15 14:32:02+0000\n"
+"PO-Revision-Date: 2019-01-10 21:54:07+0000\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -282,7 +282,7 @@ msgstr "film"
 
 #: wp-includes/js/dist/block-library.js:13301
 msgid "Embed a video from your media library or upload a new one."
-msgstr "Bädda in ett videoklipp från ditt mediebibliotek eller ladda upp ett nytt."
+msgstr "Bädda in ett videoklipp från ditt mediabibliotek eller ladda upp ett nytt."
 
 #: wp-includes/js/dist/block-library.js:13255
 msgid "Remove Poster Image"
@@ -1635,7 +1635,7 @@ msgstr "Dokument och blockverktyg"
 #. translators: %s: file name
 #: wp-includes/js/dist/editor.js:22557
 msgid "Error while uploading file %s to the media library."
-msgstr "Ett fel inträffade när filen %s laddades upp till mediebiblioteket."
+msgstr "Ett fel inträffade när filen %s laddades upp till mediabiblioteket."
 
 #: wp-includes/js/dist/editor.js:22467
 msgid "This file is empty."
@@ -2588,7 +2588,7 @@ msgstr "Gå bakåt (vänster) eller framåt (höger) en dag."
 
 #: wp-includes/js/dist/components.js:29576
 msgid "Left and Right Arrows"
-msgstr "Vänsterpil och och högerpil"
+msgstr "Vänsterpil och högerpil"
 
 #: wp-includes/js/dist/components.js:29575
 msgid "Select the date in focus."
@@ -2978,7 +2978,7 @@ msgstr "Inga kommentarer att visa."
 #. a URL), 2: post title related to this comment
 #: wp-includes/blocks/latest-comments.php:99
 msgid "%1$s on %2$s"
-msgstr "%1$s on %2$s"
+msgstr "%1$s om %2$s"
 
 #: wp-includes/blocks/archives.php:104
 msgid "No archives to show."
@@ -2986,7 +2986,7 @@ msgstr "Inga arkiv att visa."
 
 #: wp-includes/rest-api/endpoints/class-wp-rest-revisions-controller.php:272
 msgid "The offset number requested is larger than or equal to the number of available revisions."
-msgstr "Det efterfrågade offset-värdet är större än eller lika med antaet tilgängliga versioner."
+msgstr "Det efterfrågade offset-värdet är större än eller lika med antalet tillgängliga versioner."
 
 #. translators: 1: Site name. 2: Name of the confirmed action.
 #: wp-includes/user.php:2986
@@ -3017,7 +3017,7 @@ msgstr "Den aktuella användaren kan publicera detta inlägg."
 
 #: wp-includes/rest-api/endpoints/class-wp-rest-attachments-controller.php:833
 msgid "You have used your space quota. Please delete files before uploading."
-msgstr "Du har utnyttjad hela ditt tilldelade filutrymme. Radera några filer innan du försöker ladda upp."
+msgstr "Du har utnyttjat hela ditt tilldelade filutrymme. Radera några filer innan du försöker ladda upp."
 
 #. translators: %s: required disk space in kilobytes
 #: wp-includes/rest-api/endpoints/class-wp-rest-attachments-controller.php:821
@@ -3459,7 +3459,7 @@ msgstr "Installerat"
 
 #: wp-includes/rest-api.php:1144
 msgid "%1$s is not a valid property of Object."
-msgstr "%1$s är inte någon någon giltig egenskap för objektet."
+msgstr "%1$s är inte någon giltig egenskap för objektet."
 
 #. translators: %s: URL to Add Themes admin screen
 #: wp-includes/script-loader.php:1338
@@ -4078,7 +4078,7 @@ msgstr "Växla auto-repetition till/från"
 
 #: wp-includes/script-loader.php:1098
 msgid "You are using a browser that does not have Flash player enabled or installed. Please turn on your Flash player plugin or download the latest version from https://get.adobe.com/flashplayer/"
-msgstr "Du använder en webbläsare som inte har Flash-spelare aktiverad eller installerad. Aktivera ditt tillägg för Flash eller hämta senaste versionen på https://get.adobe.com/flashplayer/"
+msgstr "Din webbläsare har ingen Flash-spelare aktiverad eller installerad. Aktivera ditt tillägg för Flash eller hämta senaste versionen på https://get.adobe.com/flashplayer/"
 
 #. translators: %s: register_routes()
 #: wp-includes/rest-api/endpoints/class-wp-rest-controller.php:40
@@ -4621,7 +4621,7 @@ msgstr "Stad uppdaterad. Nu visas evenemang nära %s."
 #. name) instead of the * English name if possible.
 #: wp-includes/script-loader.php:1993
 msgid "We couldn&#8217;t locate %s. Please try another nearby city. For example: Kansas City; Springfield; Portland."
-msgstr "Vi kunde inte hitta %s. Försök med någon annan, t.ex. Stockholm, Luleå eller Tomelilla."
+msgstr "Vi kunde inte hitta %s. Försök med någon annan plats, t.ex. Stockholm, Luleå eller Tomelilla."
 
 #: wp-includes/script-loader.php:1976
 msgid "Attend an upcoming event near you."
@@ -4658,7 +4658,7 @@ msgstr "För närvarande tillåter inte nätverket registreringar."
 
 #: wp-signup.php:826
 msgid "Greetings Network Administrator!"
-msgstr "Hej, nätverksadminastratör!"
+msgstr "Hej, nätverksadministratör!"
 
 #: wp-includes/widgets/class-wp-widget-media-gallery.php:54
 #: wp-includes/widgets/class-wp-widget-media.php:148
@@ -4691,7 +4691,7 @@ msgstr[1] "Mediawidgetar (%d)"
 #. translators: %s: URL to media library
 #: wp-includes/widgets/class-wp-widget-media.php:73
 msgid "We can&#8217;t find that file. Check your <a href=\"%s\">media library</a> and make sure it wasn&#8217;t deleted."
-msgstr "Filen går inte att hitta. Kontrollera i ditt <a href=\"%s\">mediebebliotek</a> att den inte raderats."
+msgstr "Filen går inte att hitta. Kontrollera i ditt <a href=\"%s\">mediabibliotek</a> att den inte raderats."
 
 #: wp-includes/widgets/class-wp-widget-media.php:70
 msgid "Add to Widget"
@@ -4753,7 +4753,7 @@ msgstr "Lägg till bilder"
 
 #: wp-includes/widgets/class-wp-widget-media-video.php:26
 msgid "Displays a video from the media library or from YouTube, Vimeo, or another provider."
-msgstr "Visar en video ur mediebiblioteket eller från YouTube, Vimeo, eller en annan tjänst."
+msgstr "Visar en video ur mediabiblioteket eller från YouTube, Vimeo eller någon annan tjänst."
 
 #. translators: placeholder is image filename
 #: wp-includes/widgets/class-wp-widget-media-image.php:342
@@ -4774,7 +4774,7 @@ msgstr[1] "Bildwidgetar (%d)"
 #. translators: %s: URL to media library
 #: wp-includes/widgets/class-wp-widget-media-image.php:37
 msgid "We can&#8217;t find that image. Check your <a href=\"%s\">media library</a> and make sure it wasn&#8217;t deleted."
-msgstr "Bilden går inte att hitta. Kontrollera i ditt <a href=\"%s\">mediebibliotek</a> att den inte raderats."
+msgstr "Bilden går inte att hitta. Kontrollera i ditt <a href=\"%s\">mediabibliotek</a> att den inte raderats."
 
 #: wp-includes/widgets/class-wp-widget-media-image.php:34
 msgctxt "label for button in the image widget; should preferably not be longer than ~13 characters long"
@@ -4824,7 +4824,7 @@ msgstr[1] "Ljudwidgetar (%d)"
 #. translators: %s: URL to media library
 #: wp-includes/widgets/class-wp-widget-media-audio.php:37
 msgid "We can&#8217;t find that audio file. Check your <a href=\"%s\">media library</a> and make sure it wasn&#8217;t deleted."
-msgstr "Ljudfilen går inte att hitta. Kontrollera i ditt <a href=\"%s\">mediebibliotek</a> att den inte raderats."
+msgstr "Ljudfilen går inte att hitta. Kontrollera i ditt <a href=\"%s\">mediabibliotek</a> att den inte raderats."
 
 #: wp-includes/widgets/class-wp-widget-media-audio.php:34
 msgctxt "label for button in the audio widget; should preferably not be longer than ~13 characters long"
@@ -6310,7 +6310,7 @@ msgstr "Aktuell sida i samlingen."
 #: wp-includes/rest-api/endpoints/class-wp-rest-controller.php:183
 #: wp-includes/rest-api/endpoints/class-wp-rest-controller.php:197
 msgid "Method '%s' not implemented. Must be overridden in subclass."
-msgstr "Metoden &rdcuo;%s&rdcuo; är inte implementerad och måste definieras i en underordnad klass."
+msgstr "Metoden ”%s” är inte implementerad och måste definieras i en underordnad klass."
 
 #: wp-includes/rest-api/endpoints/class-wp-rest-comments-controller.php:1485
 msgid "Limit result set to comments assigned a specific type. Requires authorization."
@@ -11420,7 +11420,7 @@ msgstr "Länk till"
 
 #: wp-includes/media-template.php:493
 msgid "Describe this media file&hellip;"
-msgstr "Beskriv denna mediafil&hellip;"
+msgstr "Beskriv denna mediafil &hellip;"
 
 #: wp-includes/media-template.php:491
 msgid "Describe this audio file&hellip;"
