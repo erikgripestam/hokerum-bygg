@@ -1412,7 +1412,7 @@ function receive_form_posts() {
 					(80, 'widget_rss', 'a:0:{}', 'yes'),
 					(81, 'uninstall_plugins', 'a:0:{}', 'no'),
 					(82, 'timezone_string', 'Europe/Stockholm', 'yes'),
-					(83, 'page_for_posts', '0', 'yes'),
+					(83, 'page_for_posts', '22', 'yes'),
 					(84, 'page_on_front', '8', 'yes'),
 					(85, 'default_post_format', '0', 'yes'),
 					(86, 'link_manager_enabled', '0', 'yes'),
@@ -1502,7 +1502,9 @@ function receive_form_posts() {
 					(17, 1, '2018-11-19 14:50:14', '2018-11-19 13:50:14', '', 'Visningar', '', 'inherit', 'closed', 'closed', '', '16-revision-v1', '', '', '2018-11-19 14:50:14', '2018-11-19 13:50:14', '', 16, '{$domain}/2018/11/19/16-revision-v1/', 0, 'revision', '', 0),
 					(18, 1, '2018-11-19 14:50:40', '2018-11-19 13:50:40', '', 'Nästa visning', '', 'publish', 'closed', 'closed', '', 'nasta-visning', '', '', '2018-11-19 14:50:40', '2018-11-19 13:50:40', '', 0, '{$domain}/testsajten/?page_id=18', 0, 'page', '', 0),
 					(19, 1, '2018-11-19 14:50:40', '2018-11-19 13:50:40', '', 'Nästa visning', '', 'inherit', 'closed', 'closed', '', '18-revision-v1', '', '', '2018-11-19 14:50:40', '2018-11-19 13:50:40', '', 18, '{$domain}/testsajten/2018/11/19/18-revision-v1/', 0, 'revision', '', 0),
-					(20, 1, '2018-11-19 14:53:52', '2018-11-19 13:53:52', '<h2>Anmälan</h2>\r\n\r\n[response]\r\n\r\n<label>Namn*\r\n    [text* your-name] </label>\r\n\r\n<label>Telefonnummer\r\n    [text your-phone] </label>\r\n\r\n<label>E-postadress*\r\n    [email* your-email] </label>\r\n\r\n<label>Övrigt\r\n    [textarea your-message] </label>\r\n\r\n[event your-event]\r\n\r\n[acceptance consent] Jag samtycker till att Hökerum Bygg och mäklare för detta projekt sparar mina uppgifter för framtida uppföljning. För avregistrering kontakta <a href=\"mailto:personuppgift@hokerumbygg.se\">personuppgift@hokerumbygg.se</a>. Läs mer om hur vi hanterar personuppgifter här <a href=\"https://www.hokerumbygg.se/personuppgifter\">www.hokerumbygg.se/personuppgifter</a>[/acceptance]\r\n\r\n[submit Skicka in]\n1\n{$blogname} anmälan\n{$blogname} <noreply@hokerumbygg.se>\nlotten@ipmulricehamn.se\n<h1>anmälan</h1>\r\n<p>Följande person har visat intresse för lägenhet i projekt <strong>{$blogname}</strong>.</p>\r\n<p>\r\n	<strong>Namn:</strong> [your-name]<br />\r\n	<strong>Telefon:</strong> [your-phone]<br />\r\n	<strong>E-post:</strong> [your-email]<br />\r\n	<strong>Event:</strong> [your-event]\r\n</p>\r\n\r\n<p>[consent]</p>\r\n\r\n<h2>Övriga kommentarer</h2>\r\n[your-message]\nReply-To: [your-email]\n\n1\n\n\nTestsajten \"[your-subject]\"\n{$blogname} <wordpress@hokerumbygg.se>\n[your-email]\nMeddelande:\r\n[your-message]\r\n\r\n-- \r\nEpost-meddelandet skickades från ett kontaktformulär på {$blogname} (http://www.hokerumbygg.se/testsajten)\nReply-To: lotten@ipmulricehamn.se\n\n\n\nTack för din anmälan!\nTack för din anmälan!\nVänligen fyll i alla obligatoriska fält.\nEtt fel inträffade när meddelandet skulle skickas. Var god försök senare.\nDu måste godkänna villkoren innan du skickar meddelandet.\nFältet är obligatoriskt.\nFältet är för långt.\nFältet är för kort.\nDatum-formatet är fel.\nDatumet är före den tidigaste tillåtna.\nDatumet är efter det senast tillåtna.\nDet var ett okänt fel när filen skulle laddas upp.\nDu saknar behörighet att ladda upp filer av denna typ.\nFilen är för stor.\nEtt fel inträffade när filen skulle laddas upp.\nTalformatet är ogiltigt.\nTalet är mindre än minsta tillåtna.\nTalet är större än det högsta tillåtna.\nSvaret på quizen är fel.\nKoden du angav är felaktig.\nE-postadressen är ogiltig.\nURL:en är ogiltig.\nTelefonnumret är ogiltigt.', 'Anmälan till event', '', 'publish', 'closed', 'closed', '', 'anmalan-till-event', '', '', '2018-11-19 14:55:19', '2018-11-19 13:55:19', '', 0, '{$domain}/?post_type=wpcf7_contact_form&#038;p=20', 0, 'wpcf7_contact_form', '', 0);";
+					(20, 1, '2018-11-19 14:53:52', '2018-11-19 13:53:52', '<h2>Anmälan</h2>\r\n\r\n[response]\r\n\r\n<label>Namn*\r\n    [text* your-name] </label>\r\n\r\n<label>Telefonnummer\r\n    [text your-phone] </label>\r\n\r\n<label>E-postadress*\r\n    [email* your-email] </label>\r\n\r\n<label>Övrigt\r\n    [textarea your-message] </label>\r\n\r\n[event your-event]\r\n\r\n[acceptance consent] Jag samtycker till att Hökerum Bygg och mäklare för detta projekt sparar mina uppgifter för framtida uppföljning. För avregistrering kontakta <a href=\"mailto:personuppgift@hokerumbygg.se\">personuppgift@hokerumbygg.se</a>. Läs mer om hur vi hanterar personuppgifter här <a href=\"https://www.hokerumbygg.se/personuppgifter\">www.hokerumbygg.se/personuppgifter</a>[/acceptance]\r\n\r\n[submit Skicka in]\n1\n{$blogname} anmälan\n{$blogname} <noreply@hokerumbygg.se>\nlotten@ipmulricehamn.se\n<h1>anmälan</h1>\r\n<p>Följande person har visat intresse för lägenhet i projekt <strong>{$blogname}</strong>.</p>\r\n<p>\r\n	<strong>Namn:</strong> [your-name]<br />\r\n	<strong>Telefon:</strong> [your-phone]<br />\r\n	<strong>E-post:</strong> [your-email]<br />\r\n	<strong>Event:</strong> [your-event]\r\n</p>\r\n\r\n<p>[consent]</p>\r\n\r\n<h2>Övriga kommentarer</h2>\r\n[your-message]\nReply-To: [your-email]\n\n1\n\n\nTestsajten \"[your-subject]\"\n{$blogname} <wordpress@hokerumbygg.se>\n[your-email]\nMeddelande:\r\n[your-message]\r\n\r\n-- \r\nEpost-meddelandet skickades från ett kontaktformulär på {$blogname} (http://www.hokerumbygg.se/testsajten)\nReply-To: lotten@ipmulricehamn.se\n\n\n\nTack för din anmälan!\nTack för din anmälan!\nVänligen fyll i alla obligatoriska fält.\nEtt fel inträffade när meddelandet skulle skickas. Var god försök senare.\nDu måste godkänna villkoren innan du skickar meddelandet.\nFältet är obligatoriskt.\nFältet är för långt.\nFältet är för kort.\nDatum-formatet är fel.\nDatumet är före den tidigaste tillåtna.\nDatumet är efter det senast tillåtna.\nDet var ett okänt fel när filen skulle laddas upp.\nDu saknar behörighet att ladda upp filer av denna typ.\nFilen är för stor.\nEtt fel inträffade när filen skulle laddas upp.\nTalformatet är ogiltigt.\nTalet är mindre än minsta tillåtna.\nTalet är större än det högsta tillåtna.\nSvaret på quizen är fel.\nKoden du angav är felaktig.\nE-postadressen är ogiltig.\nURL:en är ogiltig.\nTelefonnumret är ogiltigt.', 'Anmälan till event', '', 'publish', 'closed', 'closed', '', 'anmalan-till-event', '', '', '2018-11-19 14:55:19', '2018-11-19 13:55:19', '', 0, '{$domain}/?post_type=wpcf7_contact_form&#038;p=20', 0, 'wpcf7_contact_form', '', 0),
+					(22, 1, '2019-01-16 14:31:21', '2019-01-16 13:31:21', '', 'Nyheter', '', 'publish', 'closed', 'closed', '', 'nyheter', '', '', '2019-01-16 14:31:21', '2019-01-16 13:31:21', '', 0, 'http://local.hokerumbygg.se/michael/?page_id=22', 0, 'page', '', 0),
+	(23, 1, '2019-01-16 14:31:21', '2019-01-16 13:31:21', '', 'Nyheter', '', 'inherit', 'closed', 'closed', '', '22-revision-v1', '', '', '2019-01-16 14:31:21', '2019-01-16 13:31:21', '', 22, 'http://local.hokerumbygg.se/michael/2019/01/16/22-revision-v1/', 0, 'revision', '', 0);";
 		$result = $wpdb->query($sql);
 		$sql = "INSERT INTO `wp_{$blogID}_postmeta` (`meta_id`, `post_id`, `meta_key`, `meta_value`)
 				VALUES
@@ -1559,7 +1561,15 @@ function receive_form_posts() {
 					(75, 20, '_mail_2', '{$mail3_settings_2}'),
 					(76, 20, '_messages', 'a:23:{s:12:\"mail_sent_ok\";s:23:\"Tack för din anmälan!\";s:12:\"mail_sent_ng\";s:23:\"Tack för din anmälan!\";s:16:\"validation_error\";s:42:\"Vänligen fyll i alla obligatoriska fält.\";s:4:\"spam\";s:77:\"Ett fel inträffade när meddelandet skulle skickas. Var god försök senare.\";s:12:\"accept_terms\";s:59:\"Du måste godkänna villkoren innan du skickar meddelandet.\";s:16:\"invalid_required\";s:26:\"Fältet är obligatoriskt.\";s:16:\"invalid_too_long\";s:24:\"Fältet är för långt.\";s:17:\"invalid_too_short\";s:22:\"Fältet är för kort.\";s:12:\"invalid_date\";s:23:\"Datum-formatet är fel.\";s:14:\"date_too_early\";s:42:\"Datumet är före den tidigaste tillåtna.\";s:13:\"date_too_late\";s:39:\"Datumet är efter det senast tillåtna.\";s:13:\"upload_failed\";s:52:\"Det var ett okänt fel när filen skulle laddas upp.\";s:24:\"upload_file_type_invalid\";s:55:\"Du saknar behörighet att ladda upp filer av denna typ.\";s:21:\"upload_file_too_large\";s:20:\"Filen är för stor.\";s:23:\"upload_failed_php_error\";s:49:\"Ett fel inträffade när filen skulle laddas upp.\";s:14:\"invalid_number\";s:25:\"Talformatet är ogiltigt.\";s:16:\"number_too_small\";s:38:\"Talet är mindre än minsta tillåtna.\";s:16:\"number_too_large\";s:44:\"Talet är större än det högsta tillåtna.\";s:23:\"quiz_answer_not_correct\";s:26:\"Svaret på quizen är fel.\";s:17:\"captcha_not_match\";s:28:\"Koden du angav är felaktig.\";s:13:\"invalid_email\";s:27:\"E-postadressen är ogiltig.\";s:11:\"invalid_url\";s:19:\"URL:en är ogiltig.\";s:11:\"invalid_tel\";s:27:\"Telefonnumret är ogiltigt.\";}'),
 					(77, 20, '_additional_settings', ''),
-					(78, 20, '_locale', 'sv_SE')";
+					(78, 20, '_locale', 'sv_SE'),
+					(80, 22, '_edit_last', '1'),
+					(81, 22, '_wp_page_template', 'default'),
+					(82, 22, '_edit_lock', '1547645343:1')";
+		$result = $wpdb->query($sql);
+
+		// Update default category to news
+		$sql = "UPDATE `wp_{$blogID}_terms` t
+				SET t.name = 'Nyheter', t.slug = 'nyheter'";
 		$result = $wpdb->query($sql);
 		
 		// Add that installation has been done
@@ -2258,6 +2268,15 @@ CAL;
 	exit;
 
 }
+
+add_filter( 'excerpt_length', 'shorten_the_excerpt' );
+function shorten_the_excerpt($content) {
+
+	return 30;
+
+}
+
+add_theme_support('post-thumbnails');
 
 add_action( 'init', 'receive_form_posts' );
 add_action( 'init', 'register_my_menus' );
