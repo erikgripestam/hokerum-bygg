@@ -21,7 +21,17 @@ the_post(); ?>
 
 	<?php the_content(); ?>
 
-	<a href="<?php echo bloginfo('home'); ?>/nyheter/">- Tillbaka</a>
+	<nav>
+		<div class="prev">
+			<?php previous_post_link(); ?>
+		</div>
+		<div class="back">
+			<a href="<?php echo bloginfo('home'); ?>/nyheter/">Tillbaka</a>
+		</div>
+		<div class="next">
+			<?php next_post_link(); ?>
+		</div>
+	</nav>
 
 </div>
 

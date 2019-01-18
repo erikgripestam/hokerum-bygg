@@ -21,6 +21,9 @@ body.single-news-item #container {
 
 .news-wrapper {
 
+	margin-bottom: 2rem;
+	margin-top: 1rem;
+
 	@media screen and (min-width: 40em) {
 
 		display: flex;
@@ -36,17 +39,32 @@ body.single-news-item #container {
 	}
 
 	.news-item {
-
+		box-shadow: 0 1px 3px rgba(0, 0, 0, 0.15);
+		box-sizing: border-box;
 		margin-bottom: 2rem;
+		padding: 1rem;
 
 		h2 {
 			margin: 1rem 0 0 0;
 			padding: 0;
+
+			a {
+				text-decoration: none;
+			}
+		}
+
+		.date {
+			font-size: .9rem;
 		}
 
 		img {
 			height: auto;
 			width: 100%;
+		}
+
+		a.read-more {
+			font-size: 1.1rem;
+			font-weight: bold;
 		}
 
 		@media screen and (min-width: 40em) {
@@ -71,9 +89,83 @@ body.single-news-item #container {
 }
 
 .single-news {
+	margin-bottom: 2rem;
 
 	h1 {
 		margin: 1rem 0 0 0;
+
+		@media screen and (min-width: 48em) {
+
+			font-size: 2rem;
+
+		}
+
+		@media screen and (min-width: 64em) {
+
+			font-size: 2.5rem;
+
+		}
+	}
+
+	.date {
+		font-size: .9rem;
+	}
+
+	nav {
+		margin-top: 2rem;
+
+		@media screen and (max-width: 47.999em) {
+
+			display: flex;
+			flex-flow: row wrap;
+			justify-content: space-between;
+			font-size: .9rem;
+
+			> div {
+				width: 46%;
+			}
+
+			.back {
+				order: 1;
+				margin-bottom: 1rem;
+				width: 100%;
+
+				&:before {
+					content: '- ';
+				}
+			}
+
+			.prev {
+				order: 2;
+			}
+
+			.next {
+				order: 3;
+				text-align: right;
+			}
+
+		}
+
+		@media screen and (min-width: 48em) {
+
+			display: flex;
+			flex-flow: row wrap;
+			justify-content: space-between;
+
+			> div {
+				width: 31%;
+			}
+
+			.back {
+				text-align: center;
+			}
+
+			.next {
+				text-align: right;
+			}
+
+		}
+
 	}
 
 }
