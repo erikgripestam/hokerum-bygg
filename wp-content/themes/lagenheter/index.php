@@ -12,19 +12,29 @@ get_header();
 
 		<div class="news-item">
 
-			<?php if (has_post_thumbnail()): ?>
+			<?php if (has_post_thumbnail()):
+
+				$image_src = get_the_post_thumbnail_url($post->ID, 'full');
+				$image_src = getRealImagePath($image_src);
+				?>
 			<div class="photo">
-				<a href="<?php the_permalink(); ?>"><?php the_post_thumbnail(); ?></a>
+				<a href="<?php the_permalink(); ?>">
+					<img src="/assets/lagenheter/images/thumb.php?w=900&h=500&zc=1&src=<?php echo $image_src; ?>" alt="<?php the_title(); ?>">
+				</a>
 			</div>
 			<?php endif; ?>
 
-			<h2><a href="<?php the_permalink(); ?>"><?php the_title(); ?></a></h2>
+			<div class="content">
 
-			<span class="date"><?php echo get_the_date(); ?></span>
+				<h2><a href="<?php the_permalink(); ?>"><?php the_title(); ?></a></h2>
 
-			<?php the_excerpt(); ?>
+				<span class="date"><?php echo get_the_date(); ?></span>
 
-			<a href="<?php the_permalink(); ?>" class="read-more">Läs mer</a>
+				<?php the_excerpt(); ?>
+
+				<a href="<?php the_permalink(); ?>" class="read-more">Läs mer</a>
+
+			</div>
 
 		</div>
 
