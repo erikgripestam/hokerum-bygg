@@ -39,18 +39,25 @@ body.single-news-item #container {
 	}
 
 	.news-item {
-		box-shadow: 0 1px 3px rgba(0, 0, 0, 0.15);
 		box-sizing: border-box;
+		box-shadow: 0 1px 3px rgba(0, 0, 0, 0.15);
 		margin-bottom: 2rem;
-		padding: 1rem;
+		overflow: hidden;
+		overflow-wrap: break-word;
 
 		h2 {
-			margin: 1rem 0 0 0;
+			margin: 0;
 			padding: 0;
+			word-break: break-word;
+			word-wrap: break-word;
 
 			a {
 				text-decoration: none;
 			}
+		}
+
+		.content {
+			padding: 1rem;
 		}
 
 		.date {
@@ -90,9 +97,13 @@ body.single-news-item #container {
 
 .single-news {
 	margin-bottom: 2rem;
+	overflow: hidden;
+	overflow-wrap: break-word;
 
 	h1 {
 		margin: 1rem 0 0 0;
+		word-break: break-word;
+		word-wrap: break-word;
 
 		@media screen and (min-width: 48em) {
 

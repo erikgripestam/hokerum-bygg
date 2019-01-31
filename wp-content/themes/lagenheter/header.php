@@ -26,7 +26,7 @@ $bgColor = get_option('general-background-color');
 	<?php endif; ?>
 	<meta name="description" content="<?php echo $slogan; ?>">
 	<link href="https://fonts.googleapis.com/css?family=Raleway:400,400i,700,700i" rel="stylesheet">
-	<link rel="stylesheet" href="/assets/lagenheter/css/style.css?v=3.2.1">
+	<link rel="stylesheet" href="/assets/lagenheter/css/style.css?v=3.2.2">
 	<?php if (file_exists($fontsCssPath)): ?><link rel="stylesheet" type="text/css" href="/assets/lagenheter/css/fonts/<?php echo $wpdb->blogid; ?>.css?v=<?php echo md5(filemtime($fontsCssPath)); ?>" media="all" /><?php endif; ?>
 	<?php if (file_exists($cssPath)): ?><link rel="stylesheet" type="text/css" href="/assets/lagenheter/css/<?php echo $wpdb->blogid; ?>.css?v=<?php echo md5(filemtime($cssPath)); ?>" media="all" /><?php endif; ?>
 	<?php if (file_exists($mediaqueriesCssPath)): ?><link rel="stylesheet" type="text/css" href="/assets/lagenheter/css/mediaqueries-<?php echo $wpdb->blogid; ?>.css?v=<?php echo md5(filemtime($mediaqueriesCssPath)); ?>" media="all" /><?php endif; ?>
