@@ -845,6 +845,21 @@ function hb_options_stats() {
 	foreach ($results as $row)
 		$has_log[] = $row->site_id;
 
+	// Get latest log for these projects
+	$latest_log = array();
+	$sql = "SELECT l.site_id,
+				(SELECT ll.log_value
+				FROM hb_log ll
+				WHERE ll.site_id = l.site_id
+				ORDER BY ll.timestamp DESC
+				LIMIT 1) log
+			FROM hb_log l
+			GROUP BY l.site_id";
+	$results = $wpdb->get_results($sql);
+	foreach ($results as $row) {
+		$latest_log[$row->site_id] = $row->log;
+	}
+
 	// Get apartment projects, exclude those that have been marked as hidden
 	$sql = "SELECT b.blog_id
 			FROM wp_blogs b
@@ -1019,6 +1034,7 @@ function hb_options_stats() {
 					<th>Insatser tot</th>
 					<th>Insatser sålt</th>
 					<th>Procent</th>
+					<th>Senaste aktivitet</th>
 					<th></th>
 					<th></th>
 					<th></th>
@@ -1039,6 +1055,7 @@ function hb_options_stats() {
 						<td align="right"><?php echo number_format($project['info']['totalFee'][$i], 0, '', ' '); ?> kr</td>
 						<td align="right"><?php echo number_format($project['info']['soldFee'][$i], 0, '', ' '); ?> kr</td>
 						<td align="right"><?php if ($project['info']['totalFee'][$i] > 0): echo round(($project['info']['soldFee'][$i] / $project['info']['totalFee'][$i])*100); ?>%<?php else: ?>-<?php endif; ?></td>
+						<td align="center"><?php if (isset($latest_log[$project_id])) echo $latest_log[$project_id]; else echo '-' ?></td>
 						<td align="right">
 							<form action="admin-post.php" method="post">
 
@@ -1104,6 +1121,7 @@ function hb_options_saleslog() {
 	setlocale(LC_TIME, 'sv_SE.utf8');
 
 	$site_id = intval($_GET['blog-id']);
+	$site_info = get_blog_details($site_id);
 
 	$sql = "SELECT *
 			FROM hb_log
@@ -1127,7 +1145,7 @@ function hb_options_saleslog() {
 
 	<div class="wrap">
 
-		<h2>Försäljningslogg</h2>
+		<h2>Försäljningslogg - <?php echo $site_info->blogname; ?></h2>
 
 		<?php foreach ($sales as $day => $logs): ?>
 
