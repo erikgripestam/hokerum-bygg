@@ -848,7 +848,7 @@ function hb_options_stats() {
 	// Get latest log for these projects
 	$latest_log = array();
 	$sql = "SELECT l.site_id,
-				(SELECT ll.log_value
+				(SELECT CONCAT(ll.log_value, '::', ll.timestamp)
 				FROM hb_log ll
 				WHERE ll.site_id = l.site_id
 				ORDER BY ll.timestamp DESC
@@ -857,7 +857,11 @@ function hb_options_stats() {
 			GROUP BY l.site_id";
 	$results = $wpdb->get_results($sql);
 	foreach ($results as $row) {
-		$latest_log[$row->site_id] = $row->log;
+		$data = explode('::', $row->log);
+		$info = new stdClass();
+		$info->action = $data[0];
+		$info->timestamp = $data[1];
+		$latest_log[$row->site_id] = $info;
 	}
 
 	// Get apartment projects, exclude those that have been marked as hidden
@@ -1055,7 +1059,14 @@ function hb_options_stats() {
 						<td align="right"><?php echo number_format($project['info']['totalFee'][$i], 0, '', ' '); ?> kr</td>
 						<td align="right"><?php echo number_format($project['info']['soldFee'][$i], 0, '', ' '); ?> kr</td>
 						<td align="right"><?php if ($project['info']['totalFee'][$i] > 0): echo round(($project['info']['soldFee'][$i] / $project['info']['totalFee'][$i])*100); ?>%<?php else: ?>-<?php endif; ?></td>
-						<td align="center"><?php if (isset($latest_log[$project_id])) echo $latest_log[$project_id]; else echo '-' ?></td>
+						<td align="center">
+							<?php if (isset($latest_log[$project_id])): ?>
+								<?php echo $latest_log[$project_id]->action; ?><br>
+								<small><?php echo date('Y-m-d', strtotime($latest_log[$project_id]->timestamp)); ?></small>
+							<?php else: ?>
+								-
+							<?php endif; ?>
+						</td>
 						<td align="right">
 							<form action="admin-post.php" method="post">
 
