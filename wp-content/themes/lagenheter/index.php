@@ -16,10 +16,17 @@ get_header();
 
 				$image_src = get_the_post_thumbnail_url($post->ID, 'full');
 				$image_src = getRealImagePath($image_src);
+				$image_info = wp_get_attachment_image_src(get_post_thumbnail_id($post->ID), 'full');
+				$width = $image_info[1];
+				$height = $image_info[2];
 				?>
 			<div class="photo">
 				<a href="<?php the_permalink(); ?>">
-					<img src="/assets/lagenheter/images/thumb.php?w=900&h=500&zc=1&src=<?php echo $image_src; ?>" alt="<?php the_title(); ?>">
+					<?php if ($height > $width): ?>
+						<img style="border-bottom: 1px solid #e4e4e4;" src="/assets/lagenheter/images/thumb.php?w=900&h=500&zc=2&src=<?php echo $image_src; ?>" alt="<?php the_title(); ?>">
+					<?php else: ?>
+						<img src="/assets/lagenheter/images/thumb.php?w=900&h=500&zc=1&src=<?php echo $image_src; ?>" alt="<?php the_title(); ?>">
+					<?php endif; ?>
 				</a>
 			</div>
 			<?php endif; ?>
