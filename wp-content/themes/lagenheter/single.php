@@ -23,13 +23,13 @@ the_post(); ?>
 
 	<nav>
 		<div class="prev">
-			<?php previous_post_link(); ?>
+			<?php next_post_link('&laquo; %link'); ?>
 		</div>
 		<div class="back">
 			<a href="<?php echo bloginfo('home'); ?>/nyheter/">Tillbaka</a>
 		</div>
 		<div class="next">
-			<?php next_post_link(); ?>
+			<?php previous_post_link('%link &raquo;'); ?>
 		</div>
 	</nav>
 
