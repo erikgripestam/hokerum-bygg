@@ -252,7 +252,7 @@ function project_options_general() {
 			</p>
 
 			<p>
-				<strong>Visa rabattbesparning: </strong><br />
+				<strong>Visa rabattbesparing: </strong><br />
 				<select name="general-show-discount" id="general-show-discount">
 					<option value="0"<?php if (!$show_discount): ?> selected<?php endif; ?>>Nej</option>
 					<option value="1"<?php if ($show_discount): ?> selected<?php endif; ?>>Ja</option>
