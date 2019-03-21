@@ -200,6 +200,8 @@ function add_apartment_meta_box() {
 function project_options_general() {
 
 	global $wpdb;
+	
+	$show_discount = get_option('general-show-discount');
 
 	$stages = get_option('general-stages');
 	if (!$stages) {
@@ -226,7 +228,7 @@ function project_options_general() {
 			<?php settings_fields( 'project-general' ); ?>
 
 			<p>
-				<strong>Projetnummer</strong><br />
+				<strong>Projektnummer</strong><br />
 				<input type="text" name="general-project-nr" id="general-project-nr" value="<?php echo get_option('general-project-nr'); ?>" />
 			</p>
 			
@@ -246,6 +248,14 @@ function project_options_general() {
 					<?php for ($i=1; $i<=10; $i++): ?>
 						<option value="<?php echo $i; ?>"<?php if ($i == $stages): ?> selected="selected"<?php endif; ?>><?php echo $i; ?> st</option>
 					<?php endfor; ?>
+				</select>
+			</p>
+
+			<p>
+				<strong>Visa rabattbesparning: </strong><br />
+				<select name="general-show-discount" id="general-show-discount">
+					<option value="0"<?php if (!$show_discount): ?> selected<?php endif; ?>>Nej</option>
+					<option value="1"<?php if ($show_discount): ?> selected<?php endif; ?>>Ja</option>
 				</select>
 			</p>
 			
@@ -1882,6 +1892,7 @@ function register_project_info() {
 	register_setting( 'project-general', 'general-google-analytics' );
 	register_setting( 'project-general', 'general-background-color' );
 	register_setting( 'project-general', 'general-stages' );
+	register_setting( 'project-general', 'general-show-discount' );
 
 	register_setting( 'project-interest-calculator', 'interest-rate-qty' );
 	register_setting( 'project-interest-calculator', 'interest-rate-values' );
