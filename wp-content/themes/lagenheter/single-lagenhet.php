@@ -165,7 +165,7 @@ $show_discount = get_option('general-show-discount');
 										<td>
 											<?php if (!empty($sale)): ?>
 												<?php echo $sale; ?> kr<br>
-												<?php if ($show_discount): ?><?php echo $discount; ?><br><?php endif; ?>
+												<?php if ($show_discount): ?><?php echo $discount; ?> kr<br><?php endif; ?>
 												<span class="strikethrough"><?php echo $deposit; ?> kr</span>
 											<?php else: ?>
 												<?php echo $deposit; ?> kr

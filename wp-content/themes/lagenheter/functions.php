@@ -2236,7 +2236,7 @@ function hb_download_event_ics() {
 	$start_timestamp = date('Ymd\THis', strtotime($start_date));
 	$end_timestamp = ($end_date) ? date('Ymd\THis', strtotime($end_date)) : date('Ymd\THis', strtotime($start_date)+3600);
 
-	$content = <<<CAL
+	$content = <<<CALSTART
 BEGIN:VCALENDAR
 VERSION:2.0
 PRODID:Hökerum Bygg
@@ -2270,7 +2270,7 @@ SUMMARY:{$title}
 LOCATION:{$address}
 END:VEVENT
 END:VCALENDAR
-CAL;
+CALSTART;
 
 	header("Content-Type: text/calendar");
 	header("Content-Disposition: attachment;filename=hokerum-event.ics");
