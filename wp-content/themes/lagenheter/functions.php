@@ -1170,8 +1170,10 @@ function project_options_update_apts() {
 
 		<p>
 			Här kan du snabbt och enkelt uppdatera informationen i lägenheterna.
-			Du gör detta genom att ladda upp en CSV-fil som ser likadan ut som den du använde när du importerade
-			alla lägenheter. Uppdatera de fält du önskar ändra för respektive fält innan du laddar upp filen.
+			Du gör detta genom att först ladda hem en lista med alla lägenheter nedan.
+			Därefter öppnar du filen och gör de ändringar som ska följa med i uppdateringen.
+			Ladda sedan upp samma fil nedan. Glöm inte att den måste sparas ut med kommatecken
+			som fältseparator och alla fält ska omges med "-tecken. Mer info i guiden.
 		</p>
 
 		<p>
@@ -1182,10 +1184,6 @@ function project_options_update_apts() {
 		<form action="admin-post.php" method="post">
 
 			<p>
-				<a href="http://admin.hokerumbygg.se/prislista.csv">Exempelfil</a>
-				<br>
-				<span style="display:inline-block;margin:.5em 0;">eller</span>
-				<br>
 				<input type="hidden" name="action" value="hb_download_apt_list">
 				<input type="submit" class="button-secondary" value="Ladda hem projektets lägenheter">
 			</p>
