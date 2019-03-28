@@ -31,7 +31,7 @@ function register_post_types() {
 		'hierarchical' => false,
 		'register_meta_box_cb' => 'add_apartment_meta_box',
 		'menu_position' => 5,
-		'supports' => array('title','editor','page-attributes')
+		'supports' => array('title','editor','page-attributes','custom-fields','revisions')
 	); 
 	register_post_type('lagenhet',$args);
 	
@@ -135,11 +135,13 @@ function apartment_box_html() {
 		    <label for="apartment-stage">Etapp</label>  
 		    <input type="text" name="apartment-stage" id="apartment-stage" value="<?php echo $meta[9]; ?>" />
 		</div>
-		
+
+		<!--
 		<div class="form-field">  
 		    <label for="apartment-other">Övrigt</label>  
 		    <textarea name="apartment-other" id="apartment-other" cols="30" rows="10"><?php echo $meta[7]; ?></textarea>
 		</div>
+		-->
 		
 		<?php endif; ?>
 	
@@ -293,11 +295,11 @@ function download_apt_images() {
 
 		$query->the_post();
 
-		$apt_images = get_field('images');
+		$meta_images = get_field('images');
 
-		if (sizeof($apt_images) > 0) {
+		if (sizeof($meta_images) > 0) {
 
-			foreach ($apt_images as $image) {
+			foreach ($meta_images as $image) {
 
 				$images[] = get_attached_file($image['image']['id']);
 
@@ -432,24 +434,24 @@ function project_options_aptlist() {
 
 	// Get data
 	$fact_show_list = get_option('general-apt-show-list');
-	$apt_list_view = get_option('apt-list-view');
-	$apt_list_status = get_option('apt-list-status');
-	$apt_list_rooms = get_option('apt-list-rooms');
-	$apt_list_deposit_min = get_option('apt-list-deposit-min');
-	$apt_list_deposit_max = get_option('apt-list-deposit-max');
-	$apt_list_size_min = get_option('apt-list-size-min');
-	$apt_list_size_max = get_option('apt-list-size-max');
-	$apt_list_floor_min = get_option('apt-list-floor-min');
-	$apt_list_floor_max = get_option('apt-list-floor-max');
+	$meta_list_view = get_option('apt-list-view');
+	$meta_list_status = get_option('apt-list-status');
+	$meta_list_rooms = get_option('apt-list-rooms');
+	$meta_list_deposit_min = get_option('apt-list-deposit-min');
+	$meta_list_deposit_max = get_option('apt-list-deposit-max');
+	$meta_list_size_min = get_option('apt-list-size-min');
+	$meta_list_size_max = get_option('apt-list-size-max');
+	$meta_list_floor_min = get_option('apt-list-floor-min');
+	$meta_list_floor_max = get_option('apt-list-floor-max');
 
 	// Get apartments from database
-	$apts = new WP_Query('post_type=lagenhet&orderby=title&order=asc&posts_per_page=-1');
+	$metas = new WP_Query('post_type=lagenhet&orderby=title&order=asc&posts_per_page=-1');
 
 	$stage_info = array();
 
-	while ($apts->have_posts()) {
+	while ($metas->have_posts()) {
 
-		$apts->the_post();
+		$metas->the_post();
 
 		// Get stage
 		$stage = get_post_meta($post->ID, 'apartment-stage', true);
@@ -524,17 +526,17 @@ function project_options_aptlist() {
 					<p>
 						<b>Standardvy</b><br>
 						<select name="apt-list-view[<?php echo $i; ?>]">
-							<option value="list"<?php if (is_array($apt_list_view) && $apt_list_view[$i] == 'list'): ?> selected<?php endif; ?>>Listvy</option>
-							<option value="grid"<?php if (is_array($apt_list_view) && $apt_list_view[$i] == 'grid'): ?> selected<?php endif; ?>>Bildvy</option>
+							<option value="list"<?php if (is_array($meta_list_view) && $meta_list_view[$i] == 'list'): ?> selected<?php endif; ?>>Listvy</option>
+							<option value="grid"<?php if (is_array($meta_list_view) && $meta_list_view[$i] == 'grid'): ?> selected<?php endif; ?>>Bildvy</option>
 						</select>
 					</p>
 
 					<p>
 						<b>Status</b><br>
 						<select name="apt-list-status[<?php echo $i; ?>][]" multiple size="3">
-							<option<?php if (is_array($apt_list_status[($i)]) && in_array('Ledig', $apt_list_status[($i)])): ?> selected<?php endif; ?>>Ledig</option>
-							<option<?php if (is_array($apt_list_status[($i)]) && in_array('Bokad', $apt_list_status[($i)])): ?> selected<?php endif; ?>>Bokad</option>
-							<option<?php if (is_array($apt_list_status[($i)]) && in_array('Såld', $apt_list_status[($i)])): ?> selected<?php endif; ?>>Såld</option>
+							<option<?php if (is_array($meta_list_status[($i)]) && in_array('Ledig', $meta_list_status[($i)])): ?> selected<?php endif; ?>>Ledig</option>
+							<option<?php if (is_array($meta_list_status[($i)]) && in_array('Bokad', $meta_list_status[($i)])): ?> selected<?php endif; ?>>Bokad</option>
+							<option<?php if (is_array($meta_list_status[($i)]) && in_array('Såld', $meta_list_status[($i)])): ?> selected<?php endif; ?>>Såld</option>
 						</select>
 					</p>
 
@@ -542,30 +544,30 @@ function project_options_aptlist() {
 						<b>Antal rum</b><br>
 						<select name="apt-list-rooms[<?php echo $i; ?>][]" multiple size="<?php echo sizeof($stage_info[$i]['rooms']); ?>">
 							<?php foreach ($stage_info[$i]['rooms'] as $room): ?>
-								<option<?php if (is_array($apt_list_rooms[($i)]) && in_array($room, $apt_list_rooms[($i)])): ?> selected<?php endif; ?>><?php echo $room; ?></option>
+								<option<?php if (is_array($meta_list_rooms[($i)]) && in_array($room, $meta_list_rooms[($i)])): ?> selected<?php endif; ?>><?php echo $room; ?></option>
 							<?php endforeach; ?>
 						</select>
 					</p>
 
 					<p>
 						<b>Insats</b><br>
-						<input type="number" name="apt-list-deposit-min[<?php echo $i; ?>]" min="<?php echo reset($stage_info[$i]['deposit']); ?>" max="<?php echo end($stage_info[$i]['deposit']); ?>" placeholder="<?php echo reset($stage_info[$i]['deposit']); ?>" class="input-nr"<?php if (isset($apt_list_deposit_min[$i]) && !empty($apt_list_deposit_min[$i])): ?> value="<?php echo $apt_list_deposit_min[$i]; ?>"<?php endif; ?>>
+						<input type="number" name="apt-list-deposit-min[<?php echo $i; ?>]" min="<?php echo reset($stage_info[$i]['deposit']); ?>" max="<?php echo end($stage_info[$i]['deposit']); ?>" placeholder="<?php echo reset($stage_info[$i]['deposit']); ?>" class="input-nr"<?php if (isset($meta_list_deposit_min[$i]) && !empty($meta_list_deposit_min[$i])): ?> value="<?php echo $meta_list_deposit_min[$i]; ?>"<?php endif; ?>>
 						–
-						<input type="number" name="apt-list-deposit-max[<?php echo $i; ?>]" min="<?php echo reset($stage_info[$i]['deposit']); ?>" max="<?php echo end($stage_info[$i]['deposit']); ?>" placeholder="<?php echo end($stage_info[$i]['deposit']); ?>" class="input-nr"<?php if (isset($apt_list_deposit_max[$i]) && !empty($apt_list_deposit_max[$i])): ?> value="<?php echo $apt_list_deposit_max[$i]; ?>"<?php endif; ?>>
+						<input type="number" name="apt-list-deposit-max[<?php echo $i; ?>]" min="<?php echo reset($stage_info[$i]['deposit']); ?>" max="<?php echo end($stage_info[$i]['deposit']); ?>" placeholder="<?php echo end($stage_info[$i]['deposit']); ?>" class="input-nr"<?php if (isset($meta_list_deposit_max[$i]) && !empty($meta_list_deposit_max[$i])): ?> value="<?php echo $meta_list_deposit_max[$i]; ?>"<?php endif; ?>>
 					</p>
 
 					<p>
 						<b>Storlek</b><br>
-						<input type="number" name="apt-list-size-min[<?php echo $i; ?>]" min="<?php echo reset($stage_info[$i]['size']); ?>" max="<?php echo end($stage_info[$i]['size']); ?>" placeholder="<?php echo reset($stage_info[$i]['size']); ?>" class="input-nr"<?php if (isset($apt_list_size_min[$i]) && !empty($apt_list_size_min[$i])): ?> value="<?php echo $apt_list_size_min[$i]; ?>"<?php endif; ?>>
+						<input type="number" name="apt-list-size-min[<?php echo $i; ?>]" min="<?php echo reset($stage_info[$i]['size']); ?>" max="<?php echo end($stage_info[$i]['size']); ?>" placeholder="<?php echo reset($stage_info[$i]['size']); ?>" class="input-nr"<?php if (isset($meta_list_size_min[$i]) && !empty($meta_list_size_min[$i])): ?> value="<?php echo $meta_list_size_min[$i]; ?>"<?php endif; ?>>
 						–
-						<input type="number" name="apt-list-size-max[<?php echo $i; ?>]" min="<?php echo reset($stage_info[$i]['size']); ?>" max="<?php echo end($stage_info[$i]['size']); ?>" placeholder="<?php echo end($stage_info[$i]['size']); ?>" class="input-nr"<?php if (isset($apt_list_size_max[$i]) && !empty($apt_list_size_max[$i])): ?> value="<?php echo $apt_list_size_max[$i]; ?>"<?php endif; ?>>
+						<input type="number" name="apt-list-size-max[<?php echo $i; ?>]" min="<?php echo reset($stage_info[$i]['size']); ?>" max="<?php echo end($stage_info[$i]['size']); ?>" placeholder="<?php echo end($stage_info[$i]['size']); ?>" class="input-nr"<?php if (isset($meta_list_size_max[$i]) && !empty($meta_list_size_max[$i])): ?> value="<?php echo $meta_list_size_max[$i]; ?>"<?php endif; ?>>
 					</p>
 
 					<p>
 						<b>Våning</b><br>
-						<input type="number" name="apt-list-floor-min[<?php echo $i; ?>]" min="<?php echo reset($stage_info[$i]['floor']); ?>" max="<?php echo end($stage_info[$i]['floor']); ?>" placeholder="<?php echo reset($stage_info[$i]['floor']); ?>" class="input-nr"<?php if (isset($apt_list_floor_min[$i]) && !empty($apt_list_floor_min[$i])): ?> value="<?php echo $apt_list_floor_min[$i]; ?>"<?php endif; ?>>
+						<input type="number" name="apt-list-floor-min[<?php echo $i; ?>]" min="<?php echo reset($stage_info[$i]['floor']); ?>" max="<?php echo end($stage_info[$i]['floor']); ?>" placeholder="<?php echo reset($stage_info[$i]['floor']); ?>" class="input-nr"<?php if (isset($meta_list_floor_min[$i]) && !empty($meta_list_floor_min[$i])): ?> value="<?php echo $meta_list_floor_min[$i]; ?>"<?php endif; ?>>
 						–
-						<input type="number" name="apt-list-floor-max[<?php echo $i; ?>]" min="<?php echo reset($stage_info[$i]['floor']); ?>" max="<?php echo end($stage_info[$i]['floor']); ?>" placeholder="<?php echo end($stage_info[$i]['floor']); ?>" class="input-nr"<?php if (isset($apt_list_floor_max[$i]) && !empty($apt_list_floor_max[$i])): ?> value="<?php echo $apt_list_floor_max[$i]; ?>"<?php endif; ?>>
+						<input type="number" name="apt-list-floor-max[<?php echo $i; ?>]" min="<?php echo reset($stage_info[$i]['floor']); ?>" max="<?php echo end($stage_info[$i]['floor']); ?>" placeholder="<?php echo end($stage_info[$i]['floor']); ?>" class="input-nr"<?php if (isset($meta_list_floor_max[$i]) && !empty($meta_list_floor_max[$i])): ?> value="<?php echo $meta_list_floor_max[$i]; ?>"<?php endif; ?>>
 					</p>
 
 					<br>
@@ -858,11 +860,11 @@ function project_options_images_crop() {
 			'orderby' => 'title',
 			'order' => 'asc'
 	);
-	$apts = new WP_Query($args);
+	$metas = new WP_Query($args);
 
 	$apartments = array();
-	while ($apts->have_posts()) {
-		$apts->the_post();
+	while ($metas->have_posts()) {
+		$metas->the_post();
 
 		$apartments[$post->ID] = get_the_title();
 	}
@@ -1045,12 +1047,12 @@ function hb_crop_process_image() {
 
 	if (is_array($_POST['apts'])) {
 
-		$apts = array();
+		$metas = array();
 
-		foreach ($_POST['apts'] as $apt)
-			$apts[$apt] = array($attachment_id, $picture_type);
+		foreach ($_POST['apts'] as $meta)
+			$metas[$meta] = array($attachment_id, $picture_type);
 
-		echo json_encode($apts);
+		echo json_encode($metas);
 
 	}
 
@@ -1146,9 +1148,228 @@ function hb_connect_apt_images() {
 
 }
 
+function project_options_update_apts() {
+
+	?>
+	<style>
+	.wrap {
+		max-width: 600px;
+	}
+	</style>
+
+	<?php if (isset($_GET['success'])): ?>
+		<div class="notice notice-success is-dismissible">
+			<p>Lägenhetsinformationen uppdaterades!</p>
+		</div>
+	<?php endif; ?>
+	<div class="wrap">
+
+		<div id="icon-options-general" class="icon32"></div>
+
+		<h2>Uppdatera lägenhetsinformation</h2>
+
+		<p>
+			Här kan du snabbt och enkelt uppdatera informationen i lägenheterna.
+			Du gör detta genom att ladda upp en CSV-fil som ser likadan ut som den du använde när du importerade
+			alla lägenheter. Uppdatera de fält du önskar ändra för respektive fält innan du laddar upp filen.
+		</p>
+
+		<p>
+			<b>Obs!</b> Lägenhetsnamnet måste vara detsamma då detta fält används som nyckel för att hitta rätt
+			lägenhet i listan inne i WordPress.
+		</p>
+
+		<form action="admin-post.php" method="post">
+
+			<p>
+				<a href="http://admin.hokerumbygg.se/prislista.csv">Exempelfil</a>
+				<br>
+				<span style="display:inline-block;margin:.5em 0;">eller</span>
+				<br>
+				<input type="hidden" name="action" value="hb_download_apt_list">
+				<input type="submit" class="button-secondary" value="Ladda hem projektets lägenheter">
+			</p>
+
+			<p>
+
+			</p>
+
+		</form>
+
+		<br>
+
+		<h3>Ladda upp din fil här</h3>
+
+		<form action="admin-post.php" method="post" enctype="multipart/form-data">
+
+			<p>
+				<b>CSV-fil</b><br>
+				<input type="file" name="apartments" id="">
+			</p>
+
+			<p>
+				<input type="hidden" name="action" value="hb_update_apt_list">
+				<input type="submit" class="button-primary" value="Uppdatera">
+			</p>
+
+
+		</form>
+
+	</div>
+	<?php
+
+}
+
+add_action('admin_post_hb_download_apt_list', 'hb_download_apt_list');
+
+function hb_download_apt_list() {
+
+	$args = [
+		'post_type' => 'lagenhet',
+		'posts_per_page' => -1,
+		'orderby' => 'title',
+		'order' => 'asc'
+	];
+	$query = new WP_Query($args);
+
+	$apartments = [];
+	/** @var WP_Post $post */
+	foreach ($query->posts as $post) {
+
+		$post_obj = new stdClass();
+
+		$post_obj->name = $post->post_title;
+		$post_obj->content = $post->post_content;
+		$post_obj->house = get_post_meta($post->ID, 'apartment-house', true);
+		$post_obj->floor = get_post_meta($post->ID, 'apartment-floor', true);
+		$post_obj->rooms = get_post_meta($post->ID, 'apartment-rooms', true);
+		$post_obj->size = get_post_meta($post->ID, 'apartment-size', true);
+		$post_obj->deposit = get_post_meta($post->ID, 'apartment-deposit', true);
+		$post_obj->deposit_sale = get_post_meta($post->ID, 'apartment-deposit-sale', true);
+		$post_obj->fee = get_post_meta($post->ID, 'apartment-fee', true);
+		$post_obj->balcony = get_post_meta($post->ID, 'apartment-balcony', true);
+		$post_obj->status = get_post_meta($post->ID, 'apartment-status', true);
+		$post_obj->stage = get_post_meta($post->ID, 'apartment-stage', true);
+
+		$apartments[] = $post_obj;
+
+	}
+
+	header("Cache-Control: no-store, no-cache, must-revalidate, max-age=0");
+	header("Cache-Control: post-check=0, pre-check=0", false);
+	header("Pragma: no-cache");
+	header("Content-Type: text/csv");
+	header('Content-Type: application/octet-stream');
+	header("Content-Transfer-Encoding: Binary");
+	header("Content-disposition: attachment; filename=\"lagenheter.csv\"");
+
+	echo '"Namn","Beskrivning","Hus","Våning","Rum","Storlek","Insats","Ny insats","Månadsavgift","Balkong","Etapp","Status"' . "\n";
+
+	foreach ($apartments as $apartment) {
+
+		$bits = [];
+
+		$bits[] = $apartment->name;
+		$bits[] = $apartment->content;
+		$bits[] = $apartment->house;
+		$bits[] = $apartment->floor;
+		$bits[] = $apartment->rooms . ' rok';
+		$bits[] = $apartment->size . ' kvm';
+		$bits[] = number_format($apartment->deposit, 0, '', ' ') . ' kr';
+		$bits[] = !empty($apartment->deposit_sale) ? number_format($apartment->deposit_sale, 0, '', ' ') . ' kr' : '';
+		$bits[] = $apartment->fee . ' kr';
+		$bits[] = $apartment->balcony . ' kvm';
+		$bits[] = $apartment->stage;
+		$bits[] = $apartment->status;
+
+		echo '"' . implode('","', $bits) . '"' . "\n";
+
+	}
+
+	exit;
+
+}
+
+add_action('admin_post_hb_update_apt_list', 'hb_update_apt_list');
+
+function hb_update_apt_list() {
+
+	if (isset($_FILES['apartments']) && $_FILES['apartments']['error'] == 0 && $_FILES['apartments']['type'] == 'text/csv') {
+
+		$apartments = [];
+
+		$file = $_FILES['apartments']['tmp_name'];
+		$fh = fopen($file, 'r');
+
+		while ($row = fgetcsv($fh)) {
+
+			if ($row[0] == 'Namn')
+				continue;
+
+			$apartments[$row[0]] = $row;
+
+		}
+
+		foreach ($apartments as $name => $apartment) {
+
+			$args = [
+				'post_type' => 'lagenhet',
+				'title' => $name,
+				'posts_per_page' => 1
+			];
+			$query = new WP_Query($args);
+
+			$meta = [];
+			if ($query->posts) {
+
+				$meta['apartment-house'] = trim($apartment[2]);
+				$meta['apartment-floor'] = trim($apartment[3]);
+				$meta['apartment-rooms'] = preg_replace('/[^\d\.]/', '', trim($apartment[4]));
+				$meta['apartment-size'] = preg_replace('/[^\d\.]/', '', trim($apartment[5]));
+				$meta['apartment-deposit'] = preg_replace('/[^\d]/', '', trim($apartment[6]));
+				$meta['apartment-deposit-sale'] = preg_replace('/[^\d]/', '', trim($apartment[7]));
+				$meta['apartment-fee'] = preg_replace('/[^\d]/', '', trim($apartment[8]));
+				$meta['apartment-balcony'] = preg_replace('/[^\d\.]/', '', trim($apartment[9]));
+				$meta['apartment-stage'] = preg_replace('/[^\d]/', '', trim($apartment[10]));
+				$meta['apartment-status'] = trim($apartment[11]);
+
+				/** @var WP_Post $post */
+				$post = $query->posts[0];
+
+				$data = [
+					'ID' => $post->ID,
+					'post_type' => 'lagenhet',
+					'meta_input' => $meta
+				];
+
+				$content = trim($apartment[1]);
+				$data['post_content'] = $content;
+
+				wp_save_post_revision($post->ID);
+
+				wp_update_post($data);
+
+
+			}
+
+		}
+
+		header("Location: admin.php?page=hb-project-update&success");
+		exit;
+
+	} else
+		die('ERROR');
+
+}
+
 function project_options_import() {
 
 	?>
+	<style>
+	div.wrap {
+		max-width: 600px;
+	}
+	</style>
 	<div class="wrap">
 	
 		<div id="icon-options-general" class="icon32"></div>
@@ -1179,6 +1400,12 @@ function project_options_import() {
 		<p>
             Exempelfil hittar du här: <a href="http://admin.hokerumbygg.se/prislista.xls">Excel</a> | <a href="http://admin.hokerumbygg.se/prislista.csv">CSV</a>
 		</p>
+
+		<p>
+			<b>Obs!</b> Vill du istället uppdatera lägenhetsinformationen <a href="admin.php?page=hb-project-update">gör du det här</a>.
+		</p>
+
+		<br>
 		
 		<form action="<?php echo $_SERVER['REQUEST_URI']; ?>" method="post" enctype="multipart/form-data">
 
@@ -1368,7 +1595,7 @@ function receive_form_posts() {
 					(26, 'comment_moderation', '', 'yes'),
 					(27, 'moderation_notify', '1', 'yes'),
 					(28, 'permalink_structure', '/%year%/%monthnum%/%day%/%postname%/', 'yes'),
-					(29, 'rewrite_rules', 'a:113:{s:11:\"^wp-json/?$\";s:22:\"index.php?rest_route=/\";s:14:\"^wp-json/(.*)?\";s:33:\"index.php?rest_route=/$matches[1]\";s:21:\"^index.php/wp-json/?$\";s:22:\"index.php?rest_route=/\";s:24:\"^index.php/wp-json/(.*)?\";s:33:\"index.php?rest_route=/$matches[1]\";s:47:\"category/(.+?)/feed/(feed|rdf|rss|rss2|atom)/?$\";s:52:\"index.php?category_name=$matches[1]&feed=$matches[2]\";s:42:\"category/(.+?)/(feed|rdf|rss|rss2|atom)/?$\";s:52:\"index.php?category_name=$matches[1]&feed=$matches[2]\";s:23:\"category/(.+?)/embed/?$\";s:46:\"index.php?category_name=$matches[1]&embed=true\";s:35:\"category/(.+?)/page/?([0-9]{1,})/?$\";s:53:\"index.php?category_name=$matches[1]&paged=$matches[2]\";s:17:\"category/(.+?)/?$\";s:35:\"index.php?category_name=$matches[1]\";s:44:\"tag/([^/]+)/feed/(feed|rdf|rss|rss2|atom)/?$\";s:42:\"index.php?tag=$matches[1]&feed=$matches[2]\";s:39:\"tag/([^/]+)/(feed|rdf|rss|rss2|atom)/?$\";s:42:\"index.php?tag=$matches[1]&feed=$matches[2]\";s:20:\"tag/([^/]+)/embed/?$\";s:36:\"index.php?tag=$matches[1]&embed=true\";s:32:\"tag/([^/]+)/page/?([0-9]{1,})/?$\";s:43:\"index.php?tag=$matches[1]&paged=$matches[2]\";s:14:\"tag/([^/]+)/?$\";s:25:\"index.php?tag=$matches[1]\";s:45:\"type/([^/]+)/feed/(feed|rdf|rss|rss2|atom)/?$\";s:50:\"index.php?post_format=$matches[1]&feed=$matches[2]\";s:40:\"type/([^/]+)/(feed|rdf|rss|rss2|atom)/?$\";s:50:\"index.php?post_format=$matches[1]&feed=$matches[2]\";s:21:\"type/([^/]+)/embed/?$\";s:44:\"index.php?post_format=$matches[1]&embed=true\";s:33:\"type/([^/]+)/page/?([0-9]{1,})/?$\";s:51:\"index.php?post_format=$matches[1]&paged=$matches[2]\";s:15:\"type/([^/]+)/?$\";s:33:\"index.php?post_format=$matches[1]\";s:52:\"planlosning/([^/]+)/feed/(feed|rdf|rss|rss2|atom)/?$\";s:50:\"index.php?planlosning=$matches[1]&feed=$matches[2]\";s:47:\"planlosning/([^/]+)/(feed|rdf|rss|rss2|atom)/?$\";s:50:\"index.php?planlosning=$matches[1]&feed=$matches[2]\";s:28:\"planlosning/([^/]+)/embed/?$\";s:44:\"index.php?planlosning=$matches[1]&embed=true\";s:40:\"planlosning/([^/]+)/page/?([0-9]{1,})/?$\";s:51:\"index.php?planlosning=$matches[1]&paged=$matches[2]\";s:22:\"planlosning/([^/]+)/?$\";s:33:\"index.php?planlosning=$matches[1]\";s:36:\"lagenhet/[^/]+/attachment/([^/]+)/?$\";s:32:\"index.php?attachment=$matches[1]\";s:46:\"lagenhet/[^/]+/attachment/([^/]+)/trackback/?$\";s:37:\"index.php?attachment=$matches[1]&tb=1\";s:66:\"lagenhet/[^/]+/attachment/([^/]+)/feed/(feed|rdf|rss|rss2|atom)/?$\";s:49:\"index.php?attachment=$matches[1]&feed=$matches[2]\";s:61:\"lagenhet/[^/]+/attachment/([^/]+)/(feed|rdf|rss|rss2|atom)/?$\";s:49:\"index.php?attachment=$matches[1]&feed=$matches[2]\";s:61:\"lagenhet/[^/]+/attachment/([^/]+)/comment-page-([0-9]{1,})/?$\";s:50:\"index.php?attachment=$matches[1]&cpage=$matches[2]\";s:42:\"lagenhet/[^/]+/attachment/([^/]+)/embed/?$\";s:43:\"index.php?attachment=$matches[1]&embed=true\";s:25:\"lagenhet/([^/]+)/embed/?$\";s:41:\"index.php?lagenhet=$matches[1]&embed=true\";s:29:\"lagenhet/([^/]+)/trackback/?$\";s:35:\"index.php?lagenhet=$matches[1]&tb=1\";s:37:\"lagenhet/([^/]+)/page/?([0-9]{1,})/?$\";s:48:\"index.php?lagenhet=$matches[1]&paged=$matches[2]\";s:44:\"lagenhet/([^/]+)/comment-page-([0-9]{1,})/?$\";s:48:\"index.php?lagenhet=$matches[1]&cpage=$matches[2]\";s:33:\"lagenhet/([^/]+)(?:/([0-9]+))?/?$\";s:47:\"index.php?lagenhet=$matches[1]&page=$matches[2]\";s:25:\"lagenhet/[^/]+/([^/]+)/?$\";s:32:\"index.php?attachment=$matches[1]\";s:35:\"lagenhet/[^/]+/([^/]+)/trackback/?$\";s:37:\"index.php?attachment=$matches[1]&tb=1\";s:55:\"lagenhet/[^/]+/([^/]+)/feed/(feed|rdf|rss|rss2|atom)/?$\";s:49:\"index.php?attachment=$matches[1]&feed=$matches[2]\";s:50:\"lagenhet/[^/]+/([^/]+)/(feed|rdf|rss|rss2|atom)/?$\";s:49:\"index.php?attachment=$matches[1]&feed=$matches[2]\";s:50:\"lagenhet/[^/]+/([^/]+)/comment-page-([0-9]{1,})/?$\";s:50:\"index.php?attachment=$matches[1]&cpage=$matches[2]\";s:31:\"lagenhet/[^/]+/([^/]+)/embed/?$\";s:43:\"index.php?attachment=$matches[1]&embed=true\";s:12:\"robots\.txt$\";s:18:\"index.php?robots=1\";s:48:\".*wp-(atom|rdf|rss|rss2|feed|commentsrss2)\.php$\";s:18:\"index.php?feed=old\";s:20:\".*wp-app\.php(/.*)?$\";s:19:\"index.php?error=403\";s:18:\".*wp-register.php$\";s:23:\"index.php?register=true\";s:32:\"feed/(feed|rdf|rss|rss2|atom)/?$\";s:27:\"index.php?&feed=$matches[1]\";s:27:\"(feed|rdf|rss|rss2|atom)/?$\";s:27:\"index.php?&feed=$matches[1]\";s:8:\"embed/?$\";s:21:\"index.php?&embed=true\";s:20:\"page/?([0-9]{1,})/?$\";s:28:\"index.php?&paged=$matches[1]\";s:27:\"comment-page-([0-9]{1,})/?$\";s:38:\"index.php?&page_id=8&cpage=$matches[1]\";s:41:\"comments/feed/(feed|rdf|rss|rss2|atom)/?$\";s:42:\"index.php?&feed=$matches[1]&withcomments=1\";s:36:\"comments/(feed|rdf|rss|rss2|atom)/?$\";s:42:\"index.php?&feed=$matches[1]&withcomments=1\";s:17:\"comments/embed/?$\";s:21:\"index.php?&embed=true\";s:44:\"search/(.+)/feed/(feed|rdf|rss|rss2|atom)/?$\";s:40:\"index.php?s=$matches[1]&feed=$matches[2]\";s:39:\"search/(.+)/(feed|rdf|rss|rss2|atom)/?$\";s:40:\"index.php?s=$matches[1]&feed=$matches[2]\";s:20:\"search/(.+)/embed/?$\";s:34:\"index.php?s=$matches[1]&embed=true\";s:32:\"search/(.+)/page/?([0-9]{1,})/?$\";s:41:\"index.php?s=$matches[1]&paged=$matches[2]\";s:14:\"search/(.+)/?$\";s:23:\"index.php?s=$matches[1]\";s:47:\"author/([^/]+)/feed/(feed|rdf|rss|rss2|atom)/?$\";s:50:\"index.php?author_name=$matches[1]&feed=$matches[2]\";s:42:\"author/([^/]+)/(feed|rdf|rss|rss2|atom)/?$\";s:50:\"index.php?author_name=$matches[1]&feed=$matches[2]\";s:23:\"author/([^/]+)/embed/?$\";s:44:\"index.php?author_name=$matches[1]&embed=true\";s:35:\"author/([^/]+)/page/?([0-9]{1,})/?$\";s:51:\"index.php?author_name=$matches[1]&paged=$matches[2]\";s:17:\"author/([^/]+)/?$\";s:33:\"index.php?author_name=$matches[1]\";s:69:\"([0-9]{4})/([0-9]{1,2})/([0-9]{1,2})/feed/(feed|rdf|rss|rss2|atom)/?$\";s:80:\"index.php?year=$matches[1]&monthnum=$matches[2]&day=$matches[3]&feed=$matches[4]\";s:64:\"([0-9]{4})/([0-9]{1,2})/([0-9]{1,2})/(feed|rdf|rss|rss2|atom)/?$\";s:80:\"index.php?year=$matches[1]&monthnum=$matches[2]&day=$matches[3]&feed=$matches[4]\";s:45:\"([0-9]{4})/([0-9]{1,2})/([0-9]{1,2})/embed/?$\";s:74:\"index.php?year=$matches[1]&monthnum=$matches[2]&day=$matches[3]&embed=true\";s:57:\"([0-9]{4})/([0-9]{1,2})/([0-9]{1,2})/page/?([0-9]{1,})/?$\";s:81:\"index.php?year=$matches[1]&monthnum=$matches[2]&day=$matches[3]&paged=$matches[4]\";s:39:\"([0-9]{4})/([0-9]{1,2})/([0-9]{1,2})/?$\";s:63:\"index.php?year=$matches[1]&monthnum=$matches[2]&day=$matches[3]\";s:56:\"([0-9]{4})/([0-9]{1,2})/feed/(feed|rdf|rss|rss2|atom)/?$\";s:64:\"index.php?year=$matches[1]&monthnum=$matches[2]&feed=$matches[3]\";s:51:\"([0-9]{4})/([0-9]{1,2})/(feed|rdf|rss|rss2|atom)/?$\";s:64:\"index.php?year=$matches[1]&monthnum=$matches[2]&feed=$matches[3]\";s:32:\"([0-9]{4})/([0-9]{1,2})/embed/?$\";s:58:\"index.php?year=$matches[1]&monthnum=$matches[2]&embed=true\";s:44:\"([0-9]{4})/([0-9]{1,2})/page/?([0-9]{1,})/?$\";s:65:\"index.php?year=$matches[1]&monthnum=$matches[2]&paged=$matches[3]\";s:26:\"([0-9]{4})/([0-9]{1,2})/?$\";s:47:\"index.php?year=$matches[1]&monthnum=$matches[2]\";s:43:\"([0-9]{4})/feed/(feed|rdf|rss|rss2|atom)/?$\";s:43:\"index.php?year=$matches[1]&feed=$matches[2]\";s:38:\"([0-9]{4})/(feed|rdf|rss|rss2|atom)/?$\";s:43:\"index.php?year=$matches[1]&feed=$matches[2]\";s:19:\"([0-9]{4})/embed/?$\";s:37:\"index.php?year=$matches[1]&embed=true\";s:31:\"([0-9]{4})/page/?([0-9]{1,})/?$\";s:44:\"index.php?year=$matches[1]&paged=$matches[2]\";s:13:\"([0-9]{4})/?$\";s:26:\"index.php?year=$matches[1]\";s:58:\"[0-9]{4}/[0-9]{1,2}/[0-9]{1,2}/[^/]+/attachment/([^/]+)/?$\";s:32:\"index.php?attachment=$matches[1]\";s:68:\"[0-9]{4}/[0-9]{1,2}/[0-9]{1,2}/[^/]+/attachment/([^/]+)/trackback/?$\";s:37:\"index.php?attachment=$matches[1]&tb=1\";s:88:\"[0-9]{4}/[0-9]{1,2}/[0-9]{1,2}/[^/]+/attachment/([^/]+)/feed/(feed|rdf|rss|rss2|atom)/?$\";s:49:\"index.php?attachment=$matches[1]&feed=$matches[2]\";s:83:\"[0-9]{4}/[0-9]{1,2}/[0-9]{1,2}/[^/]+/attachment/([^/]+)/(feed|rdf|rss|rss2|atom)/?$\";s:49:\"index.php?attachment=$matches[1]&feed=$matches[2]\";s:83:\"[0-9]{4}/[0-9]{1,2}/[0-9]{1,2}/[^/]+/attachment/([^/]+)/comment-page-([0-9]{1,})/?$\";s:50:\"index.php?attachment=$matches[1]&cpage=$matches[2]\";s:64:\"[0-9]{4}/[0-9]{1,2}/[0-9]{1,2}/[^/]+/attachment/([^/]+)/embed/?$\";s:43:\"index.php?attachment=$matches[1]&embed=true\";s:53:\"([0-9]{4})/([0-9]{1,2})/([0-9]{1,2})/([^/]+)/embed/?$\";s:91:\"index.php?year=$matches[1]&monthnum=$matches[2]&day=$matches[3]&name=$matches[4]&embed=true\";s:57:\"([0-9]{4})/([0-9]{1,2})/([0-9]{1,2})/([^/]+)/trackback/?$\";s:85:\"index.php?year=$matches[1]&monthnum=$matches[2]&day=$matches[3]&name=$matches[4]&tb=1\";s:77:\"([0-9]{4})/([0-9]{1,2})/([0-9]{1,2})/([^/]+)/feed/(feed|rdf|rss|rss2|atom)/?$\";s:97:\"index.php?year=$matches[1]&monthnum=$matches[2]&day=$matches[3]&name=$matches[4]&feed=$matches[5]\";s:72:\"([0-9]{4})/([0-9]{1,2})/([0-9]{1,2})/([^/]+)/(feed|rdf|rss|rss2|atom)/?$\";s:97:\"index.php?year=$matches[1]&monthnum=$matches[2]&day=$matches[3]&name=$matches[4]&feed=$matches[5]\";s:65:\"([0-9]{4})/([0-9]{1,2})/([0-9]{1,2})/([^/]+)/page/?([0-9]{1,})/?$\";s:98:\"index.php?year=$matches[1]&monthnum=$matches[2]&day=$matches[3]&name=$matches[4]&paged=$matches[5]\";s:72:\"([0-9]{4})/([0-9]{1,2})/([0-9]{1,2})/([^/]+)/comment-page-([0-9]{1,})/?$\";s:98:\"index.php?year=$matches[1]&monthnum=$matches[2]&day=$matches[3]&name=$matches[4]&cpage=$matches[5]\";s:61:\"([0-9]{4})/([0-9]{1,2})/([0-9]{1,2})/([^/]+)(?:/([0-9]+))?/?$\";s:97:\"index.php?year=$matches[1]&monthnum=$matches[2]&day=$matches[3]&name=$matches[4]&page=$matches[5]\";s:47:\"[0-9]{4}/[0-9]{1,2}/[0-9]{1,2}/[^/]+/([^/]+)/?$\";s:32:\"index.php?attachment=$matches[1]\";s:57:\"[0-9]{4}/[0-9]{1,2}/[0-9]{1,2}/[^/]+/([^/]+)/trackback/?$\";s:37:\"index.php?attachment=$matches[1]&tb=1\";s:77:\"[0-9]{4}/[0-9]{1,2}/[0-9]{1,2}/[^/]+/([^/]+)/feed/(feed|rdf|rss|rss2|atom)/?$\";s:49:\"index.php?attachment=$matches[1]&feed=$matches[2]\";s:72:\"[0-9]{4}/[0-9]{1,2}/[0-9]{1,2}/[^/]+/([^/]+)/(feed|rdf|rss|rss2|atom)/?$\";s:49:\"index.php?attachment=$matches[1]&feed=$matches[2]\";s:72:\"[0-9]{4}/[0-9]{1,2}/[0-9]{1,2}/[^/]+/([^/]+)/comment-page-([0-9]{1,})/?$\";s:50:\"index.php?attachment=$matches[1]&cpage=$matches[2]\";s:53:\"[0-9]{4}/[0-9]{1,2}/[0-9]{1,2}/[^/]+/([^/]+)/embed/?$\";s:43:\"index.php?attachment=$matches[1]&embed=true\";s:64:\"([0-9]{4})/([0-9]{1,2})/([0-9]{1,2})/comment-page-([0-9]{1,})/?$\";s:81:\"index.php?year=$matches[1]&monthnum=$matches[2]&day=$matches[3]&cpage=$matches[4]\";s:51:\"([0-9]{4})/([0-9]{1,2})/comment-page-([0-9]{1,})/?$\";s:65:\"index.php?year=$matches[1]&monthnum=$matches[2]&cpage=$matches[3]\";s:38:\"([0-9]{4})/comment-page-([0-9]{1,})/?$\";s:44:\"index.php?year=$matches[1]&cpage=$matches[2]\";s:27:\".?.+?/attachment/([^/]+)/?$\";s:32:\"index.php?attachment=$matches[1]\";s:37:\".?.+?/attachment/([^/]+)/trackback/?$\";s:37:\"index.php?attachment=$matches[1]&tb=1\";s:57:\".?.+?/attachment/([^/]+)/feed/(feed|rdf|rss|rss2|atom)/?$\";s:49:\"index.php?attachment=$matches[1]&feed=$matches[2]\";s:52:\".?.+?/attachment/([^/]+)/(feed|rdf|rss|rss2|atom)/?$\";s:49:\"index.php?attachment=$matches[1]&feed=$matches[2]\";s:52:\".?.+?/attachment/([^/]+)/comment-page-([0-9]{1,})/?$\";s:50:\"index.php?attachment=$matches[1]&cpage=$matches[2]\";s:33:\".?.+?/attachment/([^/]+)/embed/?$\";s:43:\"index.php?attachment=$matches[1]&embed=true\";s:16:\"(.?.+?)/embed/?$\";s:41:\"index.php?pagename=$matches[1]&embed=true\";s:20:\"(.?.+?)/trackback/?$\";s:35:\"index.php?pagename=$matches[1]&tb=1\";s:40:\"(.?.+?)/feed/(feed|rdf|rss|rss2|atom)/?$\";s:47:\"index.php?pagename=$matches[1]&feed=$matches[2]\";s:35:\"(.?.+?)/(feed|rdf|rss|rss2|atom)/?$\";s:47:\"index.php?pagename=$matches[1]&feed=$matches[2]\";s:28:\"(.?.+?)/page/?([0-9]{1,})/?$\";s:48:\"index.php?pagename=$matches[1]&paged=$matches[2]\";s:35:\"(.?.+?)/comment-page-([0-9]{1,})/?$\";s:48:\"index.php?pagename=$matches[1]&cpage=$matches[2]\";s:24:\"(.?.+?)(?:/([0-9]+))?/?$\";s:47:\"index.php?pagename=$matches[1]&page=$matches[2]\";}', 'yes'),
+					(29, 'rewrite_rules', 'a:113:{s:11:\"^wp-json/?$\";s:22:\"index.php?rest_route=/\";s:14:\"^wp-json/(.*)?\";s:33:\"index.php?rest_route=/\$matches[1]\";s:21:\"^index.php/wp-json/?$\";s:22:\"index.php?rest_route=/\";s:24:\"^index.php/wp-json/(.*)?\";s:33:\"index.php?rest_route=/\$matches[1]\";s:47:\"category/(.+?)/feed/(feed|rdf|rss|rss2|atom)/?$\";s:52:\"index.php?category_name=\$matches[1]&feed=\$matches[2]\";s:42:\"category/(.+?)/(feed|rdf|rss|rss2|atom)/?$\";s:52:\"index.php?category_name=\$matches[1]&feed=\$matches[2]\";s:23:\"category/(.+?)/embed/?$\";s:46:\"index.php?category_name=\$matches[1]&embed=true\";s:35:\"category/(.+?)/page/?([0-9]{1,})/?$\";s:53:\"index.php?category_name=\$matches[1]&paged=\$matches[2]\";s:17:\"category/(.+?)/?$\";s:35:\"index.php?category_name=\$matches[1]\";s:44:\"tag/([^/]+)/feed/(feed|rdf|rss|rss2|atom)/?$\";s:42:\"index.php?tag=\$matches[1]&feed=\$matches[2]\";s:39:\"tag/([^/]+)/(feed|rdf|rss|rss2|atom)/?$\";s:42:\"index.php?tag=\$matches[1]&feed=\$matches[2]\";s:20:\"tag/([^/]+)/embed/?$\";s:36:\"index.php?tag=\$matches[1]&embed=true\";s:32:\"tag/([^/]+)/page/?([0-9]{1,})/?$\";s:43:\"index.php?tag=\$matches[1]&paged=\$matches[2]\";s:14:\"tag/([^/]+)/?$\";s:25:\"index.php?tag=\$matches[1]\";s:45:\"type/([^/]+)/feed/(feed|rdf|rss|rss2|atom)/?$\";s:50:\"index.php?post_format=\$matches[1]&feed=\$matches[2]\";s:40:\"type/([^/]+)/(feed|rdf|rss|rss2|atom)/?$\";s:50:\"index.php?post_format=\$matches[1]&feed=\$matches[2]\";s:21:\"type/([^/]+)/embed/?$\";s:44:\"index.php?post_format=\$matches[1]&embed=true\";s:33:\"type/([^/]+)/page/?([0-9]{1,})/?$\";s:51:\"index.php?post_format=\$matches[1]&paged=\$matches[2]\";s:15:\"type/([^/]+)/?$\";s:33:\"index.php?post_format=\$matches[1]\";s:52:\"planlosning/([^/]+)/feed/(feed|rdf|rss|rss2|atom)/?$\";s:50:\"index.php?planlosning=\$matches[1]&feed=\$matches[2]\";s:47:\"planlosning/([^/]+)/(feed|rdf|rss|rss2|atom)/?$\";s:50:\"index.php?planlosning=\$matches[1]&feed=\$matches[2]\";s:28:\"planlosning/([^/]+)/embed/?$\";s:44:\"index.php?planlosning=\$matches[1]&embed=true\";s:40:\"planlosning/([^/]+)/page/?([0-9]{1,})/?$\";s:51:\"index.php?planlosning=\$matches[1]&paged=\$matches[2]\";s:22:\"planlosning/([^/]+)/?$\";s:33:\"index.php?planlosning=\$matches[1]\";s:36:\"lagenhet/[^/]+/attachment/([^/]+)/?$\";s:32:\"index.php?attachment=\$matches[1]\";s:46:\"lagenhet/[^/]+/attachment/([^/]+)/trackback/?$\";s:37:\"index.php?attachment=\$matches[1]&tb=1\";s:66:\"lagenhet/[^/]+/attachment/([^/]+)/feed/(feed|rdf|rss|rss2|atom)/?$\";s:49:\"index.php?attachment=\$matches[1]&feed=\$matches[2]\";s:61:\"lagenhet/[^/]+/attachment/([^/]+)/(feed|rdf|rss|rss2|atom)/?$\";s:49:\"index.php?attachment=\$matches[1]&feed=\$matches[2]\";s:61:\"lagenhet/[^/]+/attachment/([^/]+)/comment-page-([0-9]{1,})/?$\";s:50:\"index.php?attachment=\$matches[1]&cpage=\$matches[2]\";s:42:\"lagenhet/[^/]+/attachment/([^/]+)/embed/?$\";s:43:\"index.php?attachment=\$matches[1]&embed=true\";s:25:\"lagenhet/([^/]+)/embed/?$\";s:41:\"index.php?lagenhet=\$matches[1]&embed=true\";s:29:\"lagenhet/([^/]+)/trackback/?$\";s:35:\"index.php?lagenhet=\$matches[1]&tb=1\";s:37:\"lagenhet/([^/]+)/page/?([0-9]{1,})/?$\";s:48:\"index.php?lagenhet=\$matches[1]&paged=\$matches[2]\";s:44:\"lagenhet/([^/]+)/comment-page-([0-9]{1,})/?$\";s:48:\"index.php?lagenhet=\$matches[1]&cpage=\$matches[2]\";s:33:\"lagenhet/([^/]+)(?:/([0-9]+))?/?$\";s:47:\"index.php?lagenhet=\$matches[1]&page=\$matches[2]\";s:25:\"lagenhet/[^/]+/([^/]+)/?$\";s:32:\"index.php?attachment=\$matches[1]\";s:35:\"lagenhet/[^/]+/([^/]+)/trackback/?$\";s:37:\"index.php?attachment=\$matches[1]&tb=1\";s:55:\"lagenhet/[^/]+/([^/]+)/feed/(feed|rdf|rss|rss2|atom)/?$\";s:49:\"index.php?attachment=\$matches[1]&feed=\$matches[2]\";s:50:\"lagenhet/[^/]+/([^/]+)/(feed|rdf|rss|rss2|atom)/?$\";s:49:\"index.php?attachment=\$matches[1]&feed=\$matches[2]\";s:50:\"lagenhet/[^/]+/([^/]+)/comment-page-([0-9]{1,})/?$\";s:50:\"index.php?attachment=\$matches[1]&cpage=\$matches[2]\";s:31:\"lagenhet/[^/]+/([^/]+)/embed/?$\";s:43:\"index.php?attachment=\$matches[1]&embed=true\";s:12:\"robots\.txt$\";s:18:\"index.php?robots=1\";s:48:\".*wp-(atom|rdf|rss|rss2|feed|commentsrss2)\.php$\";s:18:\"index.php?feed=old\";s:20:\".*wp-app\.php(/.*)?$\";s:19:\"index.php?error=403\";s:18:\".*wp-register.php$\";s:23:\"index.php?register=true\";s:32:\"feed/(feed|rdf|rss|rss2|atom)/?$\";s:27:\"index.php?&feed=\$matches[1]\";s:27:\"(feed|rdf|rss|rss2|atom)/?$\";s:27:\"index.php?&feed=\$matches[1]\";s:8:\"embed/?$\";s:21:\"index.php?&embed=true\";s:20:\"page/?([0-9]{1,})/?$\";s:28:\"index.php?&paged=\$matches[1]\";s:27:\"comment-page-([0-9]{1,})/?$\";s:38:\"index.php?&page_id=8&cpage=\$matches[1]\";s:41:\"comments/feed/(feed|rdf|rss|rss2|atom)/?$\";s:42:\"index.php?&feed=\$matches[1]&withcomments=1\";s:36:\"comments/(feed|rdf|rss|rss2|atom)/?$\";s:42:\"index.php?&feed=\$matches[1]&withcomments=1\";s:17:\"comments/embed/?$\";s:21:\"index.php?&embed=true\";s:44:\"search/(.+)/feed/(feed|rdf|rss|rss2|atom)/?$\";s:40:\"index.php?s=\$matches[1]&feed=\$matches[2]\";s:39:\"search/(.+)/(feed|rdf|rss|rss2|atom)/?$\";s:40:\"index.php?s=\$matches[1]&feed=\$matches[2]\";s:20:\"search/(.+)/embed/?$\";s:34:\"index.php?s=\$matches[1]&embed=true\";s:32:\"search/(.+)/page/?([0-9]{1,})/?$\";s:41:\"index.php?s=\$matches[1]&paged=\$matches[2]\";s:14:\"search/(.+)/?$\";s:23:\"index.php?s=\$matches[1]\";s:47:\"author/([^/]+)/feed/(feed|rdf|rss|rss2|atom)/?$\";s:50:\"index.php?author_name=\$matches[1]&feed=\$matches[2]\";s:42:\"author/([^/]+)/(feed|rdf|rss|rss2|atom)/?$\";s:50:\"index.php?author_name=\$matches[1]&feed=\$matches[2]\";s:23:\"author/([^/]+)/embed/?$\";s:44:\"index.php?author_name=\$matches[1]&embed=true\";s:35:\"author/([^/]+)/page/?([0-9]{1,})/?$\";s:51:\"index.php?author_name=\$matches[1]&paged=\$matches[2]\";s:17:\"author/([^/]+)/?$\";s:33:\"index.php?author_name=\$matches[1]\";s:69:\"([0-9]{4})/([0-9]{1,2})/([0-9]{1,2})/feed/(feed|rdf|rss|rss2|atom)/?$\";s:80:\"index.php?year=\$matches[1]&monthnum=\$matches[2]&day=\$matches[3]&feed=\$matches[4]\";s:64:\"([0-9]{4})/([0-9]{1,2})/([0-9]{1,2})/(feed|rdf|rss|rss2|atom)/?$\";s:80:\"index.php?year=\$matches[1]&monthnum=\$matches[2]&day=\$matches[3]&feed=\$matches[4]\";s:45:\"([0-9]{4})/([0-9]{1,2})/([0-9]{1,2})/embed/?$\";s:74:\"index.php?year=\$matches[1]&monthnum=\$matches[2]&day=\$matches[3]&embed=true\";s:57:\"([0-9]{4})/([0-9]{1,2})/([0-9]{1,2})/page/?([0-9]{1,})/?$\";s:81:\"index.php?year=\$matches[1]&monthnum=\$matches[2]&day=\$matches[3]&paged=\$matches[4]\";s:39:\"([0-9]{4})/([0-9]{1,2})/([0-9]{1,2})/?$\";s:63:\"index.php?year=\$matches[1]&monthnum=\$matches[2]&day=\$matches[3]\";s:56:\"([0-9]{4})/([0-9]{1,2})/feed/(feed|rdf|rss|rss2|atom)/?$\";s:64:\"index.php?year=\$matches[1]&monthnum=\$matches[2]&feed=\$matches[3]\";s:51:\"([0-9]{4})/([0-9]{1,2})/(feed|rdf|rss|rss2|atom)/?$\";s:64:\"index.php?year=\$matches[1]&monthnum=\$matches[2]&feed=\$matches[3]\";s:32:\"([0-9]{4})/([0-9]{1,2})/embed/?$\";s:58:\"index.php?year=\$matches[1]&monthnum=\$matches[2]&embed=true\";s:44:\"([0-9]{4})/([0-9]{1,2})/page/?([0-9]{1,})/?$\";s:65:\"index.php?year=\$matches[1]&monthnum=\$matches[2]&paged=\$matches[3]\";s:26:\"([0-9]{4})/([0-9]{1,2})/?$\";s:47:\"index.php?year=\$matches[1]&monthnum=\$matches[2]\";s:43:\"([0-9]{4})/feed/(feed|rdf|rss|rss2|atom)/?$\";s:43:\"index.php?year=\$matches[1]&feed=\$matches[2]\";s:38:\"([0-9]{4})/(feed|rdf|rss|rss2|atom)/?$\";s:43:\"index.php?year=\$matches[1]&feed=\$matches[2]\";s:19:\"([0-9]{4})/embed/?$\";s:37:\"index.php?year=\$matches[1]&embed=true\";s:31:\"([0-9]{4})/page/?([0-9]{1,})/?$\";s:44:\"index.php?year=\$matches[1]&paged=\$matches[2]\";s:13:\"([0-9]{4})/?$\";s:26:\"index.php?year=\$matches[1]\";s:58:\"[0-9]{4}/[0-9]{1,2}/[0-9]{1,2}/[^/]+/attachment/([^/]+)/?$\";s:32:\"index.php?attachment=\$matches[1]\";s:68:\"[0-9]{4}/[0-9]{1,2}/[0-9]{1,2}/[^/]+/attachment/([^/]+)/trackback/?$\";s:37:\"index.php?attachment=\$matches[1]&tb=1\";s:88:\"[0-9]{4}/[0-9]{1,2}/[0-9]{1,2}/[^/]+/attachment/([^/]+)/feed/(feed|rdf|rss|rss2|atom)/?$\";s:49:\"index.php?attachment=\$matches[1]&feed=\$matches[2]\";s:83:\"[0-9]{4}/[0-9]{1,2}/[0-9]{1,2}/[^/]+/attachment/([^/]+)/(feed|rdf|rss|rss2|atom)/?$\";s:49:\"index.php?attachment=\$matches[1]&feed=\$matches[2]\";s:83:\"[0-9]{4}/[0-9]{1,2}/[0-9]{1,2}/[^/]+/attachment/([^/]+)/comment-page-([0-9]{1,})/?$\";s:50:\"index.php?attachment=\$matches[1]&cpage=\$matches[2]\";s:64:\"[0-9]{4}/[0-9]{1,2}/[0-9]{1,2}/[^/]+/attachment/([^/]+)/embed/?$\";s:43:\"index.php?attachment=\$matches[1]&embed=true\";s:53:\"([0-9]{4})/([0-9]{1,2})/([0-9]{1,2})/([^/]+)/embed/?$\";s:91:\"index.php?year=\$matches[1]&monthnum=\$matches[2]&day=\$matches[3]&name=\$matches[4]&embed=true\";s:57:\"([0-9]{4})/([0-9]{1,2})/([0-9]{1,2})/([^/]+)/trackback/?$\";s:85:\"index.php?year=\$matches[1]&monthnum=\$matches[2]&day=\$matches[3]&name=\$matches[4]&tb=1\";s:77:\"([0-9]{4})/([0-9]{1,2})/([0-9]{1,2})/([^/]+)/feed/(feed|rdf|rss|rss2|atom)/?$\";s:97:\"index.php?year=\$matches[1]&monthnum=\$matches[2]&day=\$matches[3]&name=\$matches[4]&feed=\$matches[5]\";s:72:\"([0-9]{4})/([0-9]{1,2})/([0-9]{1,2})/([^/]+)/(feed|rdf|rss|rss2|atom)/?$\";s:97:\"index.php?year=\$matches[1]&monthnum=\$matches[2]&day=\$matches[3]&name=\$matches[4]&feed=\$matches[5]\";s:65:\"([0-9]{4})/([0-9]{1,2})/([0-9]{1,2})/([^/]+)/page/?([0-9]{1,})/?$\";s:98:\"index.php?year=\$matches[1]&monthnum=\$matches[2]&day=\$matches[3]&name=\$matches[4]&paged=\$matches[5]\";s:72:\"([0-9]{4})/([0-9]{1,2})/([0-9]{1,2})/([^/]+)/comment-page-([0-9]{1,})/?$\";s:98:\"index.php?year=\$matches[1]&monthnum=\$matches[2]&day=\$matches[3]&name=\$matches[4]&cpage=\$matches[5]\";s:61:\"([0-9]{4})/([0-9]{1,2})/([0-9]{1,2})/([^/]+)(?:/([0-9]+))?/?$\";s:97:\"index.php?year=\$matches[1]&monthnum=\$matches[2]&day=\$matches[3]&name=\$matches[4]&page=\$matches[5]\";s:47:\"[0-9]{4}/[0-9]{1,2}/[0-9]{1,2}/[^/]+/([^/]+)/?$\";s:32:\"index.php?attachment=\$matches[1]\";s:57:\"[0-9]{4}/[0-9]{1,2}/[0-9]{1,2}/[^/]+/([^/]+)/trackback/?$\";s:37:\"index.php?attachment=\$matches[1]&tb=1\";s:77:\"[0-9]{4}/[0-9]{1,2}/[0-9]{1,2}/[^/]+/([^/]+)/feed/(feed|rdf|rss|rss2|atom)/?$\";s:49:\"index.php?attachment=\$matches[1]&feed=\$matches[2]\";s:72:\"[0-9]{4}/[0-9]{1,2}/[0-9]{1,2}/[^/]+/([^/]+)/(feed|rdf|rss|rss2|atom)/?$\";s:49:\"index.php?attachment=\$matches[1]&feed=\$matches[2]\";s:72:\"[0-9]{4}/[0-9]{1,2}/[0-9]{1,2}/[^/]+/([^/]+)/comment-page-([0-9]{1,})/?$\";s:50:\"index.php?attachment=\$matches[1]&cpage=\$matches[2]\";s:53:\"[0-9]{4}/[0-9]{1,2}/[0-9]{1,2}/[^/]+/([^/]+)/embed/?$\";s:43:\"index.php?attachment=\$matches[1]&embed=true\";s:64:\"([0-9]{4})/([0-9]{1,2})/([0-9]{1,2})/comment-page-([0-9]{1,})/?$\";s:81:\"index.php?year=\$matches[1]&monthnum=\$matches[2]&day=\$matches[3]&cpage=\$matches[4]\";s:51:\"([0-9]{4})/([0-9]{1,2})/comment-page-([0-9]{1,})/?$\";s:65:\"index.php?year=\$matches[1]&monthnum=\$matches[2]&cpage=\$matches[3]\";s:38:\"([0-9]{4})/comment-page-([0-9]{1,})/?$\";s:44:\"index.php?year=\$matches[1]&cpage=\$matches[2]\";s:27:\".?.+?/attachment/([^/]+)/?$\";s:32:\"index.php?attachment=\$matches[1]\";s:37:\".?.+?/attachment/([^/]+)/trackback/?$\";s:37:\"index.php?attachment=\$matches[1]&tb=1\";s:57:\".?.+?/attachment/([^/]+)/feed/(feed|rdf|rss|rss2|atom)/?$\";s:49:\"index.php?attachment=\$matches[1]&feed=\$matches[2]\";s:52:\".?.+?/attachment/([^/]+)/(feed|rdf|rss|rss2|atom)/?$\";s:49:\"index.php?attachment=\$matches[1]&feed=\$matches[2]\";s:52:\".?.+?/attachment/([^/]+)/comment-page-([0-9]{1,})/?$\";s:50:\"index.php?attachment=\$matches[1]&cpage=\$matches[2]\";s:33:\".?.+?/attachment/([^/]+)/embed/?$\";s:43:\"index.php?attachment=\$matches[1]&embed=true\";s:16:\"(.?.+?)/embed/?$\";s:41:\"index.php?pagename=\$matches[1]&embed=true\";s:20:\"(.?.+?)/trackback/?$\";s:35:\"index.php?pagename=\$matches[1]&tb=1\";s:40:\"(.?.+?)/feed/(feed|rdf|rss|rss2|atom)/?$\";s:47:\"index.php?pagename=\$matches[1]&feed=\$matches[2]\";s:35:\"(.?.+?)/(feed|rdf|rss|rss2|atom)/?$\";s:47:\"index.php?pagename=\$matches[1]&feed=\$matches[2]\";s:28:\"(.?.+?)/page/?([0-9]{1,})/?$\";s:48:\"index.php?pagename=\$matches[1]&paged=\$matches[2]\";s:35:\"(.?.+?)/comment-page-([0-9]{1,})/?$\";s:48:\"index.php?pagename=\$matches[1]&cpage=\$matches[2]\";s:24:\"(.?.+?)(?:/([0-9]+))?/?$\";s:47:\"index.php?pagename=\$matches[1]&page=\$matches[2]\";}', 'yes'),
 					(30, 'hack_file', '0', 'yes'),
 					(31, 'blog_charset', 'UTF-8', 'yes'),
 					(32, 'moderation_keys', '', 'no'),
@@ -1637,35 +1864,41 @@ function receive_form_posts() {
 		// Parse each apartment row
 		while ($row = fgetcsv($fh)) {
 		
-			$apt = array();
+			$meta = array();
 			
-			$apt['nr'] = trim($row[0]);
-            $apt['vaning'] = trim($row[1]);
-            $apt['hus'] = trim($row[2]);
-			$apt['rok'] = trim($row[3]);
-			$apt['yta'] = trim($row[4]);
-			$apt['balkong'] = trim($row[5]);
-			$apt['insats'] = preg_replace('/[^\d]/', '', trim($row[6]));
-			$apt['manadsavgift'] = preg_replace('/[^\d]/', '', trim($row[7]));
+			$meta['nr'] = trim($row[0]);
+            $meta['vaning'] = trim($row[1]);
+            $meta['hus'] = trim($row[2]);
+			$meta['rok'] = trim($row[3]);
+			$meta['yta'] = trim($row[4]);
+			$meta['balkong'] = trim($row[5]);
+			$meta['insats'] = preg_replace('/[^\d]/', '', trim($row[6]));
+			$meta['manadsavgift'] = preg_replace('/[^\d]/', '', trim($row[7]));
 			
-			$apartments[] = $apt;
+			$apartments[] = $meta;
 		
 		}
 		
 		fclose($fh);
 		
 		// Enter information in database
-		foreach ($apartments as $apt) {
+		foreach ($apartments as $meta) {
 
 			date_default_timezone_set('GMT');
 			$creation_date = date('Y-m-d H:i:s', strtotime('-4 hours'));
 			
 			$sql = "INSERT INTO `wp_{$wpdb->blogid}_posts` (`post_author`, `post_date`, `post_date_gmt`, `post_content`, `post_title`, `post_excerpt`, `post_status`, `comment_status`, `ping_status`, `post_password`, `post_name`, `to_ping`, `pinged`, `post_modified`, `post_modified_gmt`, `post_content_filtered`, `post_parent`, `menu_order`, `post_type`, `post_mime_type`, `comment_count`)
 VALUES
-	(1, '{$creation_date}', '{$creation_date}', '', '{$apt['nr']}', '', 'publish', 'closed', 'closed', '', '{$apt['nr']}', '', '', '{$creation_date}', '{$creation_date}', '', 0, 0, 'lagenhet', '', 0)";
+	(1, '{$creation_date}', '{$creation_date}', '', '{$meta['nr']}', '', 'publish', 'closed', 'closed', '', '{$meta['nr']}', '', '', '{$creation_date}', '{$creation_date}', '', 0, 0, 'lagenhet', '', 0)";
 			$wpdb->query($sql);
 			
 			$id = $wpdb->insert_id;
+
+			$sql = "INSERT INTO `wp_{$wpdb->blogid}_posts` (`post_author`, `post_date`, `post_date_gmt`, `post_content`, `post_title`, `post_excerpt`, `post_status`, `comment_status`, `ping_status`, `post_password`, `post_name`, `to_ping`, `pinged`, `post_modified`, `post_modified_gmt`, `post_content_filtered`, `post_parent`, `menu_order`, `post_type`, `post_mime_type`, `comment_count`)
+VALUES
+	(1, '{$creation_date}', '{$creation_date}', '', '{$meta['nr']}', '', 'inherit', 'closed', 'closed', '', '{$id}-revision-v1', '', '', '{$creation_date}', '{$creation_date}', '', {$id}, 0, 'revision', '', 0)";
+
+			$wpdb->query($sql);
 	
 			$sql = "UPDATE wp_{$wpdb->blogid}_posts
 					SET guid = '{$url}?post_type=lagenhet&p={$id}'
@@ -1677,31 +1910,31 @@ VALUES
 			$wpdb->query($sql);
 
             $sql = "INSERT INTO wp_{$wpdb->blogid}_postmeta (post_id, meta_key, meta_value)
-								VALUES ({$id}, 'apartment-floor', '{$apt['vaning']}')";
+								VALUES ({$id}, 'apartment-floor', '{$meta['vaning']}')";
             $wpdb->query($sql);
 
             $sql = "INSERT INTO wp_{$wpdb->blogid}_postmeta (post_id, meta_key, meta_value)
-								VALUES ({$id}, 'apartment-house', '{$apt['hus']}')";
+								VALUES ({$id}, 'apartment-house', '{$meta['hus']}')";
             $wpdb->query($sql);
 			
 			$sql = "INSERT INTO wp_{$wpdb->blogid}_postmeta (post_id, meta_key, meta_value)
-								VALUES ({$id}, 'apartment-rooms', '{$apt['rok']}')";
+								VALUES ({$id}, 'apartment-rooms', '{$meta['rok']}')";
 			$wpdb->query($sql);
 			
 			$sql = "INSERT INTO wp_{$wpdb->blogid}_postmeta (post_id, meta_key, meta_value)
-								VALUES ({$id}, 'apartment-size', '{$apt['yta']}')";
+								VALUES ({$id}, 'apartment-size', '{$meta['yta']}')";
 			$wpdb->query($sql);
 			
 			$sql = "INSERT INTO wp_{$wpdb->blogid}_postmeta (post_id, meta_key, meta_value)
-								VALUES ({$id}, 'apartment-deposit', '{$apt['insats']}')";
+								VALUES ({$id}, 'apartment-deposit', '{$meta['insats']}')";
 			$wpdb->query($sql);
 			
 			$sql = "INSERT INTO wp_{$wpdb->blogid}_postmeta (post_id, meta_key, meta_value)
-								VALUES ({$id}, 'apartment-fee', '{$apt['manadsavgift']}')";
+								VALUES ({$id}, 'apartment-fee', '{$meta['manadsavgift']}')";
 			$wpdb->query($sql);
 			
 			$sql = "INSERT INTO wp_{$wpdb->blogid}_postmeta (post_id, meta_key, meta_value)
-								VALUES ({$id}, 'apartment-balcony', '{$apt['balkong']}')";
+								VALUES ({$id}, 'apartment-balcony', '{$meta['balkong']}')";
 			$wpdb->query($sql);
 			
 			$sql = "INSERT INTO wp_{$wpdb->blogid}_postmeta (post_id, meta_key, meta_value)
@@ -1715,6 +1948,8 @@ VALUES
 			$sql = "INSERT INTO wp_{$wpdb->blogid}_postmeta (post_id, meta_key, meta_value)
 								VALUES ({$id}, 'apartment-other', '')";
 			$wpdb->query($sql);
+
+			wp_save_post_revision($id);
 		
 		}
 		
@@ -1760,15 +1995,15 @@ function hb_generate_aptstatus_excel() {
 
 	// Create apartment info storage arrays
 	for ($i=1; $i<=$stages; $i++)
-		$aptInfo[$i] = array();
+		$metaInfo[$i] = array();
 
 	// Get apartments from database
-	$apts = new WP_Query('post_type=lagenhet&orderby=title&order=asc&posts_per_page=-1');
+	$metas = new WP_Query('post_type=lagenhet&orderby=title&order=asc&posts_per_page=-1');
 
 	// Sort apartments into array
-	while ($apts->have_posts()) {
+	while ($metas->have_posts()) {
 
-		$apts->the_post();
+		$metas->the_post();
 
 		$stage = intval(get_post_meta($post->ID, 'apartment-stage', true));
 		$stage = (!$stage || empty($stage)) ? 1 : $stage;
@@ -1778,7 +2013,7 @@ function hb_generate_aptstatus_excel() {
 		if (strtotime($changed) <= strtotime('2017-01-01'))
 			$changed = '-';
 
-		$apt = array(
+		$meta = array(
 			get_the_title(),
 			get_post_meta($post->ID, 'apartment-house', true),
 			get_post_meta($post->ID, 'apartment-floor', true),
@@ -1791,7 +2026,7 @@ function hb_generate_aptstatus_excel() {
 			$changed
 		);
 
-		$aptInfo[$stage][] = $apt;
+		$metaInfo[$stage][] = $meta;
 
 	}
 
@@ -1828,7 +2063,7 @@ function hb_generate_aptstatus_excel() {
 	for ($i=0; $i<$stages; $i++) {
 		$spreadsheet->setActiveSheetIndex($i);
 		$spreadsheet->getActiveSheet()->fromArray($titles);
-		$spreadsheet->getActiveSheet()->fromArray($aptInfo[$i+1], null, 'A2');
+		$spreadsheet->getActiveSheet()->fromArray($metaInfo[$i+1], null, 'A2');
 		$spreadsheet->getActiveSheet()->getStyle('A1:J1')->applyFromArray($styleArray);
 		$spreadsheet->getActiveSheet()->setAutoFilter('A1:J1');
 		$spreadsheet->getActiveSheet()->getColumnDimension('A')->setWidth(10);
@@ -1871,9 +2106,9 @@ function options_page() {
 			add_submenu_page( 'hb-project-general', 'Nedräkning', 'Nedräkning', 'manage_options', 'hb-project-countdown', 'project_options_countdown' );
 			add_submenu_page( 'hb-project-general', 'Försäljningslogg', 'Försäljningslogg', 'manage_categories', 'hb-project-saleslog', 'project_options_saleslog' );
 			add_submenu_page( 'hb-project-general', 'Importera lägenheter', 'Importera lägenheter', 'manage_options', 'hb-project-import', 'project_options_import' );
+			add_submenu_page( 'hb-project-general', 'Uppdatera lägenheter', 'Uppdatera lägenheter', 'manage_options', 'hb-project-update', 'project_options_update_apts' );
 			add_submenu_page( 'hb-project-general', 'Ladda upp bilder', 'Ladda upp bilder', 'manage_options', 'hb-project-images', 'project_options_images' );
 			add_submenu_page( 'hb-project-general', 'Initiering', 'Initiering', 'manage_options', 'hb-project-init', 'project_options_init' );
-
 			add_submenu_page( 'hb-project-general', 'Beskär bilder', null, 'manage_options', 'hb-project-images-crop', 'project_options_images_crop' );
 		} else {
 			add_menu_page( 'Försäljningslogg', 'Försäljningslogg', 'manage_categories', 'hb-project-general', 'project_options_saleslog' );
@@ -2138,9 +2373,9 @@ function custom_apartments_form_tag_handler( $tag ) {
 	<select class="wpcf7-select" name="<?php echo $tag->options[0]; ?>" id="interest-apt">
 		<option value="Generell intresseanmälan">Generell intresseanmälan</option>
 		<?php
-		$apts = new WP_Query('post_type=lagenhet&orderby=menu_order&order=ASC&posts_per_page=-1');
+		$metas = new WP_Query('post_type=lagenhet&orderby=menu_order&order=ASC&posts_per_page=-1');
 
-		while ($apts->have_posts()): $apts->the_post();
+		while ($metas->have_posts()): $metas->the_post();
 
 			$status = get_post_meta($post->ID, 'apartment-status', true);
 
@@ -2186,9 +2421,6 @@ function hb_insert_scripts() {
 	wp_register_script('jquery', 'https://ajax.googleapis.com/ajax/libs/jquery/3.3.1/jquery.min.js', null, '3.3.1', true);
 
 }
-
-//add_action( 'wp_ajax_hb_event_ics', 'hb_download_event_ics' );
-//add_action( 'wp_ajax_nopriv_hb_event_ics', 'hb_download_event_ics' );
 
 add_action('wp_ajax_hb_event_ics', 'hb_download_event_ics');
 add_action('wp_ajax_nopriv_hb_event_ics', 'hb_download_event_ics');
