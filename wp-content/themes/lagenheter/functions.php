@@ -1222,6 +1222,8 @@ add_action('admin_post_hb_download_apt_list', 'hb_download_apt_list');
 
 function hb_download_apt_list() {
 
+	require_once 'vendor/autoload.php';
+
 	$args = [
 		'post_type' => 'lagenhet',
 		'posts_per_page' => -1,
@@ -1231,6 +1233,7 @@ function hb_download_apt_list() {
 	$query = new WP_Query($args);
 
 	$apartments = [];
+	// Store data
 	/** @var WP_Post $post */
 	foreach ($query->posts as $post) {
 
@@ -1253,16 +1256,9 @@ function hb_download_apt_list() {
 
 	}
 
-	header("Cache-Control: no-store, no-cache, must-revalidate, max-age=0");
-	header("Cache-Control: post-check=0, pre-check=0", false);
-	header("Pragma: no-cache");
-	header("Content-Type: text/csv");
-	header('Content-Type: application/octet-stream');
-	header("Content-Transfer-Encoding: Binary");
-	header("Content-disposition: attachment; filename=\"lagenheter.csv\"");
-
-	echo '"Namn","Beskrivning","Hus","Våning","Rum","Storlek","Insats","Ny insats","Månadsavgift","Balkong","Etapp","Status"' . "\n";
-
+	// Arrange data for Excel
+	$sheet_data = [];
+	$row_count = 0;
 	foreach ($apartments as $apartment) {
 
 		$bits = [];
@@ -1280,10 +1276,75 @@ function hb_download_apt_list() {
 		$bits[] = $apartment->stage;
 		$bits[] = $apartment->status;
 
-		echo '"' . implode('","', $bits) . '"' . "\n";
+		$sheet_data[] = $bits;
+
+		$row_count++;
 
 	}
 
+	// Data
+	$titles = array();
+	$titles[] = array('Namn', 'Beskrivning', 'Hus', 'Våning', 'Rum', 'Storlek (m2)', 'Insats', 'Ny insats', 'Månadsavgift', 'Balkong (m2)', 'Etapp', 'Status');
+
+	// Create new Spreadsheet object
+	$spreadsheet = new \PhpOffice\PhpSpreadsheet\Spreadsheet();
+
+	// Styles
+	$header_style = array(
+		'font' => array(
+			'bold' => true
+		),
+		'alignment' => array(
+			'horizontal' => \PhpOffice\PhpSpreadsheet\Style\Alignment::HORIZONTAL_CENTER,
+		)
+	);
+	$right_style = array(
+		'alignment' => array(
+			'horizontal' => \PhpOffice\PhpSpreadsheet\Style\Alignment::HORIZONTAL_RIGHT,
+		)
+	);
+	$left_style = array(
+		'alignment' => array(
+			'horizontal' => \PhpOffice\PhpSpreadsheet\Style\Alignment::HORIZONTAL_LEFT,
+		)
+	);
+	$center_style = array(
+		'alignment' => array(
+			'horizontal' => \PhpOffice\PhpSpreadsheet\Style\Alignment::HORIZONTAL_CENTER,
+		)
+	);
+
+	// Get sheet and name it
+	$sheet = $spreadsheet->getSheet(0);
+	$sheet->setTitle('Lägenheter');
+
+	// Set column auto size
+	foreach(range('A', 'L') as $column) {
+		$sheet->getColumnDimension($column)->setAutoSize(true);
+	}
+
+	// Fill with info
+	$sheet->fromArray($titles);
+	$sheet->fromArray($sheet_data, null, 'A2');
+
+	// Apply styles
+	$sheet->getStyle('A1:L1')->applyFromArray($header_style);
+	$sheet->getStyle('A2:A' . ($row_count+1))->applyFromArray($center_style);
+	$sheet->getStyle('B2:B' . ($row_count+1))->applyFromArray($left_style);
+	$sheet->getStyle('C2:D' . ($row_count+1))->applyFromArray($center_style);
+	$sheet->getStyle('E2:J' . ($row_count+1))->applyFromArray($right_style);
+	$sheet->getStyle('K2:L' . ($row_count+1))->applyFromArray($center_style);
+
+	// Autofilter
+	$sheet->setAutoFilter('A1:L1');
+
+	// Redirect output to a client’s web browser (Xls)
+	header('Content-Type: application/vnd.ms-excel');
+	header('Content-Disposition: attachment;filename="lagenheter.xlsx"');
+	header('Cache-Control: max-age=0');
+
+	$writer = \PhpOffice\PhpSpreadsheet\IOFactory::createWriter($spreadsheet, 'Xlsx');
+	$writer->save('php://output');
 	exit;
 
 }
@@ -1292,7 +1353,7 @@ add_action('admin_post_hb_update_apt_list', 'hb_update_apt_list');
 
 function hb_update_apt_list() {
 
-	if (isset($_FILES['apartments']) && $_FILES['apartments']['error'] == 0 && $_FILES['apartments']['type'] == 'text/csv') {
+	if (isset($_FILES['apartments']) && $_FILES['apartments']['error'] == 0) {
 
 		$apartments = [];
 
