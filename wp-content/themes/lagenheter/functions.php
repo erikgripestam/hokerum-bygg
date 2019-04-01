@@ -1185,7 +1185,7 @@ function project_options_update_apts() {
 
 			<p>
 				<input type="hidden" name="action" value="hb_download_apt_list">
-				<input type="submit" class="button-secondary" value="Ladda hem projektets lägenheter">
+				<input type="submit" class="button-secondary" value="Ladda hem nuvarande lägenhetslista">
 			</p>
 
 			<p>
@@ -1269,9 +1269,9 @@ function hb_download_apt_list() {
 		$bits[] = $apartment->floor;
 		$bits[] = $apartment->rooms . ' rok';
 		$bits[] = $apartment->size . ' kvm';
-		$bits[] = number_format($apartment->deposit, 0, '', ' ') . ' kr';
-		$bits[] = !empty($apartment->deposit_sale) ? number_format($apartment->deposit_sale, 0, '', ' ') . ' kr' : '';
-		$bits[] = $apartment->fee . ' kr';
+		$bits[] = floatval(preg_replace('/[^\d]/', '', $apartment->deposit));
+		$bits[] = !empty($apartment->deposit_sale) ? floatval(preg_replace('/[^\d]/', '', $apartment->deposit_sale)) : '';
+		$bits[] = floatval(preg_replace('/[^\d]/', '', $apartment->fee));
 		$bits[] = $apartment->balcony . ' kvm';
 		$bits[] = $apartment->stage;
 		$bits[] = $apartment->status;
@@ -1334,16 +1334,19 @@ function hb_download_apt_list() {
 	$sheet->getStyle('C2:D' . ($row_count+1))->applyFromArray($center_style);
 	$sheet->getStyle('E2:J' . ($row_count+1))->applyFromArray($right_style);
 	$sheet->getStyle('K2:L' . ($row_count+1))->applyFromArray($center_style);
+	$sheet->getStyle('G2:I' . ($row_count+1))->getNumberFormat()->setFormatCode('### ### ### kr');
+
+
 
 	// Autofilter
 	$sheet->setAutoFilter('A1:L1');
 
 	// Redirect output to a client’s web browser (Xls)
 	header('Content-Type: application/vnd.ms-excel');
-	header('Content-Disposition: attachment;filename="lagenheter.xlsx"');
+	header('Content-Disposition: attachment;filename="lagenheter.xls"');
 	header('Cache-Control: max-age=0');
 
-	$writer = \PhpOffice\PhpSpreadsheet\IOFactory::createWriter($spreadsheet, 'Xlsx');
+	$writer = \PhpOffice\PhpSpreadsheet\IOFactory::createWriter($spreadsheet, 'Xls');
 	$writer->save('php://output');
 	exit;
 
