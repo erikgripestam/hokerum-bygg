@@ -1450,12 +1450,14 @@ function project_options_import() {
 		
 		<ol>
 			<li>Lägenhetsnr/Namn</li>
+			<li>Beskrivning</li>
             <li>Våning</li>
             <li>Hus</li>
 			<li>Rum och kök</li>
 			<li>Boyta</li>
 			<li>Balkongyta</li>
 			<li>Insats</li>
+			<li>Ny insats</li>
 			<li>Månadsavgift</li>
 		</ol>
 		
@@ -1925,17 +1927,22 @@ function receive_form_posts() {
 		
 		// Parse each apartment row
 		while ($row = fgetcsv($fh)) {
+
+			if (strtolower(trim($row[0])) == 'namn')
+				continue;
 		
 			$meta = array();
-			
+
 			$meta['nr'] = trim($row[0]);
-            $meta['vaning'] = trim($row[1]);
-            $meta['hus'] = trim($row[2]);
-			$meta['rok'] = trim($row[3]);
-			$meta['yta'] = trim($row[4]);
-			$meta['balkong'] = trim($row[5]);
-			$meta['insats'] = preg_replace('/[^\d]/', '', trim($row[6]));
-			$meta['manadsavgift'] = preg_replace('/[^\d]/', '', trim($row[7]));
+			$meta['beskrivning'] = trim($row[1]);
+            $meta['vaning'] = trim($row[2]);
+            $meta['hus'] = trim($row[3]);
+			$meta['rok'] = trim($row[4]);
+			$meta['yta'] = trim($row[5]);
+			$meta['balkong'] = trim($row[6]);
+			$meta['insats'] = preg_replace('/[^\d]/', '', trim($row[7]));
+			$meta['ny_insats'] = preg_replace('/[^\d]/', '', trim($row[8]));
+			$meta['manadsavgift'] = preg_replace('/[^\d]/', '', trim($row[9]));
 			
 			$apartments[] = $meta;
 		
@@ -1951,14 +1958,14 @@ function receive_form_posts() {
 			
 			$sql = "INSERT INTO `wp_{$wpdb->blogid}_posts` (`post_author`, `post_date`, `post_date_gmt`, `post_content`, `post_title`, `post_excerpt`, `post_status`, `comment_status`, `ping_status`, `post_password`, `post_name`, `to_ping`, `pinged`, `post_modified`, `post_modified_gmt`, `post_content_filtered`, `post_parent`, `menu_order`, `post_type`, `post_mime_type`, `comment_count`)
 VALUES
-	(1, '{$creation_date}', '{$creation_date}', '', '{$meta['nr']}', '', 'publish', 'closed', 'closed', '', '{$meta['nr']}', '', '', '{$creation_date}', '{$creation_date}', '', 0, 0, 'lagenhet', '', 0)";
+	(1, '{$creation_date}', '{$creation_date}', '{$meta['beskrivning']}', '{$meta['nr']}', '', 'publish', 'closed', 'closed', '', '{$meta['nr']}', '', '', '{$creation_date}', '{$creation_date}', '', 0, 0, 'lagenhet', '', 0)";
 			$wpdb->query($sql);
 			
 			$id = $wpdb->insert_id;
 
 			$sql = "INSERT INTO `wp_{$wpdb->blogid}_posts` (`post_author`, `post_date`, `post_date_gmt`, `post_content`, `post_title`, `post_excerpt`, `post_status`, `comment_status`, `ping_status`, `post_password`, `post_name`, `to_ping`, `pinged`, `post_modified`, `post_modified_gmt`, `post_content_filtered`, `post_parent`, `menu_order`, `post_type`, `post_mime_type`, `comment_count`)
 VALUES
-	(1, '{$creation_date}', '{$creation_date}', '', '{$meta['nr']}', '', 'inherit', 'closed', 'closed', '', '{$id}-revision-v1', '', '', '{$creation_date}', '{$creation_date}', '', {$id}, 0, 'revision', '', 0)";
+	(1, '{$creation_date}', '{$creation_date}', '{$meta['beskrivning']}', '{$meta['nr']}', '', 'inherit', 'closed', 'closed', '', '{$id}-revision-v1', '', '', '{$creation_date}', '{$creation_date}', '', {$id}, 0, 'revision', '', 0)";
 
 			$wpdb->query($sql);
 	
@@ -1986,9 +1993,13 @@ VALUES
 			$sql = "INSERT INTO wp_{$wpdb->blogid}_postmeta (post_id, meta_key, meta_value)
 								VALUES ({$id}, 'apartment-size', '{$meta['yta']}')";
 			$wpdb->query($sql);
-			
+
 			$sql = "INSERT INTO wp_{$wpdb->blogid}_postmeta (post_id, meta_key, meta_value)
 								VALUES ({$id}, 'apartment-deposit', '{$meta['insats']}')";
+			$wpdb->query($sql);
+
+			$sql = "INSERT INTO wp_{$wpdb->blogid}_postmeta (post_id, meta_key, meta_value)
+								VALUES ({$id}, 'apartment-deposit-sale', '{$meta['ny_insats']}')";
 			$wpdb->query($sql);
 			
 			$sql = "INSERT INTO wp_{$wpdb->blogid}_postmeta (post_id, meta_key, meta_value)
