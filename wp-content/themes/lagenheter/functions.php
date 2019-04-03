@@ -1451,18 +1451,20 @@ function project_options_import() {
 		<ol>
 			<li>Lägenhetsnr/Namn</li>
 			<li>Beskrivning</li>
+			<li>Hus</li>
             <li>Våning</li>
-            <li>Hus</li>
 			<li>Rum och kök</li>
 			<li>Boyta</li>
-			<li>Balkongyta</li>
 			<li>Insats</li>
 			<li>Ny insats</li>
 			<li>Månadsavgift</li>
+			<li>Balkongyta</li>
+			<li>Etapp (används ej, ange istället nedan)</li>
+			<li>Status (om tom blir denna ledig)</li>
 		</ol>
 		
 		<p>
-            Exempelfil hittar du här: <a href="http://admin.hokerumbygg.se/prislista.xls?v=2">Excel</a> | <a href="http://admin.hokerumbygg.se/prislista.csv?v=2">CSV</a>
+            Exempelfil hittar du här: <a href="http://admin.hokerumbygg.se/prislista.xls?v=3">Excel</a> | <a href="http://admin.hokerumbygg.se/prislista.csv?v=3s">CSV</a>
 		</p>
 
 		<p>
@@ -1935,14 +1937,15 @@ function receive_form_posts() {
 
 			$meta['nr'] = trim($row[0]);
 			$meta['beskrivning'] = trim($row[1]);
-            $meta['vaning'] = trim($row[2]);
-            $meta['hus'] = trim($row[3]);
-			$meta['rok'] = trim($row[4]);
-			$meta['yta'] = trim($row[5]);
-			$meta['balkong'] = trim($row[6]);
-			$meta['insats'] = preg_replace('/[^\d]/', '', trim($row[7]));
-			$meta['ny_insats'] = preg_replace('/[^\d]/', '', trim($row[8]));
-			$meta['manadsavgift'] = preg_replace('/[^\d]/', '', trim($row[9]));
+			$meta['hus'] = trim($row[2]);
+            $meta['vaning'] = trim($row[3]);
+			$meta['rok'] = trim(str_replace('rok', '', $row[4]));
+			$meta['yta'] = trim(str_replace('kvm', '', $row[5]));
+			$meta['insats'] = preg_replace('/[^\d]/', '', trim($row[6]));
+			$meta['ny_insats'] = preg_replace('/[^\d]/', '', trim($row[7]));
+			$meta['manadsavgift'] = preg_replace('/[^\d]/', '', trim($row[8]));
+			$meta['balkong'] = trim(str_replace('kvm', '', $row[9]));
+			$meta['status'] = !empty(trim($row[11])) ? trim($row[11]) : 'Ledig';
 			
 			$apartments[] = $meta;
 		
@@ -1975,7 +1978,7 @@ VALUES
 			$wpdb->query($sql);
 			
 			$sql = "INSERT INTO wp_{$wpdb->blogid}_postmeta (post_id, meta_key, meta_value)
-								VALUES ({$id}, 'apartment-status', 'Ledig')";
+								VALUES ({$id}, 'apartment-status', '{$meta['status']}')";
 			$wpdb->query($sql);
 
             $sql = "INSERT INTO wp_{$wpdb->blogid}_postmeta (post_id, meta_key, meta_value)
