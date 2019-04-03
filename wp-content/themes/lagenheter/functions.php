@@ -1462,7 +1462,7 @@ function project_options_import() {
 		</ol>
 		
 		<p>
-            Exempelfil hittar du här: <a href="http://admin.hokerumbygg.se/prislista.xls">Excel</a> | <a href="http://admin.hokerumbygg.se/prislista.csv">CSV</a>
+            Exempelfil hittar du här: <a href="http://admin.hokerumbygg.se/prislista.xls?v=2">Excel</a> | <a href="http://admin.hokerumbygg.se/prislista.csv?v=2">CSV</a>
 		</p>
 
 		<p>
