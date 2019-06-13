@@ -495,7 +495,7 @@ if (empty($path))
 									}
 
 									if ($image['featured_image']) {
-										$apartment->image = $featured_image = '/assets/lagenheter/images/thumb.php?w=600&h=300&zc=1&src=' . getRealImagePath($image['image']['url']);
+										$apartment->image = $featured_image = '/assets/lagenheter/images/thumb.php?w=600&h=300&zc=2&src=' . getRealImagePath($image['image']['url']);
 										$apartment->image_fullwidth = true;
 										break;
 									}
