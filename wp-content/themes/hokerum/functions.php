@@ -1026,6 +1026,7 @@ function hb_options_stats() {
 		<form action="admin-post.php" method="post">
 
 			<p>
+				<a href="admin.php?page=hb-options-saleslog&blog-id=all" class="button-secondary">Logg</a>
 				<input type="submit" class="button-primary" value="Översiktsblad">
 				<input type="hidden" name="action" value="hb_generate_aptstatus_excel_all">
 			</p>
