@@ -168,6 +168,9 @@ function save_meta_box($post_id) {
 		    $oldValue = get_post_meta($post_id, 'apartment-status', true);
 		    $newValue = trim($_POST['apartment-status']);
 
+		    if (!isset($oldValue) || !$oldValue || empty($oldValue))
+		    	$oldValue = 'Ledig';
+
 		    if ($oldValue != $newValue) {
 
 		    	$post = get_post($post_id);
