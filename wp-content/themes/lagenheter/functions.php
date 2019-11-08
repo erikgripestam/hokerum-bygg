@@ -1394,7 +1394,7 @@ function hb_update_apt_list() {
 				$meta['apartment-deposit'] = preg_replace('/[^\d]/', '', trim($apartment[6]));
 				$meta['apartment-deposit-sale'] = preg_replace('/[^\d]/', '', trim($apartment[7]));
 				$meta['apartment-fee'] = preg_replace('/[^\d]/', '', trim($apartment[8]));
-				$meta['apartment-balcony'] = preg_replace('/[^\d\.]/', '', trim($apartment[9]));
+				$meta['apartment-balcony'] = trim($apartment[9]);
 				$meta['apartment-stage'] = preg_replace('/[^\d]/', '', trim($apartment[10]));
 				$meta['apartment-status'] = trim($apartment[11]);
 
