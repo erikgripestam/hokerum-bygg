@@ -154,7 +154,15 @@ function apartment_box_html() {
 function save_meta_box($post_id) {
 
     global $post, $wpdb;
-    
+
+    /** @var WP_Post $post_object */
+    $post_object = get_post($post_id);
+
+    $apt_post_id = $post_id;
+    if ($post_object->post_type == 'revision') {
+    	$apt_post_id = $post_object->post_parent;
+    }
+
     if (isset($_POST['apartment_wpnonce'])) {
     
     	if ( !wp_verify_nonce( $_POST['apartment_wpnonce'], 'apartment-info' ) )  
@@ -165,7 +173,7 @@ function save_meta_box($post_id) {
 
 	    if (isset($_POST['apartment-status'])) {
 
-		    $oldValue = get_post_meta($post_id, 'apartment-status', true);
+		    $oldValue = get_post_meta($apt_post_id, 'apartment-status', true);
 		    $newValue = trim($_POST['apartment-status']);
 
 		    if (!isset($oldValue) || !$oldValue || empty($oldValue))
@@ -173,11 +181,11 @@ function save_meta_box($post_id) {
 
 		    if ($oldValue != $newValue) {
 
-		    	$post = get_post($post_id);
+		    	$post = get_post($apt_post_id);
 				$site_id = get_current_blog_id();
 
 			    $sql = "INSERT INTO hb_log (site_id, post_id, log_type, log_key, log_value, log_comment)
-							VALUES($site_id, $post_id, 'post_meta', 'apartment-status', '{$newValue}', 'Lgh {$post->post_title} ({$oldValue} => {$newValue})')";
+							VALUES($site_id, $apt_post_id, 'post_meta', 'apartment-status', '{$newValue}', 'Lgh {$post->post_title} ({$oldValue} => {$newValue})')";
 			    $wpdb->query($sql);
 
 		    }
