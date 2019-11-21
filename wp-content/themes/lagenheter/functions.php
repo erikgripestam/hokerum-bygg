@@ -196,7 +196,7 @@ function save_meta_box($post_id) {
     	
     		if (strpos($key, 'apartment-') === 0) {
     		
-    			update_post_meta( $post_id, $key, $value );
+    			update_post_meta( $apt_post_id, $key, $value );
     		
     		}
     				
