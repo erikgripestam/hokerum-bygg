@@ -1750,7 +1750,7 @@ function hb_generate_aptstatus_excel() {
 	header('Content-Disposition: attachment;filename="'. strtolower(remove_accents($project_name)) .'-'. date('Y-m-d') .'.xlsx"');
 	header('Cache-Control: max-age=0');
 
-	$writer = \PhpOffice\PhpSpreadsheet\IOFactory::createWriter($spreadsheet, 'Excel2007');
+	$writer = \PhpOffice\PhpSpreadsheet\IOFactory::createWriter($spreadsheet, 'Xlsx');
 	$writer->save('php://output');
 	exit;
 
@@ -1852,7 +1852,7 @@ function hb_generate_aptstatus_excel_all_projects() {
 
 	// Create new Spreadsheet object
 	$spreadsheet = new \PhpOffice\PhpSpreadsheet\Spreadsheet();
-	$spreadsheet->getSheet()->setTitle('Översikt samtliga projekt');
+	$spreadsheet->getSheet(0)->setTitle('Översikt samtliga projekt');
 
 	// Set active sheet index to the first sheet, so Excel opens this as the first sheet
 	$spreadsheet->setActiveSheetIndex(0);
@@ -1880,7 +1880,7 @@ function hb_generate_aptstatus_excel_all_projects() {
 	header('Content-Disposition: attachment;filename="projekt-oversikt.xlsx"');
 	header('Cache-Control: max-age=0');
 
-	$writer = \PhpOffice\PhpSpreadsheet\IOFactory::createWriter($spreadsheet, 'Excel2007');
+	$writer = \PhpOffice\PhpSpreadsheet\IOFactory::createWriter($spreadsheet, 'Xlsx');
 	$writer->save('php://output');
 	exit;
 

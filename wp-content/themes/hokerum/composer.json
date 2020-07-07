@@ -6,6 +6,6 @@
     }
   ],
   "require": {
-    "PHPOffice/PhpSpreadsheet": "dev-master"
+    "phpoffice/phpspreadsheet": "dev-master"
   }
 }
