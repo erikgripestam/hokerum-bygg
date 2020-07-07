@@ -1,0 +1,182 @@
+body.news-listing #container {
+
+	max-width: 1280px;
+	width: auto;
+
+	@media screen and (min-width: 40em) {
+		padding: 0 1rem;
+	}
+
+}
+
+body.single-news-item #container {
+
+	max-width: 700px;
+
+	@media screen and (min-width: 40em) {
+		padding: 0 1rem;
+	}
+
+}
+
+.news-wrapper {
+
+	margin-bottom: 2rem;
+	margin-top: 1rem;
+
+	@media screen and (min-width: 40em) {
+
+		display: flex;
+		flex-flow: row wrap;
+		justify-content: space-between;
+
+	}
+
+	@media screen and (min-width: 72em) {
+
+		justify-content: flex-start;
+
+	}
+
+	.news-item {
+		box-sizing: border-box;
+		box-shadow: 0 1px 3px rgba(0, 0, 0, 0.15);
+		margin-bottom: 2rem;
+		overflow: hidden;
+		overflow-wrap: break-word;
+
+		h2 {
+			margin: 0;
+			padding: 0;
+			word-break: break-word;
+			word-wrap: break-word;
+
+			a {
+				text-decoration: none;
+			}
+		}
+
+		.content {
+			padding: 1rem;
+		}
+
+		.date {
+			font-size: .9rem;
+		}
+
+		img {
+			height: auto;
+			width: 100%;
+		}
+
+		a.read-more {
+			font-size: 1.1rem;
+			font-weight: bold;
+		}
+
+		@media screen and (min-width: 40em) {
+
+			width: 48%;
+
+		}
+
+		@media screen and (min-width: 72em) {
+
+			margin-right: 3.5%;
+			width: 31%;
+
+			&:nth-of-type(3n) {
+				margin-right: 0;
+			}
+
+		}
+
+	}
+
+}
+
+.single-news {
+	margin-bottom: 2rem;
+	overflow: hidden;
+	overflow-wrap: break-word;
+
+	h1 {
+		margin: 1rem 0 0 0;
+		word-break: break-word;
+		word-wrap: break-word;
+
+		@media screen and (min-width: 48em) {
+
+			font-size: 2rem;
+
+		}
+
+		@media screen and (min-width: 64em) {
+
+			font-size: 2.5rem;
+
+		}
+	}
+
+	.date {
+		font-size: .9rem;
+	}
+
+	nav {
+		margin-top: 2rem;
+
+		@media screen and (max-width: 47.999em) {
+
+			display: flex;
+			flex-flow: row wrap;
+			justify-content: space-between;
+			font-size: .9rem;
+
+			> div {
+				width: 46%;
+			}
+
+			.back {
+				order: 1;
+				margin-bottom: 1rem;
+				width: 100%;
+
+				&:before {
+					content: '- ';
+				}
+			}
+
+			.prev {
+				order: 2;
+			}
+
+			.next {
+				order: 3;
+				text-align: right;
+			}
+
+		}
+
+		@media screen and (min-width: 48em) {
+
+			display: flex;
+			flex-flow: row wrap;
+			justify-content: space-between;
+
+			> div {
+				width: 31%;
+			}
+
+			.back {
+				text-align: center;
+			}
+
+			.next {
+				text-align: right;
+			}
+
+		}
+
+	}
+
+}

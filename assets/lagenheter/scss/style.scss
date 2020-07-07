@@ -33,6 +33,7 @@ img {
 }
 
 #container {
+	box-sizing: border-box;
 	margin: auto;
 	padding: 0 3px;
 	position: relative;
@@ -47,11 +48,11 @@ img {
 .booking-link {
 
 	padding: 1rem;
-	position: absolute;
+	position: fixed;
 	left: 50%;
 	top: 50%;
 	transform: translate(-50%, -50%);
-	white-space: nowrap;
+	width: 100%;
 
 	a {
 		font-size: 1.5em;
@@ -490,3 +491,4 @@ img.aligncenter {
 @import 'countdown';
 @import 'mediaqueries';
 @import 'event';
+@import 'news';
