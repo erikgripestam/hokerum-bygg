@@ -845,6 +845,25 @@ function hb_options_stats() {
 	foreach ($results as $row)
 		$has_log[] = $row->site_id;
 
+	// Get latest log for these projects
+	$latest_log = array();
+	$sql = "SELECT l.site_id,
+				(SELECT CONCAT(ll.log_value, '::', ll.timestamp)
+				FROM hb_log ll
+				WHERE ll.site_id = l.site_id
+				ORDER BY ll.timestamp DESC
+				LIMIT 1) log
+			FROM hb_log l
+			GROUP BY l.site_id";
+	$results = $wpdb->get_results($sql);
+	foreach ($results as $row) {
+		$data = explode('::', $row->log);
+		$info = new stdClass();
+		$info->action = $data[0];
+		$info->timestamp = $data[1];
+		$latest_log[$row->site_id] = $info;
+	}
+
 	// Get apartment projects, exclude those that have been marked as hidden
 	$sql = "SELECT b.blog_id
 			FROM wp_blogs b
@@ -1002,6 +1021,17 @@ function hb_options_stats() {
 		<div id="icon-options-general" class="icon32"></div>
 	
 		<h2>Statistik</h2>
+
+		<h3>Samtliga projekt</h3>
+		<form action="admin-post.php" method="post">
+
+			<p>
+				<a href="admin.php?page=hb-options-saleslog&blog-id=all" class="button-secondary">Logg</a>
+				<input type="submit" class="button-primary" value="Översiktsblad">
+				<input type="hidden" name="action" value="hb_generate_aptstatus_excel_all">
+			</p>
+
+		</form>
 		
 		<br />
 		
@@ -1019,6 +1049,7 @@ function hb_options_stats() {
 					<th>Insatser tot</th>
 					<th>Insatser sålt</th>
 					<th>Procent</th>
+					<th>Senaste aktivitet</th>
 					<th></th>
 					<th></th>
 					<th></th>
@@ -1039,6 +1070,14 @@ function hb_options_stats() {
 						<td align="right"><?php echo number_format($project['info']['totalFee'][$i], 0, '', ' '); ?> kr</td>
 						<td align="right"><?php echo number_format($project['info']['soldFee'][$i], 0, '', ' '); ?> kr</td>
 						<td align="right"><?php if ($project['info']['totalFee'][$i] > 0): echo round(($project['info']['soldFee'][$i] / $project['info']['totalFee'][$i])*100); ?>%<?php else: ?>-<?php endif; ?></td>
+						<td align="center">
+							<?php if (isset($latest_log[$project_id])): ?>
+								<?php echo $latest_log[$project_id]->action; ?><br>
+								<small><?php echo date('Y-m-d', strtotime($latest_log[$project_id]->timestamp)); ?></small>
+							<?php else: ?>
+								-
+							<?php endif; ?>
+						</td>
 						<td align="right">
 							<form action="admin-post.php" method="post">
 
@@ -1105,15 +1144,47 @@ function hb_options_saleslog() {
 
 	$site_id = intval($_GET['blog-id']);
 
-	$sql = "SELECT *
-			FROM hb_log
-			WHERE log_key = 'apartment-status' AND site_id = {$site_id}
-			ORDER BY timestamp DESC";
-	$results = $wpdb->get_results($sql);
-
 	$sales = array();
-	foreach ($results as $row)
-		$sales[current(explode(' ', $row->timestamp))][] = $row;
+	if ($site_id > 0) {
+
+		$site_info = get_blog_details($site_id);
+
+		$sql = "SELECT *
+				FROM hb_log
+				WHERE log_key = 'apartment-status' AND site_id = {$site_id}
+				ORDER BY timestamp DESC";
+		$results = $wpdb->get_results($sql);
+		foreach ($results as $row)
+			$sales[current(explode(' ', $row->timestamp))][] = $row;
+
+	} else {
+
+		$project_ids = [];
+		$project_names = [];
+
+		$sql = "SELECT *
+				FROM hb_log
+				WHERE log_key = 'apartment-status'
+				ORDER BY timestamp DESC";
+		$results = $wpdb->get_results($sql);
+
+		foreach ($results as $row) {
+			$sales[current(explode(' ', $row->timestamp))][] = $row;
+			$project_ids[] = $row->site_id;
+		}
+
+		$project_ids = array_unique($project_ids);
+		sort($project_ids);
+
+		foreach ($project_ids as $project_id) {
+
+			$site_info = get_blog_details($project_id);
+
+			$project_names[$project_id] = $site_info->blogname;
+
+		}
+
+	}
 
 	$search = array('Ledig', 'Bokad', 'Såld');
 	$replace = array(
@@ -1127,7 +1198,11 @@ function hb_options_saleslog() {
 
 	<div class="wrap">
 
-		<h2>Försäljningslogg</h2>
+		<?php if ($site_id > 0): ?>
+			<h2>Försäljningslogg - <?php echo $site_info->blogname; ?></h2>
+		<?php else: ?>
+			<h2>Försäljningslogg samtliga projekt</h2>
+		<?php endif; ?>
 
 		<?php foreach ($sales as $day => $logs): ?>
 
@@ -1135,7 +1210,7 @@ function hb_options_saleslog() {
 
 			<?php foreach ($logs as $log): ?>
 				<p>
-					<b><?php echo date('H:i', strtotime($log->timestamp)); ?></b> > <?php echo str_replace($search, $replace, $log->log_comment); ?>
+					<b><?php echo date('H:i', strtotime($log->timestamp)); ?></b> <?php if ($site_id === 0): ?>> <b><?php echo $project_names[$log->site_id]; ?><?php endif; ?></b> > <?php echo str_replace($search, $replace, $log->log_comment); ?>
 				</p>
 			<?php endforeach; ?>
 
@@ -1675,7 +1750,137 @@ function hb_generate_aptstatus_excel() {
 	header('Content-Disposition: attachment;filename="'. strtolower(remove_accents($project_name)) .'-'. date('Y-m-d') .'.xlsx"');
 	header('Cache-Control: max-age=0');
 
-	$writer = \PhpOffice\PhpSpreadsheet\IOFactory::createWriter($spreadsheet, 'Excel2007');
+	$writer = \PhpOffice\PhpSpreadsheet\IOFactory::createWriter($spreadsheet, 'Xlsx');
+	$writer->save('php://output');
+	exit;
+
+}
+
+function hb_generate_aptstatus_excel_all_projects() {
+
+	require_once 'vendor/autoload.php';
+
+	global $wpdb, $post;
+
+	// Get all project blog IDs
+	$project_ids = [];
+	$sql = 'SELECT blog_id
+			FROM wp_blogs
+			WHERE blog_id > 1
+			ORDER by blog_id';
+	$results = $wpdb->get_results($sql);
+
+	foreach ($results as $project)
+		$project_ids[] = $project->blog_id;
+
+	// Get change timestamps
+	$last_updated = array();
+	foreach ($project_ids as $project_id) {
+
+		$sql = "SELECT post_id, timestamp 
+				FROM hb_log l
+				WHERE site_id = {$project_id} AND log_key = 'apartment-status' 
+					AND timestamp = (SELECT MAX(timestamp) 
+									 FROM hb_log 
+									 WHERE hb_log.post_id = l.post_id AND hb_log.log_key = 'apartment-status' AND hb_log.site_id = {$project_id})
+				ORDER BY post_id";
+		$results = $wpdb->get_results($sql);
+		foreach ($results as $row)
+			$last_updated[$project_id][$row->post_id] = $row->timestamp;
+	}
+
+	$apartment_info = [];
+	foreach ($project_ids as $project_id) {
+
+		// Switch to correct blog
+		switch_to_blog($project_id);
+		$project_name = get_bloginfo('name');
+
+		// Get apartments from database
+		$apts = new WP_Query('post_type=lagenhet&orderby=title&order=asc&posts_per_page=-1');
+
+		// Sort apartments into array
+		while ($apts->have_posts()) {
+
+			$apts->the_post();
+
+			$stage = intval(get_post_meta($post->ID, 'apartment-stage', true));
+			$stage = (!$stage || empty($stage)) ? 1 : $stage;
+
+			$changed = isset($last_updated[$project_id][$post->ID]) ? $last_updated[$project_id][$post->ID] : $post->post_date;
+
+			if (strtotime($changed) <= strtotime('2017-01-01'))
+				$changed = '-';
+
+			$apt = array(
+				$project_name,
+				$stage,
+				get_the_title(),
+				get_post_meta($post->ID, 'apartment-house', true),
+				get_post_meta($post->ID, 'apartment-floor', true),
+				get_post_meta($post->ID, 'apartment-rooms', true),
+				get_post_meta($post->ID, 'apartment-size', true),
+				get_post_meta($post->ID, 'apartment-deposit', true),
+				get_post_meta($post->ID, 'apartment-fee', true),
+				get_post_meta($post->ID, 'apartment-balcony', true),
+				get_post_meta($post->ID, 'apartment-status', true),
+				$changed
+			);
+
+			$apartment_info[] = $apt;
+
+		}
+
+	}
+
+	// Restore to correct blog
+	restore_current_blog();
+
+	// Data
+	$titles = array();
+	$titles[] = array('Projekt', 'Etapp', 'Nr', 'Hus', 'Våning', 'Rum', 'Storlek (m2)', 'Insats', 'Månadsavgift', 'Balkong (m2)', 'Status', 'Ändrad');
+
+	// Styles
+	$styleArray = array(
+		'font' => array(
+			'bold' => true
+		),
+		'alignment' => array(
+			'horizontal' => \PhpOffice\PhpSpreadsheet\Style\Alignment::HORIZONTAL_CENTER,
+		)
+	);
+
+	// Create new Spreadsheet object
+	$spreadsheet = new \PhpOffice\PhpSpreadsheet\Spreadsheet();
+	$spreadsheet->getSheet(0)->setTitle('Översikt samtliga projekt');
+
+	// Set active sheet index to the first sheet, so Excel opens this as the first sheet
+	$spreadsheet->setActiveSheetIndex(0);
+
+	// Fill with data
+	$spreadsheet->getActiveSheet()->fromArray($titles);
+	$spreadsheet->getActiveSheet()->fromArray($apartment_info, null, 'A2');
+	$spreadsheet->getActiveSheet()->getStyle('A1:J1')->applyFromArray($styleArray);
+	$spreadsheet->getActiveSheet()->setAutoFilter('A1:L1');
+	$spreadsheet->getActiveSheet()->getColumnDimension('A')->setWidth(35);
+	$spreadsheet->getActiveSheet()->getColumnDimension('B')->setWidth(10);
+	$spreadsheet->getActiveSheet()->getColumnDimension('C')->setWidth(10);
+	$spreadsheet->getActiveSheet()->getColumnDimension('D')->setWidth(12);
+	$spreadsheet->getActiveSheet()->getColumnDimension('E')->setWidth(14);
+	$spreadsheet->getActiveSheet()->getColumnDimension('F')->setWidth(12);
+	$spreadsheet->getActiveSheet()->getColumnDimension('G')->setWidth(16);
+	$spreadsheet->getActiveSheet()->getColumnDimension('H')->setWidth(14);
+	$spreadsheet->getActiveSheet()->getColumnDimension('I')->setWidth(16);
+	$spreadsheet->getActiveSheet()->getColumnDimension('J')->setWidth(16);
+	$spreadsheet->getActiveSheet()->getColumnDimension('K')->setWidth(14);
+	$spreadsheet->getActiveSheet()->getColumnDimension('L')->setWidth(20);
+
+	// Redirect output to a client’s web browser (Xls)
+	header('Content-Type: application/vnd.ms-excel');
+	header('Content-Disposition: attachment;filename="projekt-oversikt.xlsx"');
+	header('Cache-Control: max-age=0');
+
+	$writer = \PhpOffice\PhpSpreadsheet\IOFactory::createWriter($spreadsheet, 'Xlsx');
 	$writer->save('php://output');
 	exit;
 
@@ -1928,6 +2133,7 @@ add_action( 'admin_menu', 'options_page' );
 add_action( 'add_meta_boxes', 'add_custom_meta_boxes' );
 add_action( 'save_post', 'save_meta_box' );
 add_action( 'admin_post_hb_generate_aptstatus_excel', 'hb_generate_aptstatus_excel' );
+add_action( 'admin_post_hb_generate_aptstatus_excel_all', 'hb_generate_aptstatus_excel_all_projects' );
 
 add_action( 'admin_init', 'do_stuff' );
 

@@ -48,9 +48,16 @@ if ($interest_rate_qty) {
 
 }
 
-$sale = number_format($sale, 0, ',', ' ');
+if ($sale) {
+	$discount = $deposit - $sale;
+
+	$sale = number_format( $sale, 0, ',', ' ' );
+	$discount = number_format( $discount, 0, ',', ' ' );
+}
 $deposit = number_format($deposit, 0, ',', ' ');
 $fee = number_format(intval(get_post_meta($post->ID, 'apartment-fee', true)), 0, ',', ' ');
+
+$show_discount = get_option('general-show-discount');
 ?>
 
 	<section class="page-content">
@@ -147,16 +154,18 @@ $fee = number_format(intval(get_post_meta($post->ID, 'apartment-fee', true)), 0,
 								<?php
 								if ($aptStatus != 'Såld'):
 									?>
-									<tr>
+									<tr class="price">
 										<td>
 											<?php if ($sale): ?>
 												<strong>Ny insats:</strong><br>
+												<?php if ($show_discount): ?><strong>Rabatt:</strong><br><?php endif; ?>
 											<?php endif; ?>
 											<strong>Insats:</strong>
 										</td>
 										<td>
 											<?php if (!empty($sale)): ?>
-												<?php echo $sale; ?> kr<br />
+												<?php echo $sale; ?> kr<br>
+												<?php if ($show_discount): ?><?php echo $discount; ?> kr<br><?php endif; ?>
 												<span class="strikethrough"><?php echo $deposit; ?> kr</span>
 											<?php else: ?>
 												<?php echo $deposit; ?> kr
@@ -192,6 +201,11 @@ $fee = number_format(intval(get_post_meta($post->ID, 'apartment-fee', true)), 0,
 							<h5>Boendekostnad</h5>
 							<div class="calculator">
 								<span class="label"><?php echo get_post_meta($post->ID, 'apartment-rooms', true); ?> rum, <?php echo get_post_meta($post->ID, 'apartment-size', true); ?> m<sup>2</sup> </span><span class="sum"><?php if ($sale): ?><?php echo $sale; ?><?php else: ?><?php echo $deposit; ?><?php endif; ?>kr</span>
+								<?php if ($sale && $show_discount): ?>
+									<div class="discount">
+										<span class="label">Rabatt</span><span class="sum"><?php echo $discount; ?> kr</span>
+									</div>
+								<?php endif; ?>
 								<span class="label">Kontantinsats (15 %) <!--<span class="edit"><i class="fas fa-pencil"></i>ändra</span>--></span><span class="sum"><?php echo number_format($downpayment, 0, ',', ' '); ?> kr</span>
 								<span class="label">Lån (85 %)</span><span class="sum"><?php echo number_format($loan_sum, 0, ',', ' '); ?> kr</span>
 								<span class="label">Ränta efter skatteavdrag/mån</span><span class="sum"><?php echo number_format($month_pay, 0, ',', ' '); ?> kr</span>

@@ -31,7 +31,7 @@ function register_post_types() {
 		'hierarchical' => false,
 		'register_meta_box_cb' => 'add_apartment_meta_box',
 		'menu_position' => 5,
-		'supports' => array('title','editor','page-attributes')
+		'supports' => array('title','editor','page-attributes','custom-fields','revisions')
 	); 
 	register_post_type('lagenhet',$args);
 	
@@ -135,11 +135,13 @@ function apartment_box_html() {
 		    <label for="apartment-stage">Etapp</label>  
 		    <input type="text" name="apartment-stage" id="apartment-stage" value="<?php echo $meta[9]; ?>" />
 		</div>
-		
+
+		<!--
 		<div class="form-field">  
 		    <label for="apartment-other">Övrigt</label>  
 		    <textarea name="apartment-other" id="apartment-other" cols="30" rows="10"><?php echo $meta[7]; ?></textarea>
 		</div>
+		-->
 		
 		<?php endif; ?>
 	
@@ -152,7 +154,15 @@ function apartment_box_html() {
 function save_meta_box($post_id) {
 
     global $post, $wpdb;
-    
+
+    /** @var WP_Post $post_object */
+    $post_object = get_post($post_id);
+
+    $apt_post_id = $post_id;
+    if ($post_object->post_type == 'revision') {
+    	$apt_post_id = $post_object->post_parent;
+    }
+
     if (isset($_POST['apartment_wpnonce'])) {
     
     	if ( !wp_verify_nonce( $_POST['apartment_wpnonce'], 'apartment-info' ) )  
@@ -163,16 +173,19 @@ function save_meta_box($post_id) {
 
 	    if (isset($_POST['apartment-status'])) {
 
-		    $oldValue = get_post_meta($post_id, 'apartment-status', true);
+		    $oldValue = get_post_meta($apt_post_id, 'apartment-status', true);
 		    $newValue = trim($_POST['apartment-status']);
+
+		    if (!isset($oldValue) || !$oldValue || empty($oldValue))
+		    	$oldValue = 'Ledig';
 
 		    if ($oldValue != $newValue) {
 
-		    	$post = get_post($post_id);
+		    	$post = get_post($apt_post_id);
 				$site_id = get_current_blog_id();
 
 			    $sql = "INSERT INTO hb_log (site_id, post_id, log_type, log_key, log_value, log_comment)
-							VALUES($site_id, $post_id, 'post_meta', 'apartment-status', '{$newValue}', 'Lgh {$post->post_title} ({$oldValue} => {$newValue})')";
+							VALUES($site_id, $apt_post_id, 'post_meta', 'apartment-status', '{$newValue}', 'Lgh {$post->post_title} ({$oldValue} => {$newValue})')";
 			    $wpdb->query($sql);
 
 		    }
@@ -200,6 +213,8 @@ function add_apartment_meta_box() {
 function project_options_general() {
 
 	global $wpdb;
+	
+	$show_discount = get_option('general-show-discount');
 
 	$stages = get_option('general-stages');
 	if (!$stages) {
@@ -226,7 +241,7 @@ function project_options_general() {
 			<?php settings_fields( 'project-general' ); ?>
 
 			<p>
-				<strong>Projetnummer</strong><br />
+				<strong>Projektnummer</strong><br />
 				<input type="text" name="general-project-nr" id="general-project-nr" value="<?php echo get_option('general-project-nr'); ?>" />
 			</p>
 			
@@ -246,6 +261,14 @@ function project_options_general() {
 					<?php for ($i=1; $i<=10; $i++): ?>
 						<option value="<?php echo $i; ?>"<?php if ($i == $stages): ?> selected="selected"<?php endif; ?>><?php echo $i; ?> st</option>
 					<?php endfor; ?>
+				</select>
+			</p>
+
+			<p>
+				<strong>Visa rabattbesparing: </strong><br />
+				<select name="general-show-discount" id="general-show-discount">
+					<option value="0"<?php if (!$show_discount): ?> selected<?php endif; ?>>Nej</option>
+					<option value="1"<?php if ($show_discount): ?> selected<?php endif; ?>>Ja</option>
 				</select>
 			</p>
 			
@@ -283,11 +306,11 @@ function download_apt_images() {
 
 		$query->the_post();
 
-		$apt_images = get_field('images');
+		$meta_images = get_field('images');
 
-		if (sizeof($apt_images) > 0) {
+		if (sizeof($meta_images) > 0) {
 
-			foreach ($apt_images as $image) {
+			foreach ($meta_images as $image) {
 
 				$images[] = get_attached_file($image['image']['id']);
 
@@ -422,24 +445,24 @@ function project_options_aptlist() {
 
 	// Get data
 	$fact_show_list = get_option('general-apt-show-list');
-	$apt_list_view = get_option('apt-list-view');
-	$apt_list_status = get_option('apt-list-status');
-	$apt_list_rooms = get_option('apt-list-rooms');
-	$apt_list_deposit_min = get_option('apt-list-deposit-min');
-	$apt_list_deposit_max = get_option('apt-list-deposit-max');
-	$apt_list_size_min = get_option('apt-list-size-min');
-	$apt_list_size_max = get_option('apt-list-size-max');
-	$apt_list_floor_min = get_option('apt-list-floor-min');
-	$apt_list_floor_max = get_option('apt-list-floor-max');
+	$meta_list_view = get_option('apt-list-view');
+	$meta_list_status = get_option('apt-list-status');
+	$meta_list_rooms = get_option('apt-list-rooms');
+	$meta_list_deposit_min = get_option('apt-list-deposit-min');
+	$meta_list_deposit_max = get_option('apt-list-deposit-max');
+	$meta_list_size_min = get_option('apt-list-size-min');
+	$meta_list_size_max = get_option('apt-list-size-max');
+	$meta_list_floor_min = get_option('apt-list-floor-min');
+	$meta_list_floor_max = get_option('apt-list-floor-max');
 
 	// Get apartments from database
-	$apts = new WP_Query('post_type=lagenhet&orderby=title&order=asc&posts_per_page=-1');
+	$metas = new WP_Query('post_type=lagenhet&orderby=title&order=asc&posts_per_page=-1');
 
 	$stage_info = array();
 
-	while ($apts->have_posts()) {
+	while ($metas->have_posts()) {
 
-		$apts->the_post();
+		$metas->the_post();
 
 		// Get stage
 		$stage = get_post_meta($post->ID, 'apartment-stage', true);
@@ -514,17 +537,17 @@ function project_options_aptlist() {
 					<p>
 						<b>Standardvy</b><br>
 						<select name="apt-list-view[<?php echo $i; ?>]">
-							<option value="list"<?php if (is_array($apt_list_view) && $apt_list_view[$i] == 'list'): ?> selected<?php endif; ?>>Listvy</option>
-							<option value="grid"<?php if (is_array($apt_list_view) && $apt_list_view[$i] == 'grid'): ?> selected<?php endif; ?>>Bildvy</option>
+							<option value="list"<?php if (is_array($meta_list_view) && $meta_list_view[$i] == 'list'): ?> selected<?php endif; ?>>Listvy</option>
+							<option value="grid"<?php if (is_array($meta_list_view) && $meta_list_view[$i] == 'grid'): ?> selected<?php endif; ?>>Bildvy</option>
 						</select>
 					</p>
 
 					<p>
 						<b>Status</b><br>
 						<select name="apt-list-status[<?php echo $i; ?>][]" multiple size="3">
-							<option<?php if (is_array($apt_list_status[($i)]) && in_array('Ledig', $apt_list_status[($i)])): ?> selected<?php endif; ?>>Ledig</option>
-							<option<?php if (is_array($apt_list_status[($i)]) && in_array('Bokad', $apt_list_status[($i)])): ?> selected<?php endif; ?>>Bokad</option>
-							<option<?php if (is_array($apt_list_status[($i)]) && in_array('Såld', $apt_list_status[($i)])): ?> selected<?php endif; ?>>Såld</option>
+							<option<?php if (is_array($meta_list_status[($i)]) && in_array('Ledig', $meta_list_status[($i)])): ?> selected<?php endif; ?>>Ledig</option>
+							<option<?php if (is_array($meta_list_status[($i)]) && in_array('Bokad', $meta_list_status[($i)])): ?> selected<?php endif; ?>>Bokad</option>
+							<option<?php if (is_array($meta_list_status[($i)]) && in_array('Såld', $meta_list_status[($i)])): ?> selected<?php endif; ?>>Såld</option>
 						</select>
 					</p>
 
@@ -532,30 +555,30 @@ function project_options_aptlist() {
 						<b>Antal rum</b><br>
 						<select name="apt-list-rooms[<?php echo $i; ?>][]" multiple size="<?php echo sizeof($stage_info[$i]['rooms']); ?>">
 							<?php foreach ($stage_info[$i]['rooms'] as $room): ?>
-								<option<?php if (is_array($apt_list_rooms[($i)]) && in_array($room, $apt_list_rooms[($i)])): ?> selected<?php endif; ?>><?php echo $room; ?></option>
+								<option<?php if (is_array($meta_list_rooms[($i)]) && in_array($room, $meta_list_rooms[($i)])): ?> selected<?php endif; ?>><?php echo $room; ?></option>
 							<?php endforeach; ?>
 						</select>
 					</p>
 
 					<p>
 						<b>Insats</b><br>
-						<input type="number" name="apt-list-deposit-min[<?php echo $i; ?>]" min="<?php echo reset($stage_info[$i]['deposit']); ?>" max="<?php echo end($stage_info[$i]['deposit']); ?>" placeholder="<?php echo reset($stage_info[$i]['deposit']); ?>" class="input-nr"<?php if (isset($apt_list_deposit_min[$i]) && !empty($apt_list_deposit_min[$i])): ?> value="<?php echo $apt_list_deposit_min[$i]; ?>"<?php endif; ?>>
+						<input type="number" name="apt-list-deposit-min[<?php echo $i; ?>]" min="<?php echo reset($stage_info[$i]['deposit']); ?>" max="<?php echo end($stage_info[$i]['deposit']); ?>" placeholder="<?php echo reset($stage_info[$i]['deposit']); ?>" class="input-nr"<?php if (isset($meta_list_deposit_min[$i]) && !empty($meta_list_deposit_min[$i])): ?> value="<?php echo $meta_list_deposit_min[$i]; ?>"<?php endif; ?>>
 						–
-						<input type="number" name="apt-list-deposit-max[<?php echo $i; ?>]" min="<?php echo reset($stage_info[$i]['deposit']); ?>" max="<?php echo end($stage_info[$i]['deposit']); ?>" placeholder="<?php echo end($stage_info[$i]['deposit']); ?>" class="input-nr"<?php if (isset($apt_list_deposit_max[$i]) && !empty($apt_list_deposit_max[$i])): ?> value="<?php echo $apt_list_deposit_max[$i]; ?>"<?php endif; ?>>
+						<input type="number" name="apt-list-deposit-max[<?php echo $i; ?>]" min="<?php echo reset($stage_info[$i]['deposit']); ?>" max="<?php echo end($stage_info[$i]['deposit']); ?>" placeholder="<?php echo end($stage_info[$i]['deposit']); ?>" class="input-nr"<?php if (isset($meta_list_deposit_max[$i]) && !empty($meta_list_deposit_max[$i])): ?> value="<?php echo $meta_list_deposit_max[$i]; ?>"<?php endif; ?>>
 					</p>
 
 					<p>
 						<b>Storlek</b><br>
-						<input type="number" name="apt-list-size-min[<?php echo $i; ?>]" min="<?php echo reset($stage_info[$i]['size']); ?>" max="<?php echo end($stage_info[$i]['size']); ?>" placeholder="<?php echo reset($stage_info[$i]['size']); ?>" class="input-nr"<?php if (isset($apt_list_size_min[$i]) && !empty($apt_list_size_min[$i])): ?> value="<?php echo $apt_list_size_min[$i]; ?>"<?php endif; ?>>
+						<input type="number" name="apt-list-size-min[<?php echo $i; ?>]" min="<?php echo reset($stage_info[$i]['size']); ?>" max="<?php echo end($stage_info[$i]['size']); ?>" placeholder="<?php echo reset($stage_info[$i]['size']); ?>" class="input-nr"<?php if (isset($meta_list_size_min[$i]) && !empty($meta_list_size_min[$i])): ?> value="<?php echo $meta_list_size_min[$i]; ?>"<?php endif; ?>>
 						–
-						<input type="number" name="apt-list-size-max[<?php echo $i; ?>]" min="<?php echo reset($stage_info[$i]['size']); ?>" max="<?php echo end($stage_info[$i]['size']); ?>" placeholder="<?php echo end($stage_info[$i]['size']); ?>" class="input-nr"<?php if (isset($apt_list_size_max[$i]) && !empty($apt_list_size_max[$i])): ?> value="<?php echo $apt_list_size_max[$i]; ?>"<?php endif; ?>>
+						<input type="number" name="apt-list-size-max[<?php echo $i; ?>]" min="<?php echo reset($stage_info[$i]['size']); ?>" max="<?php echo end($stage_info[$i]['size']); ?>" placeholder="<?php echo end($stage_info[$i]['size']); ?>" class="input-nr"<?php if (isset($meta_list_size_max[$i]) && !empty($meta_list_size_max[$i])): ?> value="<?php echo $meta_list_size_max[$i]; ?>"<?php endif; ?>>
 					</p>
 
 					<p>
 						<b>Våning</b><br>
-						<input type="number" name="apt-list-floor-min[<?php echo $i; ?>]" min="<?php echo reset($stage_info[$i]['floor']); ?>" max="<?php echo end($stage_info[$i]['floor']); ?>" placeholder="<?php echo reset($stage_info[$i]['floor']); ?>" class="input-nr"<?php if (isset($apt_list_floor_min[$i]) && !empty($apt_list_floor_min[$i])): ?> value="<?php echo $apt_list_floor_min[$i]; ?>"<?php endif; ?>>
+						<input type="number" name="apt-list-floor-min[<?php echo $i; ?>]" min="<?php echo reset($stage_info[$i]['floor']); ?>" max="<?php echo end($stage_info[$i]['floor']); ?>" placeholder="<?php echo reset($stage_info[$i]['floor']); ?>" class="input-nr"<?php if (isset($meta_list_floor_min[$i]) && !empty($meta_list_floor_min[$i])): ?> value="<?php echo $meta_list_floor_min[$i]; ?>"<?php endif; ?>>
 						–
-						<input type="number" name="apt-list-floor-max[<?php echo $i; ?>]" min="<?php echo reset($stage_info[$i]['floor']); ?>" max="<?php echo end($stage_info[$i]['floor']); ?>" placeholder="<?php echo end($stage_info[$i]['floor']); ?>" class="input-nr"<?php if (isset($apt_list_floor_max[$i]) && !empty($apt_list_floor_max[$i])): ?> value="<?php echo $apt_list_floor_max[$i]; ?>"<?php endif; ?>>
+						<input type="number" name="apt-list-floor-max[<?php echo $i; ?>]" min="<?php echo reset($stage_info[$i]['floor']); ?>" max="<?php echo end($stage_info[$i]['floor']); ?>" placeholder="<?php echo end($stage_info[$i]['floor']); ?>" class="input-nr"<?php if (isset($meta_list_floor_max[$i]) && !empty($meta_list_floor_max[$i])): ?> value="<?php echo $meta_list_floor_max[$i]; ?>"<?php endif; ?>>
 					</p>
 
 					<br>
@@ -848,11 +871,11 @@ function project_options_images_crop() {
 			'orderby' => 'title',
 			'order' => 'asc'
 	);
-	$apts = new WP_Query($args);
+	$metas = new WP_Query($args);
 
 	$apartments = array();
-	while ($apts->have_posts()) {
-		$apts->the_post();
+	while ($metas->have_posts()) {
+		$metas->the_post();
 
 		$apartments[$post->ID] = get_the_title();
 	}
@@ -1035,12 +1058,12 @@ function hb_crop_process_image() {
 
 	if (is_array($_POST['apts'])) {
 
-		$apts = array();
+		$metas = array();
 
-		foreach ($_POST['apts'] as $apt)
-			$apts[$apt] = array($attachment_id, $picture_type);
+		foreach ($_POST['apts'] as $meta)
+			$metas[$meta] = array($attachment_id, $picture_type);
 
-		echo json_encode($apts);
+		echo json_encode($metas);
 
 	}
 
@@ -1136,9 +1159,290 @@ function hb_connect_apt_images() {
 
 }
 
+function project_options_update_apts() {
+
+	?>
+	<style>
+	.wrap {
+		max-width: 600px;
+	}
+	</style>
+
+	<?php if (isset($_GET['success'])): ?>
+		<div class="notice notice-success is-dismissible">
+			<p>Lägenhetsinformationen uppdaterades!</p>
+		</div>
+	<?php endif; ?>
+	<div class="wrap">
+
+		<div id="icon-options-general" class="icon32"></div>
+
+		<h2>Uppdatera lägenhetsinformation</h2>
+
+		<p>
+			Här kan du snabbt och enkelt uppdatera informationen i lägenheterna.
+			Du gör detta genom att först ladda hem en lista med alla lägenheter nedan.
+			Därefter öppnar du filen och gör de ändringar som ska följa med i uppdateringen.
+			Ladda sedan upp samma fil nedan. Glöm inte att den måste sparas ut med kommatecken
+			som fältseparator och alla fält ska omges med "-tecken. Mer info i guiden.
+		</p>
+
+		<p>
+			<b>Obs!</b> Lägenhetsnamnet måste vara detsamma då detta fält används som nyckel för att hitta rätt
+			lägenhet i listan inne i WordPress.
+		</p>
+
+		<form action="admin-post.php" method="post">
+
+			<p>
+				<input type="hidden" name="action" value="hb_download_apt_list">
+				<input type="submit" class="button-secondary" value="Ladda hem nuvarande lägenhetslista">
+			</p>
+
+			<p>
+
+			</p>
+
+		</form>
+
+		<br>
+
+		<h3>Ladda upp din fil här</h3>
+
+		<form action="admin-post.php" method="post" enctype="multipart/form-data">
+
+			<p>
+				<b>CSV-fil</b><br>
+				<input type="file" name="apartments" id="">
+			</p>
+
+			<p>
+				<input type="hidden" name="action" value="hb_update_apt_list">
+				<input type="submit" class="button-primary" value="Uppdatera">
+			</p>
+
+
+		</form>
+
+	</div>
+	<?php
+
+}
+
+add_action('admin_post_hb_download_apt_list', 'hb_download_apt_list');
+
+function hb_download_apt_list() {
+
+	require_once 'vendor/autoload.php';
+
+	$args = [
+		'post_type' => 'lagenhet',
+		'posts_per_page' => -1,
+		'orderby' => 'title',
+		'order' => 'asc'
+	];
+	$query = new WP_Query($args);
+
+	$apartments = [];
+	// Store data
+	/** @var WP_Post $post */
+	foreach ($query->posts as $post) {
+
+		$post_obj = new stdClass();
+
+		$post_obj->name = $post->post_title;
+		$post_obj->content = $post->post_content;
+		$post_obj->house = get_post_meta($post->ID, 'apartment-house', true);
+		$post_obj->floor = get_post_meta($post->ID, 'apartment-floor', true);
+		$post_obj->rooms = get_post_meta($post->ID, 'apartment-rooms', true);
+		$post_obj->size = get_post_meta($post->ID, 'apartment-size', true);
+		$post_obj->deposit = get_post_meta($post->ID, 'apartment-deposit', true);
+		$post_obj->deposit_sale = get_post_meta($post->ID, 'apartment-deposit-sale', true);
+		$post_obj->fee = get_post_meta($post->ID, 'apartment-fee', true);
+		$post_obj->balcony = get_post_meta($post->ID, 'apartment-balcony', true);
+		$post_obj->status = get_post_meta($post->ID, 'apartment-status', true);
+		$post_obj->stage = get_post_meta($post->ID, 'apartment-stage', true);
+
+		$apartments[] = $post_obj;
+
+	}
+
+	// Arrange data for Excel
+	$sheet_data = [];
+	$row_count = 0;
+	foreach ($apartments as $apartment) {
+
+		$bits = [];
+
+		$bits[] = $apartment->name;
+		$bits[] = $apartment->content;
+		$bits[] = $apartment->house;
+		$bits[] = $apartment->floor;
+		$bits[] = $apartment->rooms . ' rok';
+		$bits[] = $apartment->size . ' kvm';
+		$bits[] = floatval(preg_replace('/[^\d]/', '', $apartment->deposit));
+		$bits[] = !empty($apartment->deposit_sale) ? floatval(preg_replace('/[^\d]/', '', $apartment->deposit_sale)) : '';
+		$bits[] = floatval(preg_replace('/[^\d]/', '', $apartment->fee));
+		$bits[] = $apartment->balcony . ' kvm';
+		$bits[] = $apartment->stage;
+		$bits[] = $apartment->status;
+
+		$sheet_data[] = $bits;
+
+		$row_count++;
+
+	}
+
+	// Data
+	$titles = array();
+	$titles[] = array('Namn', 'Beskrivning', 'Hus', 'Våning', 'Rum', 'Storlek (m2)', 'Insats', 'Ny insats', 'Månadsavgift', 'Balkong (m2)', 'Etapp', 'Status');
+
+	// Create new Spreadsheet object
+	$spreadsheet = new \PhpOffice\PhpSpreadsheet\Spreadsheet();
+
+	// Styles
+	$header_style = array(
+		'font' => array(
+			'bold' => true
+		),
+		'alignment' => array(
+			'horizontal' => \PhpOffice\PhpSpreadsheet\Style\Alignment::HORIZONTAL_CENTER,
+		)
+	);
+	$right_style = array(
+		'alignment' => array(
+			'horizontal' => \PhpOffice\PhpSpreadsheet\Style\Alignment::HORIZONTAL_RIGHT,
+		)
+	);
+	$left_style = array(
+		'alignment' => array(
+			'horizontal' => \PhpOffice\PhpSpreadsheet\Style\Alignment::HORIZONTAL_LEFT,
+		)
+	);
+	$center_style = array(
+		'alignment' => array(
+			'horizontal' => \PhpOffice\PhpSpreadsheet\Style\Alignment::HORIZONTAL_CENTER,
+		)
+	);
+
+	// Get sheet and name it
+	$sheet = $spreadsheet->getSheet(0);
+	$sheet->setTitle('Lägenheter');
+
+	// Set column auto size
+	foreach(range('A', 'L') as $column) {
+		$sheet->getColumnDimension($column)->setAutoSize(true);
+	}
+
+	// Fill with info
+	$sheet->fromArray($titles);
+	$sheet->fromArray($sheet_data, null, 'A2');
+
+	// Apply styles
+	$sheet->getStyle('A1:L1')->applyFromArray($header_style);
+	$sheet->getStyle('A2:A' . ($row_count+1))->applyFromArray($center_style);
+	$sheet->getStyle('B2:B' . ($row_count+1))->applyFromArray($left_style);
+	$sheet->getStyle('C2:D' . ($row_count+1))->applyFromArray($center_style);
+	$sheet->getStyle('E2:J' . ($row_count+1))->applyFromArray($right_style);
+	$sheet->getStyle('K2:L' . ($row_count+1))->applyFromArray($center_style);
+	$sheet->getStyle('G2:I' . ($row_count+1))->getNumberFormat()->setFormatCode('### ### ### kr');
+
+
+
+	// Autofilter
+	$sheet->setAutoFilter('A1:L1');
+
+	// Redirect output to a client’s web browser (Xls)
+	header('Content-Type: application/vnd.ms-excel');
+	header('Content-Disposition: attachment;filename="lagenheter.xls"');
+	header('Cache-Control: max-age=0');
+
+	$writer = \PhpOffice\PhpSpreadsheet\IOFactory::createWriter($spreadsheet, 'Xls');
+	$writer->save('php://output');
+	exit;
+
+}
+
+add_action('admin_post_hb_update_apt_list', 'hb_update_apt_list');
+
+function hb_update_apt_list() {
+
+	if (isset($_FILES['apartments']) && $_FILES['apartments']['error'] == 0) {
+
+		$apartments = [];
+
+		$file = $_FILES['apartments']['tmp_name'];
+		$fh = fopen($file, 'r');
+
+		while ($row = fgetcsv($fh)) {
+
+			if ($row[0] == 'Namn')
+				continue;
+
+			$apartments[$row[0]] = $row;
+
+		}
+
+		foreach ($apartments as $name => $apartment) {
+
+			$args = [
+				'post_type' => 'lagenhet',
+				'title' => $name,
+				'posts_per_page' => 1
+			];
+			$query = new WP_Query($args);
+
+			$meta = [];
+			if ($query->posts) {
+
+				$meta['apartment-house'] = trim($apartment[2]);
+				$meta['apartment-floor'] = trim($apartment[3]);
+				$meta['apartment-rooms'] = preg_replace('/[^\d\.]/', '', trim($apartment[4]));
+				$meta['apartment-size'] = preg_replace('/[^\d\.]/', '', trim($apartment[5]));
+				$meta['apartment-deposit'] = preg_replace('/[^\d]/', '', trim($apartment[6]));
+				$meta['apartment-deposit-sale'] = preg_replace('/[^\d]/', '', trim($apartment[7]));
+				$meta['apartment-fee'] = preg_replace('/[^\d]/', '', trim($apartment[8]));
+				$meta['apartment-balcony'] = trim($apartment[9]);
+				$meta['apartment-stage'] = preg_replace('/[^\d]/', '', trim($apartment[10]));
+				$meta['apartment-status'] = trim($apartment[11]);
+
+				/** @var WP_Post $post */
+				$post = $query->posts[0];
+
+				$data = [
+					'ID' => $post->ID,
+					'post_type' => 'lagenhet',
+					'meta_input' => $meta
+				];
+
+				$content = trim($apartment[1]);
+				$data['post_content'] = $content;
+
+				wp_save_post_revision($post->ID);
+
+				wp_update_post($data);
+
+
+			}
+
+		}
+
+		header("Location: admin.php?page=hb-project-update&success");
+		exit;
+
+	} else
+		die('ERROR');
+
+}
+
 function project_options_import() {
 
 	?>
+	<style>
+	div.wrap {
+		max-width: 600px;
+	}
+	</style>
 	<div class="wrap">
 	
 		<div id="icon-options-general" class="icon32"></div>
@@ -1157,18 +1461,28 @@ function project_options_import() {
 		
 		<ol>
 			<li>Lägenhetsnr/Namn</li>
+			<li>Beskrivning</li>
+			<li>Hus</li>
             <li>Våning</li>
-            <li>Hus</li>
 			<li>Rum och kök</li>
 			<li>Boyta</li>
-			<li>Balkongyta</li>
 			<li>Insats</li>
+			<li>Ny insats</li>
 			<li>Månadsavgift</li>
+			<li>Balkongyta</li>
+			<li>Etapp (används ej, ange istället nedan)</li>
+			<li>Status (om tom blir denna ledig)</li>
 		</ol>
 		
 		<p>
-            Exempelfil hittar du här: <a href="http://admin.hokerumbygg.se/prislista.xls">Excel</a> | <a href="http://admin.hokerumbygg.se/prislista.csv">CSV</a>
+            Exempelfil hittar du här: <a href="http://admin.hokerumbygg.se/prislista.xls?v=3">Excel</a> | <a href="http://admin.hokerumbygg.se/prislista.csv?v=3s">CSV</a>
 		</p>
+
+		<p>
+			<b>Obs!</b> Vill du istället uppdatera lägenhetsinformationen <a href="admin.php?page=hb-project-update">gör du det här</a>.
+		</p>
+
+		<br>
 		
 		<form action="<?php echo $_SERVER['REQUEST_URI']; ?>" method="post" enctype="multipart/form-data">
 
@@ -1274,27 +1588,27 @@ function receive_form_posts() {
 		$mail3_settings_2 = unserialize(base64_decode($mail3_settings_2));
 
 		$mail_settings['subject'] = "{$blogname} intresseanmälan";
-		$mail_settings['sender'] = "{$blogname} <noreply@{$host}>";
+		$mail_settings['sender'] = "{$blogname} <noreply@utskick.hokerumbygg.se>";
 		$mail_settings['body'] = str_replace('Lindöporten', $blogname, $mail_settings['body']);
 
 		$mail_settings_2['subject'] = $blogname;
-		$mail_settings_2['sender'] = "{$blogname} <noreply@{$host}>";
+		$mail_settings_2['sender'] = "{$blogname} <noreply@utskick.hokerumbygg.se>";
 		$mail_settings_2['body'] = str_replace('Testwebb', $blogname, $mail_settings_2['body']);
 		$mail_settings_2['body'] = str_replace('https://lgh.testwebb.com', $domain, $mail_settings_2['body']);
 		$mail_settings_2['additional_headers'] = 'Reply-To: lotten@ipmulricehamn.se';
 
 		$mail2_settings['subject'] = $blogname;
-		$mail2_settings['sender'] = "{$blogname} <noreply@{$host}>";
+		$mail2_settings['sender'] = "{$blogname} <noreply@utskick.hokerumbygg.se>";
 
 		$mail2_settings_2['subject'] = $blogname;
-		$mail2_settings_2['sender'] = "{$blogname} <noreply@{$host}>";
+		$mail2_settings_2['sender'] = "{$blogname} <noreply@utskick.hokerumbygg.se>";
 
 		$mail3_settings['subject'] = "{$blogname} anmälan";
-		$mail3_settings['sender'] = "{$blogname} <noreply@{$host}>";
+		$mail3_settings['sender'] = "{$blogname} <noreply@utskick.hokerumbygg.se>";
 		$mail3_settings['body'] = str_replace('Testsajt', $blogname, $mail3_settings['body']);
 
 		$mail3_settings_2['subject'] = "{$blogname} anmälan";
-		$mail3_settings_2['sender'] = "{$blogname} <noreply@{$host}>";
+		$mail3_settings_2['sender'] = "{$blogname} <noreply@utskick.hokerumbygg.se>";
 		$mail3_settings_2['body'] = str_replace('Testsajten', $blogname, $mail3_settings_2['body']);
 		$mail3_settings_2['body'] = str_replace('http://www.hokerumbygg.se/testsajten', $domain, $mail3_settings_2['body']);
 
@@ -1358,7 +1672,7 @@ function receive_form_posts() {
 					(26, 'comment_moderation', '', 'yes'),
 					(27, 'moderation_notify', '1', 'yes'),
 					(28, 'permalink_structure', '/%year%/%monthnum%/%day%/%postname%/', 'yes'),
-					(29, 'rewrite_rules', 'a:113:{s:11:\"^wp-json/?$\";s:22:\"index.php?rest_route=/\";s:14:\"^wp-json/(.*)?\";s:33:\"index.php?rest_route=/$matches[1]\";s:21:\"^index.php/wp-json/?$\";s:22:\"index.php?rest_route=/\";s:24:\"^index.php/wp-json/(.*)?\";s:33:\"index.php?rest_route=/$matches[1]\";s:47:\"category/(.+?)/feed/(feed|rdf|rss|rss2|atom)/?$\";s:52:\"index.php?category_name=$matches[1]&feed=$matches[2]\";s:42:\"category/(.+?)/(feed|rdf|rss|rss2|atom)/?$\";s:52:\"index.php?category_name=$matches[1]&feed=$matches[2]\";s:23:\"category/(.+?)/embed/?$\";s:46:\"index.php?category_name=$matches[1]&embed=true\";s:35:\"category/(.+?)/page/?([0-9]{1,})/?$\";s:53:\"index.php?category_name=$matches[1]&paged=$matches[2]\";s:17:\"category/(.+?)/?$\";s:35:\"index.php?category_name=$matches[1]\";s:44:\"tag/([^/]+)/feed/(feed|rdf|rss|rss2|atom)/?$\";s:42:\"index.php?tag=$matches[1]&feed=$matches[2]\";s:39:\"tag/([^/]+)/(feed|rdf|rss|rss2|atom)/?$\";s:42:\"index.php?tag=$matches[1]&feed=$matches[2]\";s:20:\"tag/([^/]+)/embed/?$\";s:36:\"index.php?tag=$matches[1]&embed=true\";s:32:\"tag/([^/]+)/page/?([0-9]{1,})/?$\";s:43:\"index.php?tag=$matches[1]&paged=$matches[2]\";s:14:\"tag/([^/]+)/?$\";s:25:\"index.php?tag=$matches[1]\";s:45:\"type/([^/]+)/feed/(feed|rdf|rss|rss2|atom)/?$\";s:50:\"index.php?post_format=$matches[1]&feed=$matches[2]\";s:40:\"type/([^/]+)/(feed|rdf|rss|rss2|atom)/?$\";s:50:\"index.php?post_format=$matches[1]&feed=$matches[2]\";s:21:\"type/([^/]+)/embed/?$\";s:44:\"index.php?post_format=$matches[1]&embed=true\";s:33:\"type/([^/]+)/page/?([0-9]{1,})/?$\";s:51:\"index.php?post_format=$matches[1]&paged=$matches[2]\";s:15:\"type/([^/]+)/?$\";s:33:\"index.php?post_format=$matches[1]\";s:52:\"planlosning/([^/]+)/feed/(feed|rdf|rss|rss2|atom)/?$\";s:50:\"index.php?planlosning=$matches[1]&feed=$matches[2]\";s:47:\"planlosning/([^/]+)/(feed|rdf|rss|rss2|atom)/?$\";s:50:\"index.php?planlosning=$matches[1]&feed=$matches[2]\";s:28:\"planlosning/([^/]+)/embed/?$\";s:44:\"index.php?planlosning=$matches[1]&embed=true\";s:40:\"planlosning/([^/]+)/page/?([0-9]{1,})/?$\";s:51:\"index.php?planlosning=$matches[1]&paged=$matches[2]\";s:22:\"planlosning/([^/]+)/?$\";s:33:\"index.php?planlosning=$matches[1]\";s:36:\"lagenhet/[^/]+/attachment/([^/]+)/?$\";s:32:\"index.php?attachment=$matches[1]\";s:46:\"lagenhet/[^/]+/attachment/([^/]+)/trackback/?$\";s:37:\"index.php?attachment=$matches[1]&tb=1\";s:66:\"lagenhet/[^/]+/attachment/([^/]+)/feed/(feed|rdf|rss|rss2|atom)/?$\";s:49:\"index.php?attachment=$matches[1]&feed=$matches[2]\";s:61:\"lagenhet/[^/]+/attachment/([^/]+)/(feed|rdf|rss|rss2|atom)/?$\";s:49:\"index.php?attachment=$matches[1]&feed=$matches[2]\";s:61:\"lagenhet/[^/]+/attachment/([^/]+)/comment-page-([0-9]{1,})/?$\";s:50:\"index.php?attachment=$matches[1]&cpage=$matches[2]\";s:42:\"lagenhet/[^/]+/attachment/([^/]+)/embed/?$\";s:43:\"index.php?attachment=$matches[1]&embed=true\";s:25:\"lagenhet/([^/]+)/embed/?$\";s:41:\"index.php?lagenhet=$matches[1]&embed=true\";s:29:\"lagenhet/([^/]+)/trackback/?$\";s:35:\"index.php?lagenhet=$matches[1]&tb=1\";s:37:\"lagenhet/([^/]+)/page/?([0-9]{1,})/?$\";s:48:\"index.php?lagenhet=$matches[1]&paged=$matches[2]\";s:44:\"lagenhet/([^/]+)/comment-page-([0-9]{1,})/?$\";s:48:\"index.php?lagenhet=$matches[1]&cpage=$matches[2]\";s:33:\"lagenhet/([^/]+)(?:/([0-9]+))?/?$\";s:47:\"index.php?lagenhet=$matches[1]&page=$matches[2]\";s:25:\"lagenhet/[^/]+/([^/]+)/?$\";s:32:\"index.php?attachment=$matches[1]\";s:35:\"lagenhet/[^/]+/([^/]+)/trackback/?$\";s:37:\"index.php?attachment=$matches[1]&tb=1\";s:55:\"lagenhet/[^/]+/([^/]+)/feed/(feed|rdf|rss|rss2|atom)/?$\";s:49:\"index.php?attachment=$matches[1]&feed=$matches[2]\";s:50:\"lagenhet/[^/]+/([^/]+)/(feed|rdf|rss|rss2|atom)/?$\";s:49:\"index.php?attachment=$matches[1]&feed=$matches[2]\";s:50:\"lagenhet/[^/]+/([^/]+)/comment-page-([0-9]{1,})/?$\";s:50:\"index.php?attachment=$matches[1]&cpage=$matches[2]\";s:31:\"lagenhet/[^/]+/([^/]+)/embed/?$\";s:43:\"index.php?attachment=$matches[1]&embed=true\";s:12:\"robots\.txt$\";s:18:\"index.php?robots=1\";s:48:\".*wp-(atom|rdf|rss|rss2|feed|commentsrss2)\.php$\";s:18:\"index.php?feed=old\";s:20:\".*wp-app\.php(/.*)?$\";s:19:\"index.php?error=403\";s:18:\".*wp-register.php$\";s:23:\"index.php?register=true\";s:32:\"feed/(feed|rdf|rss|rss2|atom)/?$\";s:27:\"index.php?&feed=$matches[1]\";s:27:\"(feed|rdf|rss|rss2|atom)/?$\";s:27:\"index.php?&feed=$matches[1]\";s:8:\"embed/?$\";s:21:\"index.php?&embed=true\";s:20:\"page/?([0-9]{1,})/?$\";s:28:\"index.php?&paged=$matches[1]\";s:27:\"comment-page-([0-9]{1,})/?$\";s:38:\"index.php?&page_id=8&cpage=$matches[1]\";s:41:\"comments/feed/(feed|rdf|rss|rss2|atom)/?$\";s:42:\"index.php?&feed=$matches[1]&withcomments=1\";s:36:\"comments/(feed|rdf|rss|rss2|atom)/?$\";s:42:\"index.php?&feed=$matches[1]&withcomments=1\";s:17:\"comments/embed/?$\";s:21:\"index.php?&embed=true\";s:44:\"search/(.+)/feed/(feed|rdf|rss|rss2|atom)/?$\";s:40:\"index.php?s=$matches[1]&feed=$matches[2]\";s:39:\"search/(.+)/(feed|rdf|rss|rss2|atom)/?$\";s:40:\"index.php?s=$matches[1]&feed=$matches[2]\";s:20:\"search/(.+)/embed/?$\";s:34:\"index.php?s=$matches[1]&embed=true\";s:32:\"search/(.+)/page/?([0-9]{1,})/?$\";s:41:\"index.php?s=$matches[1]&paged=$matches[2]\";s:14:\"search/(.+)/?$\";s:23:\"index.php?s=$matches[1]\";s:47:\"author/([^/]+)/feed/(feed|rdf|rss|rss2|atom)/?$\";s:50:\"index.php?author_name=$matches[1]&feed=$matches[2]\";s:42:\"author/([^/]+)/(feed|rdf|rss|rss2|atom)/?$\";s:50:\"index.php?author_name=$matches[1]&feed=$matches[2]\";s:23:\"author/([^/]+)/embed/?$\";s:44:\"index.php?author_name=$matches[1]&embed=true\";s:35:\"author/([^/]+)/page/?([0-9]{1,})/?$\";s:51:\"index.php?author_name=$matches[1]&paged=$matches[2]\";s:17:\"author/([^/]+)/?$\";s:33:\"index.php?author_name=$matches[1]\";s:69:\"([0-9]{4})/([0-9]{1,2})/([0-9]{1,2})/feed/(feed|rdf|rss|rss2|atom)/?$\";s:80:\"index.php?year=$matches[1]&monthnum=$matches[2]&day=$matches[3]&feed=$matches[4]\";s:64:\"([0-9]{4})/([0-9]{1,2})/([0-9]{1,2})/(feed|rdf|rss|rss2|atom)/?$\";s:80:\"index.php?year=$matches[1]&monthnum=$matches[2]&day=$matches[3]&feed=$matches[4]\";s:45:\"([0-9]{4})/([0-9]{1,2})/([0-9]{1,2})/embed/?$\";s:74:\"index.php?year=$matches[1]&monthnum=$matches[2]&day=$matches[3]&embed=true\";s:57:\"([0-9]{4})/([0-9]{1,2})/([0-9]{1,2})/page/?([0-9]{1,})/?$\";s:81:\"index.php?year=$matches[1]&monthnum=$matches[2]&day=$matches[3]&paged=$matches[4]\";s:39:\"([0-9]{4})/([0-9]{1,2})/([0-9]{1,2})/?$\";s:63:\"index.php?year=$matches[1]&monthnum=$matches[2]&day=$matches[3]\";s:56:\"([0-9]{4})/([0-9]{1,2})/feed/(feed|rdf|rss|rss2|atom)/?$\";s:64:\"index.php?year=$matches[1]&monthnum=$matches[2]&feed=$matches[3]\";s:51:\"([0-9]{4})/([0-9]{1,2})/(feed|rdf|rss|rss2|atom)/?$\";s:64:\"index.php?year=$matches[1]&monthnum=$matches[2]&feed=$matches[3]\";s:32:\"([0-9]{4})/([0-9]{1,2})/embed/?$\";s:58:\"index.php?year=$matches[1]&monthnum=$matches[2]&embed=true\";s:44:\"([0-9]{4})/([0-9]{1,2})/page/?([0-9]{1,})/?$\";s:65:\"index.php?year=$matches[1]&monthnum=$matches[2]&paged=$matches[3]\";s:26:\"([0-9]{4})/([0-9]{1,2})/?$\";s:47:\"index.php?year=$matches[1]&monthnum=$matches[2]\";s:43:\"([0-9]{4})/feed/(feed|rdf|rss|rss2|atom)/?$\";s:43:\"index.php?year=$matches[1]&feed=$matches[2]\";s:38:\"([0-9]{4})/(feed|rdf|rss|rss2|atom)/?$\";s:43:\"index.php?year=$matches[1]&feed=$matches[2]\";s:19:\"([0-9]{4})/embed/?$\";s:37:\"index.php?year=$matches[1]&embed=true\";s:31:\"([0-9]{4})/page/?([0-9]{1,})/?$\";s:44:\"index.php?year=$matches[1]&paged=$matches[2]\";s:13:\"([0-9]{4})/?$\";s:26:\"index.php?year=$matches[1]\";s:58:\"[0-9]{4}/[0-9]{1,2}/[0-9]{1,2}/[^/]+/attachment/([^/]+)/?$\";s:32:\"index.php?attachment=$matches[1]\";s:68:\"[0-9]{4}/[0-9]{1,2}/[0-9]{1,2}/[^/]+/attachment/([^/]+)/trackback/?$\";s:37:\"index.php?attachment=$matches[1]&tb=1\";s:88:\"[0-9]{4}/[0-9]{1,2}/[0-9]{1,2}/[^/]+/attachment/([^/]+)/feed/(feed|rdf|rss|rss2|atom)/?$\";s:49:\"index.php?attachment=$matches[1]&feed=$matches[2]\";s:83:\"[0-9]{4}/[0-9]{1,2}/[0-9]{1,2}/[^/]+/attachment/([^/]+)/(feed|rdf|rss|rss2|atom)/?$\";s:49:\"index.php?attachment=$matches[1]&feed=$matches[2]\";s:83:\"[0-9]{4}/[0-9]{1,2}/[0-9]{1,2}/[^/]+/attachment/([^/]+)/comment-page-([0-9]{1,})/?$\";s:50:\"index.php?attachment=$matches[1]&cpage=$matches[2]\";s:64:\"[0-9]{4}/[0-9]{1,2}/[0-9]{1,2}/[^/]+/attachment/([^/]+)/embed/?$\";s:43:\"index.php?attachment=$matches[1]&embed=true\";s:53:\"([0-9]{4})/([0-9]{1,2})/([0-9]{1,2})/([^/]+)/embed/?$\";s:91:\"index.php?year=$matches[1]&monthnum=$matches[2]&day=$matches[3]&name=$matches[4]&embed=true\";s:57:\"([0-9]{4})/([0-9]{1,2})/([0-9]{1,2})/([^/]+)/trackback/?$\";s:85:\"index.php?year=$matches[1]&monthnum=$matches[2]&day=$matches[3]&name=$matches[4]&tb=1\";s:77:\"([0-9]{4})/([0-9]{1,2})/([0-9]{1,2})/([^/]+)/feed/(feed|rdf|rss|rss2|atom)/?$\";s:97:\"index.php?year=$matches[1]&monthnum=$matches[2]&day=$matches[3]&name=$matches[4]&feed=$matches[5]\";s:72:\"([0-9]{4})/([0-9]{1,2})/([0-9]{1,2})/([^/]+)/(feed|rdf|rss|rss2|atom)/?$\";s:97:\"index.php?year=$matches[1]&monthnum=$matches[2]&day=$matches[3]&name=$matches[4]&feed=$matches[5]\";s:65:\"([0-9]{4})/([0-9]{1,2})/([0-9]{1,2})/([^/]+)/page/?([0-9]{1,})/?$\";s:98:\"index.php?year=$matches[1]&monthnum=$matches[2]&day=$matches[3]&name=$matches[4]&paged=$matches[5]\";s:72:\"([0-9]{4})/([0-9]{1,2})/([0-9]{1,2})/([^/]+)/comment-page-([0-9]{1,})/?$\";s:98:\"index.php?year=$matches[1]&monthnum=$matches[2]&day=$matches[3]&name=$matches[4]&cpage=$matches[5]\";s:61:\"([0-9]{4})/([0-9]{1,2})/([0-9]{1,2})/([^/]+)(?:/([0-9]+))?/?$\";s:97:\"index.php?year=$matches[1]&monthnum=$matches[2]&day=$matches[3]&name=$matches[4]&page=$matches[5]\";s:47:\"[0-9]{4}/[0-9]{1,2}/[0-9]{1,2}/[^/]+/([^/]+)/?$\";s:32:\"index.php?attachment=$matches[1]\";s:57:\"[0-9]{4}/[0-9]{1,2}/[0-9]{1,2}/[^/]+/([^/]+)/trackback/?$\";s:37:\"index.php?attachment=$matches[1]&tb=1\";s:77:\"[0-9]{4}/[0-9]{1,2}/[0-9]{1,2}/[^/]+/([^/]+)/feed/(feed|rdf|rss|rss2|atom)/?$\";s:49:\"index.php?attachment=$matches[1]&feed=$matches[2]\";s:72:\"[0-9]{4}/[0-9]{1,2}/[0-9]{1,2}/[^/]+/([^/]+)/(feed|rdf|rss|rss2|atom)/?$\";s:49:\"index.php?attachment=$matches[1]&feed=$matches[2]\";s:72:\"[0-9]{4}/[0-9]{1,2}/[0-9]{1,2}/[^/]+/([^/]+)/comment-page-([0-9]{1,})/?$\";s:50:\"index.php?attachment=$matches[1]&cpage=$matches[2]\";s:53:\"[0-9]{4}/[0-9]{1,2}/[0-9]{1,2}/[^/]+/([^/]+)/embed/?$\";s:43:\"index.php?attachment=$matches[1]&embed=true\";s:64:\"([0-9]{4})/([0-9]{1,2})/([0-9]{1,2})/comment-page-([0-9]{1,})/?$\";s:81:\"index.php?year=$matches[1]&monthnum=$matches[2]&day=$matches[3]&cpage=$matches[4]\";s:51:\"([0-9]{4})/([0-9]{1,2})/comment-page-([0-9]{1,})/?$\";s:65:\"index.php?year=$matches[1]&monthnum=$matches[2]&cpage=$matches[3]\";s:38:\"([0-9]{4})/comment-page-([0-9]{1,})/?$\";s:44:\"index.php?year=$matches[1]&cpage=$matches[2]\";s:27:\".?.+?/attachment/([^/]+)/?$\";s:32:\"index.php?attachment=$matches[1]\";s:37:\".?.+?/attachment/([^/]+)/trackback/?$\";s:37:\"index.php?attachment=$matches[1]&tb=1\";s:57:\".?.+?/attachment/([^/]+)/feed/(feed|rdf|rss|rss2|atom)/?$\";s:49:\"index.php?attachment=$matches[1]&feed=$matches[2]\";s:52:\".?.+?/attachment/([^/]+)/(feed|rdf|rss|rss2|atom)/?$\";s:49:\"index.php?attachment=$matches[1]&feed=$matches[2]\";s:52:\".?.+?/attachment/([^/]+)/comment-page-([0-9]{1,})/?$\";s:50:\"index.php?attachment=$matches[1]&cpage=$matches[2]\";s:33:\".?.+?/attachment/([^/]+)/embed/?$\";s:43:\"index.php?attachment=$matches[1]&embed=true\";s:16:\"(.?.+?)/embed/?$\";s:41:\"index.php?pagename=$matches[1]&embed=true\";s:20:\"(.?.+?)/trackback/?$\";s:35:\"index.php?pagename=$matches[1]&tb=1\";s:40:\"(.?.+?)/feed/(feed|rdf|rss|rss2|atom)/?$\";s:47:\"index.php?pagename=$matches[1]&feed=$matches[2]\";s:35:\"(.?.+?)/(feed|rdf|rss|rss2|atom)/?$\";s:47:\"index.php?pagename=$matches[1]&feed=$matches[2]\";s:28:\"(.?.+?)/page/?([0-9]{1,})/?$\";s:48:\"index.php?pagename=$matches[1]&paged=$matches[2]\";s:35:\"(.?.+?)/comment-page-([0-9]{1,})/?$\";s:48:\"index.php?pagename=$matches[1]&cpage=$matches[2]\";s:24:\"(.?.+?)(?:/([0-9]+))?/?$\";s:47:\"index.php?pagename=$matches[1]&page=$matches[2]\";}', 'yes'),
+					(29, 'rewrite_rules', 'a:113:{s:11:\"^wp-json/?$\";s:22:\"index.php?rest_route=/\";s:14:\"^wp-json/(.*)?\";s:33:\"index.php?rest_route=/\$matches[1]\";s:21:\"^index.php/wp-json/?$\";s:22:\"index.php?rest_route=/\";s:24:\"^index.php/wp-json/(.*)?\";s:33:\"index.php?rest_route=/\$matches[1]\";s:47:\"category/(.+?)/feed/(feed|rdf|rss|rss2|atom)/?$\";s:52:\"index.php?category_name=\$matches[1]&feed=\$matches[2]\";s:42:\"category/(.+?)/(feed|rdf|rss|rss2|atom)/?$\";s:52:\"index.php?category_name=\$matches[1]&feed=\$matches[2]\";s:23:\"category/(.+?)/embed/?$\";s:46:\"index.php?category_name=\$matches[1]&embed=true\";s:35:\"category/(.+?)/page/?([0-9]{1,})/?$\";s:53:\"index.php?category_name=\$matches[1]&paged=\$matches[2]\";s:17:\"category/(.+?)/?$\";s:35:\"index.php?category_name=\$matches[1]\";s:44:\"tag/([^/]+)/feed/(feed|rdf|rss|rss2|atom)/?$\";s:42:\"index.php?tag=\$matches[1]&feed=\$matches[2]\";s:39:\"tag/([^/]+)/(feed|rdf|rss|rss2|atom)/?$\";s:42:\"index.php?tag=\$matches[1]&feed=\$matches[2]\";s:20:\"tag/([^/]+)/embed/?$\";s:36:\"index.php?tag=\$matches[1]&embed=true\";s:32:\"tag/([^/]+)/page/?([0-9]{1,})/?$\";s:43:\"index.php?tag=\$matches[1]&paged=\$matches[2]\";s:14:\"tag/([^/]+)/?$\";s:25:\"index.php?tag=\$matches[1]\";s:45:\"type/([^/]+)/feed/(feed|rdf|rss|rss2|atom)/?$\";s:50:\"index.php?post_format=\$matches[1]&feed=\$matches[2]\";s:40:\"type/([^/]+)/(feed|rdf|rss|rss2|atom)/?$\";s:50:\"index.php?post_format=\$matches[1]&feed=\$matches[2]\";s:21:\"type/([^/]+)/embed/?$\";s:44:\"index.php?post_format=\$matches[1]&embed=true\";s:33:\"type/([^/]+)/page/?([0-9]{1,})/?$\";s:51:\"index.php?post_format=\$matches[1]&paged=\$matches[2]\";s:15:\"type/([^/]+)/?$\";s:33:\"index.php?post_format=\$matches[1]\";s:52:\"planlosning/([^/]+)/feed/(feed|rdf|rss|rss2|atom)/?$\";s:50:\"index.php?planlosning=\$matches[1]&feed=\$matches[2]\";s:47:\"planlosning/([^/]+)/(feed|rdf|rss|rss2|atom)/?$\";s:50:\"index.php?planlosning=\$matches[1]&feed=\$matches[2]\";s:28:\"planlosning/([^/]+)/embed/?$\";s:44:\"index.php?planlosning=\$matches[1]&embed=true\";s:40:\"planlosning/([^/]+)/page/?([0-9]{1,})/?$\";s:51:\"index.php?planlosning=\$matches[1]&paged=\$matches[2]\";s:22:\"planlosning/([^/]+)/?$\";s:33:\"index.php?planlosning=\$matches[1]\";s:36:\"lagenhet/[^/]+/attachment/([^/]+)/?$\";s:32:\"index.php?attachment=\$matches[1]\";s:46:\"lagenhet/[^/]+/attachment/([^/]+)/trackback/?$\";s:37:\"index.php?attachment=\$matches[1]&tb=1\";s:66:\"lagenhet/[^/]+/attachment/([^/]+)/feed/(feed|rdf|rss|rss2|atom)/?$\";s:49:\"index.php?attachment=\$matches[1]&feed=\$matches[2]\";s:61:\"lagenhet/[^/]+/attachment/([^/]+)/(feed|rdf|rss|rss2|atom)/?$\";s:49:\"index.php?attachment=\$matches[1]&feed=\$matches[2]\";s:61:\"lagenhet/[^/]+/attachment/([^/]+)/comment-page-([0-9]{1,})/?$\";s:50:\"index.php?attachment=\$matches[1]&cpage=\$matches[2]\";s:42:\"lagenhet/[^/]+/attachment/([^/]+)/embed/?$\";s:43:\"index.php?attachment=\$matches[1]&embed=true\";s:25:\"lagenhet/([^/]+)/embed/?$\";s:41:\"index.php?lagenhet=\$matches[1]&embed=true\";s:29:\"lagenhet/([^/]+)/trackback/?$\";s:35:\"index.php?lagenhet=\$matches[1]&tb=1\";s:37:\"lagenhet/([^/]+)/page/?([0-9]{1,})/?$\";s:48:\"index.php?lagenhet=\$matches[1]&paged=\$matches[2]\";s:44:\"lagenhet/([^/]+)/comment-page-([0-9]{1,})/?$\";s:48:\"index.php?lagenhet=\$matches[1]&cpage=\$matches[2]\";s:33:\"lagenhet/([^/]+)(?:/([0-9]+))?/?$\";s:47:\"index.php?lagenhet=\$matches[1]&page=\$matches[2]\";s:25:\"lagenhet/[^/]+/([^/]+)/?$\";s:32:\"index.php?attachment=\$matches[1]\";s:35:\"lagenhet/[^/]+/([^/]+)/trackback/?$\";s:37:\"index.php?attachment=\$matches[1]&tb=1\";s:55:\"lagenhet/[^/]+/([^/]+)/feed/(feed|rdf|rss|rss2|atom)/?$\";s:49:\"index.php?attachment=\$matches[1]&feed=\$matches[2]\";s:50:\"lagenhet/[^/]+/([^/]+)/(feed|rdf|rss|rss2|atom)/?$\";s:49:\"index.php?attachment=\$matches[1]&feed=\$matches[2]\";s:50:\"lagenhet/[^/]+/([^/]+)/comment-page-([0-9]{1,})/?$\";s:50:\"index.php?attachment=\$matches[1]&cpage=\$matches[2]\";s:31:\"lagenhet/[^/]+/([^/]+)/embed/?$\";s:43:\"index.php?attachment=\$matches[1]&embed=true\";s:12:\"robots\.txt$\";s:18:\"index.php?robots=1\";s:48:\".*wp-(atom|rdf|rss|rss2|feed|commentsrss2)\.php$\";s:18:\"index.php?feed=old\";s:20:\".*wp-app\.php(/.*)?$\";s:19:\"index.php?error=403\";s:18:\".*wp-register.php$\";s:23:\"index.php?register=true\";s:32:\"feed/(feed|rdf|rss|rss2|atom)/?$\";s:27:\"index.php?&feed=\$matches[1]\";s:27:\"(feed|rdf|rss|rss2|atom)/?$\";s:27:\"index.php?&feed=\$matches[1]\";s:8:\"embed/?$\";s:21:\"index.php?&embed=true\";s:20:\"page/?([0-9]{1,})/?$\";s:28:\"index.php?&paged=\$matches[1]\";s:27:\"comment-page-([0-9]{1,})/?$\";s:38:\"index.php?&page_id=8&cpage=\$matches[1]\";s:41:\"comments/feed/(feed|rdf|rss|rss2|atom)/?$\";s:42:\"index.php?&feed=\$matches[1]&withcomments=1\";s:36:\"comments/(feed|rdf|rss|rss2|atom)/?$\";s:42:\"index.php?&feed=\$matches[1]&withcomments=1\";s:17:\"comments/embed/?$\";s:21:\"index.php?&embed=true\";s:44:\"search/(.+)/feed/(feed|rdf|rss|rss2|atom)/?$\";s:40:\"index.php?s=\$matches[1]&feed=\$matches[2]\";s:39:\"search/(.+)/(feed|rdf|rss|rss2|atom)/?$\";s:40:\"index.php?s=\$matches[1]&feed=\$matches[2]\";s:20:\"search/(.+)/embed/?$\";s:34:\"index.php?s=\$matches[1]&embed=true\";s:32:\"search/(.+)/page/?([0-9]{1,})/?$\";s:41:\"index.php?s=\$matches[1]&paged=\$matches[2]\";s:14:\"search/(.+)/?$\";s:23:\"index.php?s=\$matches[1]\";s:47:\"author/([^/]+)/feed/(feed|rdf|rss|rss2|atom)/?$\";s:50:\"index.php?author_name=\$matches[1]&feed=\$matches[2]\";s:42:\"author/([^/]+)/(feed|rdf|rss|rss2|atom)/?$\";s:50:\"index.php?author_name=\$matches[1]&feed=\$matches[2]\";s:23:\"author/([^/]+)/embed/?$\";s:44:\"index.php?author_name=\$matches[1]&embed=true\";s:35:\"author/([^/]+)/page/?([0-9]{1,})/?$\";s:51:\"index.php?author_name=\$matches[1]&paged=\$matches[2]\";s:17:\"author/([^/]+)/?$\";s:33:\"index.php?author_name=\$matches[1]\";s:69:\"([0-9]{4})/([0-9]{1,2})/([0-9]{1,2})/feed/(feed|rdf|rss|rss2|atom)/?$\";s:80:\"index.php?year=\$matches[1]&monthnum=\$matches[2]&day=\$matches[3]&feed=\$matches[4]\";s:64:\"([0-9]{4})/([0-9]{1,2})/([0-9]{1,2})/(feed|rdf|rss|rss2|atom)/?$\";s:80:\"index.php?year=\$matches[1]&monthnum=\$matches[2]&day=\$matches[3]&feed=\$matches[4]\";s:45:\"([0-9]{4})/([0-9]{1,2})/([0-9]{1,2})/embed/?$\";s:74:\"index.php?year=\$matches[1]&monthnum=\$matches[2]&day=\$matches[3]&embed=true\";s:57:\"([0-9]{4})/([0-9]{1,2})/([0-9]{1,2})/page/?([0-9]{1,})/?$\";s:81:\"index.php?year=\$matches[1]&monthnum=\$matches[2]&day=\$matches[3]&paged=\$matches[4]\";s:39:\"([0-9]{4})/([0-9]{1,2})/([0-9]{1,2})/?$\";s:63:\"index.php?year=\$matches[1]&monthnum=\$matches[2]&day=\$matches[3]\";s:56:\"([0-9]{4})/([0-9]{1,2})/feed/(feed|rdf|rss|rss2|atom)/?$\";s:64:\"index.php?year=\$matches[1]&monthnum=\$matches[2]&feed=\$matches[3]\";s:51:\"([0-9]{4})/([0-9]{1,2})/(feed|rdf|rss|rss2|atom)/?$\";s:64:\"index.php?year=\$matches[1]&monthnum=\$matches[2]&feed=\$matches[3]\";s:32:\"([0-9]{4})/([0-9]{1,2})/embed/?$\";s:58:\"index.php?year=\$matches[1]&monthnum=\$matches[2]&embed=true\";s:44:\"([0-9]{4})/([0-9]{1,2})/page/?([0-9]{1,})/?$\";s:65:\"index.php?year=\$matches[1]&monthnum=\$matches[2]&paged=\$matches[3]\";s:26:\"([0-9]{4})/([0-9]{1,2})/?$\";s:47:\"index.php?year=\$matches[1]&monthnum=\$matches[2]\";s:43:\"([0-9]{4})/feed/(feed|rdf|rss|rss2|atom)/?$\";s:43:\"index.php?year=\$matches[1]&feed=\$matches[2]\";s:38:\"([0-9]{4})/(feed|rdf|rss|rss2|atom)/?$\";s:43:\"index.php?year=\$matches[1]&feed=\$matches[2]\";s:19:\"([0-9]{4})/embed/?$\";s:37:\"index.php?year=\$matches[1]&embed=true\";s:31:\"([0-9]{4})/page/?([0-9]{1,})/?$\";s:44:\"index.php?year=\$matches[1]&paged=\$matches[2]\";s:13:\"([0-9]{4})/?$\";s:26:\"index.php?year=\$matches[1]\";s:58:\"[0-9]{4}/[0-9]{1,2}/[0-9]{1,2}/[^/]+/attachment/([^/]+)/?$\";s:32:\"index.php?attachment=\$matches[1]\";s:68:\"[0-9]{4}/[0-9]{1,2}/[0-9]{1,2}/[^/]+/attachment/([^/]+)/trackback/?$\";s:37:\"index.php?attachment=\$matches[1]&tb=1\";s:88:\"[0-9]{4}/[0-9]{1,2}/[0-9]{1,2}/[^/]+/attachment/([^/]+)/feed/(feed|rdf|rss|rss2|atom)/?$\";s:49:\"index.php?attachment=\$matches[1]&feed=\$matches[2]\";s:83:\"[0-9]{4}/[0-9]{1,2}/[0-9]{1,2}/[^/]+/attachment/([^/]+)/(feed|rdf|rss|rss2|atom)/?$\";s:49:\"index.php?attachment=\$matches[1]&feed=\$matches[2]\";s:83:\"[0-9]{4}/[0-9]{1,2}/[0-9]{1,2}/[^/]+/attachment/([^/]+)/comment-page-([0-9]{1,})/?$\";s:50:\"index.php?attachment=\$matches[1]&cpage=\$matches[2]\";s:64:\"[0-9]{4}/[0-9]{1,2}/[0-9]{1,2}/[^/]+/attachment/([^/]+)/embed/?$\";s:43:\"index.php?attachment=\$matches[1]&embed=true\";s:53:\"([0-9]{4})/([0-9]{1,2})/([0-9]{1,2})/([^/]+)/embed/?$\";s:91:\"index.php?year=\$matches[1]&monthnum=\$matches[2]&day=\$matches[3]&name=\$matches[4]&embed=true\";s:57:\"([0-9]{4})/([0-9]{1,2})/([0-9]{1,2})/([^/]+)/trackback/?$\";s:85:\"index.php?year=\$matches[1]&monthnum=\$matches[2]&day=\$matches[3]&name=\$matches[4]&tb=1\";s:77:\"([0-9]{4})/([0-9]{1,2})/([0-9]{1,2})/([^/]+)/feed/(feed|rdf|rss|rss2|atom)/?$\";s:97:\"index.php?year=\$matches[1]&monthnum=\$matches[2]&day=\$matches[3]&name=\$matches[4]&feed=\$matches[5]\";s:72:\"([0-9]{4})/([0-9]{1,2})/([0-9]{1,2})/([^/]+)/(feed|rdf|rss|rss2|atom)/?$\";s:97:\"index.php?year=\$matches[1]&monthnum=\$matches[2]&day=\$matches[3]&name=\$matches[4]&feed=\$matches[5]\";s:65:\"([0-9]{4})/([0-9]{1,2})/([0-9]{1,2})/([^/]+)/page/?([0-9]{1,})/?$\";s:98:\"index.php?year=\$matches[1]&monthnum=\$matches[2]&day=\$matches[3]&name=\$matches[4]&paged=\$matches[5]\";s:72:\"([0-9]{4})/([0-9]{1,2})/([0-9]{1,2})/([^/]+)/comment-page-([0-9]{1,})/?$\";s:98:\"index.php?year=\$matches[1]&monthnum=\$matches[2]&day=\$matches[3]&name=\$matches[4]&cpage=\$matches[5]\";s:61:\"([0-9]{4})/([0-9]{1,2})/([0-9]{1,2})/([^/]+)(?:/([0-9]+))?/?$\";s:97:\"index.php?year=\$matches[1]&monthnum=\$matches[2]&day=\$matches[3]&name=\$matches[4]&page=\$matches[5]\";s:47:\"[0-9]{4}/[0-9]{1,2}/[0-9]{1,2}/[^/]+/([^/]+)/?$\";s:32:\"index.php?attachment=\$matches[1]\";s:57:\"[0-9]{4}/[0-9]{1,2}/[0-9]{1,2}/[^/]+/([^/]+)/trackback/?$\";s:37:\"index.php?attachment=\$matches[1]&tb=1\";s:77:\"[0-9]{4}/[0-9]{1,2}/[0-9]{1,2}/[^/]+/([^/]+)/feed/(feed|rdf|rss|rss2|atom)/?$\";s:49:\"index.php?attachment=\$matches[1]&feed=\$matches[2]\";s:72:\"[0-9]{4}/[0-9]{1,2}/[0-9]{1,2}/[^/]+/([^/]+)/(feed|rdf|rss|rss2|atom)/?$\";s:49:\"index.php?attachment=\$matches[1]&feed=\$matches[2]\";s:72:\"[0-9]{4}/[0-9]{1,2}/[0-9]{1,2}/[^/]+/([^/]+)/comment-page-([0-9]{1,})/?$\";s:50:\"index.php?attachment=\$matches[1]&cpage=\$matches[2]\";s:53:\"[0-9]{4}/[0-9]{1,2}/[0-9]{1,2}/[^/]+/([^/]+)/embed/?$\";s:43:\"index.php?attachment=\$matches[1]&embed=true\";s:64:\"([0-9]{4})/([0-9]{1,2})/([0-9]{1,2})/comment-page-([0-9]{1,})/?$\";s:81:\"index.php?year=\$matches[1]&monthnum=\$matches[2]&day=\$matches[3]&cpage=\$matches[4]\";s:51:\"([0-9]{4})/([0-9]{1,2})/comment-page-([0-9]{1,})/?$\";s:65:\"index.php?year=\$matches[1]&monthnum=\$matches[2]&cpage=\$matches[3]\";s:38:\"([0-9]{4})/comment-page-([0-9]{1,})/?$\";s:44:\"index.php?year=\$matches[1]&cpage=\$matches[2]\";s:27:\".?.+?/attachment/([^/]+)/?$\";s:32:\"index.php?attachment=\$matches[1]\";s:37:\".?.+?/attachment/([^/]+)/trackback/?$\";s:37:\"index.php?attachment=\$matches[1]&tb=1\";s:57:\".?.+?/attachment/([^/]+)/feed/(feed|rdf|rss|rss2|atom)/?$\";s:49:\"index.php?attachment=\$matches[1]&feed=\$matches[2]\";s:52:\".?.+?/attachment/([^/]+)/(feed|rdf|rss|rss2|atom)/?$\";s:49:\"index.php?attachment=\$matches[1]&feed=\$matches[2]\";s:52:\".?.+?/attachment/([^/]+)/comment-page-([0-9]{1,})/?$\";s:50:\"index.php?attachment=\$matches[1]&cpage=\$matches[2]\";s:33:\".?.+?/attachment/([^/]+)/embed/?$\";s:43:\"index.php?attachment=\$matches[1]&embed=true\";s:16:\"(.?.+?)/embed/?$\";s:41:\"index.php?pagename=\$matches[1]&embed=true\";s:20:\"(.?.+?)/trackback/?$\";s:35:\"index.php?pagename=\$matches[1]&tb=1\";s:40:\"(.?.+?)/feed/(feed|rdf|rss|rss2|atom)/?$\";s:47:\"index.php?pagename=\$matches[1]&feed=\$matches[2]\";s:35:\"(.?.+?)/(feed|rdf|rss|rss2|atom)/?$\";s:47:\"index.php?pagename=\$matches[1]&feed=\$matches[2]\";s:28:\"(.?.+?)/page/?([0-9]{1,})/?$\";s:48:\"index.php?pagename=\$matches[1]&paged=\$matches[2]\";s:35:\"(.?.+?)/comment-page-([0-9]{1,})/?$\";s:48:\"index.php?pagename=\$matches[1]&cpage=\$matches[2]\";s:24:\"(.?.+?)(?:/([0-9]+))?/?$\";s:47:\"index.php?pagename=\$matches[1]&page=\$matches[2]\";}', 'yes'),
 					(30, 'hack_file', '0', 'yes'),
 					(31, 'blog_charset', 'UTF-8', 'yes'),
 					(32, 'moderation_keys', '', 'no'),
@@ -1412,7 +1726,7 @@ function receive_form_posts() {
 					(80, 'widget_rss', 'a:0:{}', 'yes'),
 					(81, 'uninstall_plugins', 'a:0:{}', 'no'),
 					(82, 'timezone_string', 'Europe/Stockholm', 'yes'),
-					(83, 'page_for_posts', '0', 'yes'),
+					(83, 'page_for_posts', '22', 'yes'),
 					(84, 'page_on_front', '8', 'yes'),
 					(85, 'default_post_format', '0', 'yes'),
 					(86, 'link_manager_enabled', '0', 'yes'),
@@ -1458,7 +1772,7 @@ function receive_form_posts() {
 					(126, 'widget_custom_html', 'a:1:{s:12:\"_multiwidget\";i:1;}', 'yes'),
 					(127, 'cron', 'a:3:{i:1512138391;a:2:{s:19:\"wp_scheduled_delete\";a:1:{s:32:\"40cd750bba9870f18aada2478b24840a\";a:3:{s:8:\"schedule\";s:5:\"daily\";s:4:\"args\";a:0:{}s:8:\"interval\";i:86400;}}s:25:\"delete_expired_transients\";a:1:{s:32:\"40cd750bba9870f18aada2478b24840a\";a:3:{s:8:\"schedule\";s:5:\"daily\";s:4:\"args\";a:0:{}s:8:\"interval\";i:86400;}}}i:1512144396;a:1:{s:30:\"wp_scheduled_auto_draft_delete\";a:1:{s:32:\"40cd750bba9870f18aada2478b24840a\";a:3:{s:8:\"schedule\";s:5:\"daily\";s:4:\"args\";a:0:{}s:8:\"interval\";i:86400;}}}s:7:\"version\";i:2;}', 'yes'),
 					(128, 'CF7DBPlugin_HideAdminPanelFromNonAdmins', 'false', 'yes'),
-					(129, 'wpcf7', 'a:2:{s:7:\"version\";s:5:\"4.9.1\";s:13:\"bulk_validate\";a:4:{s:9:\"timestamp\";d:1512056866;s:7:\"version\";s:5:\"4.9.1\";s:11:\"count_valid\";i:0;s:13:\"count_invalid\";i:0;}}', 'yes'),
+					(129, 'wpcf7', 'a:2:{s:7:\"version\";s:5:\"5.1.1\";s:13:\"bulk_validate\";a:4:{s:9:\"timestamp\";d:1570396197;s:7:\"version\";s:5:\"5.1.1\";s:11:\"count_valid\";i:0;s:13:\"count_invalid\";i:0;}}', 'yes'),
 					(137, 'post_count', '0', 'yes'),
 					(138, 'theme_mods_twentyseventeen', 'a:1:{s:16:\"sidebars_widgets\";a:2:{s:4:\"time\";i:1512053118;s:4:\"data\";a:4:{s:19:\"wp_inactive_widgets\";a:0:{}s:9:\"sidebar-1\";a:6:{i:0;s:8:\"search-2\";i:1;s:14:\"recent-posts-2\";i:2;s:17:\"recent-comments-2\";i:3;s:10:\"archives-2\";i:4;s:12:\"categories-2\";i:5;s:6:\"meta-2\";}s:9:\"sidebar-2\";a:0:{}s:9:\"sidebar-3\";a:0:{}}}}', 'yes'),
 					(139, 'current_theme', 'Hökerum Bygg lägenhetsportal', 'yes'),
@@ -1492,8 +1806,8 @@ function receive_form_posts() {
 					(7, 1, '2017-11-30 17:06:59', '2017-11-30 16:06:59', '<p style=\"text-align: center;\"><strong><a href=\"https://www.{$host}/bokning/\" target=\"_parent\">Klicka här för att boka nu</a></strong></p>', 'Bokningslänk', '', 'inherit', 'closed', 'closed', '', '6-revision-v1', '', '', '2017-11-30 17:06:59', '2017-11-30 16:06:59', '', 6, '{$domain}/2017/11/30/6-revision-v1/', 0, 'revision', '', 0),
 					(8, 1, '2017-11-30 17:08:25', '2017-11-30 16:08:25', '<h1>Lägenheterna</h1>\r\nHitta en lägenhet och prisklass som passar dig. I {$blogname} finns allt från mysiga tvåor – till rymliga fyror. Välj storlek och planlösning. Ser något intressant ut, klicka på den för mer information!\r\n\r\n<em>* I månadsavgiften ingår fastighetsskötsel, ränta, vatten, värme och sophämtning. Månadsavgifterna är preliminära, smärre förändringar kan ske. Avgift för hushållsel, tv, telefoni och bredband tillkommer. </em>', 'Lägenheterna', '', 'publish', 'closed', 'closed', '', 'lagenheterna', '', '', '2017-11-30 17:08:25', '2017-11-30 16:08:25', '', 0, '{$domain}/?page_id=8', 0, 'page', '', 0),
 					(9, 1, '2017-11-30 17:08:25', '2017-11-30 16:08:25', '<h1>Lägenheterna</h1>\r\nHitta en lägenhet och prisklass som passar dig. I {$blogname} finns allt från mysiga tvåor – till rymliga fyror. Välj storlek och planlösning. Ser något intressant ut, klicka på den för mer information!\r\n\r\n<em>* I månadsavgiften ingår fastighetsskötsel, ränta, vatten, värme och sophämtning. Månadsavgifterna är preliminära, smärre förändringar kan ske. Avgift för hushållsel, tv, telefoni och bredband tillkommer. </em>', 'Lägenheterna', '', 'inherit', 'closed', 'closed', '', '8-revision-v1', '', '', '2017-11-30 17:08:25', '2017-11-30 16:08:25', '', 8, '{$domain}/2017/11/30/8-revision-v1/', 0, 'revision', '', 0),
-					(10, 1, '2017-11-30 17:20:16', '2017-11-30 16:20:16', '[response]\r\n\r\n<label>Namn*\r\n    [text* your-name] </label>\r\n\r\n<label>Telefonnummer*\r\n    [text* your-phone] </label>\r\n\r\n<label>Postnummer\r\n    [text* your-postnummer] </label>\r\n\r\n<label>E-postadress*\r\n    [email* your-email] </label>\r\n\r\n<label>Lägenhet*\r\n    [apartments your-apartment] </label>\r\n\r\n<label>Övrigt\r\n    [textarea your-message] </label>\r\n\r\n[acceptance consent] Jag samtycker till att Hökerum Bygg och mäklare för detta projekt sparar mina uppgifter för framtida uppföljning. För avregistrering kontakta <a href=\"mailto:personuppgift@hokerumbygg.se\">personuppgift@hokerumbygg.se</a>. Läs mer om hur vi hanterar personuppgifter här <a href=\"https://www.hokerumbygg.se/personuppgifter\">www.hokerumbygg.se/personuppgifter</a>[/acceptance]\r\n\r\n[submit Skicka in]\n1\nTestsajt intresseanmälan\nTestsajt <noreply@hokerumbygg.se>\nlotten@hokerumbygg.se\n<h1>Intresseanmälan</h1>\r\n<p>Följande person har visat intresse för lägenhet i projekt <strong>Testsajt</strong>.</p>\r\n<p>\r\n	<strong>Namn:</strong> [your-name]<br />\r\n	<strong>Telefon:</strong> [your-phone]<br />\r\n	<strong>E-post:</strong> [your-email]<br />\r\n	<strong>Lägenhet:</strong> [your-apartment]\r\n</p>\r\n\r\n<p>[accept-contact]</p>\r\n\r\n<h2>Övriga kommentarer</h2>\r\n[your-message]\nReply-To: [your-email]\n\n1\n\n\nTestsajt\nTestsajt <noreply@hokerumbygg.se>\n[your-email]\nMeddelande:\r\n[your-message]\r\n\r\n-- \r\nEpost-meddelandet skickades från ett kontaktformulär på Testsajt (http://www.hokerumbygg.se/testsajt)\nReply-To: lotten@ipmulricehamn.se\n\n\n\nHej, vi har sparat dina uppgifter och behandlar ditt ärende inom kort.\nHej, vi har sparat dina uppgifter och behandlar ditt ärende inom kort.\nVänligen fyll i alla obligatoriska fält.\nEtt fel inträffade när meddelandet skulle skickas. Var god försök senare.\nDu måste godkänna villkoren innan du skickar meddelandet.\nFältet är obligatoriskt.\nFältet är för långt\nFältet är för kort.\nDatum-formatet är fel.\nDatumet är tidigare än tillåtet\nDatumet är senare än tillåtet\nEtt okänt fel inträffade när filen laddades upp\nDu får inte ladda upp den här typen av filer\nFilen är för stor\nEtt fel inträffade när filen skulle laddas upp.\nTalformatet är ogiltigt.\nTalet är mindre än minsta tillåtna.\nTalet är större än det högsta tillåtna.\nSvaret på quizen är fel.\nKoden du angav är felaktig.\nE-postadressen är ogiltig.\nURL:en är ogiltig\nTelefonnumret är ogiltigt.', 'Intresseanmälan', '', 'publish', 'closed', 'closed', '', 'intresseanmalan', '', '', '2017-11-30 17:58:39', '2017-11-30 16:58:39', '', 0, '{$domain}/?post_type=wpcf7_contact_form&#038;p=10', 0, 'wpcf7_contact_form', '', 0),
-					(11, 1, '2017-11-30 17:23:20', '2017-11-30 16:23:20', '[response]\r\n\r\n<label> Ditt namn*\r\n    [text* your-name] </label>\r\n\r\n<label> Ditt telefonnummer*\r\n    [text* your-phone] </label>\r\n\r\n<label> Din e-postadress*\r\n    [email* your-email] </label>\r\n\r\n<label> Alternativ 1*\r\n    [text* your-option1] </label>\r\n\r\n<label> Alternativ 2\r\n    [text your-option2] </label>\r\n\r\n<label> Alternativ 3\r\n    [text your-option3] </label>\r\n\r\n<label> Övrigt\r\n    [textarea your-message] </label>\r\n\r\n[acceptance consent] Jag samtycker till att Hökerum Bygg och mäklare för detta projekt sparar mina uppgifter för framtida uppföljning. För avregistrering kontakta <a href=\"mailto:personuppgift@hokerumbygg.se\">personuppgift@hokerumbygg.se</a>. Läs mer om hur vi hanterar personuppgifter här <a href=\"https://www.hokerumbygg.se/personuppgifter\">www.hokerumbygg.se/personuppgifter</a>[/acceptance]\r\n\r\n[submit \"Skicka\"]\n1\nTestsajt\nTestsajt <noreply@hokerumbygg.se>\nlotten@hokerumbygg.se\nNamn: [your-name]<br />\r\nTelefon: [your-phone]<br />\r\nE-post: [your-email]<br />\r\nAlt. 1: [your-option1]<br />\r\nAlt. 2: [your-option2]<br />\r\nAlt. 3: [your-option3]<br />\r\n<br />\r\nMeddelande<br />\r\n[your-message]\nReply-To: [your-email]\n\n1\n\n1\nTestsajt\nTestsajt <noreply@hokerumbygg.se>\n[your-name] <[your-email]>\nHej och tack för din anmälan!<br />\r\n<br />\r\nVi kommer att ringa runt i turordning med start kl XX:XX [veckodag] den XX <månad> för att boka tid för avtalsskrivning. Det är viktigt att du är tillgänglig på det telefonnumret som du angett vid anmälan. Vi kommer att försöka nå dig två gånger innan vi går vidare i turordningen. Om intresset är stort kan det innebära att vi inte hinner ringa alla under torsdagen utan fortsätter att ringa vidare efter helgen.<br />\r\n<br /><br />\r\nMed vänlig hälsning<br />\r\n<Avsändare>\nReply-To: lotten@hokerumbygg.se\n\n1\n\nHej, vi har sparat dina uppgifter och behandlar ditt ärende inom kort.\nHej, vi har sparat dina uppgifter och behandlar ditt ärende inom kort.\nVänligen fyll i alla obligatoriska fält\nEtt fel inträffade när meddelandet skulle skickas. Var god försök senare.\nDu måste godkänna villkoren innan du skickar meddelandet.\nFältet är obligatoriskt.\nFältet är för långt\nFältet är för kort.\nDatum-formatet är fel.\nDatumet är tidigare än tillåtet\nDatumet är senare än tillåtet\nEtt okänt fel inträffade när filen laddades upp\nDu får inte ladda upp den här typen av filer\nFilen är för stor\nEtt fel inträffade när filen skulle laddas upp.\nTalformatet är ogiltigt.\nTalet är mindre än minsta tillåtna.\nTalet är större än det högsta tillåtna.\nSvaret på quizen är fel.\nKoden du angav är felaktig.\nE-postadressen är ogiltig.\nURL:en är ogiltig\nTelefonnumret är ogiltigt.', 'Bokningsformulär', '', 'publish', 'closed', 'closed', '', 'bokningsformular', '', '', '2017-11-30 17:58:29', '2017-11-30 16:58:29', '', 0, '{$domain}/?post_type=wpcf7_contact_form&#038;p=11', 0, 'wpcf7_contact_form', '', 0),
+					(10, 1, '2017-11-30 17:20:16', '2017-11-30 16:20:16', '[response]\r\n\r\n<label>Namn*\r\n    [text* your-name] </label>\r\n\r\n<label>Telefonnummer*\r\n    [text* your-phone] </label>\r\n\r\n<label>Postnummer\r\n    [text* your-postnummer] </label>\r\n\r\n<label>E-postadress*\r\n    [email* your-email] </label>\r\n\r\n<label>Lägenhet*\r\n    [apartments your-apartment] </label>\r\n\r\n<label>Övrigt\r\n    [textarea your-message] </label>\r\n\r\n[acceptance consent] Jag samtycker till att Hökerum Bygg och mäklare för detta projekt sparar mina uppgifter för framtida uppföljning. För avregistrering kontakta <a href=\"mailto:personuppgift@hokerumbygg.se\">personuppgift@hokerumbygg.se</a>. Läs mer om hur vi hanterar personuppgifter här <a href=\"https://www.hokerumbygg.se/personuppgifter\">www.hokerumbygg.se/personuppgifter</a>[/acceptance]\r\n\r\n[submit Skicka in]\n1\nTestsajt intresseanmälan\nTestsajt <noreply@utskick.hokerumbygg.se>\nlotten@hokerumbygg.se\n<h1>Intresseanmälan</h1>\r\n<p>Följande person har visat intresse för lägenhet i projekt <strong>Testsajt</strong>.</p>\r\n<p>\r\n	<strong>Namn:</strong> [your-name]<br />\r\n	<strong>Telefon:</strong> [your-phone]<br />\r\n	<strong>E-post:</strong> [your-email]<br />\r\n	<strong>Lägenhet:</strong> [your-apartment]\r\n</p>\r\n\r\n<p>[accept-contact]</p>\r\n\r\n<h2>Övriga kommentarer</h2>\r\n[your-message]\nReply-To: [your-email]\n\n1\n\n\nTestsajt\nTestsajt <noreply@hokerumbygg.se>\n[your-email]\nMeddelande:\r\n[your-message]\r\n\r\n-- \r\nEpost-meddelandet skickades från ett kontaktformulär på Testsajt (http://www.hokerumbygg.se/testsajt)\nReply-To: lotten@ipmulricehamn.se\n\n\n\nHej, vi har sparat dina uppgifter och behandlar ditt ärende inom kort.\nHej, vi har sparat dina uppgifter och behandlar ditt ärende inom kort.\nVänligen fyll i alla obligatoriska fält.\nEtt fel inträffade när meddelandet skulle skickas. Var god försök senare.\nDu måste godkänna villkoren innan du skickar meddelandet.\nFältet är obligatoriskt.\nFältet är för långt\nFältet är för kort.\nDatum-formatet är fel.\nDatumet är tidigare än tillåtet\nDatumet är senare än tillåtet\nEtt okänt fel inträffade när filen laddades upp\nDu får inte ladda upp den här typen av filer\nFilen är för stor\nEtt fel inträffade när filen skulle laddas upp.\nTalformatet är ogiltigt.\nTalet är mindre än minsta tillåtna.\nTalet är större än det högsta tillåtna.\nSvaret på quizen är fel.\nKoden du angav är felaktig.\nE-postadressen är ogiltig.\nURL:en är ogiltig\nTelefonnumret är ogiltigt.', 'Intresseanmälan', '', 'publish', 'closed', 'closed', '', 'intresseanmalan', '', '', '2017-11-30 17:58:39', '2017-11-30 16:58:39', '', 0, '{$domain}/?post_type=wpcf7_contact_form&#038;p=10', 0, 'wpcf7_contact_form', '', 0),
+					(11, 1, '2017-11-30 17:23:20', '2017-11-30 16:23:20', '[response]\r\n\r\n<label> Ditt namn*\r\n    [text* your-name] </label>\r\n\r\n<label> Ditt telefonnummer*\r\n    [text* your-phone] </label>\r\n\r\n<label> Din e-postadress*\r\n    [email* your-email] </label>\r\n\r\n<label> Alternativ 1*\r\n    [text* your-option1] </label>\r\n\r\n<label> Alternativ 2\r\n    [text your-option2] </label>\r\n\r\n<label> Alternativ 3\r\n    [text your-option3] </label>\r\n\r\n<label> Övrigt\r\n    [textarea your-message] </label>\r\n\r\n[acceptance consent] Jag samtycker till att Hökerum Bygg och mäklare för detta projekt sparar mina uppgifter för framtida uppföljning. För avregistrering kontakta <a href=\"mailto:personuppgift@hokerumbygg.se\">personuppgift@hokerumbygg.se</a>. Läs mer om hur vi hanterar personuppgifter här <a href=\"https://www.hokerumbygg.se/personuppgifter\">www.hokerumbygg.se/personuppgifter</a>[/acceptance]\r\n\r\n[submit \"Skicka\"]\n1\nTestsajt\nTestsajt <noreply@utskick.okerumbygg.se>\nlotten@hokerumbygg.se\nNamn: [your-name]<br />\r\nTelefon: [your-phone]<br />\r\nE-post: [your-email]<br />\r\nAlt. 1: [your-option1]<br />\r\nAlt. 2: [your-option2]<br />\r\nAlt. 3: [your-option3]<br />\r\n<br />\r\nMeddelande<br />\r\n[your-message]\nReply-To: [your-email]\n\n1\n\n1\nTestsajt\nTestsajt <noreply@utskick.hokerumbygg.se>\n[your-name] <[your-email]>\nHej och tack för din anmälan!<br />\r\n<br />\r\nVi kommer att ringa runt i turordning med start kl XX:XX [veckodag] den XX <månad> för att boka tid för avtalsskrivning. Det är viktigt att du är tillgänglig på det telefonnumret som du angett vid anmälan. Vi kommer att försöka nå dig två gånger innan vi går vidare i turordningen. Om intresset är stort kan det innebära att vi inte hinner ringa alla under torsdagen utan fortsätter att ringa vidare efter helgen.<br />\r\n<br /><br />\r\nMed vänlig hälsning<br />\r\n<Avsändare>\nReply-To: lotten@hokerumbygg.se\n\n1\n\nHej, vi har sparat dina uppgifter och behandlar ditt ärende inom kort.\nHej, vi har sparat dina uppgifter och behandlar ditt ärende inom kort.\nVänligen fyll i alla obligatoriska fält\nEtt fel inträffade när meddelandet skulle skickas. Var god försök senare.\nDu måste godkänna villkoren innan du skickar meddelandet.\nFältet är obligatoriskt.\nFältet är för långt\nFältet är för kort.\nDatum-formatet är fel.\nDatumet är tidigare än tillåtet\nDatumet är senare än tillåtet\nEtt okänt fel inträffade när filen laddades upp\nDu får inte ladda upp den här typen av filer\nFilen är för stor\nEtt fel inträffade när filen skulle laddas upp.\nTalformatet är ogiltigt.\nTalet är mindre än minsta tillåtna.\nTalet är större än det högsta tillåtna.\nSvaret på quizen är fel.\nKoden du angav är felaktig.\nE-postadressen är ogiltig.\nURL:en är ogiltig\nTelefonnumret är ogiltigt.', 'Bokningsformulär', '', 'publish', 'closed', 'closed', '', 'bokningsformular', '', '', '2017-11-30 17:58:29', '2017-11-30 16:58:29', '', 0, '{$domain}/?post_type=wpcf7_contact_form&#038;p=11', 0, 'wpcf7_contact_form', '', 0),
 					(12, 1, '2017-11-30 17:24:39', '2017-11-30 16:24:39', '<h1>Anmäl ditt intresse</h1>\r\nI de tomma fälten nedan fyller du i dina kontaktuppgifter och önskemål om vilken lägenhet du helst vill boka. Från och med kl 11.00 torsdagen den 16 november kommer mäklarna kontakta er för att boka in tid för avtalsskrivning. Viktigt att ha telefonen nära till hands så de kan få tag på er. Om ni inte svarar efter två försök så ringer de vidare till den som står som nästa i turordningen.\r\n<h3>Anmäl ditt intresse</h3>\r\n[contact-form-7 id=\"11\" title=\"Bokningsformulär\"]\r\n\r\n* = Måste fyllas i', 'Bokningssida', '', 'publish', 'closed', 'closed', '', 'bokningssida', '', '', '2017-11-30 17:24:39', '2017-11-30 16:24:39', '', 0, '{$domain}/?page_id=12', 0, 'page', '', 0),
 					(13, 1, '2017-11-30 17:24:39', '2017-11-30 16:24:39', '<h1>Anmäl ditt intresse</h1>\r\nI de tomma fälten nedan fyller du i dina kontaktuppgifter och önskemål om vilken lägenhet du helst vill boka. Från och med kl 11.00 torsdagen den 16 november kommer mäklarna kontakta er för att boka in tid för avtalsskrivning. Viktigt att ha telefonen nära till hands så de kan få tag på er. Om ni inte svarar efter två försök så ringer de vidare till den som står som nästa i turordningen.\r\n<h3>Anmäl ditt intresse</h3>\r\n[contact-form-7 id=\"11\" title=\"Bokningsformulär\"]\r\n\r\n* = Måste fyllas i', 'Bokningssida', '', 'inherit', 'closed', 'closed', '', '12-revision-v1', '', '', '2017-11-30 17:24:39', '2017-11-30 16:24:39', '', 12, '{$domain}/2017/11/30/12-revision-v1/', 0, 'revision', '', 0),
 					(14, 1, '2017-11-30 17:25:08', '2017-11-30 16:25:08', '<h1>Intresseanmälan</h1>\r\nLåter det intressant? Fyll i dina uppgifter så kontaktar vi dig!\r\n\r\n[contact-form-7 id=\"10\" title=\"Intresseanmälan\"]', 'Intresseanmälan', '', 'publish', 'closed', 'closed', '', 'intresseanmalan', '', '', '2017-11-30 17:25:08', '2017-11-30 16:25:08', '', 0, '{$domain}/?page_id=14', 0, 'page', '', 0),
@@ -1502,7 +1816,9 @@ function receive_form_posts() {
 					(17, 1, '2018-11-19 14:50:14', '2018-11-19 13:50:14', '', 'Visningar', '', 'inherit', 'closed', 'closed', '', '16-revision-v1', '', '', '2018-11-19 14:50:14', '2018-11-19 13:50:14', '', 16, '{$domain}/2018/11/19/16-revision-v1/', 0, 'revision', '', 0),
 					(18, 1, '2018-11-19 14:50:40', '2018-11-19 13:50:40', '', 'Nästa visning', '', 'publish', 'closed', 'closed', '', 'nasta-visning', '', '', '2018-11-19 14:50:40', '2018-11-19 13:50:40', '', 0, '{$domain}/testsajten/?page_id=18', 0, 'page', '', 0),
 					(19, 1, '2018-11-19 14:50:40', '2018-11-19 13:50:40', '', 'Nästa visning', '', 'inherit', 'closed', 'closed', '', '18-revision-v1', '', '', '2018-11-19 14:50:40', '2018-11-19 13:50:40', '', 18, '{$domain}/testsajten/2018/11/19/18-revision-v1/', 0, 'revision', '', 0),
-					(20, 1, '2018-11-19 14:53:52', '2018-11-19 13:53:52', '<h2>Anmälan</h2>\r\n\r\n[response]\r\n\r\n<label>Namn*\r\n    [text* your-name] </label>\r\n\r\n<label>Telefonnummer\r\n    [text your-phone] </label>\r\n\r\n<label>E-postadress*\r\n    [email* your-email] </label>\r\n\r\n<label>Övrigt\r\n    [textarea your-message] </label>\r\n\r\n[event your-event]\r\n\r\n[acceptance consent] Jag samtycker till att Hökerum Bygg och mäklare för detta projekt sparar mina uppgifter för framtida uppföljning. För avregistrering kontakta <a href=\"mailto:personuppgift@hokerumbygg.se\">personuppgift@hokerumbygg.se</a>. Läs mer om hur vi hanterar personuppgifter här <a href=\"https://www.hokerumbygg.se/personuppgifter\">www.hokerumbygg.se/personuppgifter</a>[/acceptance]\r\n\r\n[submit Skicka in]\n1\n{$blogname} anmälan\n{$blogname} <noreply@hokerumbygg.se>\nlotten@ipmulricehamn.se\n<h1>anmälan</h1>\r\n<p>Följande person har visat intresse för lägenhet i projekt <strong>{$blogname}</strong>.</p>\r\n<p>\r\n	<strong>Namn:</strong> [your-name]<br />\r\n	<strong>Telefon:</strong> [your-phone]<br />\r\n	<strong>E-post:</strong> [your-email]<br />\r\n	<strong>Event:</strong> [your-event]\r\n</p>\r\n\r\n<p>[consent]</p>\r\n\r\n<h2>Övriga kommentarer</h2>\r\n[your-message]\nReply-To: [your-email]\n\n1\n\n\nTestsajten \"[your-subject]\"\n{$blogname} <wordpress@hokerumbygg.se>\n[your-email]\nMeddelande:\r\n[your-message]\r\n\r\n-- \r\nEpost-meddelandet skickades från ett kontaktformulär på {$blogname} (http://www.hokerumbygg.se/testsajten)\nReply-To: lotten@ipmulricehamn.se\n\n\n\nTack för din anmälan!\nTack för din anmälan!\nVänligen fyll i alla obligatoriska fält.\nEtt fel inträffade när meddelandet skulle skickas. Var god försök senare.\nDu måste godkänna villkoren innan du skickar meddelandet.\nFältet är obligatoriskt.\nFältet är för långt.\nFältet är för kort.\nDatum-formatet är fel.\nDatumet är före den tidigaste tillåtna.\nDatumet är efter det senast tillåtna.\nDet var ett okänt fel när filen skulle laddas upp.\nDu saknar behörighet att ladda upp filer av denna typ.\nFilen är för stor.\nEtt fel inträffade när filen skulle laddas upp.\nTalformatet är ogiltigt.\nTalet är mindre än minsta tillåtna.\nTalet är större än det högsta tillåtna.\nSvaret på quizen är fel.\nKoden du angav är felaktig.\nE-postadressen är ogiltig.\nURL:en är ogiltig.\nTelefonnumret är ogiltigt.', 'Anmälan till event', '', 'publish', 'closed', 'closed', '', 'anmalan-till-event', '', '', '2018-11-19 14:55:19', '2018-11-19 13:55:19', '', 0, '{$domain}/?post_type=wpcf7_contact_form&#038;p=20', 0, 'wpcf7_contact_form', '', 0);";
+					(20, 1, '2018-11-19 14:53:52', '2018-11-19 13:53:52', '<h2>Anmälan</h2>\r\n\r\n[response]\r\n\r\n<label>Namn*\r\n    [text* your-name] </label>\r\n\r\n<label>Telefonnummer\r\n    [text your-phone] </label>\r\n\r\n<label>E-postadress*\r\n    [email* your-email] </label>\r\n\r\n<label>Övrigt\r\n    [textarea your-message] </label>\r\n\r\n[event your-event]\r\n\r\n[acceptance consent] Jag samtycker till att Hökerum Bygg och mäklare för detta projekt sparar mina uppgifter för framtida uppföljning. För avregistrering kontakta <a href=\"mailto:personuppgift@hokerumbygg.se\">personuppgift@hokerumbygg.se</a>. Läs mer om hur vi hanterar personuppgifter här <a href=\"https://www.hokerumbygg.se/personuppgifter\">www.hokerumbygg.se/personuppgifter</a>[/acceptance]\r\n\r\n[submit Skicka in]\n1\n{$blogname} anmälan\n{$blogname} <noreply@utskick.hokerumbygg.se>\nlotten@ipmulricehamn.se\n<h1>anmälan</h1>\r\n<p>Följande person har visat intresse för lägenhet i projekt <strong>{$blogname}</strong>.</p>\r\n<p>\r\n	<strong>Namn:</strong> [your-name]<br />\r\n	<strong>Telefon:</strong> [your-phone]<br />\r\n	<strong>E-post:</strong> [your-email]<br />\r\n	<strong>Event:</strong> [your-event]\r\n</p>\r\n\r\n<p>[consent]</p>\r\n\r\n<h2>Övriga kommentarer</h2>\r\n[your-message]\nReply-To: [your-email]\n\n1\n\n\nTestsajten \"[your-subject]\"\n{$blogname} <wordpress@hokerumbygg.se>\n[your-email]\nMeddelande:\r\n[your-message]\r\n\r\n-- \r\nEpost-meddelandet skickades från ett kontaktformulär på {$blogname} (http://www.hokerumbygg.se/testsajten)\nReply-To: lotten@ipmulricehamn.se\n\n\n\nTack för din anmälan!\nTack för din anmälan!\nVänligen fyll i alla obligatoriska fält.\nEtt fel inträffade när meddelandet skulle skickas. Var god försök senare.\nDu måste godkänna villkoren innan du skickar meddelandet.\nFältet är obligatoriskt.\nFältet är för långt.\nFältet är för kort.\nDatum-formatet är fel.\nDatumet är före den tidigaste tillåtna.\nDatumet är efter det senast tillåtna.\nDet var ett okänt fel när filen skulle laddas upp.\nDu saknar behörighet att ladda upp filer av denna typ.\nFilen är för stor.\nEtt fel inträffade när filen skulle laddas upp.\nTalformatet är ogiltigt.\nTalet är mindre än minsta tillåtna.\nTalet är större än det högsta tillåtna.\nSvaret på quizen är fel.\nKoden du angav är felaktig.\nE-postadressen är ogiltig.\nURL:en är ogiltig.\nTelefonnumret är ogiltigt.', 'Anmälan till event', '', 'publish', 'closed', 'closed', '', 'anmalan-till-event', '', '', '2018-11-19 14:55:19', '2018-11-19 13:55:19', '', 0, '{$domain}/?post_type=wpcf7_contact_form&#038;p=20', 0, 'wpcf7_contact_form', '', 0),
+					(22, 1, '2019-01-16 14:31:21', '2019-01-16 13:31:21', '', 'Nyheter', '', 'publish', 'closed', 'closed', '', 'nyheter', '', '', '2019-01-16 14:31:21', '2019-01-16 13:31:21', '', 0, 'http://local.hokerumbygg.se/michael/?page_id=22', 0, 'page', '', 0),
+	(23, 1, '2019-01-16 14:31:21', '2019-01-16 13:31:21', '', 'Nyheter', '', 'inherit', 'closed', 'closed', '', '22-revision-v1', '', '', '2019-01-16 14:31:21', '2019-01-16 13:31:21', '', 22, 'http://local.hokerumbygg.se/michael/2019/01/16/22-revision-v1/', 0, 'revision', '', 0);";
 		$result = $wpdb->query($sql);
 		$sql = "INSERT INTO `wp_{$blogID}_postmeta` (`meta_id`, `post_id`, `meta_key`, `meta_value`)
 				VALUES
@@ -1530,8 +1846,6 @@ function receive_form_posts() {
 					(32, 14, '_edit_lock', '1512060981:1'),
 					(33, 14, '_edit_last', '1'),
 					(34, 14, '_wp_page_template', 'default'),
-					(49, 11, '_config_errors', 'a:2:{s:11:\"mail.sender\";a:1:{i:0;a:2:{s:4:\"code\";i:103;s:4:\"args\";a:3:{s:7:\"message\";s:0:\"\";s:6:\"params\";a:0:{}s:4:\"link\";s:70:\"https://contactform7.com/configuration-errors/email-not-in-site-domain\";}}}s:13:\"mail_2.sender\";a:1:{i:0;a:2:{s:4:\"code\";i:103;s:4:\"args\";a:3:{s:7:\"message\";s:0:\"\";s:6:\"params\";a:0:{}s:4:\"link\";s:70:\"https://contactform7.com/configuration-errors/email-not-in-site-domain\";}}}}'),
-					(50, 10, '_config_errors', 'a:1:{s:11:\"mail.sender\";a:1:{i:0;a:2:{s:4:\"code\";i:103;s:4:\"args\";a:3:{s:7:\"message\";s:0:\"\";s:6:\"params\";a:0:{}s:4:\"link\";s:70:\"https://contactform7.com/configuration-errors/email-not-in-site-domain\";}}}}'),
 					(51, 16, '_edit_lock', '1542635275:1'),
 					(52, 16, '_edit_last', '1'),
 					(53, 16, '_wp_page_template', 'page-visningar.php'),
@@ -1559,7 +1873,15 @@ function receive_form_posts() {
 					(75, 20, '_mail_2', '{$mail3_settings_2}'),
 					(76, 20, '_messages', 'a:23:{s:12:\"mail_sent_ok\";s:23:\"Tack för din anmälan!\";s:12:\"mail_sent_ng\";s:23:\"Tack för din anmälan!\";s:16:\"validation_error\";s:42:\"Vänligen fyll i alla obligatoriska fält.\";s:4:\"spam\";s:77:\"Ett fel inträffade när meddelandet skulle skickas. Var god försök senare.\";s:12:\"accept_terms\";s:59:\"Du måste godkänna villkoren innan du skickar meddelandet.\";s:16:\"invalid_required\";s:26:\"Fältet är obligatoriskt.\";s:16:\"invalid_too_long\";s:24:\"Fältet är för långt.\";s:17:\"invalid_too_short\";s:22:\"Fältet är för kort.\";s:12:\"invalid_date\";s:23:\"Datum-formatet är fel.\";s:14:\"date_too_early\";s:42:\"Datumet är före den tidigaste tillåtna.\";s:13:\"date_too_late\";s:39:\"Datumet är efter det senast tillåtna.\";s:13:\"upload_failed\";s:52:\"Det var ett okänt fel när filen skulle laddas upp.\";s:24:\"upload_file_type_invalid\";s:55:\"Du saknar behörighet att ladda upp filer av denna typ.\";s:21:\"upload_file_too_large\";s:20:\"Filen är för stor.\";s:23:\"upload_failed_php_error\";s:49:\"Ett fel inträffade när filen skulle laddas upp.\";s:14:\"invalid_number\";s:25:\"Talformatet är ogiltigt.\";s:16:\"number_too_small\";s:38:\"Talet är mindre än minsta tillåtna.\";s:16:\"number_too_large\";s:44:\"Talet är större än det högsta tillåtna.\";s:23:\"quiz_answer_not_correct\";s:26:\"Svaret på quizen är fel.\";s:17:\"captcha_not_match\";s:28:\"Koden du angav är felaktig.\";s:13:\"invalid_email\";s:27:\"E-postadressen är ogiltig.\";s:11:\"invalid_url\";s:19:\"URL:en är ogiltig.\";s:11:\"invalid_tel\";s:27:\"Telefonnumret är ogiltigt.\";}'),
 					(77, 20, '_additional_settings', ''),
-					(78, 20, '_locale', 'sv_SE')";
+					(78, 20, '_locale', 'sv_SE'),
+					(80, 22, '_edit_last', '1'),
+					(81, 22, '_wp_page_template', 'default'),
+					(82, 22, '_edit_lock', '1547645343:1')";
+		$result = $wpdb->query($sql);
+
+		// Update default category to news
+		$sql = "UPDATE `wp_{$blogID}_terms` t
+				SET t.name = 'Nyheter', t.slug = 'nyheter'";
 		$result = $wpdb->query($sql);
 		
 		// Add that installation has been done
@@ -1616,36 +1938,48 @@ function receive_form_posts() {
 		
 		// Parse each apartment row
 		while ($row = fgetcsv($fh)) {
+
+			if (strtolower(trim($row[0])) == 'namn')
+				continue;
 		
-			$apt = array();
+			$meta = array();
+
+			$meta['nr'] = trim($row[0]);
+			$meta['beskrivning'] = trim($row[1]);
+			$meta['hus'] = trim($row[2]);
+            $meta['vaning'] = trim($row[3]);
+			$meta['rok'] = trim(str_replace('rok', '', $row[4]));
+			$meta['yta'] = trim(str_replace('kvm', '', $row[5]));
+			$meta['insats'] = preg_replace('/[^\d]/', '', trim($row[6]));
+			$meta['ny_insats'] = preg_replace('/[^\d]/', '', trim($row[7]));
+			$meta['manadsavgift'] = preg_replace('/[^\d]/', '', trim($row[8]));
+			$meta['balkong'] = trim(str_replace('kvm', '', $row[9]));
+			$meta['status'] = !empty(trim($row[11])) ? trim($row[11]) : 'Ledig';
 			
-			$apt['nr'] = trim($row[0]);
-            $apt['vaning'] = trim($row[1]);
-            $apt['hus'] = trim($row[2]);
-			$apt['rok'] = trim($row[3]);
-			$apt['yta'] = trim($row[4]);
-			$apt['balkong'] = trim($row[5]);
-			$apt['insats'] = preg_replace('/[^\d]/', '', trim($row[6]));
-			$apt['manadsavgift'] = preg_replace('/[^\d]/', '', trim($row[7]));
-			
-			$apartments[] = $apt;
+			$apartments[] = $meta;
 		
 		}
 		
 		fclose($fh);
 		
 		// Enter information in database
-		foreach ($apartments as $apt) {
+		foreach ($apartments as $meta) {
 
 			date_default_timezone_set('GMT');
 			$creation_date = date('Y-m-d H:i:s', strtotime('-4 hours'));
 			
 			$sql = "INSERT INTO `wp_{$wpdb->blogid}_posts` (`post_author`, `post_date`, `post_date_gmt`, `post_content`, `post_title`, `post_excerpt`, `post_status`, `comment_status`, `ping_status`, `post_password`, `post_name`, `to_ping`, `pinged`, `post_modified`, `post_modified_gmt`, `post_content_filtered`, `post_parent`, `menu_order`, `post_type`, `post_mime_type`, `comment_count`)
 VALUES
-	(1, '{$creation_date}', '{$creation_date}', '', '{$apt['nr']}', '', 'publish', 'closed', 'closed', '', '{$apt['nr']}', '', '', '{$creation_date}', '{$creation_date}', '', 0, 0, 'lagenhet', '', 0)";
+	(1, '{$creation_date}', '{$creation_date}', '{$meta['beskrivning']}', '{$meta['nr']}', '', 'publish', 'closed', 'closed', '', '{$meta['nr']}', '', '', '{$creation_date}', '{$creation_date}', '', 0, 0, 'lagenhet', '', 0)";
 			$wpdb->query($sql);
 			
 			$id = $wpdb->insert_id;
+
+			$sql = "INSERT INTO `wp_{$wpdb->blogid}_posts` (`post_author`, `post_date`, `post_date_gmt`, `post_content`, `post_title`, `post_excerpt`, `post_status`, `comment_status`, `ping_status`, `post_password`, `post_name`, `to_ping`, `pinged`, `post_modified`, `post_modified_gmt`, `post_content_filtered`, `post_parent`, `menu_order`, `post_type`, `post_mime_type`, `comment_count`)
+VALUES
+	(1, '{$creation_date}', '{$creation_date}', '{$meta['beskrivning']}', '{$meta['nr']}', '', 'inherit', 'closed', 'closed', '', '{$id}-revision-v1', '', '', '{$creation_date}', '{$creation_date}', '', {$id}, 0, 'revision', '', 0)";
+
+			$wpdb->query($sql);
 	
 			$sql = "UPDATE wp_{$wpdb->blogid}_posts
 					SET guid = '{$url}?post_type=lagenhet&p={$id}'
@@ -1653,35 +1987,39 @@ VALUES
 			$wpdb->query($sql);
 			
 			$sql = "INSERT INTO wp_{$wpdb->blogid}_postmeta (post_id, meta_key, meta_value)
-								VALUES ({$id}, 'apartment-status', 'Ledig')";
+								VALUES ({$id}, 'apartment-status', '{$meta['status']}')";
 			$wpdb->query($sql);
 
             $sql = "INSERT INTO wp_{$wpdb->blogid}_postmeta (post_id, meta_key, meta_value)
-								VALUES ({$id}, 'apartment-floor', '{$apt['vaning']}')";
+								VALUES ({$id}, 'apartment-floor', '{$meta['vaning']}')";
             $wpdb->query($sql);
 
             $sql = "INSERT INTO wp_{$wpdb->blogid}_postmeta (post_id, meta_key, meta_value)
-								VALUES ({$id}, 'apartment-house', '{$apt['hus']}')";
+								VALUES ({$id}, 'apartment-house', '{$meta['hus']}')";
             $wpdb->query($sql);
 			
 			$sql = "INSERT INTO wp_{$wpdb->blogid}_postmeta (post_id, meta_key, meta_value)
-								VALUES ({$id}, 'apartment-rooms', '{$apt['rok']}')";
+								VALUES ({$id}, 'apartment-rooms', '{$meta['rok']}')";
 			$wpdb->query($sql);
 			
 			$sql = "INSERT INTO wp_{$wpdb->blogid}_postmeta (post_id, meta_key, meta_value)
-								VALUES ({$id}, 'apartment-size', '{$apt['yta']}')";
+								VALUES ({$id}, 'apartment-size', '{$meta['yta']}')";
+			$wpdb->query($sql);
+
+			$sql = "INSERT INTO wp_{$wpdb->blogid}_postmeta (post_id, meta_key, meta_value)
+								VALUES ({$id}, 'apartment-deposit', '{$meta['insats']}')";
+			$wpdb->query($sql);
+
+			$sql = "INSERT INTO wp_{$wpdb->blogid}_postmeta (post_id, meta_key, meta_value)
+								VALUES ({$id}, 'apartment-deposit-sale', '{$meta['ny_insats']}')";
 			$wpdb->query($sql);
 			
 			$sql = "INSERT INTO wp_{$wpdb->blogid}_postmeta (post_id, meta_key, meta_value)
-								VALUES ({$id}, 'apartment-deposit', '{$apt['insats']}')";
+								VALUES ({$id}, 'apartment-fee', '{$meta['manadsavgift']}')";
 			$wpdb->query($sql);
 			
 			$sql = "INSERT INTO wp_{$wpdb->blogid}_postmeta (post_id, meta_key, meta_value)
-								VALUES ({$id}, 'apartment-fee', '{$apt['manadsavgift']}')";
-			$wpdb->query($sql);
-			
-			$sql = "INSERT INTO wp_{$wpdb->blogid}_postmeta (post_id, meta_key, meta_value)
-								VALUES ({$id}, 'apartment-balcony', '{$apt['balkong']}')";
+								VALUES ({$id}, 'apartment-balcony', '{$meta['balkong']}')";
 			$wpdb->query($sql);
 			
 			$sql = "INSERT INTO wp_{$wpdb->blogid}_postmeta (post_id, meta_key, meta_value)
@@ -1695,6 +2033,8 @@ VALUES
 			$sql = "INSERT INTO wp_{$wpdb->blogid}_postmeta (post_id, meta_key, meta_value)
 								VALUES ({$id}, 'apartment-other', '')";
 			$wpdb->query($sql);
+
+			wp_save_post_revision($id);
 		
 		}
 		
@@ -1740,15 +2080,15 @@ function hb_generate_aptstatus_excel() {
 
 	// Create apartment info storage arrays
 	for ($i=1; $i<=$stages; $i++)
-		$aptInfo[$i] = array();
+		$metaInfo[$i] = array();
 
 	// Get apartments from database
-	$apts = new WP_Query('post_type=lagenhet&orderby=title&order=asc&posts_per_page=-1');
+	$metas = new WP_Query('post_type=lagenhet&orderby=title&order=asc&posts_per_page=-1');
 
 	// Sort apartments into array
-	while ($apts->have_posts()) {
+	while ($metas->have_posts()) {
 
-		$apts->the_post();
+		$metas->the_post();
 
 		$stage = intval(get_post_meta($post->ID, 'apartment-stage', true));
 		$stage = (!$stage || empty($stage)) ? 1 : $stage;
@@ -1758,7 +2098,7 @@ function hb_generate_aptstatus_excel() {
 		if (strtotime($changed) <= strtotime('2017-01-01'))
 			$changed = '-';
 
-		$apt = array(
+		$meta = array(
 			get_the_title(),
 			get_post_meta($post->ID, 'apartment-house', true),
 			get_post_meta($post->ID, 'apartment-floor', true),
@@ -1771,7 +2111,7 @@ function hb_generate_aptstatus_excel() {
 			$changed
 		);
 
-		$aptInfo[$stage][] = $apt;
+		$metaInfo[$stage][] = $meta;
 
 	}
 
@@ -1808,7 +2148,7 @@ function hb_generate_aptstatus_excel() {
 	for ($i=0; $i<$stages; $i++) {
 		$spreadsheet->setActiveSheetIndex($i);
 		$spreadsheet->getActiveSheet()->fromArray($titles);
-		$spreadsheet->getActiveSheet()->fromArray($aptInfo[$i+1], null, 'A2');
+		$spreadsheet->getActiveSheet()->fromArray($metaInfo[$i+1], null, 'A2');
 		$spreadsheet->getActiveSheet()->getStyle('A1:J1')->applyFromArray($styleArray);
 		$spreadsheet->getActiveSheet()->setAutoFilter('A1:J1');
 		$spreadsheet->getActiveSheet()->getColumnDimension('A')->setWidth(10);
@@ -1851,9 +2191,9 @@ function options_page() {
 			add_submenu_page( 'hb-project-general', 'Nedräkning', 'Nedräkning', 'manage_options', 'hb-project-countdown', 'project_options_countdown' );
 			add_submenu_page( 'hb-project-general', 'Försäljningslogg', 'Försäljningslogg', 'manage_categories', 'hb-project-saleslog', 'project_options_saleslog' );
 			add_submenu_page( 'hb-project-general', 'Importera lägenheter', 'Importera lägenheter', 'manage_options', 'hb-project-import', 'project_options_import' );
+			add_submenu_page( 'hb-project-general', 'Uppdatera lägenheter', 'Uppdatera lägenheter', 'manage_options', 'hb-project-update', 'project_options_update_apts' );
 			add_submenu_page( 'hb-project-general', 'Ladda upp bilder', 'Ladda upp bilder', 'manage_options', 'hb-project-images', 'project_options_images' );
 			add_submenu_page( 'hb-project-general', 'Initiering', 'Initiering', 'manage_options', 'hb-project-init', 'project_options_init' );
-
 			add_submenu_page( 'hb-project-general', 'Beskär bilder', null, 'manage_options', 'hb-project-images-crop', 'project_options_images_crop' );
 		} else {
 			add_menu_page( 'Försäljningslogg', 'Försäljningslogg', 'manage_categories', 'hb-project-general', 'project_options_saleslog' );
@@ -1872,6 +2212,7 @@ function register_project_info() {
 	register_setting( 'project-general', 'general-google-analytics' );
 	register_setting( 'project-general', 'general-background-color' );
 	register_setting( 'project-general', 'general-stages' );
+	register_setting( 'project-general', 'general-show-discount' );
 
 	register_setting( 'project-interest-calculator', 'interest-rate-qty' );
 	register_setting( 'project-interest-calculator', 'interest-rate-values' );
@@ -2117,9 +2458,9 @@ function custom_apartments_form_tag_handler( $tag ) {
 	<select class="wpcf7-select" name="<?php echo $tag->options[0]; ?>" id="interest-apt">
 		<option value="Generell intresseanmälan">Generell intresseanmälan</option>
 		<?php
-		$apts = new WP_Query('post_type=lagenhet&orderby=menu_order&order=ASC&posts_per_page=-1');
+		$metas = new WP_Query('post_type=lagenhet&orderby=menu_order&order=ASC&posts_per_page=-1');
 
-		while ($apts->have_posts()): $apts->the_post();
+		while ($metas->have_posts()): $metas->the_post();
 
 			$status = get_post_meta($post->ID, 'apartment-status', true);
 
@@ -2165,9 +2506,6 @@ function hb_insert_scripts() {
 	wp_register_script('jquery', 'https://ajax.googleapis.com/ajax/libs/jquery/3.3.1/jquery.min.js', null, '3.3.1', true);
 
 }
-
-//add_action( 'wp_ajax_hb_event_ics', 'hb_download_event_ics' );
-//add_action( 'wp_ajax_nopriv_hb_event_ics', 'hb_download_event_ics' );
 
 add_action('wp_ajax_hb_event_ics', 'hb_download_event_ics');
 add_action('wp_ajax_nopriv_hb_event_ics', 'hb_download_event_ics');
@@ -2215,7 +2553,7 @@ function hb_download_event_ics() {
 	$start_timestamp = date('Ymd\THis', strtotime($start_date));
 	$end_timestamp = ($end_date) ? date('Ymd\THis', strtotime($end_date)) : date('Ymd\THis', strtotime($start_date)+3600);
 
-	$content = <<<CAL
+	$content = <<<CALSTART
 BEGIN:VCALENDAR
 VERSION:2.0
 PRODID:Hökerum Bygg
@@ -2249,7 +2587,7 @@ SUMMARY:{$title}
 LOCATION:{$address}
 END:VEVENT
 END:VCALENDAR
-CAL;
+CALSTART;
 
 	header("Content-Type: text/calendar");
 	header("Content-Disposition: attachment;filename=hokerum-event.ics");
@@ -2258,6 +2596,15 @@ CAL;
 	exit;
 
 }
+
+add_filter( 'excerpt_length', 'shorten_the_excerpt' );
+function shorten_the_excerpt($content) {
+
+	return 30;
+
+}
+
+add_theme_support('post-thumbnails');
 
 add_action( 'init', 'receive_form_posts' );
 add_action( 'init', 'register_my_menus' );
