@@ -1,30 +1,5 @@
 RewriteEngine On
 
-#RewriteCond %{HTTP_HOST} ^admin\.hokerumbygg\.se$
-#RewriteCond %{REMOTE_HOST} !^(81\.234\.161\.117|195\.67\.148\.58|217\.210\.157\.8)
-#RewriteRule .* http://www.hokerumbygg.se/kontakt [R=301,L]
-
-##RewriteCond %{HTTP_HOST} ^(www\.)?hokerumfastigheter\.se$
-##RewriteCond %{REMOTE_ADDR} !^217\.211\.237\.171$
-##RewriteCond %{REMOTE_ADDR} !^195\.198\.32\.219$
-##RewriteCond %{REMOTE_ADDR} !^195\.198\.32\.221$
-##RewriteCond %{REMOTE_ADDR} !^195\.198\.32\.222$
-##RewriteRule .* http://www.hokerumbygg.se [R=302,L]
-
-SetEnvIfNoCase Host admin\.hokerumbygg\.se$ require_auth=true
-
-AuthType Basic
-AuthName "HB Admin"
-AuthUserFile /home/hokerumb/public_html/.htpasswd
-
-Order deny,allow
-Deny from all
-Satisfy any
-Require valid-user
-Allow from 81.234.161.117
-Allow from 195.67.148.58
-Allow from env=!require_auth
-
 RewriteCond %{REQUEST_URI} !^/[0-9]+\..+\.cpaneldcv$
 RewriteCond %{REQUEST_URI} !^/[A-F0-9]{32}\.txt(?:\ Comodo\ DCV)?$
 RewriteRule ^hyresratter/felanmalan/?$ http://www.hokerumfastigheter.se/felanmalan/ [R=301,L]
@@ -62,15 +37,6 @@ RewriteRule  ^[_0-9a-zA-Z-]+/(.*\.php)$ $1 [L]
 RewriteCond %{REQUEST_URI} !^/[0-9]+\..+\.cpaneldcv$
 RewriteCond %{REQUEST_URI} !^/[A-F0-9]{32}\.txt(?:\ Comodo\ DCV)?$
 RewriteRule . index.php [L]
-RewriteCond %{HTTP_HOST} ^hokerumfastigheter\.com$ [OR]
-RewriteCond %{HTTP_HOST} ^www\.hokerumfastigheter\.com$
-RewriteCond %{REQUEST_URI} !^/[0-9]+\..+\.cpaneldcv$
-RewriteCond %{REQUEST_URI} !^/[A-F0-9]{32}\.txt(?:\ Comodo\ DCV)?$
-RewriteRule ^/?$ "http\:\/\/www\.hokerumfastigheter\.se" [R=301,L]
-RewriteCond %{HTTP_HOST} ^kvarteretlinden\.se$ [OR]
-RewriteCond %{HTTP_HOST} ^www\.kvarteretlinden\.se$
-RewriteCond %{REQUEST_URI} !^/[0-9]+\..+\.cpaneldcv$
-RewriteCond %{REQUEST_URI} !^/\.well-known/acme-challenge/.+$
-RewriteCond %{REQUEST_URI} !^/\.well-known/pki-validation/[A-F0-9]{32}\.txt(?:\ Comodo\ DCV)?$
-RewriteRule ^/?$ "http\:\/\/www\.hokerumbygg\.se" [R=301,L]
-
+RewriteCond %{HTTP_HOST} ^norrastranden\.se$ [OR]
+RewriteCond %{HTTP_HOST} ^www\.norrastranden\.se$
+RewriteRule ^/?$ "https\:\/\/www\.hokerumbygg\.se\/" [R=301,L]
