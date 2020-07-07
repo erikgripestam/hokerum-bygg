@@ -1886,6 +1886,136 @@ function hb_generate_aptstatus_excel_all_projects() {
 
 }
 
+function hb_generate_aptstatus_excel_all_projects() {
+
+	require_once 'vendor/autoload.php';
+
+	global $wpdb, $post;
+
+	// Get all project blog IDs
+	$project_ids = [];
+	$sql = 'SELECT blog_id
+			FROM wp_blogs
+			WHERE blog_id > 1
+			ORDER by blog_id';
+	$results = $wpdb->get_results($sql);
+
+	foreach ($results as $project)
+		$project_ids[] = $project->blog_id;
+
+	// Get change timestamps
+	$last_updated = array();
+	foreach ($project_ids as $project_id) {
+
+		$sql = "SELECT post_id, timestamp 
+				FROM hb_log l
+				WHERE site_id = {$project_id} AND log_key = 'apartment-status' 
+					AND timestamp = (SELECT MAX(timestamp) 
+									 FROM hb_log 
+									 WHERE hb_log.post_id = l.post_id AND hb_log.log_key = 'apartment-status' AND hb_log.site_id = {$project_id})
+				ORDER BY post_id";
+		$results = $wpdb->get_results($sql);
+		foreach ($results as $row)
+			$last_updated[$project_id][$row->post_id] = $row->timestamp;
+	}
+
+	$apartment_info = [];
+	foreach ($project_ids as $project_id) {
+
+		// Switch to correct blog
+		switch_to_blog($project_id);
+		$project_name = get_bloginfo('name');
+
+		// Get apartments from database
+		$apts = new WP_Query('post_type=lagenhet&orderby=title&order=asc&posts_per_page=-1');
+
+		// Sort apartments into array
+		while ($apts->have_posts()) {
+
+			$apts->the_post();
+
+			$stage = intval(get_post_meta($post->ID, 'apartment-stage', true));
+			$stage = (!$stage || empty($stage)) ? 1 : $stage;
+
+			$changed = isset($last_updated[$project_id][$post->ID]) ? $last_updated[$project_id][$post->ID] : $post->post_date;
+
+			if (strtotime($changed) <= strtotime('2017-01-01'))
+				$changed = '-';
+
+			$apt = array(
+				$project_name,
+				$stage,
+				get_the_title(),
+				get_post_meta($post->ID, 'apartment-house', true),
+				get_post_meta($post->ID, 'apartment-floor', true),
+				get_post_meta($post->ID, 'apartment-rooms', true),
+				get_post_meta($post->ID, 'apartment-size', true),
+				get_post_meta($post->ID, 'apartment-deposit', true),
+				get_post_meta($post->ID, 'apartment-fee', true),
+				get_post_meta($post->ID, 'apartment-balcony', true),
+				get_post_meta($post->ID, 'apartment-status', true),
+				$changed
+			);
+
+			$apartment_info[] = $apt;
+
+		}
+
+	}
+
+	// Restore to correct blog
+	restore_current_blog();
+
+	// Data
+	$titles = array();
+	$titles[] = array('Projekt', 'Etapp', 'Nr', 'Hus', 'Våning', 'Rum', 'Storlek (m2)', 'Insats', 'Månadsavgift', 'Balkong (m2)', 'Status', 'Ändrad');
+
+	// Styles
+	$styleArray = array(
+		'font' => array(
+			'bold' => true
+		),
+		'alignment' => array(
+			'horizontal' => \PhpOffice\PhpSpreadsheet\Style\Alignment::HORIZONTAL_CENTER,
+		)
+	);
+
+	// Create new Spreadsheet object
+	$spreadsheet = new \PhpOffice\PhpSpreadsheet\Spreadsheet();
+	$spreadsheet->getSheet()->setTitle('Översikt samtliga projekt');
+
+	// Set active sheet index to the first sheet, so Excel opens this as the first sheet
+	$spreadsheet->setActiveSheetIndex(0);
+
+	// Fill with data
+	$spreadsheet->getActiveSheet()->fromArray($titles);
+	$spreadsheet->getActiveSheet()->fromArray($apartment_info, null, 'A2');
+	$spreadsheet->getActiveSheet()->getStyle('A1:J1')->applyFromArray($styleArray);
+	$spreadsheet->getActiveSheet()->setAutoFilter('A1:L1');
+	$spreadsheet->getActiveSheet()->getColumnDimension('A')->setWidth(35);
+	$spreadsheet->getActiveSheet()->getColumnDimension('B')->setWidth(10);
+	$spreadsheet->getActiveSheet()->getColumnDimension('C')->setWidth(10);
+	$spreadsheet->getActiveSheet()->getColumnDimension('D')->setWidth(12);
+	$spreadsheet->getActiveSheet()->getColumnDimension('E')->setWidth(14);
+	$spreadsheet->getActiveSheet()->getColumnDimension('F')->setWidth(12);
+	$spreadsheet->getActiveSheet()->getColumnDimension('G')->setWidth(16);
+	$spreadsheet->getActiveSheet()->getColumnDimension('H')->setWidth(14);
+	$spreadsheet->getActiveSheet()->getColumnDimension('I')->setWidth(16);
+	$spreadsheet->getActiveSheet()->getColumnDimension('J')->setWidth(16);
+	$spreadsheet->getActiveSheet()->getColumnDimension('K')->setWidth(14);
+	$spreadsheet->getActiveSheet()->getColumnDimension('L')->setWidth(20);
+
+	// Redirect output to a client’s web browser (Xls)
+	header('Content-Type: application/vnd.ms-excel');
+	header('Content-Disposition: attachment;filename="projekt-oversikt.xlsx"');
+	header('Cache-Control: max-age=0');
+
+	$writer = \PhpOffice\PhpSpreadsheet\IOFactory::createWriter($spreadsheet, 'Excel2007');
+	$writer->save('php://output');
+	exit;
+
+}
+
 // Adds submenus
 function options_page() {
 

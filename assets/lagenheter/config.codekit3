@@ -609,6 +609,19 @@
 		"oS": 0,
 		"uL": 1
 		},
+	"/scss/_news.scss": {
+		"aP": 0,
+		"bl": 0,
+		"dP": 10,
+		"dS": 0,
+		"ft": 4,
+		"ma": 0,
+		"oA": 1,
+		"oAP": "/css/_news.css",
+		"oF": 0,
+		"oS": 0,
+		"uL": 1
+		},
 	"/scss/_normalize.scss": {
 		"aP": 0,
 		"bl": 0,
@@ -870,7 +883,7 @@
 		"uL": 1
 		},
 	"/scss/style.scss": {
-		"aP": 0,
+		"aP": 1,
 		"bl": 0,
 		"dP": 10,
 		"dS": 0,
@@ -879,7 +892,7 @@
 		"oA": 0,
 		"oAP": "/css/style.css",
 		"oF": 0,
-		"oS": 0,
+		"oS": 3,
 		"uL": 1
 		},
 	"/scss/typography.scss": {
@@ -1196,7 +1209,7 @@
 	"bowerSaveDevDependencies": 0,
 	"bowerUseExactVersion": 0,
 	"browserRefreshDelay": 0,
-	"browserslistString": ">0.2%, last 2 versions, Firefox ESR, not dead",
+	"browserslistString": ">1%,last 2 versions,Firefox ESR",
 	"buildFolderActive": 0,
 	"buildFolderName": "build",
 	"cleanBuild": 1,
