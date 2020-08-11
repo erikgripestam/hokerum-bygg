@@ -90,7 +90,7 @@ get_header(); the_post(); ?>
 							<?php endif; ?>
 							
 							
-							<?php if ( sizeof($address) ) : ?>
+							<?php if ( isset($address) && !empty($address) ) : ?>
 								<span class="event-address"><img class="icon map-marker" src="/assets/lagenheter/images/icons/map-marker.svg" alt=""><?php echo $address; ?> (<a target="_blank" href="<?php echo 'https://www.google.com/maps/dir/?api=1&destination=' . $encoded_address; ?>">vägbeskrivning</a>)</span>
 							<?php endif; ?>
 						</div><!-- .event-meta -->
